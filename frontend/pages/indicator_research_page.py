@@ -7,8 +7,8 @@ from PySide6.QtWidgets import (QWidget, QVBoxLayout, QFormLayout, QPlainTextEdit
     QLineEdit, QDateEdit, QComboBox, QCheckBox, QLabel, QPushButton, QProgressBar, QFileDialog, QMessageBox, QHBoxLayout)
 from frontend.components.ui_common import show_error
 from frontend.pages.backtest_page import MarketMissingConfirmation
-from backend.research.indicator_research import (parse_periods, parse_symbols, run_indicator_research,
-    default_formula_specs, validate_formula_specs, load_formula_environment, save_formula_environment)
+from backend.research.indicator_research import (parse_symbols, run_indicator_research,
+    validate_formula_specs, load_formula_environment, save_formula_environment)
 from backend.market.date_range_rules import resolve_start_date
 
 
@@ -66,7 +66,7 @@ class IndicatorResearchPage(QWidget):
         form.addRow('結束日期', self.end)
         self.formulas = QPlainTextEdit()
         self.formulas.setMinimumHeight(140)
-        self._set_formulas(default_formula_specs(parse_periods(cfg['rsv_periods']), parse_periods(cfg['forward_periods'])))
+        self._set_formulas([])
         help_label = QLabel('每行：欄名\t公式（Tab 分隔）。以第 10001 列為當日；C 收盤、D 開盤、E 最高、F 最低、G 成交量。例：MA_5\t=AVERAGE(C9997:C10001)。可刪除所有公式只匯出行情。')
         help_label.setWordWrap(True)
         form.addRow('公式說明', help_label)

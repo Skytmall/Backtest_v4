@@ -89,17 +89,17 @@ def export_market_excel(
     sheet.title = "原始行情"
 
     headers = [
-        "Symbol",
-        "Date",
-        "Open",
-        "High",
-        "Low",
-        "Close",
-        "Volume",
-        "Timestamp_UTC",
-        "Interval",
-        "Instrument_ID",
-        "Batch_ID",
+        "股票代碼",
+        "交易日期",
+        "開盤價",
+        "最高價",
+        "最低價",
+        "收盤價",
+        "成交量",
+        "UTC 時間",
+        "資料週期",
+        "商品識別碼",
+        "批次識別碼",
     ]
 
     sheet.append(headers)
@@ -146,7 +146,7 @@ def export_market_excel(
         sheet.column_dimensions[column].width = width
 
     info = workbook.create_sheet("資料資訊")
-    info.append(["Field", "Value"])
+    info.append(["項目", "內容"])
 
     metadata = {
         "database": filename,

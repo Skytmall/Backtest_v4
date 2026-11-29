@@ -229,3 +229,12 @@ Phase 4.5 與 Phase 5 的待驗證項目見第 5 節。其他交接待辦如下�
 - `development/management/git_tools/source_reader.py` exports tracked working-tree or historical source, exact Python symbols, grep, diff or file list to TXT. User reviews and uploads output; no remote access.
 - Isolated integration tests: 8 passed during installation; real Windows GUI and Excel acceptance not implied.
 - Do not rerun completed large benchmarks without a specific need. Use the project venv and global settings.
+
+## Git update: EX-08: Chinese Excel headers and blank formula defaults
+
+- Date: 2026-11-29T20:10:37+08:00
+- Base: `75a3fa3d127d026cd1b1ea0685b80a577b1ada78`
+- Patch SHA-256: `dae81e21720a6e0b62e5a5c25880838f0a4be1b0fe96d0de53e01afe82b257db`
+- Changed paths: backend/research/indicator_research.py, backend/storage/market_excel_export.py, frontend/pages/indicator_research_page.py, tests/test_excel_header_localization.py
+- Passed tests: ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_excel_header_localization.py', '-v']
+- Manual GUI and external-service acceptance: not implied by these tests.

@@ -284,6 +284,33 @@ def save_export(records, directory, metadata):
 # Formula research uses a stable per-symbol layout, not trading signals.
 FORMULA_ANCHOR = 10001
 FORMULA_HEADERS = ('Date', 'Symbol', 'Close', 'Open', 'High', 'Low', 'Volume', 'Observed')
+_XLSX_HEADERS = {
+    'date': '交易日期', 'symbol': '股票代碼', 'close': '收盤價',
+    'open': '開盤價', 'high': '最高價', 'low': '最低價', 'volume': '成交量',
+    'observed': '實際有行情', 'commonvalid': '共同有效樣本', 'error': '錯誤訊息',
+    'timestamp': '時間', 'timestamp_utc': 'UTC 時間', 'equity': '資產淨值',
+    'cash': '現金', 'position': '持倉', 'drawdown': '回撤',
+    'price': '價格', 'quantity': '數量', 'qty': '數量', 'side': '方向',
+    'fee': '手續費', 'commission': '佣金', 'tax': '交易稅',
+    'status': '狀態', 'group': '分類', 'volatility': '波動率',
+    'er': '效率比率', 'volatility_cutoff': '波動率分界值',
+    'er_cutoff': '效率比率分界值', 'backend': '運算後端',
+    'execution_mode': '執行模式', 'order_id': '訂單編號',
+    'instrument_id': '商品識別碼', 'action': '買賣方向',
+    'filled_at': '成交時間', 'as_of': '估值時間', 'reason': '原因',
+    'batch_id': '批次識別碼', 'interval': '資料週期',
+    'observations': '觀察筆數', 'rows': '資料列數', 'source': '資料來源',
+    'start_date': '開始日期', 'end_date': '結束日期', 'audit': '資料品質紀錄',
+}
+
+
+def _xlsx_header(name):
+    if not isinstance(name, str):
+        return name
+    match = re.fullmatch(r'Forward_([0-9]+)D', name)
+    if match:
+        return f'未來{match[1]}日報酬率'
+    return _XLSX_HEADERS.get(name.casefold(), name)
 _ALLOWED_FUNCTIONS = frozenset('ABS AVERAGE AVERAGEIF AVERAGEIFS COUNT COUNTA COUNTIF COUNTIFS IF IFERROR AND OR NOT ISNUMBER MAX MIN MEDIAN SUM SUMIF SUMIFS PRODUCT ROUND ROUNDUP ROUNDDOWN INT MOD SQRT POWER LOG LN EXP STDEV STDEV.S STDEV.P VAR.S VAR.P PERCENTILE.INC PERCENTILE.EXC RANK.EQ CORREL SIGN'.split())
 
 
@@ -293,6 +320,7 @@ def validate_formula_specs(specs):
     if len(specs) + len(FORMULA_HEADERS) + 1 > EXCEL_COLUMNS:
         raise ValueError('Too many formula columns.')
     used = {x.casefold() for x in (*FORMULA_HEADERS, 'CommonValid')}
+    used.update(_xlsx_header(x).casefold() for x in (*FORMULA_HEADERS, 'CommonValid'))
     result = []
     for name, formula in specs:
         if not isinstance(name, str) or not isinstance(formula, str):
@@ -411,7 +439,7 @@ def write_table_xlsx(frame, destination, title='Data'):
     wb.remove(wb.active)
     for offset in range(0, max(1, len(frame)), EXCEL_ROWS):
         sheet = wb.create_sheet(f'{title}_{offset//EXCEL_ROWS+1}')
-        _append_literals(sheet, frame.columns.tolist())
+        _append_literals(sheet, [_xlsx_header(name) for name in frame.columns])
         for row in frame.iloc[offset:offset+EXCEL_ROWS].itertuples(index=False, name=None):
             _append_literals(sheet, row)
         _format_sheet(sheet)
@@ -425,11 +453,11 @@ def save_formula_environment(destination, configuration, specs):
     wb = Workbook()
     sheet = wb.active
     sheet.title = 'Settings'
-    for row in [('Key','Value'), ('format_version','1'), ('anchor_row',FORMULA_ANCHOR), *config.items()]:
+    for row in [('設定項目','設定值'), ('format_version','1'), ('anchor_row',FORMULA_ANCHOR), *config.items()]:
         _append_literals(sheet, row)
     _format_sheet(sheet)
     sheet = wb.create_sheet('Formulas')
-    _append_literals(sheet, ('Name','Formula'))
+    _append_literals(sheet, ('欄位名稱','公式'))
     for name, formula, _, _ in validated:
         _append_literals(sheet, (name, formula))
     _format_sheet(sheet)
@@ -468,7 +496,7 @@ def load_formula_environment(filename):
         if not {'Settings','Formulas'}.issubset(wb.sheetnames):
             raise ValueError('Missing Settings or Formulas worksheet.')
         rows = iter(wb['Settings'].values)
-        if tuple(next(rows, ())) != ('Key','Value'):
+        if tuple(next(rows, ())) not in (('Key','Value'), ('設定項目','設定值')):
             raise ValueError('Invalid Settings header.')
         config = {}
         for key, value in rows:
@@ -481,7 +509,7 @@ def load_formula_environment(filename):
             raise ValueError('Unsupported formula environment version.')
         config = _validate_formula_configuration(config)
         rows = iter(wb['Formulas'].values)
-        if tuple(next(rows, ())) != ('Name','Formula'):
+        if tuple(next(rows, ())) not in (('Name','Formula'), ('欄位名稱','公式')):
             raise ValueError('Invalid Formulas header.')
         specs = [(name, formula) for name, formula in rows if name is not None or formula is not None]
         return config, [(name, formula) for name, formula, _, _ in validate_formula_specs(specs)]
@@ -505,7 +533,7 @@ def _write_formula_sheet(sheet, record, specs):
     dates = sorted(observed | missing)
     if len(dates) > EXCEL_ROWS:
         raise ValueError('One symbol exceeds Excel row limit; refusing to split a formula window.')
-    _append_literals(sheet, (*FORMULA_HEADERS, *(name for name, _, _, _ in specs), 'CommonValid'))
+    _append_literals(sheet, (*map(_xlsx_header, FORMULA_HEADERS), *(name for name, _, _, _ in specs), _xlsx_header('CommonValid')))
     last = len(dates)+1
     for r, day in enumerate(dates, 2):
         values = [frame.at[day, k] if day in observed else None for k in FORMULA_HEADERS[2:7]]
@@ -540,7 +568,7 @@ def save_formula_export(records, directory, metadata, formula_specs):
     wb.calculation = CalcProperties(calcMode='auto', fullCalcOnLoad=True, forceFullCalc=True)
     info = wb.active
     info.title = 'Info'
-    for row in [('Key','Value'), ('formula_anchor',FORMULA_ANCHOR), ('calculation','Excel recalculates on open; cached results not available'), ('purpose','Research only; forward returns must not enter trading signals'), ('price_basis',metadata['price_basis']), ('missing_rule','One row per expected session; missing sessions blank with Observed=0')]:
+    for row in [('項目','內容'), ('formula_anchor',FORMULA_ANCHOR), ('calculation','Excel recalculates on open; cached results not available'), ('purpose','Research only; forward returns must not enter trading signals'), ('price_basis',metadata['price_basis']), ('missing_rule','One row per expected session; missing sessions blank with Observed=0')]:
         _append_literals(info, row)
     _format_sheet(info)
     failures, audits = [], []
@@ -557,13 +585,13 @@ def save_formula_export(records, directory, metadata, formula_specs):
                 audit.update(rows=len(record['frame']), sheet=sheet.title)
             audits.append(audit)
         sheet = wb.create_sheet('Formulas')
-        _append_literals(sheet, ('Name','Template','MinOffset','MaxOffset'))
+        _append_literals(sheet, ('欄位名稱','公式模板','最小列偏移','最大列偏移'))
         for item in specs:
             _append_literals(sheet, item)
         _format_sheet(sheet)
         sheet.column_dimensions['B'].width = 100
         sheet = wb.create_sheet('Failures')
-        _append_literals(sheet, ('Symbol','Error'))
+        _append_literals(sheet, ('股票代碼','錯誤訊息'))
         for item in failures:
             _append_literals(sheet, item)
         _format_sheet(sheet)

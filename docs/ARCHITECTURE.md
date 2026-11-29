@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-11-29T11:55:42.676878+00:00
-- 模組數量：190
-- 函式數量：1709
+- 掃描時間：2026-11-29T12:10:40.118359+00:00
+- 模組數量：191
+- 函式數量：1715
 
 ## 2. 專案結構
 
@@ -211,6 +211,7 @@
 |   |-- test_backends.py
 |   |-- test_backtest_task_plan.py
 |   |-- test_builtin_factors.py
+|   |-- test_excel_header_localization.py
 |   |-- test_factor_cache.py
 |   |-- test_factor_engine_cache.py
 |   |-- test_git_tools.py
@@ -4033,7 +4034,7 @@ Daily indicator observations for offline research, not trading signals.
 - 公開函式：`parse_periods`、`parse_symbols`、`build_observations`、`research_task`、`run_indicator_research`、`save_export`、`validate_formula_specs`、`default_formula_specs`、`write_table_xlsx`、`save_formula_environment`、`load_formula_environment`、`save_formula_export`
 - 類別：無
 - 依賴模組：`backend.computing.backend_registry`、`backend.computing.computing_engine`、`backend.computing.computing_profile`、`backend.market.yfinance_backtest`、`backend.settings.app_settings`
-- 被依賴模組：`frontend.pages.backtest_page`、`frontend.pages.indicator_research_page`、`frontend.pages.stock_research_page`、`tests.test_r8_yfinance`
+- 被依賴模組：`frontend.pages.backtest_page`、`frontend.pages.indicator_research_page`、`frontend.pages.stock_research_page`、`tests.test_excel_header_localization`、`tests.test_r8_yfinance`
 - 外部套件：`numba`、`numpy`、`openpyxl`、`pandas`
 
 #### `parse_periods`
@@ -4382,7 +4383,7 @@ Export stored market observations to Excel without recalculation.
 - 公開函式：`export_market_excel`
 - 類別：無
 - 依賴模組：`backend.storage.market_database`
-- 被依賴模組：`frontend.pages.market_data_page`、`tests.test_market_excel_export`
+- 被依賴模組：`frontend.pages.market_data_page`、`tests.test_excel_header_localization`、`tests.test_market_excel_export`
 - 外部套件：`openpyxl`
 
 #### `export_market_excel`
@@ -6748,6 +6749,37 @@ Verify task planning and identified batch execution.
 
 尚未提供函式說明
 
+### tests.test_excel_header_localization
+
+尚未提供模組說明
+
+- 路徑：`tests/test_excel_header_localization.py`
+- 公開函式：無
+- 類別：`ExcelHeaderTests`
+- 依賴模組：`backend.research.indicator_research`、`backend.storage.market_excel_export`
+- 被依賴模組：無
+- 外部套件：`openpyxl`、`pandas`
+
+#### `test_blank_gui_default`
+
+尚未提供函式說明
+
+#### `test_environment_empty_and_legacy`
+
+尚未提供函式說明
+
+#### `test_research_headers_and_windows`
+
+尚未提供函式說明
+
+#### `test_value_export`
+
+尚未提供函式說明
+
+#### `test_market_export_headers`
+
+尚未提供函式說明
+
 ### tests.test_factor_cache
 
 Verify snapshot factor caching and result equivalence.
@@ -8279,6 +8311,8 @@ tests.test_backtest_task_plan -> benchmarks.benchmark_workers
 tests.test_builtin_factors -> backend.factors.factor_cache
 tests.test_builtin_factors -> backend.factors.factor_engine
 tests.test_builtin_factors -> backend.factors.factor_registry
+tests.test_excel_header_localization -> backend.research.indicator_research
+tests.test_excel_header_localization -> backend.storage.market_excel_export
 tests.test_factor_cache -> backend.backtest.backtest_profiler
 tests.test_factor_cache -> backend.backtest.backtest_task
 tests.test_factor_cache -> backend.backtest.numerical.numerical_market_data
