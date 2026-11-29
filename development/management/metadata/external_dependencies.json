@@ -1,6 +1,6 @@
 {
     "scanner_version": "1.0.1",
-    "files_scanned": 159,
+    "files_scanned": 161,
     "package_count": 13,
     "import_count": 347,
     "call_count": 1835,
@@ -19635,5 +19635,5 @@
         }
     ],
     "errors": [],
-    "generated_at": "2026-11-29T11:03:25.583836+00:00"
+    "generated_at": "2026-11-29T11:55:43.607905+00:00"
 }

@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-11-29T11:03:24.603593+00:00
-- 模組數量：187
-- 函式數量：1675
+- 掃描時間：2026-11-29T11:55:42.676878+00:00
+- 模組數量：190
+- 函式數量：1709
 
 ## 2. 專案結構
 
@@ -167,6 +167,9 @@
 |       |-- dependency_manager.py
 |       |-- environment.py
 |       |-- external_dependency_scanner.py
+|       |-- git_tools
+|       |   |-- source_reader.py
+|       |   `-- update_manager.py
 |       |-- logger.py
 |       |-- package_manager.py
 |       |-- self_checker.py
@@ -210,6 +213,7 @@
 |   |-- test_builtin_factors.py
 |   |-- test_factor_cache.py
 |   |-- test_factor_engine_cache.py
+|   |-- test_git_tools.py
 |   |-- test_market_excel_export.py
 |   |-- test_multi_market.py
 |   |-- test_multithreading.py
@@ -5457,6 +5461,116 @@ External Dependency Scanner
 
 取得外部依賴掃描器資訊。
 
+### development.management.git_tools.source_reader
+
+Read tracked source files, exact symbols, literal matches and Git differences.
+
+- 路徑：`development/management/git_tools/source_reader.py`
+- 公開函式：`git`、`decode`、`revision`、`tracked`、`read_source`、`extract_symbol`、`bundle`、`main`
+- 類別：無
+- 依賴模組：無
+- 被依賴模組：無
+- 外部套件：無
+
+#### `git`
+
+尚未提供函式說明
+
+#### `decode`
+
+尚未提供函式說明
+
+#### `revision`
+
+尚未提供函式說明
+
+#### `tracked`
+
+尚未提供函式說明
+
+#### `read_source`
+
+尚未提供函式說明
+
+#### `extract_symbol`
+
+尚未提供函式說明
+
+#### `bundle`
+
+尚未提供函式說明
+
+#### `main`
+
+尚未提供函式說明
+
+### development.management.git_tools.update_manager
+
+Local, fail-closed Git patch workflow for Backtest_v4. Run only trusted packages.
+
+- 路徑：`development/management/git_tools/update_manager.py`
+- 公開函式：`git`、`head`、`clean`、`paths`、`changed`、`untracked`、`read_package`、`apply_patch`、`run_tests`、`append_note`、`sync_index`、`rollback`、`execute`、`main`
+- 類別：無
+- 依賴模組：無
+- 被依賴模組：無
+- 外部套件：無
+
+#### `git`
+
+尚未提供函式說明
+
+#### `head`
+
+尚未提供函式說明
+
+#### `clean`
+
+尚未提供函式說明
+
+#### `paths`
+
+尚未提供函式說明
+
+#### `changed`
+
+尚未提供函式說明
+
+#### `untracked`
+
+尚未提供函式說明
+
+#### `read_package`
+
+尚未提供函式說明
+
+#### `apply_patch`
+
+尚未提供函式說明
+
+#### `run_tests`
+
+尚未提供函式說明
+
+#### `append_note`
+
+尚未提供函式說明
+
+#### `sync_index`
+
+尚未提供函式說明
+
+#### `rollback`
+
+尚未提供函式說明
+
+#### `execute`
+
+尚未提供函式說明
+
+#### `main`
+
+尚未提供函式說明
+
 ### development.management.logger
 
 尚未提供模組說明
@@ -6737,6 +6851,65 @@ Verify snapshot factor caching and result equivalence.
 尚未提供函式說明
 
 #### `test_statistics`
+
+尚未提供函式說明
+
+### tests.test_git_tools
+
+Isolated Git integration tests; never modify the real project's work tree.
+
+- 路徑：`tests/test_git_tools.py`
+- 公開函式：無
+- 類別：`GitToolsTest`
+- 依賴模組：無
+- 被依賴模組：無
+- 外部套件：`source_reader`、`update_manager`
+
+#### `setUp`
+
+尚未提供函式說明
+
+#### `git`
+
+尚未提供函式說明
+
+#### `write`
+
+尚未提供函式說明
+
+#### `package`
+
+尚未提供函式說明
+
+#### `test_check_no_changes_then_apply_commit`
+
+尚未提供函式說明
+
+#### `test_failed_test_rolls_back_new_and_modified_files`
+
+尚未提供函式說明
+
+#### `test_dirty_tree_refused`
+
+尚未提供函式說明
+
+#### `test_hash_mismatch_refused`
+
+尚未提供函式說明
+
+#### `test_sync_failure_restores_docs`
+
+尚未提供函式說明
+
+#### `test_untracked_test_output_retained`
+
+尚未提供函式說明
+
+#### `test_read_working_and_history`
+
+尚未提供函式說明
+
+#### `test_bundle_grep_and_diff`
 
 尚未提供函式說明
 
@@ -8225,7 +8398,9 @@ workspace.f_tests.test_stock_research -> backend.research.stock_research
 - `pandas`
 - `psutil`
 - `scipy`
+- `source_reader`
 - `talib`
+- `update_manager`
 - `yfinance`
 
 ## 6. 架構診斷

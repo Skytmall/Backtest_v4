@@ -113,3 +113,13 @@
 - Excel 公式僅寫入、不由 openpyxl 計算；CommonValid 及公式值在 Excel 重算前不得宣稱有效。遠期報酬僅供研究，嚴禁交易時點使用。
 - 匯出非公式資料時，文字不作為公式執行；時間含時區及 Decimal 精確值保存為文字；不可靜默截斷資料。數值研究 API 保留既有參數與計算，輸出改為 XLSX。
 - 公式研究依原有 AppSettings、行情及任務政策運作。測試必須涵蓋公式環境往返、禁止外部參照、股票邊界及缺漏窗口、XLSX 公式保存及舊數值研究輸出。
+
+## GIT-06–08: Git update and source tools
+
+- Installed: 2026-11-29T19:55:40+08:00
+- Git baseline and clean work tree required; never stash or overwrite pending user changes.
+- `development/management/git_tools/update_manager.py check <manifest.json>` checks base commit, patch SHA-256 and applicability.
+- `apply` runs trusted Python tests, updates progress/handoff and architecture indexes, then commits; failure restores tracked files and index to baseline when HEAD is unchanged. No git clean. Ignored runtime files and new untracked diagnostics are not covered by Git rollback.
+- `development/management/git_tools/source_reader.py` exports tracked working-tree or historical source, exact Python symbols, grep, diff or file list to TXT. User reviews and uploads output; no remote access.
+- Isolated integration tests: 8 passed during installation; real Windows GUI and Excel acceptance not implied.
+- Do not rerun completed large benchmarks without a specific need. Use the project venv and global settings.

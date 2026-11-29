@@ -124,3 +124,13 @@
 - 公式模板限制為同股票工作表 C:G 原始行情的相對列參照與許可函數；缺漏日保留空白列，跨缺漏或越界公式無有效結果。Excel 開啟時重算，Python 不提供未經運算的公式數值；不接入交易決策。
 - 本次腳本通過 yfinance/公式研究、股票研究、原始行情 Excel 匯出單元測試與 GUI 匯入檢查；尚待 Windows GUI 操作、Excel 實際重算及批次結果／研究報告格式遷移，未重跑大型 Benchmark。
 - 備份：archive/formula_research_20261129-190313-462713。
+
+## GIT-06–08: Git update and source tools
+
+- Installed: 2026-11-29T19:55:40+08:00
+- Git baseline and clean work tree required; never stash or overwrite pending user changes.
+- `development/management/git_tools/update_manager.py check <manifest.json>` checks base commit, patch SHA-256 and applicability.
+- `apply` runs trusted Python tests, updates progress/handoff and architecture indexes, then commits; failure restores tracked files and index to baseline when HEAD is unchanged. No git clean. Ignored runtime files and new untracked diagnostics are not covered by Git rollback.
+- `development/management/git_tools/source_reader.py` exports tracked working-tree or historical source, exact Python symbols, grep, diff or file list to TXT. User reviews and uploads output; no remote access.
+- Isolated integration tests: 8 passed during installation; real Windows GUI and Excel acceptance not implied.
+- Do not rerun completed large benchmarks without a specific need. Use the project venv and global settings.

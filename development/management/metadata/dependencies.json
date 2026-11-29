@@ -1,8 +1,8 @@
 {
     "version": "1.3.1",
-    "generated_at": "2026-11-29T11:03:24.603593+00:00",
-    "module_count": 187,
-    "function_count": 1675,
+    "generated_at": "2026-11-29T11:55:42.676878+00:00",
+    "module_count": 190,
+    "function_count": 1709,
     "circular_dependencies": [
         [
             "backend.backtest.numerical.numerical_backtest",
@@ -57821,6 +57821,1251 @@
                 "development.management.dependency_manager"
             ]
         },
+        "development.management.git_tools.source_reader": {
+            "path": "development/management/git_tools/source_reader.py",
+            "description": "Read tracked source files, exact symbols, literal matches and Git differences.",
+            "public_functions": [
+                "git",
+                "decode",
+                "revision",
+                "tracked",
+                "read_source",
+                "extract_symbol",
+                "bundle",
+                "main"
+            ],
+            "private_functions": [],
+            "classes": [],
+            "functions": {
+                "development.management.git_tools.source_reader.git": {
+                    "name": "git",
+                    "qualified_name": "development.management.git_tools.source_reader.git",
+                    "module": "development.management.git_tools.source_reader",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "args",
+                            "type": null,
+                            "kind": "var_positional",
+                            "default": null,
+                            "required": false
+                        },
+                        {
+                            "name": "ok",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "(0,)",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 12,
+                    "line_end": 16,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "RuntimeError",
+                        "p.stderr.decode",
+                        "str",
+                        "subprocess.run"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "RuntimeError",
+                        "p.stderr.decode",
+                        "str",
+                        "subprocess.run"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.source_reader.bundle",
+                        "development.management.git_tools.source_reader.main",
+                        "development.management.git_tools.source_reader.read_source",
+                        "development.management.git_tools.source_reader.revision",
+                        "development.management.git_tools.source_reader.tracked"
+                    ]
+                },
+                "development.management.git_tools.source_reader.decode": {
+                    "name": "decode",
+                    "qualified_name": "development.management.git_tools.source_reader.decode",
+                    "module": "development.management.git_tools.source_reader",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "raw",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 19,
+                    "line_end": 20,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "raw.decode"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "raw.decode"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.source_reader.bundle",
+                        "development.management.git_tools.source_reader.read_source",
+                        "development.management.git_tools.source_reader.revision",
+                        "development.management.git_tools.source_reader.tracked"
+                    ]
+                },
+                "development.management.git_tools.source_reader.revision": {
+                    "name": "revision",
+                    "qualified_name": "development.management.git_tools.source_reader.revision",
+                    "module": "development.management.git_tools.source_reader",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "name",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 23,
+                    "line_end": 24,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "decode",
+                        "decode(git(root, 'rev-parse', '--verify', '--end-of-options', name + '^{commit}')).strip",
+                        "git"
+                    ],
+                    "resolved_calls": [
+                        "development.management.git_tools.source_reader.decode",
+                        "development.management.git_tools.source_reader.git"
+                    ],
+                    "unresolved_calls": [
+                        "decode(git(root, 'rev-parse', '--verify', '--end-of-options', name + '^{commit}')).strip"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.source_reader.bundle"
+                    ]
+                },
+                "development.management.git_tools.source_reader.tracked": {
+                    "name": "tracked",
+                    "qualified_name": "development.management.git_tools.source_reader.tracked",
+                    "module": "development.management.git_tools.source_reader",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "rev",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 27,
+                    "line_end": 29,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "decode",
+                        "decode(raw).split",
+                        "git",
+                        "set",
+                        "sorted"
+                    ],
+                    "resolved_calls": [
+                        "development.management.git_tools.source_reader.decode",
+                        "development.management.git_tools.source_reader.git"
+                    ],
+                    "unresolved_calls": [
+                        "decode(raw).split",
+                        "set",
+                        "sorted"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.source_reader.bundle",
+                        "development.management.git_tools.source_reader.read_source"
+                    ]
+                },
+                "development.management.git_tools.source_reader.read_source": {
+                    "name": "read_source",
+                    "qualified_name": "development.management.git_tools.source_reader.read_source",
+                    "module": "development.management.git_tools.source_reader",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "name",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "rev",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 32,
+                    "line_end": 48,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "PurePosixPath",
+                        "ValueError",
+                        "decode",
+                        "file.is_file",
+                        "file.is_symlink",
+                        "file.read_bytes",
+                        "file.resolve",
+                        "file.resolve().is_relative_to",
+                        "git",
+                        "name.replace",
+                        "p.as_posix",
+                        "p.is_absolute",
+                        "root.resolve",
+                        "tracked"
+                    ],
+                    "resolved_calls": [
+                        "development.management.git_tools.source_reader.decode",
+                        "development.management.git_tools.source_reader.git",
+                        "development.management.git_tools.source_reader.tracked"
+                    ],
+                    "unresolved_calls": [
+                        "PurePosixPath",
+                        "ValueError",
+                        "file.is_file",
+                        "file.is_symlink",
+                        "file.read_bytes",
+                        "file.resolve",
+                        "file.resolve().is_relative_to",
+                        "name.replace",
+                        "p.as_posix",
+                        "p.is_absolute",
+                        "root.resolve"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.source_reader.bundle"
+                    ]
+                },
+                "development.management.git_tools.source_reader.extract_symbol": {
+                    "name": "extract_symbol",
+                    "qualified_name": "development.management.git_tools.source_reader.extract_symbol",
+                    "module": "development.management.git_tools.source_reader",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "source",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "symbol",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 51,
+                    "line_end": 69,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "'\\n'.join",
+                        "ValueError",
+                        "ast.parse",
+                        "len",
+                        "min",
+                        "source.splitlines",
+                        "visit"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "'\\n'.join",
+                        "ValueError",
+                        "ast.parse",
+                        "len",
+                        "min",
+                        "source.splitlines",
+                        "visit"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.source_reader.bundle"
+                    ]
+                },
+                "development.management.git_tools.source_reader.bundle": {
+                    "name": "bundle",
+                    "qualified_name": "development.management.git_tools.source_reader.bundle",
+                    "module": "development.management.git_tools.source_reader",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "args",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 72,
+                    "line_end": 98,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "'\\n'.join",
+                        "Path",
+                        "Path(decode(git(root, 'rev-parse', '--show-toplevel')).strip()).resolve",
+                        "Path(root).resolve",
+                        "ValueError",
+                        "decode",
+                        "decode(git(root, 'rev-parse', '--show-toplevel')).strip",
+                        "extract_symbol",
+                        "git",
+                        "parts.append",
+                        "read_source",
+                        "revision",
+                        "tracked"
+                    ],
+                    "resolved_calls": [
+                        "development.management.git_tools.source_reader.decode",
+                        "development.management.git_tools.source_reader.extract_symbol",
+                        "development.management.git_tools.source_reader.git",
+                        "development.management.git_tools.source_reader.read_source",
+                        "development.management.git_tools.source_reader.revision",
+                        "development.management.git_tools.source_reader.tracked"
+                    ],
+                    "unresolved_calls": [
+                        "'\\n'.join",
+                        "Path",
+                        "Path(decode(git(root, 'rev-parse', '--show-toplevel')).strip()).resolve",
+                        "Path(root).resolve",
+                        "ValueError",
+                        "decode(git(root, 'rev-parse', '--show-toplevel')).strip",
+                        "parts.append"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.source_reader.main"
+                    ]
+                },
+                "development.management.git_tools.source_reader.main": {
+                    "name": "main",
+                    "qualified_name": "development.management.git_tools.source_reader.main",
+                    "module": "development.management.git_tools.source_reader",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [],
+                    "return_type": null,
+                    "line_start": 101,
+                    "line_end": 130,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "ValueError",
+                        "argparse.ArgumentParser",
+                        "bundle",
+                        "datetime.now",
+                        "datetime.now().strftime",
+                        "git",
+                        "mode.add_argument",
+                        "out.is_relative_to",
+                        "out.open",
+                        "out.parent.mkdir",
+                        "out.relative_to",
+                        "out.relative_to(ROOT).as_posix",
+                        "out.resolve",
+                        "out.suffix.lower",
+                        "parser.add_argument",
+                        "parser.add_mutually_exclusive_group",
+                        "parser.parse_args",
+                        "print",
+                        "stream.write"
+                    ],
+                    "resolved_calls": [
+                        "development.management.git_tools.source_reader.bundle",
+                        "development.management.git_tools.source_reader.git"
+                    ],
+                    "unresolved_calls": [
+                        "ValueError",
+                        "argparse.ArgumentParser",
+                        "datetime.now",
+                        "datetime.now().strftime",
+                        "mode.add_argument",
+                        "out.is_relative_to",
+                        "out.open",
+                        "out.parent.mkdir",
+                        "out.relative_to",
+                        "out.relative_to(ROOT).as_posix",
+                        "out.resolve",
+                        "out.suffix.lower",
+                        "parser.add_argument",
+                        "parser.add_mutually_exclusive_group",
+                        "parser.parse_args",
+                        "print",
+                        "stream.write"
+                    ],
+                    "called_by": []
+                }
+            },
+            "imports": [
+                "argparse",
+                "ast",
+                "datetime.datetime",
+                "pathlib.Path",
+                "pathlib.PurePosixPath",
+                "subprocess",
+                "sys"
+            ],
+            "import_aliases": {
+                "argparse": "argparse",
+                "ast": "ast",
+                "subprocess": "subprocess",
+                "sys": "sys",
+                "datetime": "datetime.datetime",
+                "Path": "pathlib.Path",
+                "PurePosixPath": "pathlib.PurePosixPath"
+            },
+            "internal_dependencies": [],
+            "external_dependencies": [],
+            "standard_dependencies": [
+                "argparse",
+                "ast",
+                "datetime",
+                "pathlib",
+                "subprocess",
+                "sys"
+            ],
+            "unresolved_imports": [],
+            "required_by": []
+        },
+        "development.management.git_tools.update_manager": {
+            "path": "development/management/git_tools/update_manager.py",
+            "description": "Local, fail-closed Git patch workflow for Backtest_v4. Run only trusted packages.",
+            "public_functions": [
+                "git",
+                "head",
+                "clean",
+                "paths",
+                "changed",
+                "untracked",
+                "read_package",
+                "apply_patch",
+                "run_tests",
+                "append_note",
+                "sync_index",
+                "rollback",
+                "execute",
+                "main"
+            ],
+            "private_functions": [],
+            "classes": [],
+            "functions": {
+                "development.management.git_tools.update_manager.git": {
+                    "name": "git",
+                    "qualified_name": "development.management.git_tools.update_manager.git",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "args",
+                            "type": null,
+                            "kind": "var_positional",
+                            "default": null,
+                            "required": false
+                        },
+                        {
+                            "name": "ok",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "(0,)",
+                            "required": false
+                        },
+                        {
+                            "name": "echo",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "False",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 18,
+                    "line_end": 26,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "RuntimeError",
+                        "p.stderr.decode",
+                        "p.stdout.decode",
+                        "print",
+                        "str",
+                        "subprocess.run"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "RuntimeError",
+                        "p.stderr.decode",
+                        "p.stdout.decode",
+                        "print",
+                        "str",
+                        "subprocess.run"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.update_manager.changed",
+                        "development.management.git_tools.update_manager.clean",
+                        "development.management.git_tools.update_manager.execute",
+                        "development.management.git_tools.update_manager.head",
+                        "development.management.git_tools.update_manager.rollback",
+                        "development.management.git_tools.update_manager.untracked"
+                    ]
+                },
+                "development.management.git_tools.update_manager.head": {
+                    "name": "head",
+                    "qualified_name": "development.management.git_tools.update_manager.head",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 29,
+                    "line_end": 30,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "git",
+                        "git(root, 'rev-parse', '--verify', 'HEAD').decode",
+                        "git(root, 'rev-parse', '--verify', 'HEAD').decode().strip"
+                    ],
+                    "resolved_calls": [
+                        "development.management.git_tools.update_manager.git"
+                    ],
+                    "unresolved_calls": [
+                        "git(root, 'rev-parse', '--verify', 'HEAD').decode",
+                        "git(root, 'rev-parse', '--verify', 'HEAD').decode().strip"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.update_manager.clean",
+                        "development.management.git_tools.update_manager.execute",
+                        "development.management.git_tools.update_manager.rollback"
+                    ]
+                },
+                "development.management.git_tools.update_manager.clean": {
+                    "name": "clean",
+                    "qualified_name": "development.management.git_tools.update_manager.clean",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 33,
+                    "line_end": 46,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "Path",
+                        "Path(git(root, 'rev-parse', '--show-toplevel').decode('utf-8').strip()).resolve",
+                        "Path(root).resolve",
+                        "RuntimeError",
+                        "git",
+                        "git(root, 'rev-parse', '--git-path', name).decode",
+                        "git(root, 'rev-parse', '--git-path', name).decode('utf-8').strip",
+                        "git(root, 'rev-parse', '--show-toplevel').decode",
+                        "git(root, 'rev-parse', '--show-toplevel').decode('utf-8').strip",
+                        "head",
+                        "value.exists",
+                        "value.is_absolute"
+                    ],
+                    "resolved_calls": [
+                        "development.management.git_tools.update_manager.git",
+                        "development.management.git_tools.update_manager.head"
+                    ],
+                    "unresolved_calls": [
+                        "Path",
+                        "Path(git(root, 'rev-parse', '--show-toplevel').decode('utf-8').strip()).resolve",
+                        "Path(root).resolve",
+                        "RuntimeError",
+                        "git(root, 'rev-parse', '--git-path', name).decode",
+                        "git(root, 'rev-parse', '--git-path', name).decode('utf-8').strip",
+                        "git(root, 'rev-parse', '--show-toplevel').decode",
+                        "git(root, 'rev-parse', '--show-toplevel').decode('utf-8').strip",
+                        "value.exists",
+                        "value.is_absolute"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.update_manager.execute"
+                    ]
+                },
+                "development.management.git_tools.update_manager.paths": {
+                    "name": "paths",
+                    "qualified_name": "development.management.git_tools.update_manager.paths",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "raw",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 49,
+                    "line_end": 50,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "p.decode",
+                        "raw.split"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "p.decode",
+                        "raw.split"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.update_manager.changed",
+                        "development.management.git_tools.update_manager.untracked"
+                    ]
+                },
+                "development.management.git_tools.update_manager.changed": {
+                    "name": "changed",
+                    "qualified_name": "development.management.git_tools.update_manager.changed",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "args",
+                            "type": null,
+                            "kind": "var_positional",
+                            "default": null,
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 53,
+                    "line_end": 54,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "git",
+                        "paths"
+                    ],
+                    "resolved_calls": [
+                        "development.management.git_tools.update_manager.git",
+                        "development.management.git_tools.update_manager.paths"
+                    ],
+                    "unresolved_calls": [],
+                    "called_by": [
+                        "development.management.git_tools.update_manager.execute"
+                    ]
+                },
+                "development.management.git_tools.update_manager.untracked": {
+                    "name": "untracked",
+                    "qualified_name": "development.management.git_tools.update_manager.untracked",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 57,
+                    "line_end": 58,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "git",
+                        "paths"
+                    ],
+                    "resolved_calls": [
+                        "development.management.git_tools.update_manager.git",
+                        "development.management.git_tools.update_manager.paths"
+                    ],
+                    "unresolved_calls": [],
+                    "called_by": [
+                        "development.management.git_tools.update_manager.execute",
+                        "development.management.git_tools.update_manager.rollback"
+                    ]
+                },
+                "development.management.git_tools.update_manager.read_package": {
+                    "name": "read_package",
+                    "qualified_name": "development.management.git_tools.update_manager.read_package",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "manifest",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 61,
+                    "line_end": 90,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "', '.join",
+                        "Path",
+                        "Path(manifest).resolve",
+                        "ValueError",
+                        "all",
+                        "any",
+                        "data.get",
+                        "data[key].strip",
+                        "hashlib.sha256",
+                        "hashlib.sha256(blob).hexdigest",
+                        "isinstance",
+                        "json.loads",
+                        "len",
+                        "manifest.read_text",
+                        "patch.is_file",
+                        "patch.read_bytes",
+                        "set",
+                        "sorted"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "', '.join",
+                        "Path",
+                        "Path(manifest).resolve",
+                        "ValueError",
+                        "all",
+                        "any",
+                        "data.get",
+                        "data[key].strip",
+                        "hashlib.sha256",
+                        "hashlib.sha256(blob).hexdigest",
+                        "isinstance",
+                        "json.loads",
+                        "len",
+                        "manifest.read_text",
+                        "patch.is_file",
+                        "patch.read_bytes",
+                        "set",
+                        "sorted"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.update_manager.execute"
+                    ]
+                },
+                "development.management.git_tools.update_manager.apply_patch": {
+                    "name": "apply_patch",
+                    "qualified_name": "development.management.git_tools.update_manager.apply_patch",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "blob",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "check",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 93,
+                    "line_end": 100,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "RuntimeError",
+                        "args.append",
+                        "p.stderr.decode",
+                        "str",
+                        "subprocess.run"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "RuntimeError",
+                        "args.append",
+                        "p.stderr.decode",
+                        "str",
+                        "subprocess.run"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.update_manager.execute"
+                    ]
+                },
+                "development.management.git_tools.update_manager.run_tests": {
+                    "name": "run_tests",
+                    "qualified_name": "development.management.git_tools.update_manager.run_tests",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "tests",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 103,
+                    "line_end": 107,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "print",
+                        "repr",
+                        "subprocess.run"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "print",
+                        "repr",
+                        "subprocess.run"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.update_manager.execute"
+                    ]
+                },
+                "development.management.git_tools.update_manager.append_note": {
+                    "name": "append_note",
+                    "qualified_name": "development.management.git_tools.update_manager.append_note",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "name",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "note",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 110,
+                    "line_end": 116,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "RuntimeError",
+                        "note.encode",
+                        "old.decode",
+                        "old.rstrip",
+                        "p.is_file",
+                        "p.read_bytes",
+                        "p.write_bytes"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "RuntimeError",
+                        "note.encode",
+                        "old.decode",
+                        "old.rstrip",
+                        "p.is_file",
+                        "p.read_bytes",
+                        "p.write_bytes"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.update_manager.execute"
+                    ]
+                },
+                "development.management.git_tools.update_manager.sync_index": {
+                    "name": "sync_index",
+                    "qualified_name": "development.management.git_tools.update_manager.sync_index",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 119,
+                    "line_end": 123,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "(root / SYNC_SCRIPT).is_file",
+                        "RuntimeError",
+                        "str",
+                        "subprocess.run"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "(root / SYNC_SCRIPT).is_file",
+                        "RuntimeError",
+                        "str",
+                        "subprocess.run"
+                    ],
+                    "called_by": []
+                },
+                "development.management.git_tools.update_manager.rollback": {
+                    "name": "rollback",
+                    "qualified_name": "development.management.git_tools.update_manager.rollback",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "base",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 126,
+                    "line_end": 133,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "RuntimeError",
+                        "git",
+                        "head",
+                        "print",
+                        "sorted",
+                        "untracked"
+                    ],
+                    "resolved_calls": [
+                        "development.management.git_tools.update_manager.git",
+                        "development.management.git_tools.update_manager.head",
+                        "development.management.git_tools.update_manager.untracked"
+                    ],
+                    "unresolved_calls": [
+                        "RuntimeError",
+                        "print",
+                        "sorted"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.update_manager.execute"
+                    ]
+                },
+                "development.management.git_tools.update_manager.execute": {
+                    "name": "execute",
+                    "qualified_name": "development.management.git_tools.update_manager.execute",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "root",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "manifest",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "apply",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "False",
+                            "required": false
+                        },
+                        {
+                            "name": "sync",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "sync_index",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 136,
+                    "line_end": 185,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "', '.join",
+                        "'; '.join",
+                        "(root / name).is_file",
+                        "Path",
+                        "Path(root).resolve",
+                        "RuntimeError",
+                        "append_note",
+                        "apply_patch",
+                        "changed",
+                        "clean",
+                        "datetime.now",
+                        "datetime.now().astimezone",
+                        "datetime.now().astimezone().isoformat",
+                        "git",
+                        "head",
+                        "print",
+                        "read_package",
+                        "repr",
+                        "rollback",
+                        "run_tests",
+                        "set",
+                        "sorted",
+                        "sync",
+                        "untracked"
+                    ],
+                    "resolved_calls": [
+                        "development.management.git_tools.update_manager.append_note",
+                        "development.management.git_tools.update_manager.apply_patch",
+                        "development.management.git_tools.update_manager.changed",
+                        "development.management.git_tools.update_manager.clean",
+                        "development.management.git_tools.update_manager.git",
+                        "development.management.git_tools.update_manager.head",
+                        "development.management.git_tools.update_manager.read_package",
+                        "development.management.git_tools.update_manager.rollback",
+                        "development.management.git_tools.update_manager.run_tests",
+                        "development.management.git_tools.update_manager.untracked"
+                    ],
+                    "unresolved_calls": [
+                        "', '.join",
+                        "'; '.join",
+                        "(root / name).is_file",
+                        "Path",
+                        "Path(root).resolve",
+                        "RuntimeError",
+                        "datetime.now",
+                        "datetime.now().astimezone",
+                        "datetime.now().astimezone().isoformat",
+                        "print",
+                        "repr",
+                        "set",
+                        "sorted",
+                        "sync"
+                    ],
+                    "called_by": [
+                        "development.management.git_tools.update_manager.main"
+                    ]
+                },
+                "development.management.git_tools.update_manager.main": {
+                    "name": "main",
+                    "qualified_name": "development.management.git_tools.update_manager.main",
+                    "module": "development.management.git_tools.update_manager",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [],
+                    "return_type": null,
+                    "line_start": 188,
+                    "line_end": 198,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "argparse.ArgumentParser",
+                        "execute",
+                        "parser.add_argument",
+                        "parser.parse_args",
+                        "print"
+                    ],
+                    "resolved_calls": [
+                        "development.management.git_tools.update_manager.execute"
+                    ],
+                    "unresolved_calls": [
+                        "argparse.ArgumentParser",
+                        "parser.add_argument",
+                        "parser.parse_args",
+                        "print"
+                    ],
+                    "called_by": []
+                }
+            },
+            "imports": [
+                "argparse",
+                "datetime.datetime",
+                "hashlib",
+                "json",
+                "pathlib.Path",
+                "subprocess",
+                "sys"
+            ],
+            "import_aliases": {
+                "argparse": "argparse",
+                "hashlib": "hashlib",
+                "json": "json",
+                "subprocess": "subprocess",
+                "sys": "sys",
+                "datetime": "datetime.datetime",
+                "Path": "pathlib.Path"
+            },
+            "internal_dependencies": [],
+            "external_dependencies": [],
+            "standard_dependencies": [
+                "argparse",
+                "datetime",
+                "hashlib",
+                "json",
+                "pathlib",
+                "subprocess",
+                "sys"
+            ],
+            "unresolved_imports": [],
+            "required_by": []
+        },
         "development.management.logger": {
             "path": "development/management/logger.py",
             "description": "",
@@ -81959,6 +83204,605 @@
                 "pandas"
             ],
             "standard_dependencies": [
+                "unittest"
+            ],
+            "unresolved_imports": [],
+            "required_by": []
+        },
+        "tests.test_git_tools": {
+            "path": "tests/test_git_tools.py",
+            "description": "Isolated Git integration tests; never modify the real project's work tree.",
+            "public_functions": [],
+            "private_functions": [],
+            "classes": [
+                "GitToolsTest"
+            ],
+            "functions": {
+                "tests.test_git_tools.GitToolsTest.setUp": {
+                    "name": "setUp",
+                    "qualified_name": "tests.test_git_tools.GitToolsTest.setUp",
+                    "module": "tests.test_git_tools",
+                    "class": "GitToolsTest",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 20,
+                    "line_end": 37,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "Path",
+                        "self.addCleanup",
+                        "self.git",
+                        "self.root.mkdir",
+                        "self.write",
+                        "str",
+                        "tempfile.TemporaryDirectory",
+                        "um.head"
+                    ],
+                    "resolved_calls": [
+                        "tests.test_git_tools.GitToolsTest.git",
+                        "tests.test_git_tools.GitToolsTest.write"
+                    ],
+                    "unresolved_calls": [
+                        "Path",
+                        "self.addCleanup",
+                        "self.root.mkdir",
+                        "str",
+                        "tempfile.TemporaryDirectory",
+                        "um.head"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_git_tools.GitToolsTest.git": {
+                    "name": "git",
+                    "qualified_name": "tests.test_git_tools.GitToolsTest.git",
+                    "module": "tests.test_git_tools",
+                    "class": "GitToolsTest",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "args",
+                            "type": null,
+                            "kind": "var_positional",
+                            "default": null,
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 39,
+                    "line_end": 40,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "um.git"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "um.git"
+                    ],
+                    "called_by": [
+                        "tests.test_git_tools.GitToolsTest.package",
+                        "tests.test_git_tools.GitToolsTest.setUp"
+                    ]
+                },
+                "tests.test_git_tools.GitToolsTest.write": {
+                    "name": "write",
+                    "qualified_name": "tests.test_git_tools.GitToolsTest.write",
+                    "module": "tests.test_git_tools",
+                    "class": "GitToolsTest",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "name",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "value",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 42,
+                    "line_end": 45,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "p.parent.mkdir",
+                        "p.write_text"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "p.parent.mkdir",
+                        "p.write_text"
+                    ],
+                    "called_by": [
+                        "tests.test_git_tools.GitToolsTest.package",
+                        "tests.test_git_tools.GitToolsTest.setUp",
+                        "tests.test_git_tools.GitToolsTest.test_bundle_grep_and_diff",
+                        "tests.test_git_tools.GitToolsTest.test_dirty_tree_refused",
+                        "tests.test_git_tools.GitToolsTest.test_read_working_and_history"
+                    ]
+                },
+                "tests.test_git_tools.GitToolsTest.package": {
+                    "name": "package",
+                    "qualified_name": "tests.test_git_tools.GitToolsTest.package",
+                    "module": "tests.test_git_tools",
+                    "class": "GitToolsTest",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "test",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
+                        },
+                        {
+                            "name": "new_file",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "False",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 47,
+                    "line_end": 62,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "hashlib.sha256",
+                        "hashlib.sha256(blob).hexdigest",
+                        "json.dumps",
+                        "m.write_text",
+                        "p.write_bytes",
+                        "self.git",
+                        "self.write"
+                    ],
+                    "resolved_calls": [
+                        "tests.test_git_tools.GitToolsTest.git",
+                        "tests.test_git_tools.GitToolsTest.write"
+                    ],
+                    "unresolved_calls": [
+                        "hashlib.sha256",
+                        "hashlib.sha256(blob).hexdigest",
+                        "json.dumps",
+                        "m.write_text",
+                        "p.write_bytes"
+                    ],
+                    "called_by": [
+                        "tests.test_git_tools.GitToolsTest.test_check_no_changes_then_apply_commit",
+                        "tests.test_git_tools.GitToolsTest.test_dirty_tree_refused",
+                        "tests.test_git_tools.GitToolsTest.test_failed_test_rolls_back_new_and_modified_files",
+                        "tests.test_git_tools.GitToolsTest.test_hash_mismatch_refused",
+                        "tests.test_git_tools.GitToolsTest.test_sync_failure_restores_docs",
+                        "tests.test_git_tools.GitToolsTest.test_untracked_test_output_retained"
+                    ]
+                },
+                "tests.test_git_tools.GitToolsTest.test_check_no_changes_then_apply_commit": {
+                    "name": "test_check_no_changes_then_apply_commit",
+                    "qualified_name": "tests.test_git_tools.GitToolsTest.test_check_no_changes_then_apply_commit",
+                    "module": "tests.test_git_tools",
+                    "class": "GitToolsTest",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 64,
+                    "line_end": 75,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "(self.root / 'code.py').read_text",
+                        "(self.root / 'new.py').is_file",
+                        "(self.root / um.DOCS[1]).read_text",
+                        "self.assertEqual",
+                        "self.assertIn",
+                        "self.assertNotEqual",
+                        "self.assertRaisesRegex",
+                        "self.assertTrue",
+                        "self.package",
+                        "um.clean",
+                        "um.execute"
+                    ],
+                    "resolved_calls": [
+                        "tests.test_git_tools.GitToolsTest.package"
+                    ],
+                    "unresolved_calls": [
+                        "(self.root / 'code.py').read_text",
+                        "(self.root / 'new.py').is_file",
+                        "(self.root / um.DOCS[1]).read_text",
+                        "self.assertEqual",
+                        "self.assertIn",
+                        "self.assertNotEqual",
+                        "self.assertRaisesRegex",
+                        "self.assertTrue",
+                        "um.clean",
+                        "um.execute"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_git_tools.GitToolsTest.test_failed_test_rolls_back_new_and_modified_files": {
+                    "name": "test_failed_test_rolls_back_new_and_modified_files",
+                    "qualified_name": "tests.test_git_tools.GitToolsTest.test_failed_test_rolls_back_new_and_modified_files",
+                    "module": "tests.test_git_tools",
+                    "class": "GitToolsTest",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 77,
+                    "line_end": 83,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "(self.root / 'code.py').read_text",
+                        "(self.root / 'new.py').exists",
+                        "self.assertEqual",
+                        "self.assertFalse",
+                        "self.assertIn",
+                        "self.assertRaises",
+                        "self.package",
+                        "um.clean",
+                        "um.execute"
+                    ],
+                    "resolved_calls": [
+                        "tests.test_git_tools.GitToolsTest.package"
+                    ],
+                    "unresolved_calls": [
+                        "(self.root / 'code.py').read_text",
+                        "(self.root / 'new.py').exists",
+                        "self.assertEqual",
+                        "self.assertFalse",
+                        "self.assertIn",
+                        "self.assertRaises",
+                        "um.clean",
+                        "um.execute"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_git_tools.GitToolsTest.test_dirty_tree_refused": {
+                    "name": "test_dirty_tree_refused",
+                    "qualified_name": "tests.test_git_tools.GitToolsTest.test_dirty_tree_refused",
+                    "module": "tests.test_git_tools",
+                    "class": "GitToolsTest",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 85,
+                    "line_end": 90,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "(self.root / 'code.py').read_text",
+                        "self.assertEqual",
+                        "self.assertRaisesRegex",
+                        "self.package",
+                        "self.write",
+                        "um.execute"
+                    ],
+                    "resolved_calls": [
+                        "tests.test_git_tools.GitToolsTest.package",
+                        "tests.test_git_tools.GitToolsTest.write"
+                    ],
+                    "unresolved_calls": [
+                        "(self.root / 'code.py').read_text",
+                        "self.assertEqual",
+                        "self.assertRaisesRegex",
+                        "um.execute"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_git_tools.GitToolsTest.test_hash_mismatch_refused": {
+                    "name": "test_hash_mismatch_refused",
+                    "qualified_name": "tests.test_git_tools.GitToolsTest.test_hash_mismatch_refused",
+                    "module": "tests.test_git_tools",
+                    "class": "GitToolsTest",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 92,
+                    "line_end": 97,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "(self.top / 'update.patch').write_bytes",
+                        "self.assertEqual",
+                        "self.assertRaisesRegex",
+                        "self.package",
+                        "um.clean",
+                        "um.execute"
+                    ],
+                    "resolved_calls": [
+                        "tests.test_git_tools.GitToolsTest.package"
+                    ],
+                    "unresolved_calls": [
+                        "(self.top / 'update.patch').write_bytes",
+                        "self.assertEqual",
+                        "self.assertRaisesRegex",
+                        "um.clean",
+                        "um.execute"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_git_tools.GitToolsTest.test_sync_failure_restores_docs": {
+                    "name": "test_sync_failure_restores_docs",
+                    "qualified_name": "tests.test_git_tools.GitToolsTest.test_sync_failure_restores_docs",
+                    "module": "tests.test_git_tools",
+                    "class": "GitToolsTest",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 99,
+                    "line_end": 108,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "(self.root / um.DOCS[1]).read_text",
+                        "(self.root / um.INDEXES[0]).read_text",
+                        "self.assertEqual",
+                        "self.assertRaisesRegex",
+                        "self.package",
+                        "um.clean",
+                        "um.execute"
+                    ],
+                    "resolved_calls": [
+                        "tests.test_git_tools.GitToolsTest.package"
+                    ],
+                    "unresolved_calls": [
+                        "(self.root / um.DOCS[1]).read_text",
+                        "(self.root / um.INDEXES[0]).read_text",
+                        "self.assertEqual",
+                        "self.assertRaisesRegex",
+                        "um.clean",
+                        "um.execute"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_git_tools.GitToolsTest.test_untracked_test_output_retained": {
+                    "name": "test_untracked_test_output_retained",
+                    "qualified_name": "tests.test_git_tools.GitToolsTest.test_untracked_test_output_retained",
+                    "module": "tests.test_git_tools",
+                    "class": "GitToolsTest",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 110,
+                    "line_end": 116,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "(self.root / 'code.py').read_text",
+                        "(self.root / 'diagnostic.txt').read_text",
+                        "self.assertEqual",
+                        "self.assertIn",
+                        "self.assertRaisesRegex",
+                        "self.package",
+                        "um.execute",
+                        "um.head"
+                    ],
+                    "resolved_calls": [
+                        "tests.test_git_tools.GitToolsTest.package"
+                    ],
+                    "unresolved_calls": [
+                        "(self.root / 'code.py').read_text",
+                        "(self.root / 'diagnostic.txt').read_text",
+                        "self.assertEqual",
+                        "self.assertIn",
+                        "self.assertRaisesRegex",
+                        "um.execute",
+                        "um.head"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_git_tools.GitToolsTest.test_read_working_and_history": {
+                    "name": "test_read_working_and_history",
+                    "qualified_name": "tests.test_git_tools.GitToolsTest.test_read_working_and_history",
+                    "module": "tests.test_git_tools",
+                    "class": "GitToolsTest",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 118,
+                    "line_end": 125,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "self.assertIn",
+                        "self.assertRaises",
+                        "self.write",
+                        "sr.extract_symbol",
+                        "sr.read_source",
+                        "sr.tracked"
+                    ],
+                    "resolved_calls": [
+                        "tests.test_git_tools.GitToolsTest.write"
+                    ],
+                    "unresolved_calls": [
+                        "self.assertIn",
+                        "self.assertRaises",
+                        "sr.extract_symbol",
+                        "sr.read_source",
+                        "sr.tracked"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_git_tools.GitToolsTest.test_bundle_grep_and_diff": {
+                    "name": "test_bundle_grep_and_diff",
+                    "qualified_name": "tests.test_git_tools.GitToolsTest.test_bundle_grep_and_diff",
+                    "module": "tests.test_git_tools",
+                    "class": "GitToolsTest",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 127,
+                    "line_end": 133,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "argparse.Namespace",
+                        "self.assertIn",
+                        "self.write",
+                        "sr.bundle"
+                    ],
+                    "resolved_calls": [
+                        "tests.test_git_tools.GitToolsTest.write"
+                    ],
+                    "unresolved_calls": [
+                        "argparse.Namespace",
+                        "self.assertIn",
+                        "sr.bundle"
+                    ],
+                    "called_by": []
+                }
+            },
+            "imports": [
+                "argparse",
+                "hashlib",
+                "json",
+                "pathlib.Path",
+                "source_reader",
+                "subprocess",
+                "sys",
+                "tempfile",
+                "unittest",
+                "update_manager"
+            ],
+            "import_aliases": {
+                "argparse": "argparse",
+                "hashlib": "hashlib",
+                "json": "json",
+                "subprocess": "subprocess",
+                "sys": "sys",
+                "tempfile": "tempfile",
+                "unittest": "unittest",
+                "Path": "pathlib.Path",
+                "um": "update_manager",
+                "sr": "source_reader"
+            },
+            "internal_dependencies": [],
+            "external_dependencies": [
+                "source_reader",
+                "update_manager"
+            ],
+            "standard_dependencies": [
+                "argparse",
+                "hashlib",
+                "json",
+                "pathlib",
+                "subprocess",
+                "sys",
+                "tempfile",
                 "unittest"
             ],
             "unresolved_imports": [],
