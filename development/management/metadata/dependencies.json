@@ -1,8 +1,8 @@
 {
     "version": "1.3.1",
-    "generated_at": "2026-11-29T12:10:40.118359+00:00",
+    "generated_at": "2026-11-29T12:23:27.538617+00:00",
     "module_count": 191,
-    "function_count": 1715,
+    "function_count": 1725,
     "circular_dependencies": [
         [
             "backend.backtest.numerical.numerical_backtest",
@@ -39313,7 +39313,14 @@
                 "_kernels",
                 "_rsv_numpy",
                 "_forward_numpy",
+                "_excel_options",
+                "_localized",
                 "_xlsx_header",
+                "_number_format",
+                "_aliases",
+                "_canonical",
+                "_environment_sheet",
+                "_header_matches",
                 "_excel_value",
                 "_literal",
                 "_append_literals",
@@ -39341,8 +39348,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 19,
-                    "line_end": 42,
+                    "line_start": 21,
+                    "line_end": 44,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39401,8 +39408,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 45,
-                    "line_end": 58,
+                    "line_start": 47,
+                    "line_end": 60,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39467,8 +39474,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 61,
-                    "line_end": 75,
+                    "line_start": 63,
+                    "line_end": 77,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39514,8 +39521,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 78,
-                    "line_end": 88,
+                    "line_start": 80,
+                    "line_end": 90,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39550,8 +39557,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 95,
-                    "line_end": 107,
+                    "line_start": 97,
+                    "line_end": 109,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39607,8 +39614,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 110,
-                    "line_end": 116,
+                    "line_start": 112,
+                    "line_end": 118,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39664,8 +39671,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 119,
-                    "line_end": 128,
+                    "line_start": 121,
+                    "line_end": 130,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39751,8 +39758,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 131,
-                    "line_end": 163,
+                    "line_start": 133,
+                    "line_end": 165,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39885,8 +39892,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 166,
-                    "line_end": 173,
+                    "line_start": 168,
+                    "line_end": 175,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40009,8 +40016,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 176,
-                    "line_end": 248,
+                    "line_start": 178,
+                    "line_end": 252,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40018,6 +40025,7 @@
                         "ComputingEngine",
                         "RuntimeError",
                         "ValueError",
+                        "_excel_options",
                         "create_computing_profile",
                         "download_twse_snapshot",
                         "end.isoformat",
@@ -40025,6 +40033,7 @@
                         "enumerate",
                         "len",
                         "list",
+                        "metadata.update",
                         "phase",
                         "profile.to_dict",
                         "progress",
@@ -40034,6 +40043,7 @@
                         "registry.discover",
                         "save_export",
                         "save_formula_export",
+                        "settings.get",
                         "start.isoformat",
                         "str",
                         "tasks.append",
@@ -40043,6 +40053,7 @@
                     "resolved_calls": [
                         "backend.computing.computing_profile.create_computing_profile",
                         "backend.market.yfinance_backtest.download_twse_snapshot",
+                        "backend.research.indicator_research._excel_options",
                         "backend.research.indicator_research.save_export",
                         "backend.research.indicator_research.save_formula_export",
                         "backend.research.indicator_research.validate_formula_specs",
@@ -40058,6 +40069,7 @@
                         "enumerate",
                         "len",
                         "list",
+                        "metadata.update",
                         "phase",
                         "profile.to_dict",
                         "progress",
@@ -40065,6 +40077,7 @@
                         "records.extend",
                         "registry.check_availability",
                         "registry.discover",
+                        "settings.get",
                         "start.isoformat",
                         "str",
                         "tasks.append"
@@ -40104,13 +40117,14 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 251,
-                    "line_end": 281,
+                    "line_start": 255,
+                    "line_end": 286,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "(stage / 'metadata.json').write_text",
                         "Path",
+                        "_excel_options",
                         "audit.update",
                         "audits.append",
                         "datetime.now",
@@ -40131,6 +40145,7 @@
                         "write_table_xlsx"
                     ],
                     "resolved_calls": [
+                        "backend.research.indicator_research._excel_options",
                         "backend.research.indicator_research.write_table_xlsx"
                     ],
                     "unresolved_calls": [
@@ -40159,6 +40174,95 @@
                         "tests.test_r8_yfinance.FormulaEnvironmentTests.test_xlsx_values_and_legacy_export"
                     ]
                 },
+                "backend.research.indicator_research._excel_options": {
+                    "name": "_excel_options",
+                    "qualified_name": "backend.research.indicator_research._excel_options",
+                    "module": "backend.research.indicator_research",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "overrides",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 337,
+                    "line_end": 339,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "validate_research_excel_options"
+                    ],
+                    "resolved_calls": [
+                        "backend.settings.app_settings.validate_research_excel_options"
+                    ],
+                    "unresolved_calls": [],
+                    "called_by": [
+                        "backend.research.indicator_research._write_formula_sheet",
+                        "backend.research.indicator_research._xlsx_header",
+                        "backend.research.indicator_research.run_indicator_research",
+                        "backend.research.indicator_research.save_export",
+                        "backend.research.indicator_research.save_formula_environment",
+                        "backend.research.indicator_research.save_formula_export",
+                        "backend.research.indicator_research.write_table_xlsx"
+                    ]
+                },
+                "backend.research.indicator_research._localized": {
+                    "name": "_localized",
+                    "qualified_name": "backend.research.indicator_research._localized",
+                    "module": "backend.research.indicator_research",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "text",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "language",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "translation",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 342,
+                    "line_end": 348,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "_XLSX_TEXT.get",
+                        "isinstance"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "_XLSX_TEXT.get",
+                        "isinstance"
+                    ],
+                    "called_by": [
+                        "backend.research.indicator_research._aliases",
+                        "backend.research.indicator_research._header_matches",
+                        "backend.research.indicator_research._xlsx_header",
+                        "backend.research.indicator_research.write_table_xlsx"
+                    ]
+                },
                 "backend.research.indicator_research._xlsx_header": {
                     "name": "_xlsx_header",
                     "qualified_name": "backend.research.indicator_research._xlsx_header",
@@ -40173,20 +40277,32 @@
                             "kind": "positional_or_keyword",
                             "default": null,
                             "required": true
+                        },
+                        {
+                            "name": "language",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
                         }
                     ],
                     "return_type": null,
-                    "line_start": 307,
-                    "line_end": 313,
+                    "line_start": 351,
+                    "line_end": 358,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "_XLSX_HEADERS.get",
+                        "_excel_options",
+                        "_localized",
                         "isinstance",
                         "name.casefold",
                         "re.fullmatch"
                     ],
-                    "resolved_calls": [],
+                    "resolved_calls": [
+                        "backend.research.indicator_research._excel_options",
+                        "backend.research.indicator_research._localized"
+                    ],
                     "unresolved_calls": [
                         "_XLSX_HEADERS.get",
                         "isinstance",
@@ -40195,8 +40311,202 @@
                     ],
                     "called_by": [
                         "backend.research.indicator_research._write_formula_sheet",
+                        "backend.research.indicator_research.save_formula_export",
                         "backend.research.indicator_research.validate_formula_specs",
+                        "backend.research.indicator_research.write_table_xlsx",
+                        "tests.test_excel_header_localization.ExcelHeaderTests.test_three_languages_precision_and_fallback"
+                    ]
+                },
+                "backend.research.indicator_research._number_format": {
+                    "name": "_number_format",
+                    "qualified_name": "backend.research.indicator_research._number_format",
+                    "module": "backend.research.indicator_research",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "digits",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 361,
+                    "line_end": 362,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [],
+                    "resolved_calls": [],
+                    "unresolved_calls": [],
+                    "called_by": [
+                        "backend.research.indicator_research._write_formula_sheet",
                         "backend.research.indicator_research.write_table_xlsx"
+                    ]
+                },
+                "backend.research.indicator_research._aliases": {
+                    "name": "_aliases",
+                    "qualified_name": "backend.research.indicator_research._aliases",
+                    "module": "backend.research.indicator_research",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "text",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 365,
+                    "line_end": 366,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "_localized"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.indicator_research._localized"
+                    ],
+                    "unresolved_calls": [],
+                    "called_by": [
+                        "backend.research.indicator_research._canonical",
+                        "backend.research.indicator_research._environment_sheet"
+                    ]
+                },
+                "backend.research.indicator_research._canonical": {
+                    "name": "_canonical",
+                    "qualified_name": "backend.research.indicator_research._canonical",
+                    "module": "backend.research.indicator_research",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "value",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "allowed",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 369,
+                    "line_end": 373,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "ValueError",
+                        "_aliases",
+                        "len"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.indicator_research._aliases"
+                    ],
+                    "unresolved_calls": [
+                        "ValueError",
+                        "len"
+                    ],
+                    "called_by": [
+                        "backend.research.indicator_research.load_formula_environment"
+                    ]
+                },
+                "backend.research.indicator_research._environment_sheet": {
+                    "name": "_environment_sheet",
+                    "qualified_name": "backend.research.indicator_research._environment_sheet",
+                    "module": "backend.research.indicator_research",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "wb",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "title",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 376,
+                    "line_end": 380,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "ValueError",
+                        "_aliases",
+                        "len"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.indicator_research._aliases"
+                    ],
+                    "unresolved_calls": [
+                        "ValueError",
+                        "len"
+                    ],
+                    "called_by": [
+                        "backend.research.indicator_research.load_formula_environment"
+                    ]
+                },
+                "backend.research.indicator_research._header_matches": {
+                    "name": "_header_matches",
+                    "qualified_name": "backend.research.indicator_research._header_matches",
+                    "module": "backend.research.indicator_research",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "row",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "names",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 383,
+                    "line_end": 384,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "_localized",
+                        "tuple"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.indicator_research._localized"
+                    ],
+                    "unresolved_calls": [
+                        "tuple"
+                    ],
+                    "called_by": [
+                        "backend.research.indicator_research.load_formula_environment"
                     ]
                 },
                 "backend.research.indicator_research.validate_formula_specs": {
@@ -40216,15 +40526,15 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 317,
-                    "line_end": 354,
+                    "line_start": 390,
+                    "line_end": 427,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "Tokenizer",
                         "ValueError",
                         "_xlsx_header",
-                        "_xlsx_header(x).casefold",
+                        "_xlsx_header(x, lang).casefold",
                         "abs",
                         "any",
                         "formula.startswith",
@@ -40250,7 +40560,7 @@
                     "unresolved_calls": [
                         "Tokenizer",
                         "ValueError",
-                        "_xlsx_header(x).casefold",
+                        "_xlsx_header(x, lang).casefold",
                         "abs",
                         "any",
                         "formula.startswith",
@@ -40305,8 +40615,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 357,
-                    "line_end": 366,
+                    "line_start": 430,
+                    "line_end": 439,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40340,8 +40650,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 369,
-                    "line_end": 387,
+                    "line_start": 442,
+                    "line_end": 460,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40391,8 +40701,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 390,
-                    "line_end": 396,
+                    "line_start": 463,
+                    "line_end": 469,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40437,8 +40747,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 399,
-                    "line_end": 403,
+                    "line_start": 472,
+                    "line_end": 476,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40479,8 +40789,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 406,
-                    "line_end": 414,
+                    "line_start": 479,
+                    "line_end": 487,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40531,8 +40841,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 417,
-                    "line_end": 430,
+                    "line_start": 490,
+                    "line_end": 503,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40594,40 +40904,61 @@
                             "kind": "positional_or_keyword",
                             "default": "'Data'",
                             "required": false
+                        },
+                        {
+                            "name": "excel_options",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "None",
+                            "required": false
                         }
                     ],
                     "return_type": null,
-                    "line_start": 433,
-                    "line_end": 446,
+                    "line_start": 506,
+                    "line_end": 526,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "ValueError",
                         "Workbook",
                         "_append_literals",
+                        "_excel_options",
                         "_format_sheet",
+                        "_localized",
+                        "_number_format",
                         "_save_workbook",
                         "_xlsx_header",
+                        "enumerate",
                         "frame.iloc[offset:offset + EXCEL_ROWS].itertuples",
                         "len",
                         "max",
                         "range",
+                        "sheet.cell",
+                        "str",
+                        "str(name).casefold",
                         "wb.create_sheet",
                         "wb.remove"
                     ],
                     "resolved_calls": [
                         "backend.research.indicator_research._append_literals",
+                        "backend.research.indicator_research._excel_options",
                         "backend.research.indicator_research._format_sheet",
+                        "backend.research.indicator_research._localized",
+                        "backend.research.indicator_research._number_format",
                         "backend.research.indicator_research._save_workbook",
                         "backend.research.indicator_research._xlsx_header"
                     ],
                     "unresolved_calls": [
                         "ValueError",
                         "Workbook",
+                        "enumerate",
                         "frame.iloc[offset:offset + EXCEL_ROWS].itertuples",
                         "len",
                         "max",
                         "range",
+                        "sheet.cell",
+                        "str",
+                        "str(name).casefold",
                         "wb.create_sheet",
                         "wb.remove"
                     ],
@@ -40667,25 +40998,36 @@
                             "kind": "positional_or_keyword",
                             "default": null,
                             "required": true
+                        },
+                        {
+                            "name": "excel_options",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "None",
+                            "required": false
                         }
                     ],
                     "return_type": null,
-                    "line_start": 449,
-                    "line_end": 475,
+                    "line_start": 529,
+                    "line_end": 558,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "Workbook",
                         "_append_literals",
+                        "_excel_options",
                         "_format_sheet",
                         "_save_workbook",
                         "_validate_formula_configuration",
                         "config.items",
+                        "t",
+                        "tuple",
                         "validate_formula_specs",
                         "wb.create_sheet"
                     ],
                     "resolved_calls": [
                         "backend.research.indicator_research._append_literals",
+                        "backend.research.indicator_research._excel_options",
                         "backend.research.indicator_research._format_sheet",
                         "backend.research.indicator_research._save_workbook",
                         "backend.research.indicator_research._validate_formula_configuration",
@@ -40694,11 +41036,14 @@
                     "unresolved_calls": [
                         "Workbook",
                         "config.items",
+                        "t",
+                        "tuple",
                         "wb.create_sheet"
                     ],
                     "called_by": [
                         "frontend.pages.indicator_research_page.IndicatorResearchPage._export_formula_environment",
                         "tests.test_excel_header_localization.ExcelHeaderTests.test_environment_empty_and_legacy",
+                        "tests.test_excel_header_localization.ExcelHeaderTests.test_three_languages_precision_and_fallback",
                         "tests.test_r8_yfinance.FormulaEnvironmentTests.test_formula_environment_roundtrip_and_reject_external"
                     ]
                 },
@@ -40719,8 +41064,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 478,
-                    "line_end": 487,
+                    "line_start": 561,
+                    "line_end": 570,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40767,26 +41112,30 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 490,
-                    "line_end": 517,
+                    "line_start": 573,
+                    "line_end": 599,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "Path",
                         "Path(filename).suffix.lower",
                         "ValueError",
+                        "_canonical",
+                        "_environment_sheet",
+                        "_header_matches",
                         "_validate_formula_configuration",
                         "config.pop",
                         "iter",
                         "load_workbook",
                         "next",
                         "str",
-                        "tuple",
                         "validate_formula_specs",
-                        "wb.close",
-                        "{'Settings', 'Formulas'}.issubset"
+                        "wb.close"
                     ],
                     "resolved_calls": [
+                        "backend.research.indicator_research._canonical",
+                        "backend.research.indicator_research._environment_sheet",
+                        "backend.research.indicator_research._header_matches",
                         "backend.research.indicator_research._validate_formula_configuration",
                         "backend.research.indicator_research.validate_formula_specs"
                     ],
@@ -40799,13 +41148,12 @@
                         "load_workbook",
                         "next",
                         "str",
-                        "tuple",
-                        "wb.close",
-                        "{'Settings', 'Formulas'}.issubset"
+                        "wb.close"
                     ],
                     "called_by": [
                         "frontend.pages.indicator_research_page.IndicatorResearchPage._import_formula_environment",
                         "tests.test_excel_header_localization.ExcelHeaderTests.test_environment_empty_and_legacy",
+                        "tests.test_excel_header_localization.ExcelHeaderTests.test_three_languages_precision_and_fallback",
                         "tests.test_r8_yfinance.FormulaEnvironmentTests.test_formula_environment_roundtrip_and_reject_external"
                     ]
                 },
@@ -40837,11 +41185,18 @@
                             "kind": "positional_or_keyword",
                             "default": null,
                             "required": true
+                        },
+                        {
+                            "name": "excel_options",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
                         }
                     ],
                     "return_type": null,
-                    "line_start": 520,
-                    "line_end": 556,
+                    "line_start": 602,
+                    "line_end": 643,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40849,7 +41204,9 @@
                         "Translator(formula, origin=f'{col}{FORMULA_ANCHOR}').translate_formula",
                         "ValueError",
                         "_append_literals",
+                        "_excel_options",
                         "_format_sheet",
+                        "_number_format",
                         "_xlsx_header",
                         "date.fromisoformat",
                         "enumerate",
@@ -40860,7 +41217,7 @@
                         "get_column_letter",
                         "int",
                         "len",
-                        "map",
+                        "range",
                         "record['frame'].copy",
                         "set",
                         "sheet.cell",
@@ -40868,7 +41225,9 @@
                     ],
                     "resolved_calls": [
                         "backend.research.indicator_research._append_literals",
+                        "backend.research.indicator_research._excel_options",
                         "backend.research.indicator_research._format_sheet",
+                        "backend.research.indicator_research._number_format",
                         "backend.research.indicator_research._xlsx_header"
                     ],
                     "unresolved_calls": [
@@ -40884,7 +41243,7 @@
                         "get_column_letter",
                         "int",
                         "len",
-                        "map",
+                        "range",
                         "record['frame'].copy",
                         "set",
                         "sheet.cell",
@@ -40932,32 +41291,38 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 559,
-                    "line_end": 609,
+                    "line_start": 646,
+                    "line_end": 705,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "(stage / 'metadata.json').write_text",
+                        "Alignment",
                         "CalcProperties",
                         "Path",
                         "Workbook",
                         "_append_literals",
+                        "_excel_options",
                         "_format_sheet",
                         "_save_workbook",
                         "_write_formula_sheet",
+                        "_xlsx_header",
                         "audit.update",
                         "audits.append",
                         "datetime.now",
                         "datetime.now(timezone.utc).strftime",
                         "enumerate",
                         "failures.append",
+                        "info.iter_rows",
                         "json.dumps",
                         "len",
                         "root.mkdir",
                         "shutil.rmtree",
                         "stage.rename",
                         "str",
+                        "t",
                         "tempfile.mkdtemp",
+                        "tuple",
                         "uuid.uuid4",
                         "validate_formula_specs",
                         "wb.close",
@@ -40965,13 +41330,16 @@
                     ],
                     "resolved_calls": [
                         "backend.research.indicator_research._append_literals",
+                        "backend.research.indicator_research._excel_options",
                         "backend.research.indicator_research._format_sheet",
                         "backend.research.indicator_research._save_workbook",
                         "backend.research.indicator_research._write_formula_sheet",
+                        "backend.research.indicator_research._xlsx_header",
                         "backend.research.indicator_research.validate_formula_specs"
                     ],
                     "unresolved_calls": [
                         "(stage / 'metadata.json').write_text",
+                        "Alignment",
                         "CalcProperties",
                         "Path",
                         "Workbook",
@@ -40981,13 +41349,16 @@
                         "datetime.now(timezone.utc).strftime",
                         "enumerate",
                         "failures.append",
+                        "info.iter_rows",
                         "json.dumps",
                         "len",
                         "root.mkdir",
                         "shutil.rmtree",
                         "stage.rename",
                         "str",
+                        "t",
                         "tempfile.mkdtemp",
+                        "tuple",
                         "uuid.uuid4",
                         "wb.close",
                         "wb.create_sheet"
@@ -40995,6 +41366,7 @@
                     "called_by": [
                         "backend.research.indicator_research.run_indicator_research",
                         "tests.test_excel_header_localization.ExcelHeaderTests.test_research_headers_and_windows",
+                        "tests.test_excel_header_localization.ExcelHeaderTests.test_three_languages_precision_and_fallback",
                         "tests.test_r8_yfinance.FormulaEnvironmentTests.test_formula_missing_window_and_symbol_isolation"
                     ]
                 }
@@ -41006,7 +41378,9 @@
                 "backend.computing.computing_profile.create_computing_profile",
                 "backend.market.yfinance_backtest.YFinanceDataError",
                 "backend.market.yfinance_backtest.download_twse_snapshot",
+                "backend.settings.app_settings.DEFAULTS",
                 "backend.settings.app_settings.validate_market_data_policy",
+                "backend.settings.app_settings.validate_research_excel_options",
                 "datetime.date",
                 "datetime.datetime",
                 "datetime.timezone",
@@ -41018,6 +41392,7 @@
                 "openpyxl.formula.Tokenizer",
                 "openpyxl.formula.translate.Translator",
                 "openpyxl.load_workbook",
+                "openpyxl.styles.Alignment",
                 "openpyxl.styles.Font",
                 "openpyxl.styles.PatternFill",
                 "openpyxl.utils.get_column_letter",
@@ -41042,6 +41417,8 @@
                 "Path": "pathlib.Path",
                 "np": "numpy",
                 "pd": "pandas",
+                "DEFAULTS": "backend.settings.app_settings.DEFAULTS",
+                "validate_research_excel_options": "backend.settings.app_settings.validate_research_excel_options",
                 "ComputingEngine": "backend.computing.computing_engine.ComputingEngine",
                 "create_computing_profile": "backend.computing.computing_profile.create_computing_profile",
                 "BackendRegistry": "backend.computing.backend_registry.BackendRegistry",
@@ -41059,6 +41436,7 @@
                 "load_workbook": "openpyxl.load_workbook",
                 "Translator": "openpyxl.formula.translate.Translator",
                 "CalcProperties": "openpyxl.workbook.properties.CalcProperties",
+                "Alignment": "openpyxl.styles.Alignment",
                 "njit": "numba.njit"
             },
             "internal_dependencies": [
@@ -41725,7 +42103,8 @@
             "path": "backend/settings/app_settings.py",
             "description": "Backtest_v4 application settings and local workspace.\n\nVersion: 1.0.0\n\nConfiguration precedence:\n    defaults < global settings < environment overrides\n\nEnvironment files never overwrite global settings automatically.\nAll relative paths are resolved against the project root.",
             "public_functions": [
-                "validate_market_data_policy"
+                "validate_market_data_policy",
+                "validate_research_excel_options"
             ],
             "private_functions": [
                 "_merge",
@@ -41779,6 +42158,46 @@
                         "frontend.pages.backtest_page.audit_csv_daily_bars"
                     ]
                 },
+                "backend.settings.app_settings.validate_research_excel_options": {
+                    "name": "validate_research_excel_options",
+                    "qualified_name": "backend.settings.app_settings.validate_research_excel_options",
+                    "module": "backend.settings.app_settings",
+                    "class": null,
+                    "description": "Presentation settings only; never alter stored numerical values.",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "research",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 100,
+                    "line_end": 108,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "ValueError",
+                        "research.get",
+                        "type"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "ValueError",
+                        "research.get",
+                        "type"
+                    ],
+                    "called_by": [
+                        "backend.research.indicator_research._excel_options",
+                        "backend.settings.app_settings.AppSettings._validate",
+                        "backend.settings.app_settings.AppSettings.load_global",
+                        "frontend.pages.indicator_research_page.IndicatorResearchPage._export_formula_environment",
+                        "tests.test_excel_header_localization.ExcelHeaderTests.test_excel_options_and_persistence"
+                    ]
+                },
                 "backend.settings.app_settings._merge": {
                     "name": "_merge",
                     "qualified_name": "backend.settings.app_settings._merge",
@@ -41803,8 +42222,8 @@
                         }
                     ],
                     "return_type": "dict[str, Any]",
-                    "line_start": 98,
-                    "line_end": 115,
+                    "line_start": 111,
+                    "line_end": 128,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41847,8 +42266,8 @@
                         }
                     ],
                     "return_type": "dict[str, Any]",
-                    "line_start": 118,
-                    "line_end": 130,
+                    "line_start": 131,
+                    "line_end": 143,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41900,8 +42319,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 133,
-                    "line_end": 162,
+                    "line_start": 146,
+                    "line_end": 175,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41966,8 +42385,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 171,
-                    "line_end": 180,
+                    "line_start": 184,
+                    "line_end": 193,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42010,8 +42429,8 @@
                         }
                     ],
                     "return_type": "Path",
-                    "line_start": 182,
-                    "line_end": 186,
+                    "line_start": 195,
+                    "line_end": 199,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42055,8 +42474,8 @@
                         }
                     ],
                     "return_type": "dict[str, Any]",
-                    "line_start": 188,
-                    "line_end": 200,
+                    "line_start": 201,
+                    "line_end": 214,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42067,12 +42486,14 @@
                         "print",
                         "self._validate_computing",
                         "self.global_path.exists",
-                        "settings.get"
+                        "settings.get",
+                        "validate_research_excel_options"
                     ],
                     "resolved_calls": [
                         "backend.settings.app_settings.AppSettings._validate_computing",
                         "backend.settings.app_settings._merge",
-                        "backend.settings.app_settings._read_json"
+                        "backend.settings.app_settings._read_json",
+                        "backend.settings.app_settings.validate_research_excel_options"
                     ],
                     "unresolved_calls": [
                         "copy.deepcopy",
@@ -42112,8 +42533,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 202,
-                    "line_end": 208,
+                    "line_start": 216,
+                    "line_end": 222,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42162,8 +42583,8 @@
                         }
                     ],
                     "return_type": "dict[str, Any]",
-                    "line_start": 210,
-                    "line_end": 230,
+                    "line_start": 224,
+                    "line_end": 244,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42224,8 +42645,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 232,
-                    "line_end": 248,
+                    "line_start": 246,
+                    "line_end": 262,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42276,8 +42697,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 250,
-                    "line_end": 265,
+                    "line_start": 264,
+                    "line_end": 279,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42327,8 +42748,8 @@
                         }
                     ],
                     "return_type": "Path",
-                    "line_start": 267,
-                    "line_end": 281,
+                    "line_start": 281,
+                    "line_end": 295,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42380,8 +42801,8 @@
                         }
                     ],
                     "return_type": "Path",
-                    "line_start": 283,
-                    "line_end": 313,
+                    "line_start": 297,
+                    "line_end": 327,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42436,8 +42857,8 @@
                         }
                     ],
                     "return_type": "dict[str, Path]",
-                    "line_start": 315,
-                    "line_end": 330,
+                    "line_start": 329,
+                    "line_end": 344,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42473,8 +42894,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 332,
-                    "line_end": 349,
+                    "line_start": 346,
+                    "line_end": 363,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42514,8 +42935,8 @@
                         }
                     ],
                     "return_type": "dict[str, Any]",
-                    "line_start": 351,
-                    "line_end": 368,
+                    "line_start": 365,
+                    "line_end": 382,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42562,8 +42983,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 370,
-                    "line_end": 408,
+                    "line_start": 384,
+                    "line_end": 422,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42623,8 +43044,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 411,
-                    "line_end": 438,
+                    "line_start": 425,
+                    "line_end": 452,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42664,8 +43085,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 441,
-                    "line_end": 533,
+                    "line_start": 455,
+                    "line_end": 548,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -42684,11 +43105,13 @@
                         "settings.get",
                         "storage.get",
                         "type",
-                        "validate_market_data_policy"
+                        "validate_market_data_policy",
+                        "validate_research_excel_options"
                     ],
                     "resolved_calls": [
                         "backend.settings.app_settings.AppSettings._validate_computing",
-                        "backend.settings.app_settings.validate_market_data_policy"
+                        "backend.settings.app_settings.validate_market_data_policy",
+                        "backend.settings.app_settings.validate_research_excel_options"
                     ],
                     "unresolved_calls": [
                         "', '.join",
@@ -42756,7 +43179,9 @@
                 "backend.research.stock_research",
                 "frontend.app",
                 "frontend.pages.backtest_page",
+                "frontend.pages.indicator_research_page",
                 "frontend.pages.settings_editor",
+                "tests.test_excel_header_localization",
                 "tests.test_r8_yfinance"
             ]
         },
@@ -74514,8 +74939,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 21,
-                    "line_end": 26,
+                    "line_start": 22,
+                    "line_end": 27,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74546,8 +74971,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 28,
-                    "line_end": 35,
+                    "line_start": 29,
+                    "line_end": 36,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74597,8 +75022,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 39,
-                    "line_end": 102,
+                    "line_start": 40,
+                    "line_end": 103,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74713,8 +75138,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 104,
-                    "line_end": 105,
+                    "line_start": 105,
+                    "line_end": 106,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74748,8 +75173,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 107,
-                    "line_end": 115,
+                    "line_start": 108,
+                    "line_end": 116,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74796,8 +75221,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 117,
-                    "line_end": 133,
+                    "line_start": 118,
+                    "line_end": 134,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74851,8 +75276,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 135,
-                    "line_end": 152,
+                    "line_start": 136,
+                    "line_end": 154,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74866,16 +75291,19 @@
                         "self.basis.currentData",
                         "self.end.date",
                         "self.end.date().toString",
+                        "self.settings.effective",
                         "self.settings.output_directory",
                         "self.start.date",
                         "self.start.date().toString",
                         "self.status.setText",
                         "self.symbols.toPlainText",
                         "show_error",
-                        "str"
+                        "str",
+                        "validate_research_excel_options"
                     ],
                     "resolved_calls": [
                         "backend.research.indicator_research.save_formula_environment",
+                        "backend.settings.app_settings.validate_research_excel_options",
                         "frontend.components.ui_common.show_error",
                         "frontend.pages.indicator_research_page.IndicatorResearchPage._read_formulas"
                     ],
@@ -74888,6 +75316,7 @@
                         "self.basis.currentData",
                         "self.end.date",
                         "self.end.date().toString",
+                        "self.settings.effective",
                         "self.settings.output_directory",
                         "self.start.date",
                         "self.start.date().toString",
@@ -74914,8 +75343,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 154,
-                    "line_end": 196,
+                    "line_start": 156,
+                    "line_end": 198,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75021,8 +75450,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 198,
-                    "line_end": 200,
+                    "line_start": 200,
+                    "line_end": 202,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75062,8 +75491,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 202,
-                    "line_end": 212,
+                    "line_start": 204,
+                    "line_end": 214,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75109,8 +75538,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 214,
-                    "line_end": 216,
+                    "line_start": 216,
+                    "line_end": 218,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75142,8 +75571,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 218,
-                    "line_end": 224,
+                    "line_start": 220,
+                    "line_end": 226,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75178,8 +75607,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 226,
-                    "line_end": 228,
+                    "line_start": 228,
+                    "line_end": 230,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75224,6 +75653,7 @@
                 "backend.research.indicator_research.run_indicator_research",
                 "backend.research.indicator_research.save_formula_environment",
                 "backend.research.indicator_research.validate_formula_specs",
+                "backend.settings.app_settings.validate_research_excel_options",
                 "frontend.components.ui_common.show_error",
                 "frontend.pages.backtest_page.MarketMissingConfirmation",
                 "pathlib.Path",
@@ -75259,11 +75689,13 @@
                 "load_formula_environment": "backend.research.indicator_research.load_formula_environment",
                 "save_formula_environment": "backend.research.indicator_research.save_formula_environment",
                 "resolve_start_date": "backend.market.date_range_rules.resolve_start_date",
+                "validate_research_excel_options": "backend.settings.app_settings.validate_research_excel_options",
                 "traceback": "traceback"
             },
             "internal_dependencies": [
                 "backend.market.date_range_rules",
                 "backend.research.indicator_research",
+                "backend.settings.app_settings",
                 "frontend.components.ui_common",
                 "frontend.pages.backtest_page"
             ],
@@ -76138,7 +76570,7 @@
                     ],
                     "return_type": "None",
                     "line_start": 231,
-                    "line_end": 537,
+                    "line_end": 555,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76254,8 +76686,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 539,
-                    "line_end": 546,
+                    "line_start": 557,
+                    "line_end": 564,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76297,8 +76729,8 @@
                         }
                     ],
                     "return_type": "Any",
-                    "line_start": 549,
-                    "line_end": 574,
+                    "line_start": 567,
+                    "line_end": 592,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76349,8 +76781,8 @@
                         }
                     ],
                     "return_type": "dict[str, Any]",
-                    "line_start": 576,
-                    "line_end": 624,
+                    "line_start": 594,
+                    "line_end": 642,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76408,8 +76840,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 626,
-                    "line_end": 646,
+                    "line_start": 644,
+                    "line_end": 664,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76466,8 +76898,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 648,
-                    "line_end": 664,
+                    "line_start": 666,
+                    "line_end": 682,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76505,8 +76937,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 666,
-                    "line_end": 671,
+                    "line_start": 684,
+                    "line_end": 689,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76542,8 +76974,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 673,
-                    "line_end": 675,
+                    "line_start": 691,
+                    "line_end": 693,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76577,8 +77009,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 677,
-                    "line_end": 692,
+                    "line_start": 695,
+                    "line_end": 710,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76620,8 +77052,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 694,
-                    "line_end": 700,
+                    "line_start": 712,
+                    "line_end": 718,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76654,8 +77086,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 702,
-                    "line_end": 722,
+                    "line_start": 720,
+                    "line_end": 740,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76699,8 +77131,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 724,
-                    "line_end": 757,
+                    "line_start": 742,
+                    "line_end": 775,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76758,8 +77190,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 759,
-                    "line_end": 770,
+                    "line_start": 777,
+                    "line_end": 788,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76799,8 +77231,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 772,
-                    "line_end": 794,
+                    "line_start": 790,
+                    "line_end": 812,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76848,8 +77280,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 796,
-                    "line_end": 838,
+                    "line_start": 814,
+                    "line_end": 856,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -82274,19 +82706,21 @@
                     ],
                     "return_type": null,
                     "line_start": 25,
-                    "line_end": 39,
+                    "line_end": 44,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "Path",
                         "dict",
+                        "enumerate",
                         "load_formula_environment",
                         "load_workbook",
                         "save_formula_environment",
                         "self.assertEqual",
                         "tempfile.TemporaryDirectory",
                         "wb.close",
-                        "wb.save"
+                        "wb.save",
+                        "wb['Settings'].cell"
                     ],
                     "resolved_calls": [
                         "backend.research.indicator_research.load_formula_environment",
@@ -82295,11 +82729,13 @@
                     "unresolved_calls": [
                         "Path",
                         "dict",
+                        "enumerate",
                         "load_workbook",
                         "self.assertEqual",
                         "tempfile.TemporaryDirectory",
                         "wb.close",
-                        "wb.save"
+                        "wb.save",
+                        "wb['Settings'].cell"
                     ],
                     "called_by": []
                 },
@@ -82320,8 +82756,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 41,
-                    "line_end": 63,
+                    "line_start": 46,
+                    "line_end": 68,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -82371,8 +82807,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 65,
-                    "line_end": 76,
+                    "line_start": 70,
+                    "line_end": 81,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -82399,6 +82835,112 @@
                     ],
                     "called_by": []
                 },
+                "tests.test_excel_header_localization.ExcelHeaderTests.test_excel_options_and_persistence": {
+                    "name": "test_excel_options_and_persistence",
+                    "qualified_name": "tests.test_excel_header_localization.ExcelHeaderTests.test_excel_options_and_persistence",
+                    "module": "tests.test_excel_header_localization",
+                    "class": "ExcelHeaderTests",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 84,
+                    "line_end": 97,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "AppSettings",
+                        "Path",
+                        "env.write_text",
+                        "json.dumps",
+                        "manager.effective",
+                        "manager.load_global",
+                        "manager.save_global",
+                        "self.assertEqual",
+                        "self.assertRaises",
+                        "tempfile.TemporaryDirectory",
+                        "validate_research_excel_options"
+                    ],
+                    "resolved_calls": [
+                        "backend.settings.app_settings.validate_research_excel_options"
+                    ],
+                    "unresolved_calls": [
+                        "AppSettings",
+                        "Path",
+                        "env.write_text",
+                        "json.dumps",
+                        "manager.effective",
+                        "manager.load_global",
+                        "manager.save_global",
+                        "self.assertEqual",
+                        "self.assertRaises",
+                        "tempfile.TemporaryDirectory"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_excel_header_localization.ExcelHeaderTests.test_three_languages_precision_and_fallback": {
+                    "name": "test_three_languages_precision_and_fallback",
+                    "qualified_name": "tests.test_excel_header_localization.ExcelHeaderTests.test_three_languages_precision_and_fallback",
+                    "module": "tests.test_excel_header_localization",
+                    "class": "ExcelHeaderTests",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 99,
+                    "line_end": 136,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "Path",
+                        "_xlsx_header",
+                        "dict",
+                        "load_formula_environment",
+                        "load_workbook",
+                        "pd.DataFrame",
+                        "save_formula_environment",
+                        "save_formula_export",
+                        "self.assertEqual",
+                        "self.assertIn",
+                        "self.subTest",
+                        "tempfile.TemporaryDirectory",
+                        "wb.close"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.indicator_research._xlsx_header",
+                        "backend.research.indicator_research.load_formula_environment",
+                        "backend.research.indicator_research.save_formula_environment",
+                        "backend.research.indicator_research.save_formula_export"
+                    ],
+                    "unresolved_calls": [
+                        "Path",
+                        "dict",
+                        "load_workbook",
+                        "pd.DataFrame",
+                        "self.assertEqual",
+                        "self.assertIn",
+                        "self.subTest",
+                        "tempfile.TemporaryDirectory",
+                        "wb.close"
+                    ],
+                    "called_by": []
+                },
                 "tests.test_excel_header_localization.ExcelHeaderTests.test_market_export_headers": {
                     "name": "test_market_export_headers",
                     "qualified_name": "tests.test_excel_header_localization.ExcelHeaderTests.test_market_export_headers",
@@ -82416,8 +82958,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 79,
-                    "line_end": 102,
+                    "line_start": 138,
+                    "line_end": 161,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -82452,12 +82994,16 @@
             "imports": [
                 "ast",
                 "backend.research.indicator_research.FORMULA_HEADERS",
+                "backend.research.indicator_research._xlsx_header",
                 "backend.research.indicator_research.load_formula_environment",
                 "backend.research.indicator_research.save_formula_environment",
                 "backend.research.indicator_research.save_formula_export",
                 "backend.research.indicator_research.validate_formula_specs",
                 "backend.research.indicator_research.write_table_xlsx",
+                "backend.settings.app_settings.AppSettings",
+                "backend.settings.app_settings.validate_research_excel_options",
                 "backend.storage.market_excel_export",
+                "json",
                 "openpyxl.load_workbook",
                 "pandas",
                 "pathlib.Path",
@@ -82478,11 +83024,16 @@
                 "save_formula_export": "backend.research.indicator_research.save_formula_export",
                 "validate_formula_specs": "backend.research.indicator_research.validate_formula_specs",
                 "write_table_xlsx": "backend.research.indicator_research.write_table_xlsx",
+                "AppSettings": "backend.settings.app_settings.AppSettings",
+                "validate_research_excel_options": "backend.settings.app_settings.validate_research_excel_options",
+                "json": "json",
+                "_xlsx_header": "backend.research.indicator_research._xlsx_header",
                 "patch": "unittest.mock.patch",
                 "market": "backend.storage.market_excel_export"
             },
             "internal_dependencies": [
                 "backend.research.indicator_research",
+                "backend.settings.app_settings",
                 "backend.storage.market_excel_export"
             ],
             "external_dependencies": [
@@ -82491,6 +83042,7 @@
             ],
             "standard_dependencies": [
                 "ast",
+                "json",
                 "pathlib",
                 "tempfile",
                 "unittest"

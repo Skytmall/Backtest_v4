@@ -10,6 +10,7 @@ from frontend.pages.backtest_page import MarketMissingConfirmation
 from backend.research.indicator_research import (parse_symbols, run_indicator_research,
     validate_formula_specs, load_formula_environment, save_formula_environment)
 from backend.market.date_range_rules import resolve_start_date
+from backend.settings.app_settings import validate_research_excel_options
 
 
 class IndicatorResearchWorker(QThread):
@@ -146,7 +147,8 @@ class IndicatorResearchPage(QWidget):
                 return
             save_formula_environment(path, {'symbols':self.symbols.toPlainText(),
                 'start':self.start.date().toString('yyyy-MM-dd'), 'end':self.end.date().toString('yyyy-MM-dd'),
-                'basis':self.basis.currentData()}, specs)
+                'basis':self.basis.currentData()}, specs,
+                excel_options=validate_research_excel_options(self.settings.effective()['indicator_research']))
             self.status.setText(f'已匯出：{path}')
         except Exception as exc:
             show_error(self,'匯出失敗',str(exc))

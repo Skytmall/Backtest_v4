@@ -87,12 +87,25 @@ DEFAULTS: dict[str, Any] = {
         "forward_periods": "5",
         "price_basis": "adjusted",
         "include_ohlcv": True,
+        "excel_language": "zh",
+        "excel_decimal_places": 2,
     },
     "interface": {
         "theme": "system",
         "language": "zh-TW",
     },
 }
+
+
+def validate_research_excel_options(research):
+    """Presentation settings only; never alter stored numerical values."""
+    language = research.get("excel_language")
+    digits = research.get("excel_decimal_places")
+    if language not in ("zh", "en", "both"):
+        raise ValueError("Invalid indicator_research.excel_language.")
+    if type(digits) is not int or not 0 <= digits <= 15:
+        raise ValueError("indicator_research.excel_decimal_places must be an integer from 0 to 15.")
+    return language, digits
 
 
 def _merge(
@@ -197,6 +210,7 @@ class AppSettings:
         merged = _merge(DEFAULTS, settings)
         print(f"[DEBUG][Computing] merged computing={merged.get('computing', '<missing>')!r}", flush=True)
         self._validate_computing(merged)
+        validate_research_excel_options(merged["indicator_research"])
         return merged
 
     def save_global(self, settings: Mapping[str, Any]) -> None:
@@ -444,6 +458,7 @@ class AppSettings:
         research = settings.get("indicator_research")
         if not isinstance(research, dict):
             raise ValueError("indicator_research must be an object.")
+        validate_research_excel_options(research)
         for key in ("rsv_periods", "forward_periods"):
             if not isinstance(research.get(key), str) or not research[key].strip():
                 raise ValueError(f"Invalid indicator_research.{key}")

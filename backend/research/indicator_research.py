@@ -12,6 +12,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from backend.settings.app_settings import DEFAULTS, validate_research_excel_options
+
 EXCEL_ROWS = 1048575  # header occupies one row
 EXCEL_COLUMNS = 16384
 
@@ -179,6 +181,7 @@ def run_indicator_research(symbols, start, end, periods, horizons, basis, includ
     from backend.computing.backend_registry import BackendRegistry
     from backend.market.yfinance_backtest import download_twse_snapshot, YFinanceDataError
 
+    excel_options = _excel_options(settings.get('indicator_research'))
     if formula_specs is not None:
         validate_formula_specs(formula_specs)
         periods, horizons, include_ohlcv = (), (), True
@@ -238,6 +241,7 @@ def run_indicator_research(symbols, start, end, periods, horizons, basis, includ
         'implementation':{'python':'python_loop','numpy':'pandas_rolling_numpy','numba':'numba_jit'}[backend],
         'return_unit':'decimal','rsv_unit':'0_to_100', 'missing_window_rule':'any missing expected session invalidates window',
         'volume_basis':'provider_reported_unadjusted', 'common_valid_rule':'all requested RSV and forward columns finite'}
+    metadata.update(excel_language=excel_options[0], excel_decimal_places=excel_options[1])
     if formula_specs is None:
         result = save_export(ordered, directory, metadata)
     else:
@@ -253,6 +257,7 @@ def save_export(records, directory, metadata):
     root.mkdir(parents=True, exist_ok=True)
     target = root / ('indicator_research_'+datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:8])
     stage = Path(tempfile.mkdtemp(prefix='.research-', dir=root))
+    options = _excel_options(metadata)
     files, audits, failures = [], [], []
     rows = common = 0
     try:
@@ -268,9 +273,9 @@ def save_export(records, directory, metadata):
             rows += len(frame)
             common += audit['common_valid']
             path = stage / f'research_data_{len(files)+1:04d}.xlsx'
-            write_table_xlsx(frame, path)
+            write_table_xlsx(frame, path, excel_options=options)
             files.append(path.name)
-        write_table_xlsx(pd.DataFrame(failures,columns=['Symbol','Error']),stage/'failures.xlsx','Failures')
+        write_table_xlsx(pd.DataFrame(failures,columns=['Symbol','Error']),stage/'failures.xlsx','Failures', excel_options=options)
         manifest = {**metadata,'files':files,'rows':rows,'common_valid_rows':common,
             'successful_symbols':len(records)-len(failures),'failed_symbols':len(failures),'audits':audits}
         (stage/'metadata.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2,default=str,allow_nan=False),encoding='utf-8')
@@ -304,13 +309,81 @@ _XLSX_HEADERS = {
 }
 
 
-def _xlsx_header(name):
+# Localize presentation only. Unknown terms remain in their original language.
+_XLSX_TEXT = {
+    'Info': '資料資訊', 'Settings': '設定', 'Formulas': '公式',
+    'Instructions': '使用說明', 'Failures': '失敗紀錄', 'Data': '資料',
+    'Key': '設定項目', 'Value': '設定值', 'Name': '欄位名稱',
+    'Formula': '公式', 'Template': '公式模板', 'MinOffset': '最小列偏移',
+    'MaxOffset': '最大列偏移', 'Item': '項目', 'Content': '內容',
+    'format_version': '格式版本', 'anchor_row': '基準列', 'symbols': '股票代碼',
+    'start': '開始日期', 'end': '結束日期', 'basis': '價格基礎',
+    'formula_anchor': '公式基準列', 'calculation': '計算方式', 'purpose': '研究用途',
+    'price_basis': '價格基礎', 'missing_rule': '缺漏資料規則',
+    'raw': '未還原價格', 'adjusted': '還原價格',
+    'Excel recalculates on open; cached results not available': 'Excel 開啟時重新計算；尚無快取計算結果',
+    'Research only; forward returns must not enter trading signals': '僅供研究；遠期報酬不得用於交易訊號',
+    'One row per expected session; missing sessions blank with Observed=0': '每個預期交易日一列；缺漏日留白且實際有行情為 0',
+    'Formula environment v1': '公式研究環境 v1', 'Anchor row': '公式基準列',
+    'Columns': '欄位位置', 'Editing': '編輯方式', 'Limits': '公式限制', 'Policy': '資料政策',
+    'A Date / B Symbol / C Close / D Open / E High / F Low / G Volume / H Observed': 'A 交易日期 / B 股票代碼 / C 收盤價 / D 開盤價 / E 最高價 / F 最低價 / G 成交量 / H 實際有行情',
+    'Use relative row references to C:G at anchor 10001. e.g. =AVERAGE(C9997:C10001)': '以第 10001 列為當日，使用 C:G 的相對列引用，例如 =AVERAGE(C9997:C10001)',
+    'Formula cells are stored as text. Excel calculates only generated result workbooks.': '環境檔的公式以文字儲存，只有研究結果活頁簿會由 Excel 計算。',
+    'Local C:G only; no other sheet, named ranges, external links, absolute row, macros or arbitrary functions.': '僅限本工作表 C:G；不得引用其他工作表、命名範圍、外部連結、絕對列、巨集或未允許函式。',
+    'Global/ENV market and task policies are resolved by Backtest_v4, not overridden by this file.': '行情及任務政策由 Backtest_v4 全域與 ENV 設定決定，不由本檔覆蓋。',
+}
+
+
+def _excel_options(overrides=None):
+    defaults = DEFAULTS['indicator_research']
+    return validate_research_excel_options({**defaults, **(overrides or {})})
+
+
+def _localized(text, language, translation=None):
+    if not isinstance(text, str):
+        return text
+    zh = translation if translation is not None else _XLSX_TEXT.get(text, text)
+    if language == 'en' or zh == text:
+        return text
+    return zh if language == 'zh' else f'{zh} ({text})'
+
+
+def _xlsx_header(name, language=None):
     if not isinstance(name, str):
         return name
+    if language is None:
+        language = _excel_options()[0]
     match = re.fullmatch(r'Forward_([0-9]+)D', name)
-    if match:
-        return f'未來{match[1]}日報酬率'
-    return _XLSX_HEADERS.get(name.casefold(), name)
+    zh = f'未來{match[1]}日報酬率' if match else _XLSX_HEADERS.get(name.casefold(), name)
+    return _localized(name, language, zh)
+
+
+def _number_format(digits):
+    return '0' if digits == 0 else '0.' + '0' * digits
+
+
+def _aliases(text):
+    return {_localized(text, language) for language in ('en', 'zh', 'both')}
+
+
+def _canonical(value, allowed):
+    matches = [key for key in allowed if value in _aliases(key)]
+    if len(matches) != 1:
+        raise ValueError(f'Unknown or ambiguous environment field: {value!r}')
+    return matches[0]
+
+
+def _environment_sheet(wb, title):
+    names = [name for name in wb.sheetnames if name in _aliases(title)]
+    if len(names) != 1:
+        raise ValueError(f'Missing or ambiguous {title} worksheet.')
+    return wb[names[0]]
+
+
+def _header_matches(row, names):
+    return tuple(row) in {tuple(_localized(n, lang) for n in names) for lang in ('en','zh','both')}
+
+
 _ALLOWED_FUNCTIONS = frozenset('ABS AVERAGE AVERAGEIF AVERAGEIFS COUNT COUNTA COUNTIF COUNTIFS IF IFERROR AND OR NOT ISNUMBER MAX MIN MEDIAN SUM SUMIF SUMIFS PRODUCT ROUND ROUNDUP ROUNDDOWN INT MOD SQRT POWER LOG LN EXP STDEV STDEV.S STDEV.P VAR.S VAR.P PERCENTILE.INC PERCENTILE.EXC RANK.EQ CORREL SIGN'.split())
 
 
@@ -320,7 +393,7 @@ def validate_formula_specs(specs):
     if len(specs) + len(FORMULA_HEADERS) + 1 > EXCEL_COLUMNS:
         raise ValueError('Too many formula columns.')
     used = {x.casefold() for x in (*FORMULA_HEADERS, 'CommonValid')}
-    used.update(_xlsx_header(x).casefold() for x in (*FORMULA_HEADERS, 'CommonValid'))
+    used.update(_xlsx_header(x, lang).casefold() for x in (*FORMULA_HEADERS, 'CommonValid') for lang in ('zh','en','both'))
     result = []
     for name, formula in specs:
         if not isinstance(name, str) or not isinstance(formula, str):
@@ -430,46 +503,56 @@ def _save_workbook(wb, destination):
         wb.close()
 
 
-def write_table_xlsx(frame, destination, title='Data'):
+def write_table_xlsx(frame, destination, title='Data', *, excel_options=None):
     """Export values only; split rows by worksheet and keep literal text safe."""
     from openpyxl import Workbook
     if len(frame.columns) > EXCEL_COLUMNS:
         raise ValueError('Excel column limit exceeded.')
+    language, digits = excel_options if excel_options is not None else _excel_options()
     wb = Workbook()
     wb.remove(wb.active)
     for offset in range(0, max(1, len(frame)), EXCEL_ROWS):
-        sheet = wb.create_sheet(f'{title}_{offset//EXCEL_ROWS+1}')
-        _append_literals(sheet, [_xlsx_header(name) for name in frame.columns])
+        display_title = _localized(title, language) if excel_options is not None else title
+        sheet = wb.create_sheet(f'{display_title}_{offset//EXCEL_ROWS+1}')
+        _append_literals(sheet, [_xlsx_header(name, language) for name in frame.columns])
         for row in frame.iloc[offset:offset+EXCEL_ROWS].itertuples(index=False, name=None):
             _append_literals(sheet, row)
+            if excel_options is not None:
+                for j, name in enumerate(frame.columns, 1):
+                    cell = sheet.cell(sheet._research_next_row-1, j)
+                    if cell.data_type == 'n' and cell.value is not None and str(name).casefold() not in ('volume','observed','commonvalid','date','symbol'):
+                        cell.number_format = _number_format(digits)
         _format_sheet(sheet)
     _save_workbook(wb, destination)
 
 
-def save_formula_environment(destination, configuration, specs):
+def save_formula_environment(destination, configuration, specs, *, excel_options=None):
     from openpyxl import Workbook
     validated = validate_formula_specs(specs)
     config = _validate_formula_configuration(configuration)
+    language, _ = excel_options if excel_options is not None else _excel_options()
+    t = lambda text: _localized(text, language)
     wb = Workbook()
     sheet = wb.active
-    sheet.title = 'Settings'
-    for row in [('設定項目','設定值'), ('format_version','1'), ('anchor_row',FORMULA_ANCHOR), *config.items()]:
-        _append_literals(sheet, row)
+    sheet.title = t('Settings')
+    _append_literals(sheet, (t('Key'), t('Value')))
+    for key, value in [('format_version','1'), ('anchor_row',FORMULA_ANCHOR), *config.items()]:
+        _append_literals(sheet, (t(key), t(value) if key == 'basis' else value))
     _format_sheet(sheet)
-    sheet = wb.create_sheet('Formulas')
-    _append_literals(sheet, ('欄位名稱','公式'))
+    sheet = wb.create_sheet(t('Formulas'))
+    _append_literals(sheet, (t('Name'), t('Formula')))
     for name, formula, _, _ in validated:
         _append_literals(sheet, (name, formula))
     _format_sheet(sheet)
     sheet.column_dimensions['B'].width = 100
-    sheet = wb.create_sheet('Instructions')
+    sheet = wb.create_sheet(t('Instructions'))
     for row in [('Formula environment v1',), ('Anchor row', FORMULA_ANCHOR),
                 ('Columns', 'A Date / B Symbol / C Close / D Open / E High / F Low / G Volume / H Observed'),
                 ('Formula', 'Use relative row references to C:G at anchor 10001. e.g. =AVERAGE(C9997:C10001)'),
                 ('Editing', 'Formula cells are stored as text. Excel calculates only generated result workbooks.'),
                 ('Limits', 'Local C:G only; no other sheet, named ranges, external links, absolute row, macros or arbitrary functions.'),
                 ('Policy', 'Global/ENV market and task policies are resolved by Backtest_v4, not overridden by this file.')]:
-        _append_literals(sheet, row)
+        _append_literals(sheet, tuple(t(value) for value in row))
     sheet.column_dimensions['A'].width = 28
     sheet.column_dimensions['B'].width = 105
     _save_workbook(wb, destination)
@@ -493,23 +576,22 @@ def load_formula_environment(filename):
         raise ValueError('Expected .xlsx formula environment.')
     wb = load_workbook(filename, read_only=True, data_only=False, keep_links=False)
     try:
-        if not {'Settings','Formulas'}.issubset(wb.sheetnames):
-            raise ValueError('Missing Settings or Formulas worksheet.')
-        rows = iter(wb['Settings'].values)
-        if tuple(next(rows, ())) not in (('Key','Value'), ('設定項目','設定值')):
+        rows = iter(_environment_sheet(wb, 'Settings').values)
+        if not _header_matches(next(rows, ()), ('Key','Value')):
             raise ValueError('Invalid Settings header.')
         config = {}
         for key, value in rows:
             if key is None and value is None:
                 continue
+            key = _canonical(key, ('format_version','anchor_row','symbols','start','end','basis'))
             if key in config:
                 raise ValueError('Duplicate setting.')
-            config[key] = value
+            config[key] = _canonical(value, ('raw','adjusted')) if key == 'basis' else value
         if str(config.pop('format_version', '')) != '1' or config.pop('anchor_row', None) != FORMULA_ANCHOR:
             raise ValueError('Unsupported formula environment version.')
         config = _validate_formula_configuration(config)
-        rows = iter(wb['Formulas'].values)
-        if tuple(next(rows, ())) not in (('Name','Formula'), ('欄位名稱','公式')):
+        rows = iter(_environment_sheet(wb, 'Formulas').values)
+        if not _header_matches(next(rows, ()), ('Name','Formula')):
             raise ValueError('Invalid Formulas header.')
         specs = [(name, formula) for name, formula in rows if name is not None or formula is not None]
         return config, [(name, formula) for name, formula, _, _ in validate_formula_specs(specs)]
@@ -517,10 +599,11 @@ def load_formula_environment(filename):
         wb.close()
 
 
-def _write_formula_sheet(sheet, record, specs):
+def _write_formula_sheet(sheet, record, specs, excel_options=None):
     from openpyxl.formula.translate import Translator
     from openpyxl.utils import get_column_letter
     from datetime import date
+    language, digits = excel_options if excel_options is not None else _excel_options()
     frame = record['frame'].copy()
     if frame.empty or frame['Date'].duplicated().any():
         raise ValueError('Invalid research observations.')
@@ -533,19 +616,23 @@ def _write_formula_sheet(sheet, record, specs):
     dates = sorted(observed | missing)
     if len(dates) > EXCEL_ROWS:
         raise ValueError('One symbol exceeds Excel row limit; refusing to split a formula window.')
-    _append_literals(sheet, (*map(_xlsx_header, FORMULA_HEADERS), *(name for name, _, _, _ in specs), _xlsx_header('CommonValid')))
+    _append_literals(sheet, (*(_xlsx_header(n, language) for n in FORMULA_HEADERS), *(name for name, _, _, _ in specs), _xlsx_header('CommonValid', language)))
     last = len(dates)+1
     for r, day in enumerate(dates, 2):
         values = [frame.at[day, k] if day in observed else None for k in FORMULA_HEADERS[2:7]]
         _append_literals(sheet, (date.fromisoformat(day), record['symbol'], *values, int(day in observed)))
         sheet.cell(r,1).number_format = 'yyyy-mm-dd'
+        for col in range(3, 7):
+            sheet.cell(r,col).number_format = _number_format(digits)
+        for col in (7, 8):
+            sheet.cell(r,col).number_format = '0'
         for j, (_, formula, lo, hi) in enumerate(specs, len(FORMULA_HEADERS)+1):
             if r+lo < 2 or r+hi > last:
                 continue
             col = get_column_letter(j)
             expr = Translator(formula, origin=f'{col}{FORMULA_ANCHOR}').translate_formula(f'{col}{r}')[1:]
             n = hi-lo+1
-            sheet.cell(r,j, f'=IF(COUNTIF($H{r+lo}:$H{r+hi},1)={n},{expr},"")')
+            sheet.cell(r,j, f'=IF(COUNTIF($H{r+lo}:$H{r+hi},1)={n},{expr},"")').number_format = _number_format(digits)
         j = len(FORMULA_HEADERS)+len(specs)+1
         if specs:
             end = get_column_letter(j-1)
@@ -560,6 +647,9 @@ def save_formula_export(records, directory, metadata, formula_specs):
     from openpyxl import Workbook
     from openpyxl.workbook.properties import CalcProperties
     specs = validate_formula_specs(formula_specs)
+    options = _excel_options(metadata)
+    language, digits = options
+    t = lambda text: _localized(text, language)
     root = Path(directory)
     root.mkdir(parents=True, exist_ok=True)
     target = root / ('formula_research_'+datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:8])
@@ -567,10 +657,16 @@ def save_formula_export(records, directory, metadata, formula_specs):
     wb = Workbook()
     wb.calculation = CalcProperties(calcMode='auto', fullCalcOnLoad=True, forceFullCalc=True)
     info = wb.active
-    info.title = 'Info'
-    for row in [('項目','內容'), ('formula_anchor',FORMULA_ANCHOR), ('calculation','Excel recalculates on open; cached results not available'), ('purpose','Research only; forward returns must not enter trading signals'), ('price_basis',metadata['price_basis']), ('missing_rule','One row per expected session; missing sessions blank with Observed=0')]:
-        _append_literals(info, row)
+    info.title = t('Info')
+    for row in [('Item','Content'), ('formula_anchor',FORMULA_ANCHOR), ('calculation','Excel recalculates on open; cached results not available'), ('purpose','Research only; forward returns must not enter trading signals'), ('price_basis',metadata['price_basis']), ('missing_rule','One row per expected session; missing sessions blank with Observed=0')]:
+        _append_literals(info, tuple(t(value) for value in row))
     _format_sheet(info)
+    info.column_dimensions['A'].width = 32
+    info.column_dimensions['B'].width = 95
+    from openpyxl.styles import Alignment
+    for row in info.iter_rows(min_row=2):
+        row[1].alignment = Alignment(wrap_text=True, vertical='top')
+        info.row_dimensions[row[0].row].height = 45
     failures, audits = [], []
     rows = worksheet_rows = 0
     try:
@@ -580,24 +676,24 @@ def save_formula_export(records, directory, metadata, formula_specs):
                 failures.append((record['symbol'],record['error']))
             else:
                 sheet = wb.create_sheet(f'{i:04d}_{record["symbol"]}')
-                worksheet_rows += _write_formula_sheet(sheet, record, specs)
+                worksheet_rows += _write_formula_sheet(sheet, record, specs, options)
                 rows += len(record['frame'])
                 audit.update(rows=len(record['frame']), sheet=sheet.title)
             audits.append(audit)
-        sheet = wb.create_sheet('Formulas')
-        _append_literals(sheet, ('欄位名稱','公式模板','最小列偏移','最大列偏移'))
+        sheet = wb.create_sheet(t('Formulas'))
+        _append_literals(sheet, tuple(t(n) for n in ('Name','Template','MinOffset','MaxOffset')))
         for item in specs:
             _append_literals(sheet, item)
         _format_sheet(sheet)
         sheet.column_dimensions['B'].width = 100
-        sheet = wb.create_sheet('Failures')
-        _append_literals(sheet, ('股票代碼','錯誤訊息'))
+        sheet = wb.create_sheet(t('Failures'))
+        _append_literals(sheet, tuple(_xlsx_header(n, language) for n in ('Symbol','Error')))
         for item in failures:
             _append_literals(sheet, item)
         _format_sheet(sheet)
         _save_workbook(wb, stage/'research_data.xlsx')
         manifest = {**metadata, 'files':['research_data.xlsx'], 'rows':rows, 'worksheet_rows':worksheet_rows,
-            'common_valid_rows':None, 'formula_calculation':'pending_excel', 'formula_specs':[(x[0],x[1]) for x in specs],
+            'common_valid_rows':None, 'excel_language':language, 'excel_decimal_places':digits, 'formula_calculation':'pending_excel', 'formula_specs':[(x[0],x[1]) for x in specs],
             'successful_symbols':len(records)-len(failures), 'failed_symbols':len(failures), 'audits':audits}
         (stage/'metadata.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2,default=str,allow_nan=False),encoding='utf-8')
         stage.rename(target)

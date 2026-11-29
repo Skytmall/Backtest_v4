@@ -2,8 +2,8 @@
     "scanner_version": "1.0.1",
     "files_scanned": 161,
     "package_count": 13,
-    "import_count": 347,
-    "call_count": 1835,
+    "import_count": 348,
+    "call_count": 1846,
     "packages": {
         "PySide6": {
             "category": "external",
@@ -7412,17 +7412,8 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.Signal",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 16,
-                    "column": 16,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "PySide6",
-                    "api": "PySide6.QtCore.Signal",
-                    "file": "frontend/pages/indicator_research_page.py",
                     "line": 17,
-                    "column": 13,
+                    "column": 16,
                     "category": "external",
                     "confidence": "direct"
                 },
@@ -7431,7 +7422,7 @@
                     "api": "PySide6.QtCore.Signal",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 18,
-                    "column": 15,
+                    "column": 13,
                     "category": "external",
                     "confidence": "direct"
                 },
@@ -7440,6 +7431,15 @@
                     "api": "PySide6.QtCore.Signal",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 19,
+                    "column": 15,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtCore.Signal",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 20,
                     "column": 12,
                     "category": "external",
                     "confidence": "direct"
@@ -7448,7 +7448,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QVBoxLayout",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 47,
+                    "line": 48,
                     "column": 17,
                     "category": "external",
                     "confidence": "direct"
@@ -7457,7 +7457,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 48,
+                    "line": 49,
                     "column": 16,
                     "category": "external",
                     "confidence": "direct"
@@ -7465,15 +7465,6 @@
                 {
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel().setStyleSheet",
-                    "file": "frontend/pages/indicator_research_page.py",
-                    "line": 49,
-                    "column": 8,
-                    "category": "external",
-                    "confidence": "inferred"
-                },
-                {
-                    "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 50,
                     "column": 8,
@@ -7491,9 +7482,18 @@
                 },
                 {
                     "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 52,
+                    "column": 8,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 51,
+                    "line": 52,
                     "column": 25,
                     "category": "external",
                     "confidence": "direct"
@@ -7502,7 +7502,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFormLayout",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 52,
+                    "line": 53,
                     "column": 15,
                     "category": "external",
                     "confidence": "direct"
@@ -7511,7 +7511,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QPlainTextEdit",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 53,
+                    "line": 54,
                     "column": 23,
                     "category": "external",
                     "confidence": "direct"
@@ -7520,7 +7520,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 55,
+                    "line": 56,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7529,7 +7529,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QDateEdit",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 56,
+                    "line": 57,
                     "column": 31,
                     "category": "external",
                     "confidence": "direct"
@@ -7538,7 +7538,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QDateEdit",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 56,
+                    "line": 57,
                     "column": 44,
                     "category": "external",
                     "confidence": "direct"
@@ -7547,7 +7547,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QDate.currentDate().addDays",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 60,
+                    "line": 61,
                     "column": 14,
                     "category": "external",
                     "confidence": "inferred"
@@ -7556,7 +7556,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QDate.currentDate",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 60,
+                    "line": 61,
                     "column": 14,
                     "category": "external",
                     "confidence": "direct"
@@ -7565,7 +7565,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QDate.currentDate().addDays().toPython",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 62,
+                    "line": 63,
                     "column": 35,
                     "category": "external",
                     "confidence": "inferred"
@@ -7574,19 +7574,10 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QDate",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 63,
+                    "line": 64,
                     "column": 27,
                     "category": "external",
                     "confidence": "direct"
-                },
-                {
-                    "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
-                    "file": "frontend/pages/indicator_research_page.py",
-                    "line": 65,
-                    "column": 8,
-                    "category": "external",
-                    "confidence": "inferred"
                 },
                 {
                     "package": "PySide6",
@@ -7599,9 +7590,18 @@
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QPlainTextEdit",
+                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 67,
+                    "column": 8,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QPlainTextEdit",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 68,
                     "column": 24,
                     "category": "external",
                     "confidence": "direct"
@@ -7610,7 +7610,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 70,
+                    "line": 71,
                     "column": 21,
                     "category": "external",
                     "confidence": "direct"
@@ -7618,15 +7618,6 @@
                 {
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel().setWordWrap",
-                    "file": "frontend/pages/indicator_research_page.py",
-                    "line": 71,
-                    "column": 8,
-                    "category": "external",
-                    "confidence": "inferred"
-                },
-                {
-                    "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 72,
                     "column": 8,
@@ -7644,19 +7635,19 @@
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QHBoxLayout",
+                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 74,
-                    "column": 22,
+                    "column": 8,
                     "category": "external",
-                    "confidence": "direct"
+                    "confidence": "inferred"
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QPushButton",
+                    "api": "PySide6.QtWidgets.QHBoxLayout",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 75,
-                    "column": 34,
+                    "column": 22,
                     "category": "external",
                     "confidence": "direct"
                 },
@@ -7671,12 +7662,12 @@
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QHBoxLayout().addWidget",
+                    "api": "PySide6.QtWidgets.QPushButton",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 79,
-                    "column": 8,
+                    "line": 77,
+                    "column": 34,
                     "category": "external",
-                    "confidence": "inferred"
+                    "confidence": "direct"
                 },
                 {
                     "package": "PySide6",
@@ -7689,7 +7680,7 @@
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
+                    "api": "PySide6.QtWidgets.QHBoxLayout().addWidget",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 81,
                     "column": 8,
@@ -7698,9 +7689,18 @@
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QComboBox",
+                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 82,
+                    "column": 8,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QComboBox",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 83,
                     "column": 21,
                     "category": "external",
                     "confidence": "direct"
@@ -7709,28 +7709,10 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 86,
-                    "column": 8,
-                    "category": "external",
-                    "confidence": "inferred"
-                },
-                {
-                    "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
-                    "file": "frontend/pages/indicator_research_page.py",
                     "line": 87,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
-                },
-                {
-                    "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QLabel",
-                    "file": "frontend/pages/indicator_research_page.py",
-                    "line": 87,
-                    "column": 35,
-                    "category": "external",
-                    "confidence": "direct"
                 },
                 {
                     "package": "PySide6",
@@ -7752,7 +7734,7 @@
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QVBoxLayout().addLayout",
+                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 89,
                     "column": 8,
@@ -7761,18 +7743,18 @@
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QPushButton",
+                    "api": "PySide6.QtWidgets.QLabel",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 90,
-                    "column": 26,
+                    "line": 89,
+                    "column": 35,
                     "category": "external",
                     "confidence": "direct"
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
+                    "api": "PySide6.QtWidgets.QVBoxLayout().addLayout",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 92,
+                    "line": 90,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7781,7 +7763,25 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QPushButton",
                     "file": "frontend/pages/indicator_research_page.py",
+                    "line": 91,
+                    "column": 26,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
+                    "file": "frontend/pages/indicator_research_page.py",
                     "line": 93,
+                    "column": 8,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QPushButton",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 94,
                     "column": 27,
                     "category": "external",
                     "confidence": "direct"
@@ -7790,7 +7790,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 96,
+                    "line": 97,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7799,7 +7799,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 97,
+                    "line": 98,
                     "column": 22,
                     "category": "external",
                     "confidence": "direct"
@@ -7808,7 +7808,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 99,
+                    "line": 100,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7817,7 +7817,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QProgressBar",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 100,
+                    "line": 101,
                     "column": 24,
                     "category": "external",
                     "confidence": "direct"
@@ -7826,7 +7826,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 101,
+                    "line": 102,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7835,7 +7835,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QVBoxLayout().addStretch",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 102,
+                    "line": 103,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7844,17 +7844,8 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFileDialog.getOpenFileName",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 122,
+                    "line": 123,
                     "column": 26,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "PySide6",
-                    "api": "PySide6.QtCore.QDate.fromString",
-                    "file": "frontend/pages/indicator_research_page.py",
-                    "line": 127,
-                    "column": 31,
                     "category": "external",
                     "confidence": "direct"
                 },
@@ -7863,6 +7854,15 @@
                     "api": "PySide6.QtCore.QDate.fromString",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 128,
+                    "column": 31,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtCore.QDate.fromString",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 129,
                     "column": 29,
                     "category": "external",
                     "confidence": "direct"
@@ -7871,7 +7871,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFileDialog.getSaveFileName",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 141,
+                    "line": 142,
                     "column": 26,
                     "category": "external",
                     "confidence": "direct"
@@ -7880,7 +7880,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QMessageBox.question",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 145,
+                    "line": 146,
                     "column": 33,
                     "category": "external",
                     "confidence": "direct"
@@ -7889,7 +7889,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtGui.QDesktopServices.openUrl",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 227,
+                    "line": 229,
                     "column": 34,
                     "category": "external",
                     "confidence": "direct"
@@ -7898,7 +7898,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QUrl.fromLocalFile",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 227,
+                    "line": 229,
                     "column": 59,
                     "category": "external",
                     "confidence": "direct"
@@ -8978,7 +8978,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QComboBox",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 458,
+                    "line": 455,
                     "column": 29,
                     "category": "external",
                     "confidence": "direct"
@@ -8987,7 +8987,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QComboBox().addItem",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 460,
+                    "line": 457,
                     "column": 24,
                     "category": "external",
                     "confidence": "inferred"
@@ -8996,17 +8996,8 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QComboBox().findData",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 461,
-                    "column": 23,
-                    "category": "external",
-                    "confidence": "inferred"
-                },
-                {
-                    "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QComboBox().addItem",
-                    "file": "frontend/pages/settings_editor.py",
-                    "line": 462,
-                    "column": 24,
+                    "line": 458,
+                    "column": 28,
                     "category": "external",
                     "confidence": "inferred"
                 },
@@ -9014,23 +9005,14 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QComboBox().setCurrentIndex",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 463,
+                    "line": 461,
                     "column": 20,
                     "category": "external",
                     "confidence": "inferred"
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QComboBox().findData",
-                    "file": "frontend/pages/settings_editor.py",
-                    "line": 463,
-                    "column": 43,
-                    "category": "external",
-                    "confidence": "inferred"
-                },
-                {
-                    "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QCheckBox",
+                    "api": "PySide6.QtWidgets.QSpinBox",
                     "file": "frontend/pages/settings_editor.py",
                     "line": 466,
                     "column": 29,
@@ -9039,7 +9021,7 @@
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QCheckBox().setChecked",
+                    "api": "PySide6.QtWidgets.QSpinBox().setRange",
                     "file": "frontend/pages/settings_editor.py",
                     "line": 467,
                     "column": 20,
@@ -9048,9 +9030,99 @@
                 },
                 {
                     "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QSpinBox().setValue",
+                    "file": "frontend/pages/settings_editor.py",
+                    "line": 468,
+                    "column": 20,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QSpinBox().setToolTip",
+                    "file": "frontend/pages/settings_editor.py",
+                    "line": 469,
+                    "column": 20,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QComboBox",
+                    "file": "frontend/pages/settings_editor.py",
+                    "line": 475,
+                    "column": 29,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QComboBox().addItem",
+                    "file": "frontend/pages/settings_editor.py",
+                    "line": 477,
+                    "column": 24,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QComboBox().findData",
+                    "file": "frontend/pages/settings_editor.py",
+                    "line": 478,
+                    "column": 23,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QComboBox().addItem",
+                    "file": "frontend/pages/settings_editor.py",
+                    "line": 479,
+                    "column": 24,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QComboBox().setCurrentIndex",
+                    "file": "frontend/pages/settings_editor.py",
+                    "line": 480,
+                    "column": 20,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QComboBox().findData",
+                    "file": "frontend/pages/settings_editor.py",
+                    "line": 480,
+                    "column": 43,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QCheckBox",
+                    "file": "frontend/pages/settings_editor.py",
+                    "line": 483,
+                    "column": 29,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QCheckBox().setChecked",
+                    "file": "frontend/pages/settings_editor.py",
+                    "line": 484,
+                    "column": 20,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLineEdit",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 470,
+                    "line": 487,
                     "column": 27,
                     "category": "external",
                     "confidence": "direct"
@@ -9059,7 +9131,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLineEdit().setText",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 474,
+                    "line": 491,
                     "column": 24,
                     "category": "external",
                     "confidence": "inferred"
@@ -9068,7 +9140,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLineEdit().setText",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 476,
+                    "line": 493,
                     "column": 24,
                     "category": "external",
                     "confidence": "inferred"
@@ -9077,7 +9149,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QPushButton",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 490,
+                    "line": 507,
                     "column": 33,
                     "category": "external",
                     "confidence": "direct"
@@ -9086,7 +9158,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QPushButton().clicked.connect",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 491,
+                    "line": 508,
                     "column": 24,
                     "category": "external",
                     "confidence": "inferred"
@@ -9095,7 +9167,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QHBoxLayout().addWidget",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 495,
+                    "line": 512,
                     "column": 24,
                     "category": "external",
                     "confidence": "inferred"
@@ -9104,7 +9176,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QHBoxLayout().addWidget",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 501,
+                    "line": 518,
                     "column": 20,
                     "category": "external",
                     "confidence": "inferred"
@@ -9113,7 +9185,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QHBoxLayout().addStretch",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 502,
+                    "line": 519,
                     "column": 20,
                     "category": "external",
                     "confidence": "inferred"
@@ -9122,7 +9194,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QHBoxLayout().addWidget",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 504,
+                    "line": 521,
                     "column": 20,
                     "category": "external",
                     "confidence": "inferred"
@@ -9131,7 +9203,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLineEdit().setEnabled",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 507,
+                    "line": 524,
                     "column": 20,
                     "category": "external",
                     "confidence": "inferred"
@@ -9140,7 +9212,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QCheckBox().isChecked",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 507,
+                    "line": 524,
                     "column": 38,
                     "category": "external",
                     "confidence": "inferred"
@@ -9149,7 +9221,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QCheckBox().toggled.connect",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 508,
+                    "line": 525,
                     "column": 20,
                     "category": "external",
                     "confidence": "inferred"
@@ -9158,7 +9230,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 524,
+                    "line": 542,
                     "column": 16,
                     "category": "external",
                     "confidence": "inferred"
@@ -9167,7 +9239,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QVBoxLayout().addStretch",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 536,
+                    "line": 554,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -9176,7 +9248,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFileDialog.getExistingDirectory",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 540,
+                    "line": 558,
                     "column": 17,
                     "category": "external",
                     "confidence": "direct"
@@ -9185,7 +9257,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QMessageBox.information",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 688,
+                    "line": 706,
                     "column": 12,
                     "category": "external",
                     "confidence": "direct"
@@ -9194,7 +9266,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFileDialog.getOpenFileName",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 706,
+                    "line": 724,
                     "column": 22,
                     "category": "external",
                     "confidence": "direct"
@@ -9203,7 +9275,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFileDialog.getSaveFileName",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 734,
+                    "line": 752,
                     "column": 22,
                     "category": "external",
                     "confidence": "direct"
@@ -9212,7 +9284,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFileDialog.getOpenFileName",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 773,
+                    "line": 791,
                     "column": 22,
                     "category": "external",
                     "confidence": "direct"
@@ -9221,7 +9293,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFileDialog.getSaveFileName",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 804,
+                    "line": 822,
                     "column": 22,
                     "category": "external",
                     "confidence": "direct"
@@ -9230,7 +9302,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QSaveFile",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 818,
+                    "line": 836,
                     "column": 19,
                     "category": "external",
                     "confidence": "direct"
@@ -9239,7 +9311,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QSaveFile().open",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 819,
+                    "line": 837,
                     "column": 19,
                     "category": "external",
                     "confidence": "inferred"
@@ -9248,7 +9320,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QSaveFile().errorString",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 820,
+                    "line": 838,
                     "column": 30,
                     "category": "external",
                     "confidence": "inferred"
@@ -9257,7 +9329,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QSaveFile().write",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 827,
+                    "line": 845,
                     "column": 15,
                     "category": "external",
                     "confidence": "inferred"
@@ -9266,7 +9338,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QSaveFile().cancelWriting",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 828,
+                    "line": 846,
                     "column": 16,
                     "category": "external",
                     "confidence": "inferred"
@@ -9275,7 +9347,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QSaveFile().errorString",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 829,
+                    "line": 847,
                     "column": 30,
                     "category": "external",
                     "confidence": "inferred"
@@ -9284,7 +9356,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QSaveFile().commit",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 831,
+                    "line": 849,
                     "column": 19,
                     "category": "external",
                     "confidence": "inferred"
@@ -9293,7 +9365,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QSaveFile().errorString",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 832,
+                    "line": 850,
                     "column": 30,
                     "category": "external",
                     "confidence": "inferred"
@@ -9302,7 +9374,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QMessageBox.information",
                     "file": "frontend/pages/settings_editor.py",
-                    "line": 834,
+                    "line": 852,
                     "column": 12,
                     "category": "external",
                     "confidence": "direct"
@@ -10552,7 +10624,7 @@
                     "import_path": "numba.njit",
                     "alias": "njit",
                     "file": "backend/research/indicator_research.py",
-                    "line": 101,
+                    "line": 103,
                     "category": "external"
                 },
                 {
@@ -10596,7 +10668,7 @@
                     "package": "numba",
                     "api": "numba.njit()",
                     "file": "backend/research/indicator_research.py",
-                    "line": 102,
+                    "line": 104,
                     "column": 20,
                     "category": "external",
                     "confidence": "inferred"
@@ -10605,7 +10677,7 @@
                     "package": "numba",
                     "api": "numba.njit",
                     "file": "backend/research/indicator_research.py",
-                    "line": 102,
+                    "line": 104,
                     "column": 20,
                     "category": "external",
                     "confidence": "direct"
@@ -10614,7 +10686,7 @@
                     "package": "numba",
                     "api": "numba.njit()",
                     "file": "backend/research/indicator_research.py",
-                    "line": 103,
+                    "line": 105,
                     "column": 20,
                     "category": "external",
                     "confidence": "inferred"
@@ -10623,7 +10695,7 @@
                     "package": "numba",
                     "api": "numba.njit",
                     "file": "backend/research/indicator_research.py",
-                    "line": 103,
+                    "line": 105,
                     "column": 20,
                     "category": "external",
                     "confidence": "direct"
@@ -12875,7 +12947,7 @@
                     "package": "numpy",
                     "api": "numpy.full",
                     "file": "backend/research/indicator_research.py",
-                    "line": 62,
+                    "line": 64,
                     "column": 10,
                     "category": "external",
                     "confidence": "direct"
@@ -12884,7 +12956,7 @@
                     "package": "numpy",
                     "api": "numpy.isfinite",
                     "file": "backend/research/indicator_research.py",
-                    "line": 68,
+                    "line": 70,
                     "column": 19,
                     "category": "external",
                     "confidence": "direct"
@@ -12893,7 +12965,7 @@
                     "package": "numpy",
                     "api": "numpy.isfinite",
                     "file": "backend/research/indicator_research.py",
-                    "line": 68,
+                    "line": 70,
                     "column": 47,
                     "category": "external",
                     "confidence": "direct"
@@ -12902,7 +12974,7 @@
                     "package": "numpy",
                     "api": "numpy.isfinite",
                     "file": "backend/research/indicator_research.py",
-                    "line": 73,
+                    "line": 75,
                     "column": 33,
                     "category": "external",
                     "confidence": "direct"
@@ -12911,7 +12983,7 @@
                     "package": "numpy",
                     "api": "numpy.full",
                     "file": "backend/research/indicator_research.py",
-                    "line": 79,
+                    "line": 81,
                     "column": 10,
                     "category": "external",
                     "confidence": "direct"
@@ -12920,7 +12992,7 @@
                     "package": "numpy",
                     "api": "numpy.isfinite",
                     "file": "backend/research/indicator_research.py",
-                    "line": 83,
+                    "line": 85,
                     "column": 19,
                     "category": "external",
                     "confidence": "direct"
@@ -12929,7 +13001,7 @@
                     "package": "numpy",
                     "api": "numpy.full",
                     "file": "backend/research/indicator_research.py",
-                    "line": 114,
+                    "line": 116,
                     "column": 10,
                     "category": "external",
                     "confidence": "direct"
@@ -12938,7 +13010,7 @@
                     "package": "numpy",
                     "api": "numpy.divide",
                     "file": "backend/research/indicator_research.py",
-                    "line": 115,
+                    "line": 117,
                     "column": 4,
                     "category": "external",
                     "confidence": "direct"
@@ -12947,7 +13019,7 @@
                     "package": "numpy",
                     "api": "numpy.clip",
                     "file": "backend/research/indicator_research.py",
-                    "line": 116,
+                    "line": 118,
                     "column": 11,
                     "category": "external",
                     "confidence": "direct"
@@ -12956,7 +13028,7 @@
                     "package": "numpy",
                     "api": "numpy.full",
                     "file": "backend/research/indicator_research.py",
-                    "line": 120,
+                    "line": 122,
                     "column": 10,
                     "category": "external",
                     "confidence": "direct"
@@ -12965,7 +13037,7 @@
                     "package": "numpy",
                     "api": "numpy.isfinite",
                     "file": "backend/research/indicator_research.py",
-                    "line": 123,
+                    "line": 125,
                     "column": 11,
                     "category": "external",
                     "confidence": "direct"
@@ -12974,7 +13046,7 @@
                     "package": "numpy",
                     "api": "numpy.cumsum",
                     "file": "backend/research/indicator_research.py",
-                    "line": 124,
+                    "line": 126,
                     "column": 22,
                     "category": "external",
                     "confidence": "direct"
@@ -12983,7 +13055,7 @@
                     "package": "numpy",
                     "api": "numpy.divide",
                     "file": "backend/research/indicator_research.py",
-                    "line": 126,
+                    "line": 128,
                     "column": 4,
                     "category": "external",
                     "confidence": "direct"
@@ -12992,7 +13064,7 @@
                     "package": "numpy",
                     "api": "numpy.isfinite().all",
                     "file": "backend/research/indicator_research.py",
-                    "line": 144,
+                    "line": 146,
                     "column": 15,
                     "category": "external",
                     "confidence": "inferred"
@@ -13001,7 +13073,7 @@
                     "package": "numpy",
                     "api": "numpy.isfinite",
                     "file": "backend/research/indicator_research.py",
-                    "line": 144,
+                    "line": 146,
                     "column": 15,
                     "category": "external",
                     "confidence": "direct"
@@ -13010,7 +13082,7 @@
                     "package": "numpy",
                     "api": "numpy.any",
                     "file": "backend/research/indicator_research.py",
-                    "line": 144,
+                    "line": 146,
                     "column": 66,
                     "category": "external",
                     "confidence": "direct"
@@ -13019,7 +13091,7 @@
                     "package": "numpy",
                     "api": "numpy.isfinite",
                     "file": "backend/research/indicator_research.py",
-                    "line": 384,
+                    "line": 457,
                     "column": 44,
                     "category": "external",
                     "confidence": "direct"
@@ -13410,7 +13482,7 @@
                     "import_path": "openpyxl.formula.Tokenizer",
                     "alias": "Tokenizer",
                     "file": "backend/research/indicator_research.py",
-                    "line": 319,
+                    "line": 392,
                     "category": "external"
                 },
                 {
@@ -13418,7 +13490,7 @@
                     "import_path": "openpyxl.styles.Font",
                     "alias": "Font",
                     "file": "backend/research/indicator_research.py",
-                    "line": 407,
+                    "line": 480,
                     "category": "external"
                 },
                 {
@@ -13426,7 +13498,7 @@
                     "import_path": "openpyxl.styles.PatternFill",
                     "alias": "PatternFill",
                     "file": "backend/research/indicator_research.py",
-                    "line": 407,
+                    "line": 480,
                     "category": "external"
                 },
                 {
@@ -13434,7 +13506,7 @@
                     "import_path": "openpyxl.utils.get_column_letter",
                     "alias": "get_column_letter",
                     "file": "backend/research/indicator_research.py",
-                    "line": 408,
+                    "line": 481,
                     "category": "external"
                 },
                 {
@@ -13442,7 +13514,7 @@
                     "import_path": "openpyxl.Workbook",
                     "alias": "Workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 435,
+                    "line": 508,
                     "category": "external"
                 },
                 {
@@ -13450,7 +13522,7 @@
                     "import_path": "openpyxl.Workbook",
                     "alias": "Workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 450,
+                    "line": 530,
                     "category": "external"
                 },
                 {
@@ -13458,7 +13530,7 @@
                     "import_path": "openpyxl.load_workbook",
                     "alias": "load_workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 491,
+                    "line": 574,
                     "category": "external"
                 },
                 {
@@ -13466,7 +13538,7 @@
                     "import_path": "openpyxl.formula.translate.Translator",
                     "alias": "Translator",
                     "file": "backend/research/indicator_research.py",
-                    "line": 521,
+                    "line": 603,
                     "category": "external"
                 },
                 {
@@ -13474,7 +13546,7 @@
                     "import_path": "openpyxl.utils.get_column_letter",
                     "alias": "get_column_letter",
                     "file": "backend/research/indicator_research.py",
-                    "line": 522,
+                    "line": 604,
                     "category": "external"
                 },
                 {
@@ -13482,7 +13554,7 @@
                     "import_path": "openpyxl.Workbook",
                     "alias": "Workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 560,
+                    "line": 647,
                     "category": "external"
                 },
                 {
@@ -13490,7 +13562,15 @@
                     "import_path": "openpyxl.workbook.properties.CalcProperties",
                     "alias": "CalcProperties",
                     "file": "backend/research/indicator_research.py",
-                    "line": 561,
+                    "line": 648,
+                    "category": "external"
+                },
+                {
+                    "package": "openpyxl",
+                    "import_path": "openpyxl.styles.Alignment",
+                    "alias": "Alignment",
+                    "file": "backend/research/indicator_research.py",
+                    "line": 666,
                     "category": "external"
                 },
                 {
@@ -13523,7 +13603,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.formula.Tokenizer",
                     "file": "backend/research/indicator_research.py",
-                    "line": 334,
+                    "line": 407,
                     "column": 21,
                     "category": "external",
                     "confidence": "direct"
@@ -13532,7 +13612,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.styles.Font",
                     "file": "backend/research/indicator_research.py",
-                    "line": 412,
+                    "line": 485,
                     "column": 20,
                     "category": "external",
                     "confidence": "direct"
@@ -13541,7 +13621,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.styles.PatternFill",
                     "file": "backend/research/indicator_research.py",
-                    "line": 413,
+                    "line": 486,
                     "column": 20,
                     "category": "external",
                     "confidence": "direct"
@@ -13550,7 +13630,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 438,
+                    "line": 512,
                     "column": 9,
                     "category": "external",
                     "confidence": "direct"
@@ -13559,7 +13639,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().remove",
                     "file": "backend/research/indicator_research.py",
-                    "line": 439,
+                    "line": 513,
                     "column": 4,
                     "category": "external",
                     "confidence": "inferred"
@@ -13568,8 +13648,17 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().create_sheet",
                     "file": "backend/research/indicator_research.py",
-                    "line": 441,
+                    "line": 516,
                     "column": 16,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "openpyxl",
+                    "api": "openpyxl.Workbook().create_sheet().cell",
+                    "file": "backend/research/indicator_research.py",
+                    "line": 522,
+                    "column": 27,
                     "category": "external",
                     "confidence": "inferred"
                 },
@@ -13577,7 +13666,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 453,
+                    "line": 535,
                     "column": 9,
                     "category": "external",
                     "confidence": "direct"
@@ -13586,7 +13675,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().create_sheet",
                     "file": "backend/research/indicator_research.py",
-                    "line": 459,
+                    "line": 542,
                     "column": 12,
                     "category": "external",
                     "confidence": "inferred"
@@ -13595,7 +13684,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().create_sheet",
                     "file": "backend/research/indicator_research.py",
-                    "line": 465,
+                    "line": 548,
                     "column": 12,
                     "category": "external",
                     "confidence": "inferred"
@@ -13604,7 +13693,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.load_workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 494,
+                    "line": 577,
                     "column": 9,
                     "category": "external",
                     "confidence": "direct"
@@ -13613,7 +13702,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.load_workbook().close",
                     "file": "backend/research/indicator_research.py",
-                    "line": 517,
+                    "line": 599,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -13622,7 +13711,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.utils.get_column_letter",
                     "file": "backend/research/indicator_research.py",
-                    "line": 545,
+                    "line": 632,
                     "column": 18,
                     "category": "external",
                     "confidence": "direct"
@@ -13631,7 +13720,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.formula.translate.Translator().translate_formula",
                     "file": "backend/research/indicator_research.py",
-                    "line": 546,
+                    "line": 633,
                     "column": 19,
                     "category": "external",
                     "confidence": "inferred"
@@ -13640,7 +13729,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.formula.translate.Translator",
                     "file": "backend/research/indicator_research.py",
-                    "line": 546,
+                    "line": 633,
                     "column": 19,
                     "category": "external",
                     "confidence": "direct"
@@ -13649,7 +13738,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.utils.get_column_letter",
                     "file": "backend/research/indicator_research.py",
-                    "line": 551,
+                    "line": 638,
                     "column": 18,
                     "category": "external",
                     "confidence": "direct"
@@ -13658,7 +13747,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 567,
+                    "line": 657,
                     "column": 9,
                     "category": "external",
                     "confidence": "direct"
@@ -13667,8 +13756,26 @@
                     "package": "openpyxl",
                     "api": "openpyxl.workbook.properties.CalcProperties",
                     "file": "backend/research/indicator_research.py",
-                    "line": 568,
+                    "line": 658,
                     "column": 21,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "openpyxl",
+                    "api": "openpyxl.Workbook().active.iter_rows",
+                    "file": "backend/research/indicator_research.py",
+                    "line": 667,
+                    "column": 15,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "openpyxl",
+                    "api": "openpyxl.styles.Alignment",
+                    "file": "backend/research/indicator_research.py",
+                    "line": 668,
+                    "column": 27,
                     "category": "external",
                     "confidence": "direct"
                 },
@@ -13676,7 +13783,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().create_sheet",
                     "file": "backend/research/indicator_research.py",
-                    "line": 582,
+                    "line": 678,
                     "column": 24,
                     "category": "external",
                     "confidence": "inferred"
@@ -13685,7 +13792,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().create_sheet",
                     "file": "backend/research/indicator_research.py",
-                    "line": 587,
+                    "line": 683,
                     "column": 16,
                     "category": "external",
                     "confidence": "inferred"
@@ -13694,7 +13801,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().create_sheet",
                     "file": "backend/research/indicator_research.py",
-                    "line": 593,
+                    "line": 689,
                     "column": 16,
                     "category": "external",
                     "confidence": "inferred"
@@ -13703,7 +13810,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().close",
                     "file": "backend/research/indicator_research.py",
-                    "line": 609,
+                    "line": 705,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -17612,7 +17719,7 @@
                     "package": "pandas",
                     "api": "pandas.Series().rolling().max().to_numpy",
                     "file": "backend/research/indicator_research.py",
-                    "line": 112,
+                    "line": 114,
                     "column": 9,
                     "category": "external",
                     "confidence": "inferred"
@@ -17621,7 +17728,7 @@
                     "package": "pandas",
                     "api": "pandas.Series().rolling().max",
                     "file": "backend/research/indicator_research.py",
-                    "line": 112,
+                    "line": 114,
                     "column": 9,
                     "category": "external",
                     "confidence": "inferred"
@@ -17630,7 +17737,7 @@
                     "package": "pandas",
                     "api": "pandas.Series().rolling",
                     "file": "backend/research/indicator_research.py",
-                    "line": 112,
+                    "line": 114,
                     "column": 9,
                     "category": "external",
                     "confidence": "inferred"
@@ -17639,7 +17746,7 @@
                     "package": "pandas",
                     "api": "pandas.Series",
                     "file": "backend/research/indicator_research.py",
-                    "line": 112,
+                    "line": 114,
                     "column": 9,
                     "category": "external",
                     "confidence": "direct"
@@ -17648,7 +17755,7 @@
                     "package": "pandas",
                     "api": "pandas.Series().rolling().min().to_numpy",
                     "file": "backend/research/indicator_research.py",
-                    "line": 113,
+                    "line": 115,
                     "column": 9,
                     "category": "external",
                     "confidence": "inferred"
@@ -17657,7 +17764,7 @@
                     "package": "pandas",
                     "api": "pandas.Series().rolling().min",
                     "file": "backend/research/indicator_research.py",
-                    "line": 113,
+                    "line": 115,
                     "column": 9,
                     "category": "external",
                     "confidence": "inferred"
@@ -17666,7 +17773,7 @@
                     "package": "pandas",
                     "api": "pandas.Series().rolling",
                     "file": "backend/research/indicator_research.py",
-                    "line": 113,
+                    "line": 115,
                     "column": 9,
                     "category": "external",
                     "confidence": "inferred"
@@ -17675,7 +17782,7 @@
                     "package": "pandas",
                     "api": "pandas.Series",
                     "file": "backend/research/indicator_research.py",
-                    "line": 113,
+                    "line": 115,
                     "column": 9,
                     "category": "external",
                     "confidence": "direct"
@@ -17684,7 +17791,7 @@
                     "package": "pandas",
                     "api": "pandas.Index",
                     "file": "backend/research/indicator_research.py",
-                    "line": 134,
+                    "line": 136,
                     "column": 18,
                     "category": "external",
                     "confidence": "direct"
@@ -17693,7 +17800,7 @@
                     "package": "pandas",
                     "api": "pandas.Index",
                     "file": "backend/research/indicator_research.py",
-                    "line": 138,
+                    "line": 140,
                     "column": 27,
                     "category": "external",
                     "confidence": "direct"
@@ -17702,7 +17809,7 @@
                     "package": "pandas",
                     "api": "pandas.DataFrame",
                     "file": "backend/research/indicator_research.py",
-                    "line": 159,
+                    "line": 161,
                     "column": 13,
                     "category": "external",
                     "confidence": "direct"
@@ -17711,7 +17818,7 @@
                     "package": "pandas",
                     "api": "pandas.DataFrame",
                     "file": "backend/research/indicator_research.py",
-                    "line": 273,
+                    "line": 278,
                     "column": 25,
                     "category": "external",
                     "confidence": "direct"
@@ -17720,7 +17827,7 @@
                     "package": "pandas",
                     "api": "pandas.isna",
                     "file": "backend/research/indicator_research.py",
-                    "line": 375,
+                    "line": 448,
                     "column": 24,
                     "category": "external",
                     "confidence": "direct"
@@ -19635,5 +19742,5 @@
         }
     ],
     "errors": [],
-    "generated_at": "2026-11-29T12:10:41.165196+00:00"
+    "generated_at": "2026-11-29T12:23:28.518707+00:00"
 }

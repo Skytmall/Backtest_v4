@@ -357,7 +357,7 @@ class SettingsEditor(QWidget):
                 )
 
                 if isinstance(chosen, dict):
-                    group = QGroupBox({"application":"應用程式", "history":"歷史資料", "storage":"儲存位置", "paths":"資料夾", "market":"市場資料", "interface":"介面"}.get(key, key))
+                    group = QGroupBox({"application":"應用程式", "history":"歷史資料", "storage":"儲存位置", "paths":"資料夾", "market":"市場資料", "interface":"介面", "indicator_research":"通用公式研究"}.get(key, key))
                     group_layout = QVBoxLayout(group)
                     build_group(
                         inherited if isinstance(inherited, dict) else {},
@@ -451,6 +451,23 @@ class SettingsEditor(QWidget):
                     editor: QWidget = combo
                     kind = str
 
+                elif path == ("indicator_research", "excel_language"):
+                    editor = QComboBox()
+                    for label, value in (("繁體中文", "zh"), ("英文", "en"), ("中英並列", "both")):
+                        editor.addItem(label, value)
+                    index = editor.findData(chosen)
+                    if index < 0:
+                        raise ValueError("不支援的 Excel 輸出語言")
+                    editor.setCurrentIndex(index)
+                    kind = str
+                elif path == ("indicator_research", "excel_decimal_places"):
+                    if type(chosen) is not int or not 0 <= chosen <= 15:
+                        raise ValueError("Excel 小數位數須為 0 至 15 的整數")
+                    editor = QSpinBox()
+                    editor.setRange(0, 15)
+                    editor.setValue(chosen)
+                    editor.setToolTip("僅調整顯示格式，不變更數值精度。")
+                    kind = int
                 elif path in (("interface", "theme"), ("interface", "language"), ("market", "default_interval")):
                     choices = {("interface", "theme"): [("跟隨系統", "system"), ("淺色", "light"), ("深色", "dark")],
                                ("interface", "language"): [("繁體中文", "zh-TW")],
@@ -518,7 +535,8 @@ class SettingsEditor(QWidget):
                           "start_rule":"起始日期規則", "root":"存檔資料夾", "imports":"匯入",
                           "exports":"匯出", "backtests":"回測結果", "reports":"報告",
                           "logs":"紀錄", "environments":"環境檔", "default_interval":"預設週期",
-                          "theme":"主題", "language":"語言"}.get(key, key)
+                          "theme":"主題", "language":"語言",
+                          "excel_language":"Excel 輸出語言", "excel_decimal_places":"小數點顯示位數"}.get(key, key)
                 )
 
                 form.addRow(display_name, wrapper)

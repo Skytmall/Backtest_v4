@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-11-29T12:10:40.118359+00:00
+- 掃描時間：2026-11-29T12:23:27.538617+00:00
 - 模組數量：191
-- 函式數量：1715
+- 函式數量：1725
 
 ## 2. 專案結構
 
@@ -4166,15 +4166,19 @@ Environment files never overwrite global settings automatically.
 All relative paths are resolved against the project root.
 
 - 路徑：`backend/settings/app_settings.py`
-- 公開函式：`validate_market_data_policy`
+- 公開函式：`validate_market_data_policy`、`validate_research_excel_options`
 - 類別：`AppSettings`
 - 依賴模組：無
-- 被依賴模組：`backend.backtest.backtest_market_adapter`、`backend.market.yfinance_backtest`、`backend.research.indicator_research`、`backend.research.stock_research`、`frontend.app`、`frontend.pages.backtest_page`、`frontend.pages.settings_editor`、`tests.test_r8_yfinance`
+- 被依賴模組：`backend.backtest.backtest_market_adapter`、`backend.market.yfinance_backtest`、`backend.research.indicator_research`、`backend.research.stock_research`、`frontend.app`、`frontend.pages.backtest_page`、`frontend.pages.indicator_research_page`、`frontend.pages.settings_editor`、`tests.test_excel_header_localization`、`tests.test_r8_yfinance`
 - 外部套件：無
 
 #### `validate_market_data_policy`
 
 Validate a market data handling policy.
+
+#### `validate_research_excel_options`
+
+Presentation settings only; never alter stored numerical values.
 
 #### `resolve_path`
 
@@ -6160,7 +6164,7 @@ Independent benchmark GUI.
 - 路徑：`frontend/pages/indicator_research_page.py`
 - 公開函式：無
 - 類別：`IndicatorResearchWorker`、`IndicatorResearchPage`
-- 依賴模組：`backend.market.date_range_rules`、`backend.research.indicator_research`、`frontend.components.ui_common`、`frontend.pages.backtest_page`
+- 依賴模組：`backend.market.date_range_rules`、`backend.research.indicator_research`、`backend.settings.app_settings`、`frontend.components.ui_common`、`frontend.pages.backtest_page`
 - 被依賴模組：`frontend.app`
 - 外部套件：`PySide6`
 
@@ -6756,7 +6760,7 @@ Verify task planning and identified batch execution.
 - 路徑：`tests/test_excel_header_localization.py`
 - 公開函式：無
 - 類別：`ExcelHeaderTests`
-- 依賴模組：`backend.research.indicator_research`、`backend.storage.market_excel_export`
+- 依賴模組：`backend.research.indicator_research`、`backend.settings.app_settings`、`backend.storage.market_excel_export`
 - 被依賴模組：無
 - 外部套件：`openpyxl`、`pandas`
 
@@ -6773,6 +6777,14 @@ Verify task planning and identified batch execution.
 尚未提供函式說明
 
 #### `test_value_export`
+
+尚未提供函式說明
+
+#### `test_excel_options_and_persistence`
+
+尚未提供函式說明
+
+#### `test_three_languages_precision_and_fallback`
 
 尚未提供函式說明
 
@@ -8273,6 +8285,7 @@ frontend.pages.benchmark_page -> benchmarks.benchmark_workers
 frontend.pages.benchmark_page -> frontend.components.ui_common
 frontend.pages.indicator_research_page -> backend.market.date_range_rules
 frontend.pages.indicator_research_page -> backend.research.indicator_research
+frontend.pages.indicator_research_page -> backend.settings.app_settings
 frontend.pages.indicator_research_page -> frontend.components.ui_common
 frontend.pages.indicator_research_page -> frontend.pages.backtest_page
 frontend.pages.market_data_page -> backend.storage.market_database
@@ -8312,6 +8325,7 @@ tests.test_builtin_factors -> backend.factors.factor_cache
 tests.test_builtin_factors -> backend.factors.factor_engine
 tests.test_builtin_factors -> backend.factors.factor_registry
 tests.test_excel_header_localization -> backend.research.indicator_research
+tests.test_excel_header_localization -> backend.settings.app_settings
 tests.test_excel_header_localization -> backend.storage.market_excel_export
 tests.test_factor_cache -> backend.backtest.backtest_profiler
 tests.test_factor_cache -> backend.backtest.backtest_task

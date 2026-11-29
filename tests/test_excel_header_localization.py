@@ -30,10 +30,15 @@ class ExcelHeaderTests(unittest.TestCase):
                 save_formula_environment(path, config, specs)
                 self.assertEqual(load_formula_environment(path), (config, specs))
                 wb = load_workbook(path)
-                self.assertEqual(wb['Settings']['A1'].value, '設定項目')
-                self.assertEqual(wb['Formulas']['A1'].value, '欄位名稱')
-                wb['Settings']['A1'], wb['Settings']['B1'] = 'Key', 'Value'
-                wb['Formulas']['A1'], wb['Formulas']['B1'] = 'Name', 'Formula'
+                self.assertEqual(wb['設定']['A1'].value, '設定項目')
+                self.assertEqual(wb['公式']['A1'].value, '欄位名稱')
+                wb['設定']['A1'], wb['設定']['B1'] = 'Key', 'Value'
+                wb['公式']['A1'], wb['公式']['B1'] = 'Name', 'Formula'
+                wb['設定'].title = 'Settings'
+                wb['公式'].title = 'Formulas'
+                for row, key in enumerate(('format_version','anchor_row','symbols','start','end','basis'), 2):
+                    wb['Settings'].cell(row,1,key)
+                wb['Settings']['B7'] = 'raw'
                 wb.save(path)
                 wb.close()
                 self.assertEqual(load_formula_environment(path), (config, specs))
@@ -75,6 +80,60 @@ class ExcelHeaderTests(unittest.TestCase):
             finally:
                 wb.close()
 
+
+    def test_excel_options_and_persistence(self):
+        from backend.settings.app_settings import AppSettings, validate_research_excel_options
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            manager = AppSettings(tmp)
+            self.assertEqual(validate_research_excel_options(manager.load_global()['indicator_research']), ('zh', 2))
+            manager.save_global({'indicator_research': {'excel_language':'both','excel_decimal_places':4}})
+            self.assertEqual(validate_research_excel_options(manager.effective()['indicator_research']), ('both', 4))
+            for lang, digits in [('bad', 2), ('zh', -1), ('zh', 16), ('zh', True), ('zh', 2.5)]:
+                with self.assertRaises(ValueError):
+                    manager.save_global({'indicator_research': {'excel_language':lang,'excel_decimal_places':digits}})
+            env = Path(tmp)/'override.json'
+            env.write_text(json.dumps({'indicator_research': {'excel_language':'en','excel_decimal_places':0}}),encoding='utf-8')
+            self.assertEqual(validate_research_excel_options(manager.effective(env)['indicator_research']), ('en', 0))
+
+    def test_three_languages_precision_and_fallback(self):
+        from backend.research.indicator_research import _xlsx_header
+        config = dict(symbols='2330.TW', start='2020-01-02', end='2020-01-06', basis='adjusted')
+        specs = [('我的公式','=C10001/3')]
+        frame = pd.DataFrame([['2020-01-02','2330.TW',123.456789,120.,125.,119.,100]], columns=FORMULA_HEADERS[:7])
+        records = [dict(symbol='2330.TW', frame=frame, audit={'missing_dates':[]}, error='')]
+        with tempfile.TemporaryDirectory() as tmp:
+            for language, digits, info, header, basis in (
+                ('zh',2,'資料資訊','收盤價','還原價格'),
+                ('en',0,'Info','Close','adjusted'),
+                ('both',4,'資料資訊 (Info)','收盤價 (Close)','還原價格 (adjusted)'),
+            ):
+                with self.subTest(language=language):
+                    env = Path(tmp)/f'{language}.xlsx'
+                    save_formula_environment(env, config, specs, excel_options=(language,digits))
+                    self.assertEqual(load_formula_environment(env), (config,specs))
+                    result = save_formula_export(records,tmp,{'price_basis':'adjusted','excel_language':language,'excel_decimal_places':digits},specs)
+                    wb = load_workbook(Path(result['directory'])/'research_data.xlsx')
+                    try:
+                        self.assertEqual(wb[info]['B5'].value,basis)
+                        if language != 'en':
+                            self.assertIn('重新計算',wb[info]['B3'].value)
+                            self.assertIn('缺漏日',wb[info]['B6'].value)
+                        sheet = wb['0001_2330.TW']
+                        self.assertEqual(sheet['C1'].value,header)
+                        self.assertEqual(sheet['I1'].value,'我的公式')
+                        self.assertEqual(sheet['C2'].value,123.456789)
+                        self.assertEqual(sheet['I2'].value,'=IF(COUNTIF($H2:$H2,1)=1,C2/3,"")')
+                        expected = '0' if digits == 0 else '0.'+'0'*digits
+                        self.assertEqual(sheet['C2'].number_format,expected)
+                        self.assertEqual(sheet['I2'].number_format,expected)
+                        self.assertEqual(sheet['G2'].number_format,'0')
+                        self.assertEqual(sheet['H2'].number_format,'0')
+                        self.assertEqual(sheet['A2'].number_format,'yyyy-mm-dd')
+                        self.assertEqual(result['excel_decimal_places'],digits)
+                        self.assertEqual(_xlsx_header('Untranslated',language),'Untranslated')
+                    finally:
+                        wb.close()
 
     def test_market_export_headers(self):
         from unittest.mock import patch

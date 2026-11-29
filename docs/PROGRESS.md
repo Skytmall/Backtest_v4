@@ -238,3 +238,12 @@ Phase 4.5 與 Phase 5 的待驗證項目見第 5 節。其他交接待辦如下�
 - Changed paths: backend/research/indicator_research.py, backend/storage/market_excel_export.py, frontend/pages/indicator_research_page.py, tests/test_excel_header_localization.py
 - Passed tests: ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_excel_header_localization.py', '-v']
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: EX-09: Research Excel language and display precision
+
+- Date: 2026-11-29T20:23:25+08:00
+- Base: `46c2fe131d9fb058977d4c94f623630dd7feb91d`
+- Patch SHA-256: `2f1e878bdfa759cda53dae6209dccb5cd31be00d90557b54efd1fda8544515c2`
+- Changed paths: backend/research/indicator_research.py, backend/settings/app_settings.py, frontend/pages/indicator_research_page.py, frontend/pages/settings_editor.py, tests/test_excel_header_localization.py
+- Passed tests: ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_excel_header_localization.py', '-v']
+- Manual GUI and external-service acceptance: not implied by these tests.
