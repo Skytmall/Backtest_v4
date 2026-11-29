@@ -1,0 +1,228 @@
+from __future__ import annotations
+
+from PySide6.QtCore import QDate, QThread, Signal, QUrl
+from pathlib import Path
+from PySide6.QtGui import QDesktopServices
+from PySide6.QtWidgets import (QWidget, QVBoxLayout, QFormLayout, QPlainTextEdit,
+    QLineEdit, QDateEdit, QComboBox, QCheckBox, QLabel, QPushButton, QProgressBar, QFileDialog, QMessageBox, QHBoxLayout)
+from frontend.components.ui_common import show_error
+from frontend.pages.backtest_page import MarketMissingConfirmation
+from backend.research.indicator_research import (parse_periods, parse_symbols, run_indicator_research,
+    default_formula_specs, validate_formula_specs, load_formula_environment, save_formula_environment)
+from backend.market.date_range_rules import resolve_start_date
+
+
+class IndicatorResearchWorker(QThread):
+    succeeded = Signal(object)
+    failed = Signal(str)
+    progress = Signal(int, int)
+    phase = Signal(str)
+
+    def __init__(self, args, parent, *, policy_source="explicit", confirm_missing=None, formula_specs=None):
+        super().__init__(parent)
+        self.args = args
+        self.policy_source = policy_source
+        self.confirm_missing = confirm_missing
+        self.formula_specs = formula_specs
+
+    def run(self):
+        try:
+            self.succeeded.emit(run_indicator_research(*self.args,
+                progress=self.progress.emit, phase=self.phase.emit,
+                policy_source=self.policy_source, confirm_missing=self.confirm_missing, formula_specs=self.formula_specs))
+        except Exception:
+            import traceback
+            self.failed.emit(traceback.format_exc())
+
+
+class IndicatorResearchPage(QWidget):
+    def __init__(self, settings, parent=None):
+        super().__init__(parent)
+        self.settings = settings
+        self._worker = None
+        self._locks = []
+        self.directory = None
+        effective = settings.effective()
+        cfg = effective['indicator_research']
+        layout = QVBoxLayout(self)
+        title = QLabel('通用公式研究')
+        title.setStyleSheet('font-size: 22px; font-weight: bold;')
+        layout.addWidget(title)
+        layout.addWidget(QLabel('每日行情與自訂 Excel 公式；開啟 XLSX 後計算，不執行買賣。'))
+        form = QFormLayout()
+        self.symbols = QPlainTextEdit(effective['market']['default_instrument'])
+        self.symbols.setMaximumHeight(100)
+        form.addRow('股票（逗號或換行）', self.symbols)
+        self.start, self.end = QDateEdit(), QDateEdit()
+        for field in (self.start,self.end):
+            field.setCalendarPopup(True)
+            field.setDisplayFormat('yyyy-MM-dd')
+        end = QDate.currentDate().addDays(-1)
+        history = effective['application']['history']
+        start = resolve_start_date(end.toPython(), history['default_years'],history['start_rule'])
+        self.start.setDate(QDate(start.year,start.month,start.day))
+        self.end.setDate(end)
+        form.addRow('開始日期', self.start)
+        form.addRow('結束日期', self.end)
+        self.formulas = QPlainTextEdit()
+        self.formulas.setMinimumHeight(140)
+        self._set_formulas(default_formula_specs(parse_periods(cfg['rsv_periods']), parse_periods(cfg['forward_periods'])))
+        help_label = QLabel('每行：欄名\t公式（Tab 分隔）。以第 10001 列為當日；C 收盤、D 開盤、E 最高、F 最低、G 成交量。例：MA_5\t=AVERAGE(C9997:C10001)。可刪除所有公式只匯出行情。')
+        help_label.setWordWrap(True)
+        form.addRow('公式說明', help_label)
+        form.addRow('自訂公式', self.formulas)
+        env_buttons = QHBoxLayout()
+        self.import_formula_env = QPushButton('匯入公式環境')
+        self.export_formula_env = QPushButton('匯出公式環境')
+        self.import_formula_env.clicked.connect(self._import_formula_environment)
+        self.export_formula_env.clicked.connect(self._export_formula_environment)
+        env_buttons.addWidget(self.import_formula_env)
+        env_buttons.addWidget(self.export_formula_env)
+        form.addRow('研究環境', env_buttons)
+        self.basis = QComboBox()
+        self.basis.addItem('還原 OHLC（依 Adj Close 比例）','adjusted')
+        self.basis.addItem('未還原 OHLC','raw')
+        self.basis.setCurrentIndex(self.basis.findData(cfg['price_basis']))
+        form.addRow('價格基礎',self.basis)
+        form.addRow('資料來源',QLabel('yfinance / TWSE 日線'))
+        form.addRow('運算設定',QLabel('使用目前全域後端、Workers、執行模式與 batch_size'))
+        layout.addLayout(form)
+        self.run_button = QPushButton('生成公式研究 XLSX')
+        self.run_button.clicked.connect(self._execute)
+        layout.addWidget(self.run_button)
+        self.open_button = QPushButton('開啟輸出資料夾')
+        self.open_button.setEnabled(False)
+        self.open_button.clicked.connect(self._open)
+        layout.addWidget(self.open_button)
+        self.status = QLabel('尚未執行')
+        self.status.setWordWrap(True)
+        layout.addWidget(self.status)
+        self.progress = QProgressBar()
+        layout.addWidget(self.progress)
+        layout.addStretch()
+
+    def _set_formulas(self, specs):
+        self.formulas.setPlainText('\n'.join(name+'\t'+formula for name, formula in specs))
+
+    def _read_formulas(self):
+        specs = []
+        for line in self.formulas.toPlainText().splitlines():
+            if not line.strip():
+                continue
+            if '\t' not in line:
+                raise ValueError('每一行需以 Tab 分隔欄名與公式。')
+            specs.append(tuple(line.split('\t',1)))
+        return [(n,f) for n,f,_,_ in validate_formula_specs(specs)]
+
+    def _import_formula_environment(self):
+        if self._worker is not None:
+            return
+        try:
+            directory = self.settings.output_directory('environments')
+            filename, _ = QFileDialog.getOpenFileName(self,'匯入公式環境',str(directory),'Excel (*.xlsx)')
+            if not filename:
+                return
+            config, specs = load_formula_environment(filename)
+            self.symbols.setPlainText(config['symbols'])
+            self.start.setDate(QDate.fromString(config['start'],'yyyy-MM-dd'))
+            self.end.setDate(QDate.fromString(config['end'],'yyyy-MM-dd'))
+            self.basis.setCurrentIndex(self.basis.findData(config['basis']))
+            self._set_formulas(specs)
+            self.status.setText('已匯入公式環境，可編輯後執行。')
+        except Exception as exc:
+            show_error(self,'匯入失敗',str(exc))
+
+    def _export_formula_environment(self):
+        if self._worker is not None:
+            return
+        try:
+            specs = self._read_formulas()
+            directory = self.settings.output_directory('environments')
+            filename, _ = QFileDialog.getSaveFileName(self,'匯出公式環境',str(directory/'formula_environment.xlsx'),'Excel (*.xlsx)')
+            if not filename:
+                return
+            path = Path(filename).with_suffix('.xlsx')
+            if path.exists() and QMessageBox.question(self,'確認覆寫',str(path)) != QMessageBox.StandardButton.Yes:
+                return
+            save_formula_environment(path, {'symbols':self.symbols.toPlainText(),
+                'start':self.start.date().toString('yyyy-MM-dd'), 'end':self.end.date().toString('yyyy-MM-dd'),
+                'basis':self.basis.currentData()}, specs)
+            self.status.setText(f'已匯出：{path}')
+        except Exception as exc:
+            show_error(self,'匯出失敗',str(exc))
+
+    def _execute(self):
+        if self._worker is not None:
+            return
+        try:
+            window = self.window()
+            for name in ('backtest_page','stock_research_page','task_queue_page'):
+                widget = getattr(window,name,None)
+                if widget is not None and (getattr(widget,'_worker',None) is not None or getattr(widget,'active',False)):
+                    raise RuntimeError('已有其他回測或研究執行中')
+            effective = self.settings.effective()
+            effective['computing'] = self.settings.load_global()['computing']
+            args = (parse_symbols(self.symbols.toPlainText()),self.start.date().toPython(),
+                self.end.date().toPython(),(),(),
+                self.basis.currentData(),True,effective,
+                self.settings.output_directory('exports',effective))
+            if args[1] > args[2]:
+                raise ValueError('開始日期不得晚於結束日期')
+            _, policy_source = self.settings.market_policy_context(effective)
+            confirmation = MarketMissingConfirmation(self)
+            worker = IndicatorResearchWorker(args,self, policy_source=policy_source,
+                confirm_missing=confirmation.confirm, formula_specs=self._read_formulas())
+            worker.finished.connect(confirmation.deleteLater)
+            worker.succeeded.connect(self._completed)
+            worker.failed.connect(self._failed)
+            worker.phase.connect(self.status.setText)
+            worker.progress.connect(self._progress)
+            worker.finished.connect(self._finished)
+            self._worker = worker
+            self.directory = None
+            self.open_button.setEnabled(False)
+            self.progress.setValue(0)
+            for widget in (self.run_button,self.symbols,self.start,self.end,self.formulas,self.basis,self.import_formula_env,self.export_formula_env):
+                self._locks.append((widget,widget.isEnabled()))
+                widget.setEnabled(False)
+            for name in ('backtest_page','stock_research_page','task_queue_page','settings_page'):
+                widget = getattr(window,name,None)
+                if widget is not None:
+                    self._locks.append((widget,widget.isEnabled()))
+                    widget.setEnabled(False)
+            worker.start()
+        except Exception as exc:
+            self._finished()
+            show_error(self,'研究資料匯出失敗',str(exc))
+
+    def _progress(self,done,total):
+        self.progress.setRange(0,max(total,1))
+        self.progress.setValue(done)
+
+    def _completed(self,result):
+        self.directory = result['directory']
+        self.open_button.setEnabled(True)
+        audits = [record.get('audit', {}) for record in result.get('audits', [])]
+        conflicts = sum(a.get('calendar_conflict_count', 0) for a in audits)
+        excluded = sum(a.get('excluded_row_count', 0) for a in audits)
+        missing = sum(a.get('missing_count', 0) for a in audits)
+        self.status.setText(f"成功股票：{result['successful_symbols']}；失敗：{result['failed_symbols']}；"
+            f"有效行情列：{result['rows']}；工作表列：{result.get('worksheet_rows',result['rows'])}；共同有效列由 Excel 開啟後計算\n"
+            f"排除行情列：{excluded}；日曆衝突：{conflicts}；缺漏交易日：{missing}（各股票合計）\n"
+            f"完整異常證據：metadata.json\n{self.directory}")
+
+    def _failed(self,message):
+        self.status.setText('研究資料匯出失敗')
+        show_error(self,'研究資料匯出失敗',message)
+
+    def _finished(self):
+        for widget, enabled in self._locks:
+            widget.setEnabled(enabled)
+        self._locks.clear()
+        if self._worker is not None:
+            self._worker.deleteLater()
+            self._worker = None
+
+    def _open(self):
+        if self.directory and not QDesktopServices.openUrl(QUrl.fromLocalFile(self.directory)):
+            show_error(self,'開啟失敗',self.directory)

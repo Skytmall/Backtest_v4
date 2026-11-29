@@ -1,0 +1,39 @@
+# Python runtime
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Numba cache
+*.nbc
+*.nbi
+
+# Development cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Runtime data
+/data/
+/archive/
+/logs/
+
+# Workspace outputs
+/workspace/backtests/
+/workspace/exports/
+/workspace/imports/
+/workspace/jit_cache/
+/workspace/logs/
+/workspace/reports/
+
+# Backup and temporary files
+*.bak
+*.tmp
+~$*
+
+# Sensitive environment variables
+.env
+.env.*
+!.env.example

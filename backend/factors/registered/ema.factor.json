@@ -1,0 +1,7 @@
+{
+    "name": "ema",
+    "version": "1.0.0",
+    "module": "backend.factors.registered.ema",
+    "class_name": "EMAFactor",
+    "description": "Exponential Moving Average"
+}

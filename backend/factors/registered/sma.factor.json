@@ -1,0 +1,7 @@
+{
+    "name": "sma",
+    "version": "1.0.0",
+    "module": "backend.factors.registered.sma",
+    "class_name": "SMAFactor",
+    "description": "Simple Moving Average"
+}

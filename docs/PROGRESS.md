@@ -1,0 +1,221 @@
+# Backtest_v4 專案進度
+
+最後更新：2026-11-24
+
+## 1. 文件狀態
+
+本文件依既有本機開發紀錄、原始交接文件與近期對話紀錄整理。測試結果分為「本機已驗證」、「對話紀錄所述（本次未重跑）」及「待驗證」，避免把未重新執行的結果標記為本次測試通過。
+
+## 2. 目前已實作功能
+
+- `development.debug`：提供除錯標記與結構化結果輸出。
+- `development.gui` / `dev_GUI.py`：DevTool 介面、執行歷史、複製功能、結果來源勾選、關鍵詞搜尋及結果關聯的 `def` 顯示。
+- `development.management.dependency_manager`：掃描 Python 模組、函式、依賴與循環依賴，輸出 `dependencies.json`。
+- `development.management.architecture_manager`：重新執行依賴分析後生成 `ARCHITECTURE.md`，支援不帶參數執行。
+- `library.provider_registry`：自動探索並註冊供應商，避免重複初始化。
+- `library.providers.yfinance_provider`：整合 Downloader、Adapter、Schema 與 Validator。
+- `library.market_database`：批次獨立儲存、行情查詢、來源追溯及資料庫封裝。
+- `library.batch_merger`：依 `latest` / `earliest` 等策略進行跨批次行情整合，不修改原始批次。
+- `library.data_coverage`：時區轉換、日級涵蓋範圍、多段區間、重疊合併、內外部缺口及預期日期比較。
+- `library.incremental_planner`：依涵蓋分析建立增量下載計畫，支援未確認缺口策略與區間切割。
+- `library.incremental_executor`：依計畫執行任務，支援繼續執行及部分失敗結果回報。
+- `library.market_manager`：協調供應商、資料庫、跨批次整合、涵蓋分析、增量規劃與增量執行；目前版本 1.3.0。
+
+- Exchange Calendar Provider 已整合 `exchange_calendars`。既有紀錄涵蓋台灣、美國、日本與香港，以及特殊休市、提前收盤及盤中休息。
+- External Dependency Scanner 目前版本為 1.0.1，提供 AST 靜態分析，記錄外部套件版本、imports、可辨識的 API 呼叫及動態載入語法。完整動態分析列為後續擴充。
+
+## 3. 版本基線（依既有開發紀錄）
+
+- Market Manager：1.3.0
+- Provider Registry：1.0.0
+- YFinance Provider：1.0.0
+- Data Coverage：1.1.0
+- Batch Merger：1.0.0
+- Incremental Planner：1.0.0
+- Incremental Executor：1.0.0
+- Market Database：2.0.0
+- Dependency Manager：1.3.1（此前基線 1.2.0）
+- External Dependency Scanner：1.0.1
+- Package Manager：1.1.0
+- TA-Lib Adapter：1.0.0
+
+## 4. 本機已驗證
+
+以下為既有開發紀錄中已實際執行並保留的驗證，不代表本次重新執行全部測試：
+
+- `library/market_manager.py` 語法編譯檢查通過。
+- `library/data_coverage.py` 語法編譯檢查通過。
+- `development/gui/app.py` 語法編譯及問題檢查通過。
+- GUI 結果來源勾選、搜尋與 `def` 關聯邏輯曾完成隔離驗證。
+- Provider Registry 的供應商探索及只初始化一次行為曾完成驗證。
+- Architecture Manager 曾以不帶參數方式執行並生成架構文件；既有結果為 32 個模組、177 個函式、0 個掃描錯誤。
+
+## 5. 對話紀錄所述（本次未重跑）
+
+以下數字來自 ChatGPT 對話中提供的開發紀錄，本次未重新執行，因此僅作為交接資訊：
+
+- 第一輪基本整合測試：7/7 OK，主要結果符合預期，但未逐一核對所有下載區間。
+- 第二輪邊界條件測試：6/6 通過。
+- 第三輪異常處理測試：6/6 通過，包含五項預期錯誤及一項正常結果。
+- 第四輪不相容批次防護測試：7/7 通過。
+- 對話紀錄宣稱已涵蓋：供應商探索與註冊、跨批次行情整合、多段不連續區間、重疊區間合併、空資料、增量下載規劃、下載區間切割、未確認缺漏下載阻擋、異常輸入防護及不相容批次防護。
+
+- 第四階段歷史市場模擬環境：64/64 通過。
+- External Dependency Scanner v1.0.0：22/22 通過。
+- 正式專案掃描：PASS，掃描 43 檔、4 個外部套件、18 筆 imports、89 筆 API calls、6 筆 dynamic 載入紀錄、0 個錯誤。
+
+### Phase 4.5 進行中
+
+- External Dependency Scanner：已更新至 1.0.1。既有 22/22 紀錄屬於 1.0.0。
+- Dependency Manager 1.3.0 整合測試：13/13 通過。
+- Dependency Manager 1.3.1 掃描排除測試：8/9 通過，版本號檢查尚待確認。
+- Package Manager 1.0.0、1.1.0：各 23/23 通過。套件安裝及還原採用模擬測試。
+- DevTool 管理工具自動探索問題已修正，線上套件更新查詢通過。
+- Phase 4.5 最終整合測試尚未收到結果。套件版本管理與更新影響分析仍待確認。
+
+### Phase 5 進行中
+
+- Factor Interface 已建立，功能待驗證。
+- TA-Lib Adapter 1.0.0：27/27 項測試通過。
+- SciPy Adapter 1.0.0 已提供完整程式碼，待確認檔案已建立，並驗證功能及數值正確性。
+- Factor Registry、Factor Engine、Factor Cache 待開發。
+- 自訂因子待整合驗證，整體效能測試待執行。
+
+第三階段市場資料管理已完成。以下端到端與操作驗證沿用既有交接待辦，階段完成狀態依對話紀錄更新。
+
+## 6. 待驗證
+
+Phase 4.5 與 Phase 5 的待驗證項目見第 5 節。其他交接待辦如下。
+
+- Incremental Executor 的正式任務執行。
+- 部分任務失敗時的完整處理與資料保留行為。
+- 實際增量下載及完整市場資料更新流程。
+- 重複下載防護。
+- Market Manager 從供應商探索、規劃、執行到批次儲存的端到端流程。
+- 實際 GUI 視覺操作與不同結果量下的版面行為。
+
+## 7. 已知限制
+
+- 增量更新目前僅支援日線資料。
+- 歷史模擬已建立資訊隔離；PIT（point-in-time）仍缺少真實資訊發布時間的完整驗證，資訊可取得時間未知時須明確標示。
+- 歷史交易日曆可能缺少臨時休市紀錄；Calendar Override 列為後續擴充。
+- 已保留下載批次版本；供應商歷史修訂與資料版本追蹤尚未完整支援。
+- 尚未整合商品上市及下市時間。
+- 尚未建立歷史下載區間紀錄。
+- 下載任務成功不代表市場資料完整。
+- 尚未支援公司行為跨批次整合。
+- 靜態掃描對間接呼叫及執行期依賴的辨識有限。
+- 尚未進行正式硬體效能基準測試。
+- 尚未支援平行下載及中斷後自動恢復。
+- Yahoo Finance 的資料語意與未調整價格策略仍受既有供應商介面限制。
+- 舊版資料庫的完整遷移與相容性仍需個別確認。
+
+## 8. 近期架構決策
+
+- `market_database.py` 暫不拆分。
+- Provider 負責整合 Downloader 與 Adapter。
+- Provider Registry 負責自動探索資料供應商。
+- Data Coverage 僅負責涵蓋範圍分析。
+- Batch Merger 僅負責跨批次資料整合。
+- Incremental Planner 僅負責下載規劃。
+- Incremental Executor 僅負責任務執行。
+- Market Manager 負責協調上述模組。
+- 下載規劃與執行必須分離。
+- 允許市場資料具有多段不連續區間；正常休市不得直接認定為資料缺漏。
+- 跨批次整合不得修改原始資料。
+- 每個下載批次獨立儲存，單一任務失敗不應回滾其他成功批次。
+- Architecture Manager 生成文件前必須重新執行 Dependency Manager，禁止使用舊的依賴分析結果。
+
+- 分析擴充採用 Lazy Loading 與按需運算，分析與繪圖分離。使用者可透過擴充介面提供演算法、參數與輸出格式，新增方法原則上透過該介面整合。
+- 圖形、幾何、型態及自訂分析皆為可選擴充，須遵守歷史資訊隔離。維持當前開發階段範圍，圖形分析待核心架構成熟後按需實作。
+
+## 9. 文件生成狀態
+
+既有開發紀錄曾執行 Architecture Manager 並生成 `ARCHITECTURE.md` 與 `development/management/metadata/dependencies.json`：掃描 32 個模組、177 個函式、0 個循環依賴、0 個掃描錯誤，命令結束碼為 0。本次僅更新交接 Markdown，未重跑 Architecture Manager、測試或正式專案掃描。
+
+## 10. 後續方向
+
+1. 目前開發檢查點為 Phase 5 的 SciPy Adapter 功能及數值正確性驗證。先確認 1.0.0 已建立，再執行驗證。
+2. 追蹤 Phase 4.5 最終整合測試結果及 Dependency Manager 1.3.1 版本號檢查。
+3. 依 Phase 5 原定範圍驗證 Factor Interface，推進因子元件開發、自訂因子整合及效能測試。
+4. Phase 6 規劃自適應運算引擎，保留基本 CPU 路徑，逐步評估多核心、JIT、GPU 與混合運算。驗證後端數值一致性並以吞吐量基準衡量效益。
+
+既有依賴包括 pandas、NumPy、yfinance 與 exchange_calendars，SQLite 由 Python 標準函式庫提供。VectorBT 限於研究與效能比較。Numba、CUDA、CuPy 按需引入，基本運算須支援舊式電腦。Phase 6 尚未實作，規劃支援 AUTO、COMPATIBILITY、PERFORMANCE、POWER_SAVING、CUSTOM，並在加速條件不足時回退至可用的 CPU 後端。
+
+## 11. Development Roadmap
+
+- [x] Phase 1：開發基礎設施
+- [x] Phase 2：市場資料基礎建設
+- [x] Phase 3：市場資料管理
+- [x] Phase 4：歷史市場模擬環境
+- [ ] Phase 4.5：外部函式庫管理
+- [ ] Phase 5：分析因子與金融數學運算
+- [ ] Phase 6：自適應高效能運算引擎
+- [ ] Phase 7：交易策略引擎
+- [ ] Phase 8：交易執行與資產管理
+- [ ] Phase 9：回測引擎
+- [ ] Phase 10：策略最佳化
+- [ ] Phase 11：績效與風險分析
+- [ ] Phase 12：GUI 與視覺化
+- [ ] Phase 13：系統整合與發布
+
+
+## 12. 開發備忘錄（2026-11-24）：資料來源架構重構暫緩
+
+### 已建立及驗證
+
+- 已建立 `library/data_sources/__init__.py`、`base.py`、`registry.py`，包含 BaseDataSource、DataSourceRequest、DataSourceResult 及 DataSourceRegistry。
+- 使用者已執行 Registry 基本匯入與探索測試，輸出 `{'registered': [], 'errors': {}}`，且 `get_info()` 顯示版本 1.0.0、來源數量 0、無探索錯誤。此結果符合尚未建立來源適配器的狀態，不代表實際行情載入或來源註冊已驗證。
+- 保留上述檔案，暫不接入正式回測流程。
+
+### 延後實作事項
+
+- 建立 `yfinance_source.py`、`sqlite_source.py`、`csv_source.py`，沿用既有下載、資料庫查詢、交易日曆及公布時間規則。
+- 建立 `backtest_data_loader.py`，統一行情載入、股票識別碼、日期篩選及驗證，保留資料品質與缺漏紀錄。
+- 主程式與獨立效能測試工具共同接入 Library 層，移除重複邏輯及效能測試工具對 GUI 的反向依賴。
+- GUI 與環境檔驗證改為動態來源支援；新增普通資料來源原則上不修改 Registry、共用行情適配器或回測引擎。
+- DataSourceRegistry 管理回測行情來源，與既有管理下載供應商的 Provider Registry 職責不同；不得重複實作供應商功能。
+- 完成三種來源的載入、異常處理、資訊隔離及回測結果一致性測試。以上皆待實作或驗證，不標示為完成。
+
+### 當前優先工作
+
+1. 修正獨立效能測試工具的 yfinance 識別碼差異：下載使用 `2330.TW`，回測及行情驗證使用 `TWSE:2330`；沿用主程式轉換規則，不修改原始行情或環境檔。修正是否已套用仍待確認。
+2. 完成固定行情、不同 Worker 數量及重複測試的效能基準，驗證交易結果一致性。
+3. 依序評估 Copy-on-Write、行情預先驗證、共用事件時間序列、技術指標重複運算、跨進程共用記憶體、多執行緒及 Free-threaded Python、CPU／GPU 加速後端。Copy-on-Write 尚未套用。
+4. 待回測效能最佳化階段告一段落，再恢復 DataSourceRegistry 完整重構。
+
+本節為最新工作優先順序，既有 Phase Roadmap 與歷史紀錄保留；不代表其他階段已完成。本次僅更新備忘錄，未重新執行專案測試。
+
+
+## 2026-11-29 全域行情政策整合（MP-01 至 MP-08）
+
+- 共用 Yahoo 行情下載器排除純空白休市占位；有效休市行情衝突保留證據並拒絕受影響任務，不硬編碼日期。
+- AppSettings 統一政策驗證及來源追蹤；保留 defaults / global / application ENV / backtest ENV 的原有優先權。
+- 指標研究、股票研究及回測 GUI 傳遞有效政策；股票研究改用單次已驗證 Adj Close，不跨缺漏交易日計算日波動率/ER，缺漏股票隔離。
+- SQLite 與有明確 TWSE/1d 資訊的 CSV 檢查交易日；SQLite 原有零量平價占位辨識保留並紀錄；CSV 不具明確市場/頻率時標記未驗證；不改原始行情或 CSV 時點語意。
+- 網路下載重試一次，固定本機資料版本不重下載；逐一確認由 GUI 主執行緒處理，未同意時不執行該缺漏行情任務。
+- 回測依既有 task_queue.error_policy 隔離可辨識的 ValueError 並保留成功結果；系統性錯誤停止。
+- 原始 XLSX 匯出明確註記不重新驗證或套用缺漏政策，以保持原始行情。
+- 已通過指令執行的 yfinance/跨政策、股票研究、Excel 匯出單元測試及 GUI 模組匯入；已更新架構及依賴索引。
+- 尚待人工驗證 GUI 確認、真實 Yahoo 回傳、實際 SQLite/CSV 回測及多股票批次端到端；未重跑大型 Benchmark。
+- 備份：archive/market_policy_integration_20261129-180522-877622。
+
+
+## MP-10: Unified row anomaly policy
+
+- 日期：2026-11-29。取代 MP-01 至 MP-08 中所有休市有價列必須拒絕任務的過度限制。
+- 共用分類器統一處理 Yahoo、SQLite 與已確認 TWSE/1d 的 CSV。休市有價列依政策隔離並保存原始證據；不將休市計為缺漏交易日；無效交易日行情排除後計為缺漏。
+- 重試政策亦涵蓋日曆衝突及無效列；逐一確認視窗顯示日曆衝突及無效行情。指標研究摘要顯示排除及缺漏數，metadata.json 保留完整證據。
+- 股票分類仍不得跨缺漏日計算日波動率/ER；若必要資料不足，依任務錯誤政策隔離該股票。CSV 日曆未驗證及原始 Excel 匯出規則保持不變。未修改回測引擎及運算後端。
+- 本次腳本已通過 yfinance/MP-10、股票研究及原始 Excel 匯出相關單元測試與 GUI 模組匯入。測試包含四種政策、2016 三筆異常的模擬重現、調整價研究路徑與 SQLite/CSV 排除行為。尚待真實 Yahoo、GUI 逐一確認及實際批次/佇列驗收，未重跑大型 Benchmark。
+- 備份：archive/market_policy_mp10_20261129-182344-839280。
+
+
+## EX-01..05: Formula research XLSX v1
+
+- 日期：2026-11-29。指標研究頁改成通用 Excel 公式研究，匯入／匯出研究環境 XLSX，可編輯公式、股票、期間、價格基礎；原本 RSV 與遠期報酬全域預設用作初始模板，不新增設定檔或改寫原有設定值。
+- 輸出 research_data.xlsx，每檔股票一張工作表，含原始行情、Observed、公式及 CommonValid。保留 metadata.json 的完整行情政策及異常證據。公式環境不覆蓋全域行情與任務政策。
+- 舊數值研究 API 保留，表格改輸出 XLSX。獨立成交、資產曲線、股票分類匯出改 XLSX；批次結果及研究報告原有封裝 CSV 暫不遷移，以維持讀取相容性。舊 CSV 不刪除。
+- 公式模板限制為同股票工作表 C:G 原始行情的相對列參照與許可函數；缺漏日保留空白列，跨缺漏或越界公式無有效結果。Excel 開啟時重算，Python 不提供未經運算的公式數值；不接入交易決策。
+- 本次腳本通過 yfinance/公式研究、股票研究、原始行情 Excel 匯出單元測試與 GUI 匯入檢查；尚待 Windows GUI 操作、Excel 實際重算及批次結果／研究報告格式遷移，未重跑大型 Benchmark。
+- 備份：archive/formula_research_20261129-190313-462713。

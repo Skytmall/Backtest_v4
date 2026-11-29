@@ -1,0 +1,955 @@
+{
+  "application": "Backtest_v4",
+  "file_type": "backtest_environment",
+  "format_version": "1.0.0",
+  "created_at": "2026-11-27T01:55:40.294079+08:00",
+  "parameters": {
+    "source_mode": "yfinance",
+    "csv_filename": "",
+    "database_filename": "",
+    "batch_selection": null,
+    "instrument": "2330.TW",
+    "strategy_key": "macd",
+    "parameter_specifications": {
+      "quantity": {
+        "mode": "fixed",
+        "fields": [
+          "100"
+        ]
+      },
+      "fast": {
+        "mode": "range",
+        "fields": [
+          "10",
+          "15",
+          "1"
+        ]
+      },
+      "slow": {
+        "mode": "range",
+        "fields": [
+          "23",
+          "27",
+          "1"
+        ]
+      },
+      "signal": {
+        "mode": "range",
+        "fields": [
+          "8",
+          "12",
+          "1"
+        ]
+      }
+    },
+    "parameter_sets": [
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 23,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 23,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 23,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 23,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 23,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 24,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 24,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 24,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 24,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 24,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 25,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 25,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 25,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 25,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 25,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 26,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 26,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 26,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 26,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 26,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 27,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 27,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 27,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 27,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 10,
+        "slow": 27,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 23,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 23,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 23,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 23,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 23,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 24,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 24,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 24,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 24,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 24,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 25,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 25,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 25,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 25,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 25,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 26,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 26,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 26,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 26,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 26,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 27,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 27,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 27,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 27,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 11,
+        "slow": 27,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 23,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 23,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 23,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 23,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 23,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 24,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 24,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 24,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 24,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 24,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 25,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 25,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 25,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 25,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 25,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 26,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 26,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 26,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 26,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 26,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 27,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 27,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 27,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 27,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 12,
+        "slow": 27,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 23,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 23,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 23,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 23,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 23,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 24,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 24,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 24,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 24,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 24,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 25,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 25,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 25,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 25,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 25,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 26,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 26,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 26,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 26,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 26,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 27,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 27,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 27,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 27,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 13,
+        "slow": 27,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 23,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 23,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 23,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 23,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 23,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 24,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 24,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 24,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 24,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 24,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 25,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 25,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 25,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 25,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 25,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 26,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 26,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 26,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 26,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 26,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 27,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 27,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 27,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 27,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 14,
+        "slow": 27,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 23,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 23,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 23,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 23,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 23,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 24,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 24,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 24,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 24,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 24,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 25,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 25,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 25,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 25,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 25,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 26,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 26,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 26,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 26,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 26,
+        "signal": 12
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 27,
+        "signal": 8
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 27,
+        "signal": 9
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 27,
+        "signal": 10
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 27,
+        "signal": 11
+      },
+      {
+        "quantity": 100,
+        "fast": 15,
+        "slow": 27,
+        "signal": 12
+      }
+    ],
+    "initial_cash": "1000000",
+    "commission_rate": "0",
+    "sell_tax_rate": "0",
+    "filter_dates": true,
+    "start_date": "2016-11-27",
+    "end_date": "2026-11-27",
+    "missing_data_policy": "skip_annotated"
+  }
+}

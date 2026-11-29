@@ -1,0 +1,126 @@
+# Backtest_v4 專案交接
+
+更新日期：2026-11-29
+
+本文件供能讀取專案的工作階段與 Agent 首先查閱，也可提供給無法直接讀取專案的對話。涉及具體實作時，請再核對本機最新原始碼和設定。
+
+## 專案入口
+
+- 專案根目錄：C:\Users\Skytmall\Desktop\Backtest_v4
+- GUI 啟動：.\.venv\Scripts\python.exe -m launchers.start_gui
+- 正式功能：backend/；GUI：frontend/；設定：config/；測試：tests/
+- 架構索引：本資料夾 ARCHITECTURE.md
+- 靜態依賴：本資料夾 dependencies.json
+- 以上索引為快照，須核對生成時間；動態匯入及執行時關係可能未完全呈現。
+
+## 開發方向與限制
+
+- 使用者希望建構通用金融研究平台，優先重用行情、因子快取、運算排程、回測及輸出。
+- 研究變數包含歷史指標及遠期報酬。遠期變數僅供事後研究，不能進入交易決策可見資料。
+- 全域設定由統一設定管理；不靜默回退運算後端；可隔離錯誤保留成功結果並記錄失敗。
+- 保護既有回測正確性、Zero-copy、因子快取及 NumericalFullResult；不無故重跑大型 Benchmark。
+- 修改前備份，修改後執行相關測試。D3 通用 AST／IR 策略轉譯目前保留。
+- 需求或結果應在此記錄日期、檔案範圍、備份、實際測試與未驗證事項，不推測測試通過。
+
+## 已確認的現況
+
+- library/stock_research.py 中，行情缺漏政策與 Numba 後端有寫死設定，仍需整合。
+- library/indicator_research.py 已存在並由 GUI 載入，目前包含 RSV、遠期報酬及 CSV 匯出。
+- 2026-11-29 生成架構索引：209 模組、2346 函式、1 個靜態循環依賴；這是掃描結果而非功能驗收。
+- 過往 R7/R8 詳細交接保留於archive/historical_20261129/index_old_backups/ 的 DEVELOPMENT_HANDOFF.md 備份，歷史狀態須重新確認。
+- 根目錄含測試、Benchmark、紀錄與輸出；搬移前須確認執行入口及路徑依賴，保留使用者資料。
+
+## 目前工作
+
+- 本階段目標為整理專案檔案、研究功能與自動索引，並加入可供 Excel 分析的回測資料匯出。
+- Excel 工作簿應明確呈現資料來源、股票、策略、參數、時間與資料品質；逐日行情、資產曲線及成交明細須保持原始時間和數值意義。批次摘要與 FULL／SUMMARY 的明細差異須清楚呈現。
+- 專案虛擬環境 Python 3.13 目前未安裝 openpyxl 或 xlsxwriter；系統 Python 3.15 有套件，不能直接視為專案環境已具備依賴。
+- 完整重構、Excel 匯出、檔案搬遷與自動同步工具尚待完成。
+
+## 2026-11-29 測試檔案整理
+
+- 根目錄 13 個 test_*.py 與 _temp_computing_test.py 移至 tests/，7 個 benchmark_*.py 移至 benchmarks/。
+- 移動前備份於 archive/historical_20261129/workspace_backups/test_reorganization_20261129-165155/；GUI 的 benchmark_page.py 也有備份。
+- 匯入路徑改為 tests.* 與 benchmarks.*，其中三個測試的專案根目錄依新位置調整。命令列請在專案根目錄使用 python -m tests.模組名稱 或 python -m benchmarks.模組名稱。
+- 57 個 B5-3 根目錄紀錄、結果及空白輸出歸檔至 archive/historical_20261129/B5-3_logs/；舊索引備份歸檔至 archive/historical_20261129/workspace_backups/document_indexes_20261129/。
+- 執行 .venv Python 的 unittest discover -s tests，110 項通過。GUI benchmark、測試和 benchmark 模組匯入通過；兩個命令列入口的 --help 通過。大型 Benchmark 未重新執行。
+- inspection-0bf74c 與歷史結果已移入 archive/historical_20261129/，Python 快取未清除。
+
+## 工作區與倉庫
+
+- workspace/ 為應用程式工作區，設定指定的輸入、輸出、環境檔及 JIT 快取保留原位置。
+- archive/historical_20261129/ 收納歷史 B5-3 紀錄、Benchmark 輸出、原 workspace 備份與本次整理前的索引工具。檔案未刪除。
+- benchmark_results/ 保留為未來 Benchmark 的預設輸出位置，既有結果已歸檔。
+- 更新索引使用 powershell -File docs/update_project_index.ps1，索引備份放入 archive/；依賴掃描排除 archive、backups 與 patch_backups。
+
+## 2026-11-29 啟動入口整理
+
+- 原根目錄的 main.py、start_gui.py、start_benchmark.py、dev.py、dev_GUI.py 移至 launchers/，原檔備份於 archive/launcher_migration_20261129/。
+- 在專案根目錄以 .venv Python 執行：-m launchers.start_gui、-m launchers.start_benchmark、-m launchers.dev 或 -m launchers.dev_GUI。
+- Program.md、PROGRESS.md 移至 docs/；RULES.md 留在根目錄。
+- 已執行 unittest discover -s tests，110 項通過。正式 GUI 與 benchmark 在離屏環境可啟動；尚未驗證完整 GUI 操作與子進程回測。
+- 後端 registry、factor registry、provider discovery、Windows spawn 與 numerical JIT 依賴既有路徑與類別身分；正式模組的功能分區尚未完成。
+
+## 正式模組分區首批
+
+- GUI 移至 frontend/，依 pages、charts、components 分區。研究執行、股票特徵、分類與結果輸出移至 backend/research/。原檔與受影響的匯入備份於 archive/frontend_research_migration_20261129/。
+- 110 項 unittest 通過，GUI 與 Benchmark 入口匯入、研究任務 pickle 往返通過。
+
+## 正式後端分區
+
+- 正式模組移至 backend/ 下的 market、storage、settings、computing、factors、strategies、backtest、research。數值引擎集中在 backtest/numerical/。
+- 遷移備份在 archive/backend_partition_20261129/。開發除錯探索排除倉庫與應用工作區。
+
+## 2026-11-29 原始行情 Excel 匯出
+
+- 市場資料頁面新增本機行情資料庫及資料批次選擇。
+- 支援行情頻率、日期範圍及 XLSX 匯出。
+- 原始行情與資料來源資訊分別寫入兩張工作表。
+- 保留 OHLCV 數值、UTC 時間、商品當地日期及價格調整基準。
+- 不重新計算行情，不執行交易策略，不合併不同批次。
+- 匯出目的地預設沿用 AppSettings 的 exports 設定。
+- 新增 backend/storage/market_excel_export.py。
+- 新增 frontend/pages/market_data_page.py。
+- market_database.py 新增 query_instrument。
+- frontend/app.py 接入正式市場資料頁面。
+- 專案虛擬環境新增 openpyxl。
+- 依賴記錄：docs/requirements-market-excel.txt。
+- 備份位置：archive\market_excel_export_20261129-173811。
+- 已通過專用單元測試、語法編譯及 GUI 匯入測試。
+- 尚未驗證實際市場資料庫匯出及 GUI 人工操作。
+- 尚未支援下載新行情、多股票合併匯出及 Excel 策略匯入。
+- 大型 Benchmark 未重新執行。
+
+
+## 2026-11-29 全域行情政策整合（MP-01 至 MP-08）
+
+- 共用 Yahoo 行情下載器排除純空白休市占位；有效休市行情衝突保留證據並拒絕受影響任務，不硬編碼日期。
+- AppSettings 統一政策驗證及來源追蹤；保留 defaults / global / application ENV / backtest ENV 的原有優先權。
+- 指標研究、股票研究及回測 GUI 傳遞有效政策；股票研究改用單次已驗證 Adj Close，不跨缺漏交易日計算日波動率/ER，缺漏股票隔離。
+- SQLite 與有明確 TWSE/1d 資訊的 CSV 檢查交易日；SQLite 原有零量平價占位辨識保留並紀錄；CSV 不具明確市場/頻率時標記未驗證；不改原始行情或 CSV 時點語意。
+- 網路下載重試一次，固定本機資料版本不重下載；逐一確認由 GUI 主執行緒處理，未同意時不執行該缺漏行情任務。
+- 回測依既有 task_queue.error_policy 隔離可辨識的 ValueError 並保留成功結果；系統性錯誤停止。
+- 原始 XLSX 匯出明確註記不重新驗證或套用缺漏政策，以保持原始行情。
+- 已通過指令執行的 yfinance/跨政策、股票研究、Excel 匯出單元測試及 GUI 模組匯入；已更新架構及依賴索引。
+- 尚待人工驗證 GUI 確認、真實 Yahoo 回傳、實際 SQLite/CSV 回測及多股票批次端到端；未重跑大型 Benchmark。
+- 備份：archive/market_policy_integration_20261129-180522-877622。
+
+
+## MP-10: Unified row anomaly policy
+
+- 日期：2026-11-29。取代 MP-01 至 MP-08 中所有休市有價列必須拒絕任務的過度限制。
+- 共用分類器統一處理 Yahoo、SQLite 與已確認 TWSE/1d 的 CSV。休市有價列依政策隔離並保存原始證據；不將休市計為缺漏交易日；無效交易日行情排除後計為缺漏。
+- 重試政策亦涵蓋日曆衝突及無效列；逐一確認視窗顯示日曆衝突及無效行情。指標研究摘要顯示排除及缺漏數，metadata.json 保留完整證據。
+- 股票分類仍不得跨缺漏日計算日波動率/ER；若必要資料不足，依任務錯誤政策隔離該股票。CSV 日曆未驗證及原始 Excel 匯出規則保持不變。未修改回測引擎及運算後端。
+- 本次腳本已通過 yfinance/MP-10、股票研究及原始 Excel 匯出相關單元測試與 GUI 模組匯入。測試包含四種政策、2016 三筆異常的模擬重現、調整價研究路徑與 SQLite/CSV 排除行為。尚待真實 Yahoo、GUI 逐一確認及實際批次/佇列驗收，未重跑大型 Benchmark。
+- 備份：archive/market_policy_mp10_20261129-182344-839280。
+
+
+## EX-01..05: Formula research XLSX v1
+
+- 日期：2026-11-29。指標研究頁改成通用 Excel 公式研究，匯入／匯出研究環境 XLSX，可編輯公式、股票、期間、價格基礎；原本 RSV 與遠期報酬全域預設用作初始模板，不新增設定檔或改寫原有設定值。
+- 輸出 research_data.xlsx，每檔股票一張工作表，含原始行情、Observed、公式及 CommonValid。保留 metadata.json 的完整行情政策及異常證據。公式環境不覆蓋全域行情與任務政策。
+- 舊數值研究 API 保留，表格改輸出 XLSX。獨立成交、資產曲線、股票分類匯出改 XLSX；批次結果及研究報告原有封裝 CSV 暫不遷移，以維持讀取相容性。舊 CSV 不刪除。
+- 公式模板限制為同股票工作表 C:G 原始行情的相對列參照與許可函數；缺漏日保留空白列，跨缺漏或越界公式無有效結果。Excel 開啟時重算，Python 不提供未經運算的公式數值；不接入交易決策。
+- 本次腳本通過 yfinance/公式研究、股票研究、原始行情 Excel 匯出單元測試與 GUI 匯入檢查；尚待 Windows GUI 操作、Excel 實際重算及批次結果／研究報告格式遷移，未重跑大型 Benchmark。
+- 備份：archive/formula_research_20261129-190313-462713。

@@ -1,0 +1,8 @@
+{
+    "name": "numba",
+    "version": "1.1.0",
+    "module": "backend.computing.backends.numba_backend",
+    "class_name": "NumbaBackend",
+    "device": "cpu",
+    "description": "Numba JIT Computing Backend"
+}

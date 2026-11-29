@@ -1,0 +1,24 @@
+{
+    "commands": [
+        {
+            "function": "backend.storage.market_database.query_provenance",
+            "arguments": {
+                "batch_id": "1bb10e17-529b-47af-80e1-6bf19136254e",
+                "filename": "Test_v2.db"
+            }
+        },
+        {
+            "function": "backend.storage.market_database.query_validation",
+            "arguments": {
+                "batch_id": "1bb10e17-529b-47af-80e1-6bf19136254e",
+                "filename": "Test_v2.db"
+            }
+        },
+        {
+            "function": "backend.storage.market_database.list_batches",
+            "arguments": {
+                "filename": "Test_v2.db"
+            }
+        }
+    ]
+}

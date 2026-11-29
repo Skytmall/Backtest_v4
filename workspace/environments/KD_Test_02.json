@@ -1,0 +1,2938 @@
+{
+  "application": "Backtest_v4",
+  "file_type": "backtest_environment",
+  "format_version": "2.0.0",
+  "created_at": "2026-11-27T16:01:37.466194+08:00",
+  "parameters": {
+    "source_mode": "yfinance",
+    "csv_filename": "",
+    "database_filename": "",
+    "batch_selection": null,
+    "instrument": "2303.TW",
+    "strategy_key": "kd",
+    "parameter_specifications": {
+      "quantity": {
+        "mode": "fixed",
+        "fields": [
+          "100"
+        ]
+      },
+      "window": {
+        "mode": "range",
+        "fields": [
+          "5",
+          "15",
+          "1"
+        ]
+      },
+      "k_smooth": {
+        "mode": "range",
+        "fields": [
+          "2",
+          "5",
+          "1"
+        ]
+      },
+      "d_smooth": {
+        "mode": "range",
+        "fields": [
+          "2",
+          "5",
+          "1"
+        ]
+      },
+      "oversold": {
+        "mode": "fixed",
+        "fields": [
+          "20"
+        ]
+      },
+      "overbought": {
+        "mode": "fixed",
+        "fields": [
+          "80"
+        ]
+      }
+    },
+    "parameter_sets": [
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 2,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 2,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 2,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 2,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 3,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 3,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 3,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 3,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 4,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 4,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 4,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 4,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 5,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 5,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 5,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 5,
+        "k_smooth": 5,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 2,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 2,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 2,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 2,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 3,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 3,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 3,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 3,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 4,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 4,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 4,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 4,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 5,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 5,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 5,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 6,
+        "k_smooth": 5,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 2,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 2,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 2,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 2,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 3,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 3,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 3,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 3,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 4,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 4,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 4,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 4,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 5,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 5,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 5,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 7,
+        "k_smooth": 5,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 2,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 2,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 2,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 2,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 3,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 3,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 3,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 3,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 4,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 4,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 4,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 4,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 5,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 5,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 5,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 8,
+        "k_smooth": 5,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 2,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 2,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 2,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 2,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 3,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 3,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 3,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 3,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 4,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 4,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 4,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 4,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 5,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 5,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 5,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 9,
+        "k_smooth": 5,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 2,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 2,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 2,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 2,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 3,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 3,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 3,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 3,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 4,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 4,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 4,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 4,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 5,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 5,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 5,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 10,
+        "k_smooth": 5,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 2,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 2,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 2,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 2,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 3,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 3,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 3,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 3,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 4,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 4,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 4,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 4,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 5,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 5,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 5,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 11,
+        "k_smooth": 5,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 2,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 2,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 2,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 2,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 3,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 3,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 3,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 3,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 4,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 4,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 4,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 4,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 5,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 5,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 5,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 12,
+        "k_smooth": 5,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 2,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 2,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 2,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 2,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 3,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 3,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 3,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 3,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 4,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 4,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 4,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 4,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 5,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 5,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 5,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 13,
+        "k_smooth": 5,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 2,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 2,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 2,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 2,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 3,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 3,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 3,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 3,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 4,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 4,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 4,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 4,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 5,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 5,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 5,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 14,
+        "k_smooth": 5,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 2,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 2,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 2,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 2,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 3,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 3,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 3,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 3,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 4,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 4,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 4,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 4,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 5,
+        "d_smooth": 2,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 5,
+        "d_smooth": 3,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 5,
+        "d_smooth": 4,
+        "oversold": "20",
+        "overbought": "80"
+      },
+      {
+        "quantity": 100,
+        "window": 15,
+        "k_smooth": 5,
+        "d_smooth": 5,
+        "oversold": "20",
+        "overbought": "80"
+      }
+    ],
+    "initial_cash": "1000000",
+    "commission_rate": "0",
+    "sell_tax_rate": "0",
+    "filter_dates": true,
+    "start_date": "2021-01-01",
+    "end_date": "2025-12-31",
+    "missing_data_policy": "skip_annotated",
+    "instruments": [
+      "2303.TW"
+    ],
+    "strategies": [
+      {
+        "strategy_key": "kd",
+        "backend": "global",
+        "parameter_specifications": {
+          "quantity": {
+            "mode": "fixed",
+            "fields": [
+              "100"
+            ]
+          },
+          "window": {
+            "mode": "range",
+            "fields": [
+              "5",
+              "15",
+              "1"
+            ]
+          },
+          "k_smooth": {
+            "mode": "range",
+            "fields": [
+              "2",
+              "5",
+              "1"
+            ]
+          },
+          "d_smooth": {
+            "mode": "range",
+            "fields": [
+              "2",
+              "5",
+              "1"
+            ]
+          },
+          "oversold": {
+            "mode": "fixed",
+            "fields": [
+              "20"
+            ]
+          },
+          "overbought": {
+            "mode": "fixed",
+            "fields": [
+              "80"
+            ]
+          }
+        },
+        "parameter_sets": [
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 2,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 2,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 2,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 2,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 3,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 3,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 3,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 3,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 4,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 4,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 4,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 4,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 5,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 5,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 5,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 5,
+            "k_smooth": 5,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 2,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 2,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 2,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 2,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 3,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 3,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 3,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 3,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 4,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 4,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 4,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 4,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 5,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 5,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 5,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 6,
+            "k_smooth": 5,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 2,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 2,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 2,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 2,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 3,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 3,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 3,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 3,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 4,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 4,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 4,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 4,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 5,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 5,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 5,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 7,
+            "k_smooth": 5,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 2,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 2,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 2,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 2,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 3,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 3,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 3,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 3,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 4,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 4,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 4,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 4,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 5,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 5,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 5,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 8,
+            "k_smooth": 5,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 2,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 2,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 2,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 2,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 3,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 3,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 3,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 3,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 4,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 4,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 4,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 4,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 5,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 5,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 5,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 9,
+            "k_smooth": 5,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 2,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 2,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 2,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 2,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 3,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 3,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 3,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 3,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 4,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 4,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 4,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 4,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 5,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 5,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 5,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 10,
+            "k_smooth": 5,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 2,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 2,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 2,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 2,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 3,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 3,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 3,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 3,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 4,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 4,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 4,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 4,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 5,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 5,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 5,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 11,
+            "k_smooth": 5,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 2,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 2,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 2,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 2,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 3,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 3,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 3,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 3,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 4,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 4,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 4,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 4,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 5,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 5,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 5,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 12,
+            "k_smooth": 5,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 2,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 2,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 2,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 2,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 3,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 3,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 3,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 3,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 4,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 4,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 4,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 4,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 5,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 5,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 5,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 13,
+            "k_smooth": 5,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 2,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 2,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 2,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 2,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 3,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 3,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 3,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 3,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 4,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 4,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 4,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 4,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 5,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 5,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 5,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 14,
+            "k_smooth": 5,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 2,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 2,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 2,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 2,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 3,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 3,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 3,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 3,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 4,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 4,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 4,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 4,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 5,
+            "d_smooth": 2,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 5,
+            "d_smooth": 3,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 5,
+            "d_smooth": 4,
+            "oversold": "20",
+            "overbought": "80"
+          },
+          {
+            "quantity": 100,
+            "window": 15,
+            "k_smooth": 5,
+            "d_smooth": 5,
+            "oversold": "20",
+            "overbought": "80"
+          }
+        ]
+      }
+    ]
+  }
+}

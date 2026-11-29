@@ -1,0 +1,8 @@
+{
+    "name": "python",
+    "version": "1.0.0",
+    "module": "backend.computing.backends.python_backend",
+    "class_name": "PythonBackend",
+    "device": "cpu",
+    "description": "Native Python Computing Backend"
+}

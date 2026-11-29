@@ -1,0 +1,7 @@
+{
+    "name": "regression_slope",
+    "version": "1.0.0",
+    "module": "backend.factors.registered.regression_slope",
+    "class_name": "RegressionSlopeFactor",
+    "description": "Rolling Linear Regression Slope"
+}

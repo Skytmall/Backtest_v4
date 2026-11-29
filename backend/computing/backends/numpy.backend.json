@@ -1,0 +1,8 @@
+{
+    "name": "numpy",
+    "version": "1.2.0",
+    "module": "backend.computing.backends.numpy_backend",
+    "class_name": "NumPyBackend",
+    "device": "cpu",
+    "description": "NumPy Vectorized Computing Backend"
+}
