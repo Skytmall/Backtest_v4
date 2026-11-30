@@ -265,3 +265,12 @@ Phase 4.5 與 Phase 5 的待驗證項目見第 5 節。其他交接待辦如下�
 - Changed paths: backend/research/indicator_research.py, backend/research/xlsx_values.py, frontend/pages/indicator_research_page.py
 - Passed tests: ['{python}', '-m', 'py_compile', 'backend/research/indicator_research.py', 'frontend/pages/indicator_research_page.py', 'backend/research/xlsx_values.py']
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: EX-12 direct numerical XLSX export, fast workbook conversion and formula environment v2
+
+- Date: 2026-11-30T22:27:33+08:00
+- Base: `602d3e448bb3e0418e8f28f2cddd4d95511c3208`
+- Patch SHA-256: `b82238b3d6ad8f94de9723008d4c53ce9f13e0e18a7c2ac4be6f3cb895fc5ac7`
+- Changed paths: backend/research/formula_values.py, backend/research/indicator_research.py, backend/research/xlsx_values.py, frontend/pages/indicator_research_page.py, tests/test_ex12_fast_values.py
+- Passed tests: ['{python}', '-m', 'py_compile', 'backend/research/formula_values.py', 'backend/research/indicator_research.py', 'backend/research/xlsx_values.py', 'frontend/pages/indicator_research_page.py']; ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_ex12_fast_values.py', '-v']; ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_xlsx_safe_update.py', '-v']
+- Manual GUI and external-service acceptance: not implied by these tests.

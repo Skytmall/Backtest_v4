@@ -165,10 +165,13 @@ def build_observations(symbol, snapshot, audit, periods, horizons, basis, includ
     return result
 
 
-def research_task(symbol, snapshot, audit, periods, horizons, basis, include_ohlcv, backend, error_policy):
+def research_task(symbol, snapshot, audit, periods, horizons, basis, include_ohlcv, backend, error_policy, value_specs=None):
     try:
         frame = build_observations(symbol, snapshot, audit, periods, horizons, basis, include_ohlcv, backend)
-        return {'symbol': symbol, 'frame': frame, 'audit': audit, 'error': ''}
+        record = {'symbol': symbol, 'frame': frame, 'audit': audit, 'error': ''}
+        if value_specs is not None:
+            record['computed'] = _compute_formula_record(record, value_specs, backend)
+        return record
     except (ValueError, KeyError, ArithmeticError) as exc:
         if error_policy == 'strict':
             raise
@@ -186,8 +189,14 @@ def run_indicator_research(symbols, start, end, periods, horizons, basis, includ
         raise ValueError('純數值模式僅支援新建公式研究 XLSX')
     if update_target is not None and formula_specs is None:
         raise ValueError("更新既有 XLSX 僅支援公式研究模式")
+    value_specs = None
     if formula_specs is not None:
-        validate_formula_specs(formula_specs)
+        validated = validate_formula_specs(formula_specs)
+        if values_only:
+            from backend.research.formula_values import compile_formula
+            for _, formula, _, _ in validated:
+                compile_formula(formula, FORMULA_ANCHOR)
+            value_specs = validated
         periods, horizons, include_ohlcv = (), (), True
     if start > end:
         raise ValueError('開始日期不得晚於結束日期')
@@ -220,7 +229,8 @@ def run_indicator_research(symbols, start, end, periods, horizons, basis, includ
                 snapshot, audit = download_twse_snapshot(symbol, start, end,
                     missing_data_policy=missing_policy, include_adjusted_close=(basis == 'adjusted'),
                     confirm_missing=confirm_missing, policy_source=policy_source)
-                tasks.append((symbol, snapshot, audit, periods, horizons, basis, include_ohlcv, backend, error_policy))
+                tasks.append((symbol, snapshot, audit, periods, horizons, basis, include_ohlcv, backend, error_policy)
+                             + ((value_specs,) if values_only else ()))
             except YFinanceDataError as exc:
                 if error_policy == 'strict':
                     raise
@@ -251,10 +261,10 @@ def run_indicator_research(symbols, start, end, periods, horizons, basis, includ
     else:
         metadata['implementation'] = 'excel_formulas_pending_recalculation'
         if values_only:
-            metadata['implementation'] = 'excel_com_values'
+            metadata['implementation'] = f'{backend}_formula_values'
             if phase:
-                phase('Excel 正在計算並轉換為純數值……')
-        result = save_formula_export(ordered, directory, metadata, formula_specs, values_only=values_only)
+                phase('數值運算完成，正在串流寫入 XLSX……')
+        result = save_formula_export(ordered, directory, metadata, formula_specs, values_only=values_only, backend=backend, phase=phase)
         if update_target is not None:
             from backend.research.xlsx_safe_update import update_existing
             result.update(update_existing(update_target, Path(result["directory"]) / "research_data.xlsx", update_sheets, result))
@@ -332,6 +342,11 @@ _XLSX_TEXT = {
     'formula_anchor': '公式基準列', 'calculation': '計算方式', 'purpose': '研究用途',
     'price_basis': '價格基礎', 'missing_rule': '缺漏資料規則',
     'raw': '未還原價格', 'adjusted': '還原價格',
+    'Calculated directly; no cell formulas': '直接計算完成；不含儲存格公式',
+    'Formula environment v2': '公式研究環境 v2',
+    'output_mode': '輸出模式', 'data_source': '資料來源', 'computing_snapshot': '運算設定（紀錄）',
+    'new': '建立新 XLSX（保留公式）', 'values': '建立新 XLSX（純數值）',
+    'convert': '轉換既有 XLSX（純數值）', 'update': '更新既有 XLSX（指定股票工作表）',
     'Calculated by Excel; cell formulas replaced with values': '已由 Excel 計算；儲存格公式已轉為數值',
     'Excel recalculates on open; cached results not available': 'Excel 開啟時重新計算；尚無快取計算結果',
     'Research only; forward returns must not enter trading signals': '僅供研究；遠期報酬不得用於交易訊號',
@@ -548,8 +563,9 @@ def save_formula_environment(destination, configuration, specs, *, excel_options
     sheet = wb.active
     sheet.title = t('Settings')
     _append_literals(sheet, (t('Key'), t('Value')))
-    for key, value in [('format_version','1'), ('anchor_row',FORMULA_ANCHOR), *config.items()]:
-        _append_literals(sheet, (t(key), t(value) if key == 'basis' else value))
+    version = '2' if 'output_mode' in config else '1'
+    for key, value in [('format_version',version), ('anchor_row',FORMULA_ANCHOR), *config.items()]:
+        _append_literals(sheet, (t(key), t(value) if key in ('basis','output_mode') else value))
     _format_sheet(sheet)
     sheet = wb.create_sheet(t('Formulas'))
     _append_literals(sheet, (t('Name'), t('Formula')))
@@ -558,7 +574,7 @@ def save_formula_environment(destination, configuration, specs, *, excel_options
     _format_sheet(sheet)
     sheet.column_dimensions['B'].width = 100
     sheet = wb.create_sheet(t('Instructions'))
-    for row in [('Formula environment v1',), ('Anchor row', FORMULA_ANCHOR),
+    for row in [(f'Formula environment v{version}',), ('Anchor row', FORMULA_ANCHOR),
                 ('Columns', 'A Date / B Symbol / C Close / D Open / E High / F Low / G Volume / H Observed'),
                 ('Formula', 'Use relative row references to C:G at anchor 10001. e.g. =AVERAGE(C9997:C10001)'),
                 ('Editing', 'Formula cells are stored as text. Excel calculates only generated result workbooks.'),
@@ -572,14 +588,32 @@ def save_formula_environment(destination, configuration, specs, *, excel_options
 
 def _validate_formula_configuration(configuration):
     from datetime import date
-    if set(configuration) != {'symbols','start','end','basis'}:
+    required = {'symbols','start','end','basis'}
+    extra = {'output_mode','data_source','computing_snapshot'}
+    if not required <= set(configuration) or not set(configuration) <= required | extra:
         raise ValueError('Invalid formula environment settings.')
+    if set(configuration) & extra and 'output_mode' not in configuration:
+        raise ValueError('Missing output mode.')
     symbols = parse_symbols(configuration['symbols'])
     start = date.fromisoformat(str(configuration['start']))
     end = date.fromisoformat(str(configuration['end']))
     if start > end or configuration['basis'] not in ('raw','adjusted'):
         raise ValueError('Invalid formula environment range or price basis.')
-    return {'symbols': ','.join(symbols), 'start':start.isoformat(), 'end':end.isoformat(), 'basis':configuration['basis']}
+    result = {'symbols': ','.join(symbols), 'start':start.isoformat(), 'end':end.isoformat(), 'basis':configuration['basis']}
+    if 'output_mode' in configuration:
+        mode = configuration['output_mode']
+        if mode not in ('new','values','convert','update'):
+            raise ValueError('Invalid output mode.')
+        result['output_mode'] = mode
+        if configuration.get('data_source', 'yfinance / TWSE 日線') != 'yfinance / TWSE 日線':
+            raise ValueError('此版本僅支援 yfinance / TWSE 日線')
+        result['data_source'] = 'yfinance / TWSE 日線'
+        if 'computing_snapshot' in configuration:
+            snapshot = configuration['computing_snapshot']
+            if not isinstance(snapshot, str) or not isinstance(json.loads(snapshot), dict):
+                raise ValueError('Invalid computing snapshot.')
+            result['computing_snapshot'] = snapshot
+    return result
 
 
 def load_formula_environment(filename):
@@ -595,11 +629,14 @@ def load_formula_environment(filename):
         for key, value in rows:
             if key is None and value is None:
                 continue
-            key = _canonical(key, ('format_version','anchor_row','symbols','start','end','basis'))
+            key = _canonical(key, ('format_version','anchor_row','symbols','start','end','basis','output_mode','data_source','computing_snapshot'))
             if key in config:
                 raise ValueError('Duplicate setting.')
-            config[key] = _canonical(value, ('raw','adjusted')) if key == 'basis' else value
-        if str(config.pop('format_version', '')) != '1' or config.pop('anchor_row', None) != FORMULA_ANCHOR:
+            if key == 'basis': value = _canonical(value, ('raw','adjusted'))
+            if key == 'output_mode': value = _canonical(value, ('new','values','convert','update'))
+            config[key] = value
+        version = str(config.pop('format_version', ''))
+        if version not in ('1','2') or config.pop('anchor_row', None) != FORMULA_ANCHOR or (version == '2') != ('output_mode' in config):
             raise ValueError('Unsupported formula environment version.')
         config = _validate_formula_configuration(config)
         rows = iter(_environment_sheet(wb, 'Formulas').values)
@@ -655,10 +692,14 @@ def _write_formula_sheet(sheet, record, specs, excel_options=None):
     return len(dates)
 
 
-def save_formula_export(records, directory, metadata, formula_specs, *, values_only=False):
+def save_formula_export(records, directory, metadata, formula_specs, *, values_only=False, backend=None, phase=None):
     from openpyxl import Workbook
     from openpyxl.workbook.properties import CalcProperties
     specs = validate_formula_specs(formula_specs)
+    if values_only:
+        if backend is None:
+            raise ValueError("純數值匯出須提供目前生效運算後端")
+        return _save_numeric_export(records, directory, metadata, specs, backend, phase)
     options = _excel_options(metadata)
     language, digits = options
     t = lambda text: _localized(text, language)
@@ -670,7 +711,7 @@ def save_formula_export(records, directory, metadata, formula_specs, *, values_o
     wb.calculation = CalcProperties(calcMode='auto', fullCalcOnLoad=True, forceFullCalc=True)
     info = wb.active
     info.title = t('Info')
-    for row in [('Item','Content'), ('formula_anchor',FORMULA_ANCHOR), ('calculation','Calculated by Excel; cell formulas replaced with values' if values_only else 'Excel recalculates on open; cached results not available'), ('purpose','Research only; forward returns must not enter trading signals'), ('price_basis',metadata['price_basis']), ('missing_rule','One row per expected session; missing sessions blank with Observed=0')]:
+    for row in [('Item','Content'), ('formula_anchor',FORMULA_ANCHOR), ('calculation','Excel recalculates on open; cached results not available'), ('purpose','Research only; forward returns must not enter trading signals'), ('price_basis',metadata['price_basis']), ('missing_rule','One row per expected session; missing sessions blank with Observed=0')]:
         _append_literals(info, tuple(t(value) for value in row))
     _format_sheet(info)
     info.column_dimensions['A'].width = 32
@@ -704,17 +745,129 @@ def save_formula_export(records, directory, metadata, formula_specs, *, values_o
             _append_literals(sheet, item)
         _format_sheet(sheet)
         _save_workbook(wb, stage/'research_data.xlsx')
-        if values_only:
-            from backend.research.xlsx_values import convert_xlsx_values
-            converted = convert_xlsx_values(stage/'research_data.xlsx', stage/'values.xlsx')
-            converted.replace(stage/'research_data.xlsx')
         manifest = {**metadata, 'files':['research_data.xlsx'], 'rows':rows, 'worksheet_rows':worksheet_rows,
-            'common_valid_rows':None, 'excel_language':language, 'excel_decimal_places':digits, 'formula_calculation':'values_only' if values_only else 'pending_excel', 'formula_specs':[(x[0],x[1]) for x in specs],
+            'common_valid_rows':None, 'excel_language':language, 'excel_decimal_places':digits, 'formula_calculation':'pending_excel', 'formula_specs':[(x[0],x[1]) for x in specs],
             'successful_symbols':len(records)-len(failures), 'failed_symbols':len(failures), 'audits':audits}
         (stage/'metadata.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2,default=str,allow_nan=False),encoding='utf-8')
         stage.rename(target)
         return {**manifest,'directory':str(target)}
     except BaseException:
+        shutil.rmtree(stage,ignore_errors=True)
+        raise
+    finally:
+        wb.close()
+
+
+
+def _compute_formula_record(record, specs, backend):
+    from backend.research.formula_values import calculate_values
+    frame = record['frame'].set_index('Date')
+    frame.index = frame.index.astype(str)
+    if frame.empty or frame.index.has_duplicates:
+        raise ValueError('Invalid research observations.')
+    observed = set(frame.index)
+    missing = set(record['audit']['missing_dates'])
+    if observed & missing:
+        raise ValueError('Observed/missing overlap.')
+    dates = sorted(observed | missing)
+    if len(dates) > EXCEL_ROWS:
+        raise ValueError('One symbol exceeds Excel row limit.')
+    mask = np.asarray([d in observed for d in dates], dtype=bool)
+    data = frame.reindex(dates)[list(FORMULA_HEADERS[2:7])].to_numpy(dtype=np.float64)
+    values = calculate_values(data, mask, specs, FORMULA_ANCHOR, backend)
+    common = mask.copy()
+    for v in values:
+        common &= np.isfinite(v)
+    return dates, mask, data, values, common
+
+
+def _save_numeric_export(records, directory, metadata, specs, backend, phase=None):
+    """Write actual values in one streaming pass, with no formula workbook or COM."""
+    from datetime import date
+    from openpyxl import Workbook
+    from openpyxl.cell import WriteOnlyCell
+    from openpyxl.styles import Font, PatternFill, Alignment
+    from openpyxl.utils import get_column_letter
+    from openpyxl.workbook.properties import CalcProperties
+    from backend.research.formula_values import compile_formula
+    for _, formula, _, _ in specs:
+        compile_formula(formula, FORMULA_ANCHOR)
+    language, digits = _excel_options(metadata)
+    t = lambda text: _localized(text, language)
+    root = Path(directory)
+    root.mkdir(parents=True, exist_ok=True)
+    target = root / ('formula_research_'+datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:8])
+    stage = Path(tempfile.mkdtemp(prefix='.research-', dir=root))
+    wb = Workbook(write_only=True)
+    wb.calculation = CalcProperties(calcMode='auto', fullCalcOnLoad=False, forceFullCalc=False)
+    bold = Font(bold=True, color='FFFFFF')
+    fill = PatternFill('solid', fgColor='25465C')
+    decimal_format = _number_format(digits)
+    def make_sheet(title, headers, count, widths=None):
+        sheet = wb.create_sheet(title)
+        sheet.freeze_panes = 'C2'
+        sheet.auto_filter.ref = f'A1:{get_column_letter(len(headers))}{count+1}'
+        for j,h in enumerate(headers,1):
+            sheet.column_dimensions[get_column_letter(j)].width = (widths or {}).get(j,min(42,max(14,len(str(h))+3)))
+        cells=[]
+        for h in headers:
+            c=WriteOnlyCell(sheet); _literal(c,h); c.font=bold; c.fill=fill; cells.append(c)
+        sheet.append(cells)
+        return sheet
+    def append(sheet, row):
+        cells=[]
+        for v in row:
+            c=WriteOnlyCell(sheet); _literal(c,v); cells.append(c)
+        sheet.append(cells)
+    failures=[]; audits=[]; rows=worksheet_rows=common_count=0
+    try:
+        info_rows=[('formula_anchor',FORMULA_ANCHOR), ('calculation','Calculated directly; no cell formulas'), ('purpose','Research only; forward returns must not enter trading signals'), ('price_basis',metadata['price_basis']), ('missing_rule','One row per expected session; missing sessions blank with Observed=0')]
+        info=make_sheet(t('Info'),(t('Item'),t('Content')),len(info_rows),{1:32,2:95})
+        for row in info_rows: append(info,tuple(t(v) for v in row))
+        headers=(*(_xlsx_header(n,language) for n in FORMULA_HEADERS),*(n for n,_,_,_ in specs),_xlsx_header('CommonValid',language))
+        for i,record in enumerate(records,1):
+            symbol=record['symbol']; audit={'symbol':symbol,'audit':record['audit'],'error':record['error']}
+            if record['frame'] is None:
+                failures.append((symbol,record['error'])); audits.append(audit); continue
+            if phase: phase(f'寫入純數值 XLSX {i}/{len(records)}：{symbol}')
+            calculated=record.get('computed')
+            if calculated is None:
+                calculated=_compute_formula_record(record,specs,backend)
+            dates,mask,data,values,common=calculated
+            sheet=make_sheet(f'{i:04d}_{symbol}',headers,len(dates))
+            # Reuse three cell styles; only these value cells need formatting.
+            for r,day in enumerate(dates):
+                c=WriteOnlyCell(sheet,value=date.fromisoformat(day)); c.number_format='yyyy-mm-dd'
+                symbol_cell=WriteOnlyCell(sheet); _literal(symbol_cell,symbol)
+                line=[c,symbol_cell]
+                for j,v in enumerate(data[r]):
+                    if not mask[r]: line.append(None); continue
+                    c=WriteOnlyCell(sheet,value=float(v)); c.number_format=decimal_format if j<4 else '0'; line.append(c)
+                line.append(int(mask[r]))
+                for a in values:
+                    v=a[r]
+                    if not np.isfinite(v): line.append(None); continue
+                    c=WriteOnlyCell(sheet,value=float(v)); c.number_format=decimal_format; line.append(c)
+                line.append(bool(common[r])); sheet.append(line)
+            rows+=len(record['frame']); worksheet_rows+=len(dates); common_count+=int(common.sum())
+            audit.update(rows=len(record['frame']),sheet=sheet.title,common_valid=int(common.sum())); audits.append(audit)
+        sheet=make_sheet(t('Formulas'),tuple(t(n) for n in ('Name','Template','MinOffset','MaxOffset')),len(specs),{2:100})
+        for item in specs: append(sheet,item)
+        sheet=make_sheet(t('Failures'),tuple(_xlsx_header(n,language) for n in ('Symbol','Error')),len(failures))
+        for item in failures: append(sheet,item)
+        _save_workbook(wb,stage/'research_data.xlsx')
+        manifest={**metadata,'implementation':f'{backend}_formula_values','files':['research_data.xlsx'],'rows':rows,'worksheet_rows':worksheet_rows,'common_valid_rows':common_count,'excel_language':language,'excel_decimal_places':digits,'formula_calculation':'values_only','formula_specs':[(x[0],x[1]) for x in specs],'successful_symbols':len(records)-len(failures),'failed_symbols':len(failures),'audits':audits}
+        (stage/'metadata.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2,default=str,allow_nan=False),encoding='utf-8')
+        stage.rename(target)
+        return {**manifest,'directory':str(target)}
+    except BaseException:
+        # Close unfinished streaming worksheets before deleting temporary outputs.
+        for sheet in wb.worksheets:
+            try:
+                if not sheet.closed: sheet.close()
+            except Exception: pass
+            try: sheet._writer.cleanup()
+            except Exception: pass
         shutil.rmtree(stage,ignore_errors=True)
         raise
     finally:

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from PySide6.QtCore import QDate, QThread, Signal, QUrl
 from pathlib import Path
+import json
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QFormLayout, QPlainTextEdit,
     QLineEdit, QDateEdit, QComboBox, QCheckBox, QLabel, QPushButton, QProgressBar, QFileDialog, QMessageBox, QHBoxLayout, QInputDialog)
@@ -19,7 +20,7 @@ class IndicatorResearchWorker(QThread):
     progress = Signal(int, int)
     phase = Signal(str)
 
-    def __init__(self, args, parent, *, policy_source="explicit", confirm_missing=None, formula_specs=None, update_target=None, update_sheets=(), values_only=False, convert_source=None):
+    def __init__(self, args, parent, *, policy_source="explicit", confirm_missing=None, formula_specs=None, update_target=None, update_sheets=(), values_only=False, convert_source=None, convert_backend=None):
         super().__init__(parent)
         self.args = args
         self.policy_source = policy_source
@@ -29,14 +30,15 @@ class IndicatorResearchWorker(QThread):
         self.update_sheets = update_sheets
         self.values_only = values_only
         self.convert_source = convert_source
+        self.convert_backend = convert_backend
 
     def run(self):
         try:
             if self.convert_source is not None:
                 from backend.research.xlsx_values import convert_xlsx_values
                 source = Path(self.convert_source)
-                self.phase.emit('Excel 正在計算並轉換為純數值……')
-                target = convert_xlsx_values(source, source.with_name(source.stem+'_values.xlsx'))
+                self.phase.emit('檢查已儲存的公式結果……')
+                target = convert_xlsx_values(source, source.with_name(source.stem+'_values.xlsx'), phase=self.phase.emit, backend=self.convert_backend)
                 self.succeeded.emit({'converted_xlsx':str(target), 'directory':str(target.parent)})
                 return
             self.succeeded.emit(run_indicator_research(*self.args,
@@ -60,7 +62,7 @@ class IndicatorResearchPage(QWidget):
         title = QLabel('通用公式研究')
         title.setStyleSheet('font-size: 22px; font-weight: bold;')
         layout.addWidget(title)
-        layout.addWidget(QLabel('每日行情與自訂 Excel 公式；開啟 XLSX 後計算，不執行買賣。'))
+        layout.addWidget(QLabel('每日行情與自訂公式；可直接計算純數值或保留 Excel 公式，不執行買賣。'))
         form = QFormLayout()
         self.symbols = QPlainTextEdit(effective['market']['default_instrument'])
         self.symbols.setMaximumHeight(100)
@@ -146,6 +148,8 @@ class IndicatorResearchPage(QWidget):
             self.end.setDate(QDate.fromString(config['end'],'yyyy-MM-dd'))
             self.basis.setCurrentIndex(self.basis.findData(config['basis']))
             self._set_formulas(specs)
+            if 'output_mode' in config:
+                self.output_mode.setCurrentIndex(self.output_mode.findData(config['output_mode']))
             self.status.setText('已匯入公式環境，可編輯後執行。')
         except Exception as exc:
             show_error(self,'匯入失敗',str(exc))
@@ -164,7 +168,9 @@ class IndicatorResearchPage(QWidget):
                 return
             save_formula_environment(path, {'symbols':self.symbols.toPlainText(),
                 'start':self.start.date().toString('yyyy-MM-dd'), 'end':self.end.date().toString('yyyy-MM-dd'),
-                'basis':self.basis.currentData()}, specs,
+                'basis':self.basis.currentData(), 'output_mode':self.output_mode.currentData(),
+                'data_source':'yfinance / TWSE 日線',
+                'computing_snapshot':json.dumps(self.settings.load_global()['computing'],ensure_ascii=False,sort_keys=True)}, specs,
                 excel_options=validate_research_excel_options(self.settings.effective()['indicator_research']))
             self.status.setText(f'已匯出：{path}')
         except Exception as exc:
@@ -181,8 +187,9 @@ class IndicatorResearchPage(QWidget):
                     raise RuntimeError('已有其他回測或研究執行中')
             if self.output_mode.currentData() == 'convert':
                 filename, _ = QFileDialog.getOpenFileName(self, '選擇 XLSX（請先關閉 Excel）', str(self.settings.output_directory('exports')), 'Excel (*.xlsx)')
-                if filename:
-                    self._start_worker(IndicatorResearchWorker((), self, convert_source=filename))
+                if filename and QMessageBox.question(self, '確認純數值轉換',
+                        '優先使用已儲存的公式結果（可能不是最新計算結果）。請先確認來源已完成計算並儲存。若無完整快取，優先直接計算原生研究檔；其他檔案才使用 Excel 計算。原檔不覆寫。') == QMessageBox.StandardButton.Yes:
+                    self._start_worker(IndicatorResearchWorker((), self, convert_source=filename, convert_backend=self.settings.load_global()["computing"]["backend"]))
                 return
             effective = self.settings.effective()
             effective['computing'] = self.settings.load_global()['computing']
