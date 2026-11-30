@@ -342,7 +342,7 @@ _XLSX_TEXT = {
     'A Date / B Symbol / C Close / D Open / E High / F Low / G Volume / H Observed': 'A 交易日期 / B 股票代碼 / C 收盤價 / D 開盤價 / E 最高價 / F 最低價 / G 成交量 / H 實際有行情',
     'Use relative row references to C:G at anchor 10001. e.g. =AVERAGE(C9997:C10001)': '以第 10001 列為當日，使用 C:G 的相對列引用，例如 =AVERAGE(C9997:C10001)',
     'Formula cells are stored as text. Excel calculates only generated result workbooks.': '環境檔的公式以文字儲存，只有研究結果活頁簿會由 Excel 計算。',
-    'Local C:G only; no other sheet, workbook names, external data, absolute row, macros or dynamic references.': '僅限本工作表 C:G；不得引用其他工作表、命名範圍、外部連結、絕對列、巨集或未允許函式。',
+    'Local C:G only; no other sheet, workbook names, external data, absolute row, macros or dynamic references.': '僅限本工作表 C:G；允許 LET/LAMBDA 區域名稱；禁止跨表、活頁簿名稱、外部資料、絕對列、巨集或動態引用。',
     'Global/ENV market and task policies are resolved by Backtest_v4, not overridden by this file.': '行情及任務政策由 Backtest_v4 全域與 ENV 設定決定，不由本檔覆蓋。',
 }
 
