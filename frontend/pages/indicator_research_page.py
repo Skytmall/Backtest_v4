@@ -4,7 +4,7 @@ from PySide6.QtCore import QDate, QThread, Signal, QUrl
 from pathlib import Path
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QFormLayout, QPlainTextEdit,
-    QLineEdit, QDateEdit, QComboBox, QCheckBox, QLabel, QPushButton, QProgressBar, QFileDialog, QMessageBox, QHBoxLayout)
+    QLineEdit, QDateEdit, QComboBox, QCheckBox, QLabel, QPushButton, QProgressBar, QFileDialog, QMessageBox, QHBoxLayout, QInputDialog)
 from frontend.components.ui_common import show_error
 from frontend.pages.backtest_page import MarketMissingConfirmation
 from backend.research.indicator_research import (parse_symbols, run_indicator_research,
@@ -19,18 +19,20 @@ class IndicatorResearchWorker(QThread):
     progress = Signal(int, int)
     phase = Signal(str)
 
-    def __init__(self, args, parent, *, policy_source="explicit", confirm_missing=None, formula_specs=None):
+    def __init__(self, args, parent, *, policy_source="explicit", confirm_missing=None, formula_specs=None, update_target=None, update_sheets=()):
         super().__init__(parent)
         self.args = args
         self.policy_source = policy_source
         self.confirm_missing = confirm_missing
         self.formula_specs = formula_specs
+        self.update_target = update_target
+        self.update_sheets = update_sheets
 
     def run(self):
         try:
             self.succeeded.emit(run_indicator_research(*self.args,
                 progress=self.progress.emit, phase=self.phase.emit,
-                policy_source=self.policy_source, confirm_missing=self.confirm_missing, formula_specs=self.formula_specs))
+                policy_source=self.policy_source, confirm_missing=self.confirm_missing, formula_specs=self.formula_specs, update_target=self.update_target, update_sheets=self.update_sheets))
         except Exception:
             import traceback
             self.failed.emit(traceback.format_exc())
@@ -87,6 +89,10 @@ class IndicatorResearchPage(QWidget):
         form.addRow('價格基礎',self.basis)
         form.addRow('資料來源',QLabel('yfinance / TWSE 日線'))
         form.addRow('運算設定',QLabel('使用目前全域後端、Workers、執行模式與 batch_size'))
+        self.output_mode = QComboBox()
+        self.output_mode.addItem("建立新 XLSX", "new")
+        self.output_mode.addItem("更新既有 XLSX（指定股票工作表）", "update")
+        form.addRow("輸出模式", self.output_mode)
         layout.addLayout(form)
         self.run_button = QPushButton('生成公式研究 XLSX')
         self.run_button.clicked.connect(self._execute)
@@ -171,9 +177,25 @@ class IndicatorResearchPage(QWidget):
             if args[1] > args[2]:
                 raise ValueError('開始日期不得晚於結束日期')
             _, policy_source = self.settings.market_policy_context(effective)
+            update_target, update_sheets = None, ()
+            if self.output_mode.currentData() == 'update':
+                from backend.research.xlsx_safe_update import inspect_sheets
+                filename, _ = QFileDialog.getOpenFileName(self, '選擇既有研究 XLSX（請先關閉 Excel）', str(args[-1]), 'Excel (*.xlsx)')
+                if not filename:
+                    return
+                names = inspect_sheets(filename)
+                text, ok = QInputDialog.getText(self, '指定工作表', '輸入欲更新的完整工作表名稱，以逗號分隔：\n' + '\n'.join(names))
+                if not ok:
+                    return
+                update_sheets = tuple(x.strip() for x in text.split(',') if x.strip())
+                if not update_sheets or len(set(update_sheets)) != len(update_sheets) or not set(update_sheets) <= set(names):
+                    raise ValueError('工作表白名單無效')
+                if QMessageBox.question(self, '確認更新', filename + '\n僅更新：' + ', '.join(update_sheets)) != QMessageBox.StandardButton.Yes:
+                    return
+                update_target = filename
             confirmation = MarketMissingConfirmation(self)
             worker = IndicatorResearchWorker(args,self, policy_source=policy_source,
-                confirm_missing=confirmation.confirm, formula_specs=self._read_formulas())
+                confirm_missing=confirmation.confirm, formula_specs=self._read_formulas(), update_target=update_target, update_sheets=update_sheets)
             worker.finished.connect(confirmation.deleteLater)
             worker.succeeded.connect(self._completed)
             worker.failed.connect(self._failed)
@@ -184,7 +206,7 @@ class IndicatorResearchPage(QWidget):
             self.directory = None
             self.open_button.setEnabled(False)
             self.progress.setValue(0)
-            for widget in (self.run_button,self.symbols,self.start,self.end,self.formulas,self.basis,self.import_formula_env,self.export_formula_env):
+            for widget in (self.run_button,self.symbols,self.start,self.end,self.formulas,self.basis,self.import_formula_env,self.export_formula_env,self.output_mode):
                 self._locks.append((widget,widget.isEnabled()))
                 widget.setEnabled(False)
             for name in ('backtest_page','stock_research_page','task_queue_page','settings_page'):
@@ -211,7 +233,8 @@ class IndicatorResearchPage(QWidget):
         self.status.setText(f"成功股票：{result['successful_symbols']}；失敗：{result['failed_symbols']}；"
             f"有效行情列：{result['rows']}；工作表列：{result.get('worksheet_rows',result['rows'])}；共同有效列由 Excel 開啟後計算\n"
             f"排除行情列：{excluded}；日曆衝突：{conflicts}；缺漏交易日：{missing}（各股票合計）\n"
-            f"完整異常證據：metadata.json\n{self.directory}")
+            f"完整異常證據：metadata.json\n{self.directory}"
+            + (f"\n已更新：{result['updated_xlsx']}\n備份：{result['backup_xlsx']}" if result.get("updated_xlsx") else ""))
 
     def _failed(self,message):
         self.status.setText('研究資料匯出失敗')

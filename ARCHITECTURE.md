@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-11-29T12:23:27.538617+00:00
-- 模組數量：191
-- 函式數量：1725
+- 掃描時間：2026-11-30T07:43:52.349674+00:00
+- 模組數量：193
+- 函式數量：1734
 
 ## 2. 專案結構
 
@@ -119,7 +119,8 @@
 |   |   |-- indicator_research.py
 |   |   |-- stock_classification.py
 |   |   |-- stock_features.py
-|   |   `-- stock_research.py
+|   |   |-- stock_research.py
+|   |   `-- xlsx_safe_update.py
 |   |-- settings
 |   |   |-- __init__.py
 |   |   `-- app_settings.py
@@ -230,6 +231,7 @@
 |   |-- test_strategy_registry.py
 |   |-- test_task_batching.py
 |   |-- test_technical_indicators.py
+|   |-- test_xlsx_safe_update.py
 |   `-- test_zero_copy.py
 |-- workspace
 |   |-- d0_tests
@@ -4033,8 +4035,8 @@ Daily indicator observations for offline research, not trading signals.
 - 路徑：`backend/research/indicator_research.py`
 - 公開函式：`parse_periods`、`parse_symbols`、`build_observations`、`research_task`、`run_indicator_research`、`save_export`、`validate_formula_specs`、`default_formula_specs`、`write_table_xlsx`、`save_formula_environment`、`load_formula_environment`、`save_formula_export`
 - 類別：無
-- 依賴模組：`backend.computing.backend_registry`、`backend.computing.computing_engine`、`backend.computing.computing_profile`、`backend.market.yfinance_backtest`、`backend.settings.app_settings`
-- 被依賴模組：`frontend.pages.backtest_page`、`frontend.pages.indicator_research_page`、`frontend.pages.stock_research_page`、`tests.test_excel_header_localization`、`tests.test_r8_yfinance`
+- 依賴模組：`backend.computing.backend_registry`、`backend.computing.computing_engine`、`backend.computing.computing_profile`、`backend.market.yfinance_backtest`、`backend.research.xlsx_safe_update`、`backend.settings.app_settings`
+- 被依賴模組：`backend.research.xlsx_safe_update`、`frontend.pages.backtest_page`、`frontend.pages.indicator_research_page`、`frontend.pages.stock_research_page`、`tests.test_excel_header_localization`、`tests.test_r8_yfinance`、`tests.test_xlsx_safe_update`
 - 外部套件：`numba`、`numpy`、`openpyxl`、`pandas`
 
 #### `parse_periods`
@@ -4139,6 +4141,25 @@ Export values only; split rows by worksheet and keep literal text safe.
 尚未提供函式說明
 
 #### `run_stock_research`
+
+尚未提供函式說明
+
+### backend.research.xlsx_safe_update
+
+Fail-closed update of existing research worksheet cells, without workbook resave.
+
+- 路徑：`backend/research/xlsx_safe_update.py`
+- 公開函式：`inspect_sheets`、`update_existing`
+- 類別：無
+- 依賴模組：`backend.research.indicator_research`
+- 被依賴模組：`backend.research.indicator_research`、`frontend.pages.indicator_research_page`、`tests.test_xlsx_safe_update`
+- 外部套件：`openpyxl`
+
+#### `inspect_sheets`
+
+尚未提供函式說明
+
+#### `update_existing`
 
 尚未提供函式說明
 
@@ -6164,7 +6185,7 @@ Independent benchmark GUI.
 - 路徑：`frontend/pages/indicator_research_page.py`
 - 公開函式：無
 - 類別：`IndicatorResearchWorker`、`IndicatorResearchPage`
-- 依賴模組：`backend.market.date_range_rules`、`backend.research.indicator_research`、`backend.settings.app_settings`、`frontend.components.ui_common`、`frontend.pages.backtest_page`
+- 依賴模組：`backend.market.date_range_rules`、`backend.research.indicator_research`、`backend.research.xlsx_safe_update`、`backend.settings.app_settings`、`frontend.components.ui_common`、`frontend.pages.backtest_page`
 - 被依賴模組：`frontend.app`
 - 外部套件：`PySide6`
 
@@ -7802,6 +7823,21 @@ Generic task batching verification.
 
 尚未提供函式說明
 
+### tests.test_xlsx_safe_update
+
+尚未提供模組說明
+
+- 路徑：`tests/test_xlsx_safe_update.py`
+- 公開函式：無
+- 類別：`SafeUpdateTests`
+- 依賴模組：`backend.research.indicator_research`、`backend.research.xlsx_safe_update`
+- 被依賴模組：無
+- 外部套件：`openpyxl`、`pandas`
+
+#### `test_preserve_and_refuse`
+
+尚未提供函式說明
+
 ### tests.test_zero_copy
 
 Zero-copy market access correctness tests for Backtest_v4.
@@ -8164,6 +8200,7 @@ backend.research.indicator_research -> backend.computing.backend_registry
 backend.research.indicator_research -> backend.computing.computing_engine
 backend.research.indicator_research -> backend.computing.computing_profile
 backend.research.indicator_research -> backend.market.yfinance_backtest
+backend.research.indicator_research -> backend.research.xlsx_safe_update
 backend.research.indicator_research -> backend.settings.app_settings
 backend.research.stock_research -> backend.computing.backend_registry
 backend.research.stock_research -> backend.computing.computing_engine
@@ -8172,6 +8209,7 @@ backend.research.stock_research -> backend.market.yfinance_backtest
 backend.research.stock_research -> backend.research.stock_classification
 backend.research.stock_research -> backend.research.stock_features
 backend.research.stock_research -> backend.settings.app_settings
+backend.research.xlsx_safe_update -> backend.research.indicator_research
 backend.storage.market_database -> backend.market.schema
 backend.storage.market_database -> backend.market.validator
 backend.storage.market_excel_export -> backend.storage.market_database
@@ -8285,6 +8323,7 @@ frontend.pages.benchmark_page -> benchmarks.benchmark_workers
 frontend.pages.benchmark_page -> frontend.components.ui_common
 frontend.pages.indicator_research_page -> backend.market.date_range_rules
 frontend.pages.indicator_research_page -> backend.research.indicator_research
+frontend.pages.indicator_research_page -> backend.research.xlsx_safe_update
 frontend.pages.indicator_research_page -> backend.settings.app_settings
 frontend.pages.indicator_research_page -> frontend.components.ui_common
 frontend.pages.indicator_research_page -> frontend.pages.backtest_page
@@ -8413,6 +8452,8 @@ tests.test_strategy_registry -> backend.strategies.strategy_registry
 tests.test_task_batching -> backend.computing.computing_engine
 tests.test_task_batching -> backend.computing.computing_profile
 tests.test_technical_indicators -> backend.factors.technical_indicators
+tests.test_xlsx_safe_update -> backend.research.indicator_research
+tests.test_xlsx_safe_update -> backend.research.xlsx_safe_update
 tests.test_zero_copy -> backend.backtest.backtest_batch_executor
 tests.test_zero_copy -> backend.backtest.backtest_profiler
 tests.test_zero_copy -> backend.backtest.backtest_task
@@ -8453,12 +8494,13 @@ workspace.f_tests.test_stock_research -> backend.research.stock_research
 
 ## 6. 架構診斷
 
-- 循環依賴數量：1
+- 循環依賴數量：2
 - 掃描錯誤數量：0
 
 ### 循環依賴
 
 - ['backend.backtest.numerical.numerical_backtest', 'backend.backtest.numerical.numerical_jit', 'backend.backtest.numerical.numerical_backtest']
+- ['backend.research.indicator_research', 'backend.research.xlsx_safe_update', 'backend.research.indicator_research']
 
 ### 分析限制
 

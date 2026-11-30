@@ -247,3 +247,12 @@ Phase 4.5 與 Phase 5 的待驗證項目見第 5 節。其他交接待辦如下�
 - Changed paths: backend/research/indicator_research.py, backend/settings/app_settings.py, frontend/pages/indicator_research_page.py, frontend/pages/settings_editor.py, tests/test_excel_header_localization.py
 - Passed tests: ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_excel_header_localization.py', '-v']
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: EX-10 safe XLSX selected worksheet updates
+
+- Date: 2026-11-30T15:43:48+08:00
+- Base: `d816ffcf69c362fe53ef10274f198d85c3ef8a35`
+- Patch SHA-256: `2e1ec267600a8f615f711d23754a20ae3bf77e3faaf1e778db238965068623c4`
+- Changed paths: backend/research/indicator_research.py, backend/research/xlsx_safe_update.py, frontend/pages/indicator_research_page.py, tests/test_xlsx_safe_update.py
+- Passed tests: ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_xlsx_safe_update.py', '-v']; ['{python}', '-m', 'py_compile', 'backend/research/indicator_research.py', 'backend/research/xlsx_safe_update.py', 'frontend/pages/indicator_research_page.py']
+- Manual GUI and external-service acceptance: not implied by these tests.

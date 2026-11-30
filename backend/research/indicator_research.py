@@ -175,13 +175,15 @@ def research_task(symbol, snapshot, audit, periods, horizons, basis, include_ohl
         return {'symbol': symbol, 'frame': None, 'audit': audit, 'error': f'{type(exc).__name__}: {exc}'}
 
 
-def run_indicator_research(symbols, start, end, periods, horizons, basis, include_ohlcv, settings, directory, progress=None, phase=None, *, confirm_missing=None, policy_source="explicit", formula_specs=None):
+def run_indicator_research(symbols, start, end, periods, horizons, basis, include_ohlcv, settings, directory, progress=None, phase=None, *, confirm_missing=None, policy_source="explicit", formula_specs=None, update_target=None, update_sheets=()):
     from backend.computing.computing_engine import ComputingEngine
     from backend.computing.computing_profile import create_computing_profile
     from backend.computing.backend_registry import BackendRegistry
     from backend.market.yfinance_backtest import download_twse_snapshot, YFinanceDataError
 
     excel_options = _excel_options(settings.get('indicator_research'))
+    if update_target is not None and formula_specs is None:
+        raise ValueError("更新既有 XLSX 僅支援公式研究模式")
     if formula_specs is not None:
         validate_formula_specs(formula_specs)
         periods, horizons, include_ohlcv = (), (), True
@@ -247,6 +249,9 @@ def run_indicator_research(symbols, start, end, periods, horizons, basis, includ
     else:
         metadata['implementation'] = 'excel_formulas_pending_recalculation'
         result = save_formula_export(ordered, directory, metadata, formula_specs)
+        if update_target is not None:
+            from backend.research.xlsx_safe_update import update_existing
+            result.update(update_existing(update_target, Path(result["directory"]) / "research_data.xlsx", update_sheets, result))
     if progress:
         progress(2*total,2*total)
     return result
