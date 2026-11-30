@@ -19,7 +19,7 @@ class IndicatorResearchWorker(QThread):
     progress = Signal(int, int)
     phase = Signal(str)
 
-    def __init__(self, args, parent, *, policy_source="explicit", confirm_missing=None, formula_specs=None, update_target=None, update_sheets=()):
+    def __init__(self, args, parent, *, policy_source="explicit", confirm_missing=None, formula_specs=None, update_target=None, update_sheets=(), values_only=False, convert_source=None):
         super().__init__(parent)
         self.args = args
         self.policy_source = policy_source
@@ -27,12 +27,21 @@ class IndicatorResearchWorker(QThread):
         self.formula_specs = formula_specs
         self.update_target = update_target
         self.update_sheets = update_sheets
+        self.values_only = values_only
+        self.convert_source = convert_source
 
     def run(self):
         try:
+            if self.convert_source is not None:
+                from backend.research.xlsx_values import convert_xlsx_values
+                source = Path(self.convert_source)
+                self.phase.emit('Excel 正在計算並轉換為純數值……')
+                target = convert_xlsx_values(source, source.with_name(source.stem+'_values.xlsx'))
+                self.succeeded.emit({'converted_xlsx':str(target), 'directory':str(target.parent)})
+                return
             self.succeeded.emit(run_indicator_research(*self.args,
                 progress=self.progress.emit, phase=self.phase.emit,
-                policy_source=self.policy_source, confirm_missing=self.confirm_missing, formula_specs=self.formula_specs, update_target=self.update_target, update_sheets=self.update_sheets))
+                policy_source=self.policy_source, confirm_missing=self.confirm_missing, formula_specs=self.formula_specs, update_target=self.update_target, update_sheets=self.update_sheets, values_only=self.values_only))
         except Exception:
             import traceback
             self.failed.emit(traceback.format_exc())
@@ -90,7 +99,9 @@ class IndicatorResearchPage(QWidget):
         form.addRow('資料來源',QLabel('yfinance / TWSE 日線'))
         form.addRow('運算設定',QLabel('使用目前全域後端、Workers、執行模式與 batch_size'))
         self.output_mode = QComboBox()
-        self.output_mode.addItem("建立新 XLSX", "new")
+        self.output_mode.addItem("建立新 XLSX（保留公式）", "new")
+        self.output_mode.addItem("建立新 XLSX（純數值）", "values")
+        self.output_mode.addItem("轉換既有 XLSX（純數值）", "convert")
         self.output_mode.addItem("更新既有 XLSX（指定股票工作表）", "update")
         form.addRow("輸出模式", self.output_mode)
         layout.addLayout(form)
@@ -168,6 +179,11 @@ class IndicatorResearchPage(QWidget):
                 widget = getattr(window,name,None)
                 if widget is not None and (getattr(widget,'_worker',None) is not None or getattr(widget,'active',False)):
                     raise RuntimeError('已有其他回測或研究執行中')
+            if self.output_mode.currentData() == 'convert':
+                filename, _ = QFileDialog.getOpenFileName(self, '選擇 XLSX（請先關閉 Excel）', str(self.settings.output_directory('exports')), 'Excel (*.xlsx)')
+                if filename:
+                    self._start_worker(IndicatorResearchWorker((), self, convert_source=filename))
+                return
             effective = self.settings.effective()
             effective['computing'] = self.settings.load_global()['computing']
             args = (parse_symbols(self.symbols.toPlainText()),self.start.date().toPython(),
@@ -195,29 +211,33 @@ class IndicatorResearchPage(QWidget):
                 update_target = filename
             confirmation = MarketMissingConfirmation(self)
             worker = IndicatorResearchWorker(args,self, policy_source=policy_source,
-                confirm_missing=confirmation.confirm, formula_specs=self._read_formulas(), update_target=update_target, update_sheets=update_sheets)
+                confirm_missing=confirmation.confirm, formula_specs=self._read_formulas(), update_target=update_target, update_sheets=update_sheets, values_only=self.output_mode.currentData()=="values")
             worker.finished.connect(confirmation.deleteLater)
-            worker.succeeded.connect(self._completed)
-            worker.failed.connect(self._failed)
-            worker.phase.connect(self.status.setText)
-            worker.progress.connect(self._progress)
-            worker.finished.connect(self._finished)
-            self._worker = worker
-            self.directory = None
-            self.open_button.setEnabled(False)
-            self.progress.setValue(0)
-            for widget in (self.run_button,self.symbols,self.start,self.end,self.formulas,self.basis,self.import_formula_env,self.export_formula_env,self.output_mode):
-                self._locks.append((widget,widget.isEnabled()))
-                widget.setEnabled(False)
-            for name in ('backtest_page','stock_research_page','task_queue_page','settings_page'):
-                widget = getattr(window,name,None)
-                if widget is not None:
-                    self._locks.append((widget,widget.isEnabled()))
-                    widget.setEnabled(False)
-            worker.start()
+            self._start_worker(worker)
         except Exception as exc:
             self._finished()
             show_error(self,'研究資料匯出失敗',str(exc))
+
+    def _start_worker(self,worker):
+        window = self.window()
+        worker.succeeded.connect(self._completed)
+        worker.failed.connect(self._failed)
+        worker.phase.connect(self.status.setText)
+        worker.progress.connect(self._progress)
+        worker.finished.connect(self._finished)
+        self._worker = worker
+        self.directory = None
+        self.open_button.setEnabled(False)
+        self.progress.setValue(0)
+        for widget in (self.run_button,self.symbols,self.start,self.end,self.formulas,self.basis,self.import_formula_env,self.export_formula_env,self.output_mode):
+            self._locks.append((widget,widget.isEnabled()))
+            widget.setEnabled(False)
+        for name in ('backtest_page','stock_research_page','task_queue_page','settings_page'):
+            widget = getattr(window,name,None)
+            if widget is not None:
+                self._locks.append((widget,widget.isEnabled()))
+                widget.setEnabled(False)
+        worker.start()
 
     def _progress(self,done,total):
         self.progress.setRange(0,max(total,1))
@@ -226,12 +246,18 @@ class IndicatorResearchPage(QWidget):
     def _completed(self,result):
         self.directory = result['directory']
         self.open_button.setEnabled(True)
+        if result.get('converted_xlsx'):
+            self.progress.setRange(0, 1)
+            self.progress.setValue(1)
+            self.status.setText('轉換完成：'+result['converted_xlsx'])
+            return
+        calculation = '公式已轉為數值' if result.get('formula_calculation') == 'values_only' else '共同有效列由 Excel 開啟後計算'
         audits = [record.get('audit', {}) for record in result.get('audits', [])]
         conflicts = sum(a.get('calendar_conflict_count', 0) for a in audits)
         excluded = sum(a.get('excluded_row_count', 0) for a in audits)
         missing = sum(a.get('missing_count', 0) for a in audits)
         self.status.setText(f"成功股票：{result['successful_symbols']}；失敗：{result['failed_symbols']}；"
-            f"有效行情列：{result['rows']}；工作表列：{result.get('worksheet_rows',result['rows'])}；共同有效列由 Excel 開啟後計算\n"
+            f"有效行情列：{result['rows']}；工作表列：{result.get('worksheet_rows',result['rows'])}；{calculation}\n"
             f"排除行情列：{excluded}；日曆衝突：{conflicts}；缺漏交易日：{missing}（各股票合計）\n"
             f"完整異常證據：metadata.json\n{self.directory}"
             + (f"\n已更新：{result['updated_xlsx']}\n備份：{result['backup_xlsx']}" if result.get("updated_xlsx") else ""))

@@ -256,3 +256,12 @@ Phase 4.5 與 Phase 5 的待驗證項目見第 5 節。其他交接待辦如下�
 - Changed paths: backend/research/indicator_research.py, backend/research/xlsx_safe_update.py, frontend/pages/indicator_research_page.py, tests/test_xlsx_safe_update.py
 - Passed tests: ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_xlsx_safe_update.py', '-v']; ['{python}', '-m', 'py_compile', 'backend/research/indicator_research.py', 'backend/research/xlsx_safe_update.py', 'frontend/pages/indicator_research_page.py']
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: EX-11 Excel COM value-only export and conversion
+
+- Date: 2026-11-30T21:38:18+08:00
+- Base: `17f107688d5db3d93b6241cc895f60b34216f1c1`
+- Patch SHA-256: `bccd550cc34ee09d930d7d2ebd803885e5eb4487e7bd7d378b55c3f02b4f8d33`
+- Changed paths: backend/research/indicator_research.py, backend/research/xlsx_values.py, frontend/pages/indicator_research_page.py
+- Passed tests: ['{python}', '-m', 'py_compile', 'backend/research/indicator_research.py', 'frontend/pages/indicator_research_page.py', 'backend/research/xlsx_values.py']
+- Manual GUI and external-service acceptance: not implied by these tests.

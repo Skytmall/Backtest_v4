@@ -1,8 +1,8 @@
 {
     "version": "1.3.1",
-    "generated_at": "2026-11-30T07:43:52.349674+00:00",
-    "module_count": 193,
-    "function_count": 1734,
+    "generated_at": "2026-11-30T13:38:20.971802+00:00",
+    "module_count": 194,
+    "function_count": 1736,
     "circular_dependencies": [
         [
             "backend.backtest.numerical.numerical_backtest",
@@ -40032,11 +40032,18 @@
                             "kind": "keyword_only",
                             "default": "()",
                             "required": false
+                        },
+                        {
+                            "name": "values_only",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "False",
+                            "required": false
                         }
                     ],
                     "return_type": null,
                     "line_start": 178,
-                    "line_end": 257,
+                    "line_end": 263,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40142,8 +40149,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 260,
-                    "line_end": 291,
+                    "line_start": 266,
+                    "line_end": 297,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40216,8 +40223,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 342,
-                    "line_end": 344,
+                    "line_start": 349,
+                    "line_end": 351,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40269,8 +40276,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 347,
-                    "line_end": 353,
+                    "line_start": 354,
+                    "line_end": 360,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40313,8 +40320,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 356,
-                    "line_end": 363,
+                    "line_start": 363,
+                    "line_end": 370,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40361,8 +40368,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 366,
-                    "line_end": 367,
+                    "line_start": 373,
+                    "line_end": 374,
                     "debuggable": false,
                     "async": false,
                     "calls": [],
@@ -40391,8 +40398,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 370,
-                    "line_end": 371,
+                    "line_start": 377,
+                    "line_end": 378,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40432,8 +40439,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 374,
-                    "line_end": 378,
+                    "line_start": 381,
+                    "line_end": 385,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40476,8 +40483,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 381,
-                    "line_end": 385,
+                    "line_start": 388,
+                    "line_end": 392,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40520,8 +40527,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 388,
-                    "line_end": 389,
+                    "line_start": 395,
+                    "line_end": 396,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40555,8 +40562,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 395,
-                    "line_end": 432,
+                    "line_start": 402,
+                    "line_end": 439,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40644,8 +40651,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 435,
-                    "line_end": 444,
+                    "line_start": 442,
+                    "line_end": 451,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40679,8 +40686,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 447,
-                    "line_end": 465,
+                    "line_start": 454,
+                    "line_end": 472,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40730,8 +40737,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 468,
-                    "line_end": 474,
+                    "line_start": 475,
+                    "line_end": 481,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40776,8 +40783,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 477,
-                    "line_end": 481,
+                    "line_start": 484,
+                    "line_end": 488,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40818,8 +40825,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 484,
-                    "line_end": 492,
+                    "line_start": 491,
+                    "line_end": 499,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40870,8 +40877,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 495,
-                    "line_end": 508,
+                    "line_start": 502,
+                    "line_end": 515,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40943,8 +40950,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 511,
-                    "line_end": 531,
+                    "line_start": 518,
+                    "line_end": 538,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41037,8 +41044,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 534,
-                    "line_end": 563,
+                    "line_start": 541,
+                    "line_end": 570,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41093,8 +41100,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 566,
-                    "line_end": 575,
+                    "line_start": 573,
+                    "line_end": 582,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41141,8 +41148,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 578,
-                    "line_end": 604,
+                    "line_start": 585,
+                    "line_end": 611,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41224,8 +41231,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 607,
-                    "line_end": 648,
+                    "line_start": 614,
+                    "line_end": 655,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41317,11 +41324,18 @@
                             "kind": "positional_or_keyword",
                             "default": null,
                             "required": true
+                        },
+                        {
+                            "name": "values_only",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "False",
+                            "required": false
                         }
                     ],
                     "return_type": null,
-                    "line_start": 651,
-                    "line_end": 710,
+                    "line_start": 658,
+                    "line_end": 721,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41338,6 +41352,8 @@
                         "_xlsx_header",
                         "audit.update",
                         "audits.append",
+                        "convert_xlsx_values",
+                        "converted.replace",
                         "datetime.now",
                         "datetime.now(timezone.utc).strftime",
                         "enumerate",
@@ -41364,7 +41380,8 @@
                         "backend.research.indicator_research._save_workbook",
                         "backend.research.indicator_research._write_formula_sheet",
                         "backend.research.indicator_research._xlsx_header",
-                        "backend.research.indicator_research.validate_formula_specs"
+                        "backend.research.indicator_research.validate_formula_specs",
+                        "backend.research.xlsx_values.convert_xlsx_values"
                     ],
                     "unresolved_calls": [
                         "(stage / 'metadata.json').write_text",
@@ -41374,6 +41391,7 @@
                         "Workbook",
                         "audit.update",
                         "audits.append",
+                        "converted.replace",
                         "datetime.now",
                         "datetime.now(timezone.utc).strftime",
                         "enumerate",
@@ -41408,6 +41426,7 @@
                 "backend.market.yfinance_backtest.YFinanceDataError",
                 "backend.market.yfinance_backtest.download_twse_snapshot",
                 "backend.research.xlsx_safe_update.update_existing",
+                "backend.research.xlsx_values.convert_xlsx_values",
                 "backend.settings.app_settings.DEFAULTS",
                 "backend.settings.app_settings.validate_market_data_policy",
                 "backend.settings.app_settings.validate_research_excel_options",
@@ -41468,7 +41487,8 @@
                 "CalcProperties": "openpyxl.workbook.properties.CalcProperties",
                 "Alignment": "openpyxl.styles.Alignment",
                 "njit": "numba.njit",
-                "update_existing": "backend.research.xlsx_safe_update.update_existing"
+                "update_existing": "backend.research.xlsx_safe_update.update_existing",
+                "convert_xlsx_values": "backend.research.xlsx_values.convert_xlsx_values"
             },
             "internal_dependencies": [
                 "backend.computing.backend_registry",
@@ -41476,6 +41496,7 @@
                 "backend.computing.computing_profile",
                 "backend.market.yfinance_backtest",
                 "backend.research.xlsx_safe_update",
+                "backend.research.xlsx_values",
                 "backend.settings.app_settings"
             ],
             "external_dependencies": [
@@ -42732,6 +42753,134 @@
                 "backend.research.indicator_research",
                 "frontend.pages.indicator_research_page",
                 "tests.test_xlsx_safe_update"
+            ]
+        },
+        "backend.research.xlsx_values": {
+            "path": "backend/research/xlsx_values.py",
+            "description": "",
+            "public_functions": [
+                "convert_xlsx_values"
+            ],
+            "private_functions": [],
+            "classes": [],
+            "functions": {
+                "backend.research.xlsx_values.convert_xlsx_values": {
+                    "name": "convert_xlsx_values",
+                    "qualified_name": "backend.research.xlsx_values.convert_xlsx_values",
+                    "module": "backend.research.xlsx_values",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "source",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "destination",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 50,
+                    "line_end": 73,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "Path",
+                        "Path(destination).resolve",
+                        "Path(source).resolve",
+                        "RuntimeError",
+                        "ValueError",
+                        "_PS.encode",
+                        "any",
+                        "base64.b64encode",
+                        "base64.b64encode(_PS.encode('utf-16-le')).decode",
+                        "destination.exists",
+                        "destination.suffix.lower",
+                        "dict",
+                        "load_workbook",
+                        "shutil.copy2",
+                        "source.is_file",
+                        "source.suffix.lower",
+                        "str",
+                        "subprocess.run",
+                        "temp.rename",
+                        "tempfile.TemporaryDirectory",
+                        "wb.close",
+                        "ws.iter_rows"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "Path",
+                        "Path(destination).resolve",
+                        "Path(source).resolve",
+                        "RuntimeError",
+                        "ValueError",
+                        "_PS.encode",
+                        "any",
+                        "base64.b64encode",
+                        "base64.b64encode(_PS.encode('utf-16-le')).decode",
+                        "destination.exists",
+                        "destination.suffix.lower",
+                        "dict",
+                        "load_workbook",
+                        "shutil.copy2",
+                        "source.is_file",
+                        "source.suffix.lower",
+                        "str",
+                        "subprocess.run",
+                        "temp.rename",
+                        "tempfile.TemporaryDirectory",
+                        "wb.close",
+                        "ws.iter_rows"
+                    ],
+                    "called_by": [
+                        "backend.research.indicator_research.save_formula_export",
+                        "frontend.pages.indicator_research_page.IndicatorResearchWorker.run"
+                    ]
+                }
+            },
+            "imports": [
+                "base64",
+                "openpyxl.load_workbook",
+                "os",
+                "pathlib.Path",
+                "shutil",
+                "subprocess",
+                "tempfile"
+            ],
+            "import_aliases": {
+                "Path": "pathlib.Path",
+                "base64": "base64",
+                "os": "os",
+                "shutil": "shutil",
+                "subprocess": "subprocess",
+                "tempfile": "tempfile",
+                "load_workbook": "openpyxl.load_workbook"
+            },
+            "internal_dependencies": [],
+            "external_dependencies": [
+                "openpyxl"
+            ],
+            "standard_dependencies": [
+                "base64",
+                "os",
+                "pathlib",
+                "shutil",
+                "subprocess",
+                "tempfile"
+            ],
+            "unresolved_imports": [],
+            "required_by": [
+                "backend.research.indicator_research",
+                "frontend.pages.indicator_research_page"
             ]
         },
         "backend.settings": {
@@ -75600,11 +75749,25 @@
                             "kind": "keyword_only",
                             "default": "()",
                             "required": false
+                        },
+                        {
+                            "name": "values_only",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "False",
+                            "required": false
+                        },
+                        {
+                            "name": "convert_source",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "None",
+                            "required": false
                         }
                     ],
                     "return_type": null,
                     "line_start": 22,
-                    "line_end": 29,
+                    "line_end": 31,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75635,22 +75798,32 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 31,
-                    "line_end": 38,
+                    "line_start": 33,
+                    "line_end": 47,
                     "debuggable": false,
                     "async": false,
                     "calls": [
+                        "Path",
+                        "convert_xlsx_values",
                         "run_indicator_research",
                         "self.failed.emit",
+                        "self.phase.emit",
                         "self.succeeded.emit",
+                        "source.with_name",
+                        "str",
                         "traceback.format_exc"
                     ],
                     "resolved_calls": [
-                        "backend.research.indicator_research.run_indicator_research"
+                        "backend.research.indicator_research.run_indicator_research",
+                        "backend.research.xlsx_values.convert_xlsx_values"
                     ],
                     "unresolved_calls": [
+                        "Path",
                         "self.failed.emit",
+                        "self.phase.emit",
                         "self.succeeded.emit",
+                        "source.with_name",
+                        "str",
                         "traceback.format_exc"
                     ],
                     "called_by": []
@@ -75686,8 +75859,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 42,
-                    "line_end": 109,
+                    "line_start": 51,
+                    "line_end": 120,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75804,8 +75977,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 111,
-                    "line_end": 112,
+                    "line_start": 122,
+                    "line_end": 123,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75839,8 +76012,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 114,
-                    "line_end": 122,
+                    "line_start": 125,
+                    "line_end": 133,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75887,8 +76060,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 124,
-                    "line_end": 140,
+                    "line_start": 135,
+                    "line_end": 151,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75942,8 +76115,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 142,
-                    "line_end": 160,
+                    "line_start": 153,
+                    "line_end": 171,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76009,8 +76182,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 162,
-                    "line_end": 220,
+                    "line_start": 173,
+                    "line_end": 219,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76028,14 +76201,12 @@
                         "len",
                         "parse_symbols",
                         "self._finished",
-                        "self._locks.append",
                         "self._read_formulas",
+                        "self._start_worker",
                         "self.basis.currentData",
                         "self.end.date",
                         "self.end.date().toPython",
-                        "self.open_button.setEnabled",
                         "self.output_mode.currentData",
-                        "self.progress.setValue",
                         "self.settings.effective",
                         "self.settings.load_global",
                         "self.settings.market_policy_context",
@@ -76049,14 +76220,7 @@
                         "str",
                         "text.split",
                         "tuple",
-                        "widget.isEnabled",
-                        "widget.setEnabled",
-                        "worker.failed.connect",
                         "worker.finished.connect",
-                        "worker.phase.connect",
-                        "worker.progress.connect",
-                        "worker.start",
-                        "worker.succeeded.connect",
                         "x.strip"
                     ],
                     "resolved_calls": [
@@ -76064,7 +76228,8 @@
                         "backend.research.xlsx_safe_update.inspect_sheets",
                         "frontend.components.ui_common.show_error",
                         "frontend.pages.indicator_research_page.IndicatorResearchPage._finished",
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._read_formulas"
+                        "frontend.pages.indicator_research_page.IndicatorResearchPage._read_formulas",
+                        "frontend.pages.indicator_research_page.IndicatorResearchPage._start_worker"
                     ],
                     "unresolved_calls": [
                         "', '.join",
@@ -76078,13 +76243,10 @@
                         "ValueError",
                         "getattr",
                         "len",
-                        "self._locks.append",
                         "self.basis.currentData",
                         "self.end.date",
                         "self.end.date().toPython",
-                        "self.open_button.setEnabled",
                         "self.output_mode.currentData",
-                        "self.progress.setValue",
                         "self.settings.effective",
                         "self.settings.load_global",
                         "self.settings.market_policy_context",
@@ -76097,6 +76259,45 @@
                         "str",
                         "text.split",
                         "tuple",
+                        "worker.finished.connect",
+                        "x.strip"
+                    ],
+                    "called_by": []
+                },
+                "frontend.pages.indicator_research_page.IndicatorResearchPage._start_worker": {
+                    "name": "_start_worker",
+                    "qualified_name": "frontend.pages.indicator_research_page.IndicatorResearchPage._start_worker",
+                    "module": "frontend.pages.indicator_research_page",
+                    "class": "IndicatorResearchPage",
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "worker",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 221,
+                    "line_end": 240,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "getattr",
+                        "self._locks.append",
+                        "self.open_button.setEnabled",
+                        "self.progress.setValue",
+                        "self.window",
                         "widget.isEnabled",
                         "widget.setEnabled",
                         "worker.failed.connect",
@@ -76104,10 +76305,27 @@
                         "worker.phase.connect",
                         "worker.progress.connect",
                         "worker.start",
-                        "worker.succeeded.connect",
-                        "x.strip"
+                        "worker.succeeded.connect"
                     ],
-                    "called_by": []
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "getattr",
+                        "self._locks.append",
+                        "self.open_button.setEnabled",
+                        "self.progress.setValue",
+                        "self.window",
+                        "widget.isEnabled",
+                        "widget.setEnabled",
+                        "worker.failed.connect",
+                        "worker.finished.connect",
+                        "worker.phase.connect",
+                        "worker.progress.connect",
+                        "worker.start",
+                        "worker.succeeded.connect"
+                    ],
+                    "called_by": [
+                        "frontend.pages.indicator_research_page.IndicatorResearchPage._execute"
+                    ]
                 },
                 "frontend.pages.indicator_research_page.IndicatorResearchPage._progress": {
                     "name": "_progress",
@@ -76140,8 +76358,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 222,
-                    "line_end": 224,
+                    "line_start": 242,
+                    "line_end": 244,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76181,8 +76399,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 226,
-                    "line_end": 237,
+                    "line_start": 246,
+                    "line_end": 263,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76190,6 +76408,8 @@
                         "record.get",
                         "result.get",
                         "self.open_button.setEnabled",
+                        "self.progress.setRange",
+                        "self.progress.setValue",
                         "self.status.setText",
                         "sum"
                     ],
@@ -76199,6 +76419,8 @@
                         "record.get",
                         "result.get",
                         "self.open_button.setEnabled",
+                        "self.progress.setRange",
+                        "self.progress.setValue",
                         "self.status.setText",
                         "sum"
                     ],
@@ -76228,8 +76450,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 239,
-                    "line_end": 241,
+                    "line_start": 265,
+                    "line_end": 267,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76261,8 +76483,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 243,
-                    "line_end": 249,
+                    "line_start": 269,
+                    "line_end": 275,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76297,8 +76519,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 251,
-                    "line_end": 253,
+                    "line_start": 277,
+                    "line_end": 279,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76345,6 +76567,7 @@
                 "backend.research.indicator_research.save_formula_environment",
                 "backend.research.indicator_research.validate_formula_specs",
                 "backend.research.xlsx_safe_update.inspect_sheets",
+                "backend.research.xlsx_values.convert_xlsx_values",
                 "backend.settings.app_settings.validate_research_excel_options",
                 "frontend.components.ui_common.show_error",
                 "frontend.pages.backtest_page.MarketMissingConfirmation",
@@ -76383,6 +76606,7 @@
                 "save_formula_environment": "backend.research.indicator_research.save_formula_environment",
                 "resolve_start_date": "backend.market.date_range_rules.resolve_start_date",
                 "validate_research_excel_options": "backend.settings.app_settings.validate_research_excel_options",
+                "convert_xlsx_values": "backend.research.xlsx_values.convert_xlsx_values",
                 "traceback": "traceback",
                 "inspect_sheets": "backend.research.xlsx_safe_update.inspect_sheets"
             },
@@ -76390,6 +76614,7 @@
                 "backend.market.date_range_rules",
                 "backend.research.indicator_research",
                 "backend.research.xlsx_safe_update",
+                "backend.research.xlsx_values",
                 "backend.settings.app_settings",
                 "frontend.components.ui_common",
                 "frontend.pages.backtest_page"

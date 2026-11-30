@@ -175,13 +175,15 @@ def research_task(symbol, snapshot, audit, periods, horizons, basis, include_ohl
         return {'symbol': symbol, 'frame': None, 'audit': audit, 'error': f'{type(exc).__name__}: {exc}'}
 
 
-def run_indicator_research(symbols, start, end, periods, horizons, basis, include_ohlcv, settings, directory, progress=None, phase=None, *, confirm_missing=None, policy_source="explicit", formula_specs=None, update_target=None, update_sheets=()):
+def run_indicator_research(symbols, start, end, periods, horizons, basis, include_ohlcv, settings, directory, progress=None, phase=None, *, confirm_missing=None, policy_source="explicit", formula_specs=None, update_target=None, update_sheets=(), values_only=False):
     from backend.computing.computing_engine import ComputingEngine
     from backend.computing.computing_profile import create_computing_profile
     from backend.computing.backend_registry import BackendRegistry
     from backend.market.yfinance_backtest import download_twse_snapshot, YFinanceDataError
 
     excel_options = _excel_options(settings.get('indicator_research'))
+    if values_only and (formula_specs is None or update_target is not None):
+        raise ValueError('純數值模式僅支援新建公式研究 XLSX')
     if update_target is not None and formula_specs is None:
         raise ValueError("更新既有 XLSX 僅支援公式研究模式")
     if formula_specs is not None:
@@ -248,7 +250,11 @@ def run_indicator_research(symbols, start, end, periods, horizons, basis, includ
         result = save_export(ordered, directory, metadata)
     else:
         metadata['implementation'] = 'excel_formulas_pending_recalculation'
-        result = save_formula_export(ordered, directory, metadata, formula_specs)
+        if values_only:
+            metadata['implementation'] = 'excel_com_values'
+            if phase:
+                phase('Excel 正在計算並轉換為純數值……')
+        result = save_formula_export(ordered, directory, metadata, formula_specs, values_only=values_only)
         if update_target is not None:
             from backend.research.xlsx_safe_update import update_existing
             result.update(update_existing(update_target, Path(result["directory"]) / "research_data.xlsx", update_sheets, result))
@@ -326,6 +332,7 @@ _XLSX_TEXT = {
     'formula_anchor': '公式基準列', 'calculation': '計算方式', 'purpose': '研究用途',
     'price_basis': '價格基礎', 'missing_rule': '缺漏資料規則',
     'raw': '未還原價格', 'adjusted': '還原價格',
+    'Calculated by Excel; cell formulas replaced with values': '已由 Excel 計算；儲存格公式已轉為數值',
     'Excel recalculates on open; cached results not available': 'Excel 開啟時重新計算；尚無快取計算結果',
     'Research only; forward returns must not enter trading signals': '僅供研究；遠期報酬不得用於交易訊號',
     'One row per expected session; missing sessions blank with Observed=0': '每個預期交易日一列；缺漏日留白且實際有行情為 0',
@@ -648,7 +655,7 @@ def _write_formula_sheet(sheet, record, specs, excel_options=None):
     return len(dates)
 
 
-def save_formula_export(records, directory, metadata, formula_specs):
+def save_formula_export(records, directory, metadata, formula_specs, *, values_only=False):
     from openpyxl import Workbook
     from openpyxl.workbook.properties import CalcProperties
     specs = validate_formula_specs(formula_specs)
@@ -663,7 +670,7 @@ def save_formula_export(records, directory, metadata, formula_specs):
     wb.calculation = CalcProperties(calcMode='auto', fullCalcOnLoad=True, forceFullCalc=True)
     info = wb.active
     info.title = t('Info')
-    for row in [('Item','Content'), ('formula_anchor',FORMULA_ANCHOR), ('calculation','Excel recalculates on open; cached results not available'), ('purpose','Research only; forward returns must not enter trading signals'), ('price_basis',metadata['price_basis']), ('missing_rule','One row per expected session; missing sessions blank with Observed=0')]:
+    for row in [('Item','Content'), ('formula_anchor',FORMULA_ANCHOR), ('calculation','Calculated by Excel; cell formulas replaced with values' if values_only else 'Excel recalculates on open; cached results not available'), ('purpose','Research only; forward returns must not enter trading signals'), ('price_basis',metadata['price_basis']), ('missing_rule','One row per expected session; missing sessions blank with Observed=0')]:
         _append_literals(info, tuple(t(value) for value in row))
     _format_sheet(info)
     info.column_dimensions['A'].width = 32
@@ -697,8 +704,12 @@ def save_formula_export(records, directory, metadata, formula_specs):
             _append_literals(sheet, item)
         _format_sheet(sheet)
         _save_workbook(wb, stage/'research_data.xlsx')
+        if values_only:
+            from backend.research.xlsx_values import convert_xlsx_values
+            converted = convert_xlsx_values(stage/'research_data.xlsx', stage/'values.xlsx')
+            converted.replace(stage/'research_data.xlsx')
         manifest = {**metadata, 'files':['research_data.xlsx'], 'rows':rows, 'worksheet_rows':worksheet_rows,
-            'common_valid_rows':None, 'excel_language':language, 'excel_decimal_places':digits, 'formula_calculation':'pending_excel', 'formula_specs':[(x[0],x[1]) for x in specs],
+            'common_valid_rows':None, 'excel_language':language, 'excel_decimal_places':digits, 'formula_calculation':'values_only' if values_only else 'pending_excel', 'formula_specs':[(x[0],x[1]) for x in specs],
             'successful_symbols':len(records)-len(failures), 'failed_symbols':len(failures), 'audits':audits}
         (stage/'metadata.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2,default=str,allow_nan=False),encoding='utf-8')
         stage.rename(target)

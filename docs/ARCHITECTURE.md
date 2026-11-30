@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-11-30T07:43:52.349674+00:00
-- 模組數量：193
-- 函式數量：1734
+- 掃描時間：2026-11-30T13:38:20.971802+00:00
+- 模組數量：194
+- 函式數量：1736
 
 ## 2. 專案結構
 
@@ -120,7 +120,8 @@
 |   |   |-- stock_classification.py
 |   |   |-- stock_features.py
 |   |   |-- stock_research.py
-|   |   `-- xlsx_safe_update.py
+|   |   |-- xlsx_safe_update.py
+|   |   `-- xlsx_values.py
 |   |-- settings
 |   |   |-- __init__.py
 |   |   `-- app_settings.py
@@ -4035,7 +4036,7 @@ Daily indicator observations for offline research, not trading signals.
 - 路徑：`backend/research/indicator_research.py`
 - 公開函式：`parse_periods`、`parse_symbols`、`build_observations`、`research_task`、`run_indicator_research`、`save_export`、`validate_formula_specs`、`default_formula_specs`、`write_table_xlsx`、`save_formula_environment`、`load_formula_environment`、`save_formula_export`
 - 類別：無
-- 依賴模組：`backend.computing.backend_registry`、`backend.computing.computing_engine`、`backend.computing.computing_profile`、`backend.market.yfinance_backtest`、`backend.research.xlsx_safe_update`、`backend.settings.app_settings`
+- 依賴模組：`backend.computing.backend_registry`、`backend.computing.computing_engine`、`backend.computing.computing_profile`、`backend.market.yfinance_backtest`、`backend.research.xlsx_safe_update`、`backend.research.xlsx_values`、`backend.settings.app_settings`
 - 被依賴模組：`backend.research.xlsx_safe_update`、`frontend.pages.backtest_page`、`frontend.pages.indicator_research_page`、`frontend.pages.stock_research_page`、`tests.test_excel_header_localization`、`tests.test_r8_yfinance`、`tests.test_xlsx_safe_update`
 - 外部套件：`numba`、`numpy`、`openpyxl`、`pandas`
 
@@ -4160,6 +4161,21 @@ Fail-closed update of existing research worksheet cells, without workbook resave
 尚未提供函式說明
 
 #### `update_existing`
+
+尚未提供函式說明
+
+### backend.research.xlsx_values
+
+尚未提供模組說明
+
+- 路徑：`backend/research/xlsx_values.py`
+- 公開函式：`convert_xlsx_values`
+- 類別：無
+- 依賴模組：無
+- 被依賴模組：`backend.research.indicator_research`、`frontend.pages.indicator_research_page`
+- 外部套件：`openpyxl`
+
+#### `convert_xlsx_values`
 
 尚未提供函式說明
 
@@ -6185,7 +6201,7 @@ Independent benchmark GUI.
 - 路徑：`frontend/pages/indicator_research_page.py`
 - 公開函式：無
 - 類別：`IndicatorResearchWorker`、`IndicatorResearchPage`
-- 依賴模組：`backend.market.date_range_rules`、`backend.research.indicator_research`、`backend.research.xlsx_safe_update`、`backend.settings.app_settings`、`frontend.components.ui_common`、`frontend.pages.backtest_page`
+- 依賴模組：`backend.market.date_range_rules`、`backend.research.indicator_research`、`backend.research.xlsx_safe_update`、`backend.research.xlsx_values`、`backend.settings.app_settings`、`frontend.components.ui_common`、`frontend.pages.backtest_page`
 - 被依賴模組：`frontend.app`
 - 外部套件：`PySide6`
 
@@ -8201,6 +8217,7 @@ backend.research.indicator_research -> backend.computing.computing_engine
 backend.research.indicator_research -> backend.computing.computing_profile
 backend.research.indicator_research -> backend.market.yfinance_backtest
 backend.research.indicator_research -> backend.research.xlsx_safe_update
+backend.research.indicator_research -> backend.research.xlsx_values
 backend.research.indicator_research -> backend.settings.app_settings
 backend.research.stock_research -> backend.computing.backend_registry
 backend.research.stock_research -> backend.computing.computing_engine
@@ -8324,6 +8341,7 @@ frontend.pages.benchmark_page -> frontend.components.ui_common
 frontend.pages.indicator_research_page -> backend.market.date_range_rules
 frontend.pages.indicator_research_page -> backend.research.indicator_research
 frontend.pages.indicator_research_page -> backend.research.xlsx_safe_update
+frontend.pages.indicator_research_page -> backend.research.xlsx_values
 frontend.pages.indicator_research_page -> backend.settings.app_settings
 frontend.pages.indicator_research_page -> frontend.components.ui_common
 frontend.pages.indicator_research_page -> frontend.pages.backtest_page
