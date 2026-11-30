@@ -274,3 +274,12 @@ Phase 4.5 與 Phase 5 的待驗證項目見第 5 節。其他交接待辦如下�
 - Changed paths: backend/research/formula_values.py, backend/research/indicator_research.py, backend/research/xlsx_values.py, frontend/pages/indicator_research_page.py, tests/test_ex12_fast_values.py
 - Passed tests: ['{python}', '-m', 'py_compile', 'backend/research/formula_values.py', 'backend/research/indicator_research.py', 'backend/research/xlsx_values.py', 'frontend/pages/indicator_research_page.py']; ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_ex12_fast_values.py', '-v']; ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_xlsx_safe_update.py', '-v']
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: EX-13 force Excel full rebuild and freeze cached values via XML
+
+- Date: 2026-11-30T22:50:13+08:00
+- Base: `ad30916299fef8bcad121f045c9e94bcc9a1f77b`
+- Patch SHA-256: `9fee17045f2562e3afed1496f096d79d81ca88f8d28a53bce6cf4fb3f26844df`
+- Changed paths: backend/research/indicator_research.py, backend/research/xlsx_values.py, frontend/pages/indicator_research_page.py, tests/test_ex12_fast_values.py, tests/test_ex13_excel_values.py
+- Passed tests: ['{python}', '-m', 'py_compile', 'backend/research/indicator_research.py', 'backend/research/xlsx_values.py', 'frontend/pages/indicator_research_page.py']; ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_ex13_excel_values.py', '-v']; ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_ex12_fast_values.py', '-v']; ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_xlsx_safe_update.py', '-v']
+- Manual GUI and external-service acceptance: not implied by these tests.

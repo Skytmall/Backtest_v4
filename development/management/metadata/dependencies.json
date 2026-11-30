@@ -1,8 +1,8 @@
 {
     "version": "1.3.1",
-    "generated_at": "2026-11-30T14:27:35.818923+00:00",
-    "module_count": 196,
-    "function_count": 1757,
+    "generated_at": "2026-11-30T14:50:16.137188+00:00",
+    "module_count": 197,
+    "function_count": 1764,
     "circular_dependencies": [
         [
             "backend.backtest.numerical.numerical_backtest",
@@ -39355,9 +39355,6 @@
                     ],
                     "called_by": [
                         "backend.research.formula_values.calculate_values",
-                        "backend.research.indicator_research._save_numeric_export",
-                        "backend.research.indicator_research.run_indicator_research",
-                        "backend.research.xlsx_values._native_conversion",
                         "tests.test_ex12_fast_values.FastValuesTests.test_formula_errors_and_unsupported"
                     ]
                 },
@@ -39497,8 +39494,6 @@
                         "results.append"
                     ],
                     "called_by": [
-                        "backend.research.indicator_research._compute_formula_record",
-                        "backend.research.xlsx_values._native_conversion",
                         "tests.test_ex12_fast_values.FastValuesTests.test_formula_errors_and_unsupported"
                     ]
                 },
@@ -39703,8 +39698,6 @@
             ],
             "unresolved_imports": [],
             "required_by": [
-                "backend.research.indicator_research",
-                "backend.research.xlsx_values",
                 "tests.test_ex12_fast_values"
             ]
         },
@@ -39745,9 +39738,7 @@
                 "_format_sheet",
                 "_save_workbook",
                 "_validate_formula_configuration",
-                "_write_formula_sheet",
-                "_compute_formula_record",
-                "_save_numeric_export"
+                "_write_formula_sheet"
             ],
             "classes": [],
             "functions": {
@@ -40309,27 +40300,18 @@
                             "kind": "positional_or_keyword",
                             "default": null,
                             "required": true
-                        },
-                        {
-                            "name": "value_specs",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": "None",
-                            "required": false
                         }
                     ],
                     "return_type": null,
                     "line_start": 168,
-                    "line_end": 178,
+                    "line_end": 175,
                     "debuggable": false,
                     "async": false,
                     "calls": [
-                        "_compute_formula_record",
                         "build_observations",
                         "type"
                     ],
                     "resolved_calls": [
-                        "backend.research.indicator_research._compute_formula_record",
                         "backend.research.indicator_research.build_observations"
                     ],
                     "unresolved_calls": [
@@ -40468,8 +40450,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 181,
-                    "line_end": 273,
+                    "line_start": 178,
+                    "line_end": 259,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40479,7 +40461,6 @@
                         "RuntimeError",
                         "ValueError",
                         "_excel_options",
-                        "compile_formula",
                         "create_computing_profile",
                         "download_twse_snapshot",
                         "end.isoformat",
@@ -40509,7 +40490,6 @@
                     "resolved_calls": [
                         "backend.computing.computing_profile.create_computing_profile",
                         "backend.market.yfinance_backtest.download_twse_snapshot",
-                        "backend.research.formula_values.compile_formula",
                         "backend.research.indicator_research._excel_options",
                         "backend.research.indicator_research.save_export",
                         "backend.research.indicator_research.save_formula_export",
@@ -40577,8 +40557,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 276,
-                    "line_end": 307,
+                    "line_start": 262,
+                    "line_end": 293,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40651,8 +40631,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 364,
-                    "line_end": 366,
+                    "line_start": 350,
+                    "line_end": 352,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40663,7 +40643,6 @@
                     ],
                     "unresolved_calls": [],
                     "called_by": [
-                        "backend.research.indicator_research._save_numeric_export",
                         "backend.research.indicator_research._write_formula_sheet",
                         "backend.research.indicator_research._xlsx_header",
                         "backend.research.indicator_research.run_indicator_research",
@@ -40705,8 +40684,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 369,
-                    "line_end": 375,
+                    "line_start": 355,
+                    "line_end": 361,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40749,8 +40728,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 378,
-                    "line_end": 385,
+                    "line_start": 364,
+                    "line_end": 371,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40772,13 +40751,11 @@
                         "re.fullmatch"
                     ],
                     "called_by": [
-                        "backend.research.indicator_research._save_numeric_export",
                         "backend.research.indicator_research._write_formula_sheet",
                         "backend.research.indicator_research.save_formula_export",
                         "backend.research.indicator_research.validate_formula_specs",
                         "backend.research.indicator_research.write_table_xlsx",
                         "backend.research.xlsx_safe_update._replace_sheet",
-                        "backend.research.xlsx_values._native_conversion",
                         "tests.test_excel_header_localization.ExcelHeaderTests.test_three_languages_precision_and_fallback"
                     ]
                 },
@@ -40799,15 +40776,14 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 388,
-                    "line_end": 389,
+                    "line_start": 374,
+                    "line_end": 375,
                     "debuggable": false,
                     "async": false,
                     "calls": [],
                     "resolved_calls": [],
                     "unresolved_calls": [],
                     "called_by": [
-                        "backend.research.indicator_research._save_numeric_export",
                         "backend.research.indicator_research._write_formula_sheet",
                         "backend.research.indicator_research.write_table_xlsx",
                         "backend.research.xlsx_safe_update._replace_sheet"
@@ -40830,8 +40806,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 392,
-                    "line_end": 393,
+                    "line_start": 378,
+                    "line_end": 379,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40844,8 +40820,7 @@
                     "called_by": [
                         "backend.research.indicator_research._canonical",
                         "backend.research.indicator_research._environment_sheet",
-                        "backend.research.xlsx_safe_update.update_existing",
-                        "backend.research.xlsx_values._native_conversion"
+                        "backend.research.xlsx_safe_update.update_existing"
                     ]
                 },
                 "backend.research.indicator_research._canonical": {
@@ -40872,8 +40847,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 396,
-                    "line_end": 400,
+                    "line_start": 382,
+                    "line_end": 386,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40916,8 +40891,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 403,
-                    "line_end": 407,
+                    "line_start": 389,
+                    "line_end": 393,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40960,8 +40935,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 410,
-                    "line_end": 411,
+                    "line_start": 396,
+                    "line_end": 397,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40975,8 +40950,7 @@
                         "tuple"
                     ],
                     "called_by": [
-                        "backend.research.indicator_research.load_formula_environment",
-                        "backend.research.xlsx_values._native_conversion"
+                        "backend.research.indicator_research.load_formula_environment"
                     ]
                 },
                 "backend.research.indicator_research.validate_formula_specs": {
@@ -40996,8 +40970,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 417,
-                    "line_end": 454,
+                    "line_start": 403,
+                    "line_end": 440,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41056,9 +41030,7 @@
                         "backend.research.indicator_research.run_indicator_research",
                         "backend.research.indicator_research.save_formula_environment",
                         "backend.research.indicator_research.save_formula_export",
-                        "backend.research.xlsx_values._native_conversion",
                         "frontend.pages.indicator_research_page.IndicatorResearchPage._read_formulas",
-                        "tests.test_ex12_fast_values.FastValuesTests.test_task_policy",
                         "tests.test_excel_header_localization.ExcelHeaderTests.test_research_headers_and_windows",
                         "tests.test_r8_yfinance.FormulaEnvironmentTests.test_formula_environment_roundtrip_and_reject_external"
                     ]
@@ -41087,8 +41059,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 457,
-                    "line_end": 466,
+                    "line_start": 443,
+                    "line_end": 452,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41122,8 +41094,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 469,
-                    "line_end": 487,
+                    "line_start": 455,
+                    "line_end": 473,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41173,8 +41145,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 490,
-                    "line_end": 496,
+                    "line_start": 476,
+                    "line_end": 482,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41192,8 +41164,7 @@
                         "len"
                     ],
                     "called_by": [
-                        "backend.research.indicator_research._append_literals",
-                        "backend.research.indicator_research._save_numeric_export"
+                        "backend.research.indicator_research._append_literals"
                     ]
                 },
                 "backend.research.indicator_research._append_literals": {
@@ -41220,8 +41191,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 499,
-                    "line_end": 503,
+                    "line_start": 485,
+                    "line_end": 489,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41262,8 +41233,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 506,
-                    "line_end": 514,
+                    "line_start": 492,
+                    "line_end": 500,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41314,8 +41285,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 517,
-                    "line_end": 530,
+                    "line_start": 503,
+                    "line_end": 516,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41344,7 +41315,6 @@
                         "wb.save"
                     ],
                     "called_by": [
-                        "backend.research.indicator_research._save_numeric_export",
                         "backend.research.indicator_research.save_formula_environment",
                         "backend.research.indicator_research.save_formula_export",
                         "backend.research.indicator_research.write_table_xlsx"
@@ -41388,8 +41358,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 533,
-                    "line_end": 553,
+                    "line_start": 519,
+                    "line_end": 539,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41482,8 +41452,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 556,
-                    "line_end": 586,
+                    "line_start": 542,
+                    "line_end": 572,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41539,8 +41509,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 589,
-                    "line_end": 616,
+                    "line_start": 575,
+                    "line_end": 602,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41593,8 +41563,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 619,
-                    "line_end": 648,
+                    "line_start": 605,
+                    "line_end": 634,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41677,13 +41647,12 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 651,
-                    "line_end": 692,
+                    "line_start": 637,
+                    "line_end": 680,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "Translator",
-                        "Translator(formula, origin=f'{col}{FORMULA_ANCHOR}').translate_formula",
                         "ValueError",
                         "_append_literals",
                         "_excel_options",
@@ -41703,7 +41672,8 @@
                         "record['frame'].copy",
                         "set",
                         "sheet.cell",
-                        "sorted"
+                        "sorted",
+                        "translator.translate_formula"
                     ],
                     "resolved_calls": [
                         "backend.research.indicator_research._append_literals",
@@ -41714,7 +41684,6 @@
                     ],
                     "unresolved_calls": [
                         "Translator",
-                        "Translator(formula, origin=f'{col}{FORMULA_ANCHOR}').translate_formula",
                         "ValueError",
                         "date.fromisoformat",
                         "enumerate",
@@ -41729,7 +41698,8 @@
                         "record['frame'].copy",
                         "set",
                         "sheet.cell",
-                        "sorted"
+                        "sorted",
+                        "translator.translate_formula"
                     ],
                     "called_by": [
                         "backend.research.indicator_research.save_formula_export"
@@ -41779,13 +41749,6 @@
                             "required": false
                         },
                         {
-                            "name": "backend",
-                            "type": null,
-                            "kind": "keyword_only",
-                            "default": "None",
-                            "required": false
-                        },
-                        {
                             "name": "phase",
                             "type": null,
                             "kind": "keyword_only",
@@ -41794,8 +41757,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 695,
-                    "line_end": 758,
+                    "line_start": 683,
+                    "line_end": 762,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41803,28 +41766,35 @@
                         "Alignment",
                         "CalcProperties",
                         "Path",
-                        "ValueError",
+                        "RuntimeError",
                         "Workbook",
                         "_append_literals",
                         "_excel_options",
                         "_format_sheet",
-                        "_save_numeric_export",
                         "_save_workbook",
                         "_write_formula_sheet",
                         "_xlsx_header",
                         "audit.update",
                         "audits.append",
+                        "convert_xlsx_values",
+                        "converted.replace",
+                        "counts.values",
                         "datetime.now",
                         "datetime.now(timezone.utc).strftime",
                         "enumerate",
                         "failures.append",
+                        "get_column_letter",
                         "info.iter_rows",
                         "json.dumps",
                         "len",
+                        "perf_counter",
+                        "phase",
                         "root.mkdir",
+                        "set",
                         "shutil.rmtree",
                         "stage.rename",
                         "str",
+                        "sum",
                         "t",
                         "tempfile.mkdtemp",
                         "tuple",
@@ -41837,32 +41807,39 @@
                         "backend.research.indicator_research._append_literals",
                         "backend.research.indicator_research._excel_options",
                         "backend.research.indicator_research._format_sheet",
-                        "backend.research.indicator_research._save_numeric_export",
                         "backend.research.indicator_research._save_workbook",
                         "backend.research.indicator_research._write_formula_sheet",
                         "backend.research.indicator_research._xlsx_header",
-                        "backend.research.indicator_research.validate_formula_specs"
+                        "backend.research.indicator_research.validate_formula_specs",
+                        "backend.research.xlsx_values.convert_xlsx_values"
                     ],
                     "unresolved_calls": [
                         "(stage / 'metadata.json').write_text",
                         "Alignment",
                         "CalcProperties",
                         "Path",
-                        "ValueError",
+                        "RuntimeError",
                         "Workbook",
                         "audit.update",
                         "audits.append",
+                        "converted.replace",
+                        "counts.values",
                         "datetime.now",
                         "datetime.now(timezone.utc).strftime",
                         "enumerate",
                         "failures.append",
+                        "get_column_letter",
                         "info.iter_rows",
                         "json.dumps",
                         "len",
+                        "perf_counter",
+                        "phase",
                         "root.mkdir",
+                        "set",
                         "shutil.rmtree",
                         "stage.rename",
                         "str",
+                        "sum",
                         "t",
                         "tempfile.mkdtemp",
                         "tuple",
@@ -41872,239 +41849,10 @@
                     ],
                     "called_by": [
                         "backend.research.indicator_research.run_indicator_research",
-                        "tests.test_ex12_fast_values.FastValuesTests.test_direct_all_backends_and_guards",
-                        "tests.test_ex12_fast_values.FastValuesTests.test_uncached_native_conversion_no_excel",
+                        "tests.test_ex13_excel_values.ExcelValuesTests.test_new_values_uses_excel_and_preserves_formula_mode",
                         "tests.test_excel_header_localization.ExcelHeaderTests.test_research_headers_and_windows",
                         "tests.test_excel_header_localization.ExcelHeaderTests.test_three_languages_precision_and_fallback",
                         "tests.test_r8_yfinance.FormulaEnvironmentTests.test_formula_missing_window_and_symbol_isolation"
-                    ]
-                },
-                "backend.research.indicator_research._compute_formula_record": {
-                    "name": "_compute_formula_record",
-                    "qualified_name": "backend.research.indicator_research._compute_formula_record",
-                    "module": "backend.research.indicator_research",
-                    "class": null,
-                    "description": "",
-                    "visibility": "private",
-                    "parameters": [
-                        {
-                            "name": "record",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        },
-                        {
-                            "name": "specs",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        },
-                        {
-                            "name": "backend",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        }
-                    ],
-                    "return_type": null,
-                    "line_start": 762,
-                    "line_end": 781,
-                    "debuggable": false,
-                    "async": false,
-                    "calls": [
-                        "ValueError",
-                        "calculate_values",
-                        "frame.index.astype",
-                        "frame.reindex",
-                        "frame.reindex(dates)[list(FORMULA_HEADERS[2:7])].to_numpy",
-                        "len",
-                        "list",
-                        "mask.copy",
-                        "np.asarray",
-                        "np.isfinite",
-                        "record['frame'].set_index",
-                        "set",
-                        "sorted"
-                    ],
-                    "resolved_calls": [
-                        "backend.research.formula_values.calculate_values"
-                    ],
-                    "unresolved_calls": [
-                        "ValueError",
-                        "frame.index.astype",
-                        "frame.reindex",
-                        "frame.reindex(dates)[list(FORMULA_HEADERS[2:7])].to_numpy",
-                        "len",
-                        "list",
-                        "mask.copy",
-                        "np.asarray",
-                        "np.isfinite",
-                        "record['frame'].set_index",
-                        "set",
-                        "sorted"
-                    ],
-                    "called_by": [
-                        "backend.research.indicator_research._save_numeric_export",
-                        "backend.research.indicator_research.research_task"
-                    ]
-                },
-                "backend.research.indicator_research._save_numeric_export": {
-                    "name": "_save_numeric_export",
-                    "qualified_name": "backend.research.indicator_research._save_numeric_export",
-                    "module": "backend.research.indicator_research",
-                    "class": null,
-                    "description": "Write actual values in one streaming pass, with no formula workbook or COM.",
-                    "visibility": "private",
-                    "parameters": [
-                        {
-                            "name": "records",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        },
-                        {
-                            "name": "directory",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        },
-                        {
-                            "name": "metadata",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        },
-                        {
-                            "name": "specs",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        },
-                        {
-                            "name": "backend",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        },
-                        {
-                            "name": "phase",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": "None",
-                            "required": false
-                        }
-                    ],
-                    "return_type": null,
-                    "line_start": 784,
-                    "line_end": 874,
-                    "debuggable": false,
-                    "async": false,
-                    "calls": [
-                        "(stage / 'metadata.json').write_text",
-                        "CalcProperties",
-                        "Font",
-                        "Path",
-                        "PatternFill",
-                        "Workbook",
-                        "WriteOnlyCell",
-                        "_compute_formula_record",
-                        "_excel_options",
-                        "_literal",
-                        "_number_format",
-                        "_save_workbook",
-                        "_xlsx_header",
-                        "append",
-                        "audit.update",
-                        "audits.append",
-                        "bool",
-                        "common.sum",
-                        "compile_formula",
-                        "date.fromisoformat",
-                        "datetime.now",
-                        "datetime.now(timezone.utc).strftime",
-                        "enumerate",
-                        "failures.append",
-                        "float",
-                        "int",
-                        "json.dumps",
-                        "len",
-                        "line.append",
-                        "make_sheet",
-                        "np.isfinite",
-                        "phase",
-                        "record.get",
-                        "root.mkdir",
-                        "sheet._writer.cleanup",
-                        "sheet.append",
-                        "sheet.close",
-                        "shutil.rmtree",
-                        "stage.rename",
-                        "str",
-                        "t",
-                        "tempfile.mkdtemp",
-                        "tuple",
-                        "uuid.uuid4",
-                        "wb.close"
-                    ],
-                    "resolved_calls": [
-                        "backend.research.formula_values.compile_formula",
-                        "backend.research.indicator_research._compute_formula_record",
-                        "backend.research.indicator_research._excel_options",
-                        "backend.research.indicator_research._literal",
-                        "backend.research.indicator_research._number_format",
-                        "backend.research.indicator_research._save_workbook",
-                        "backend.research.indicator_research._xlsx_header"
-                    ],
-                    "unresolved_calls": [
-                        "(stage / 'metadata.json').write_text",
-                        "CalcProperties",
-                        "Font",
-                        "Path",
-                        "PatternFill",
-                        "Workbook",
-                        "WriteOnlyCell",
-                        "append",
-                        "audit.update",
-                        "audits.append",
-                        "bool",
-                        "common.sum",
-                        "date.fromisoformat",
-                        "datetime.now",
-                        "datetime.now(timezone.utc).strftime",
-                        "enumerate",
-                        "failures.append",
-                        "float",
-                        "int",
-                        "json.dumps",
-                        "len",
-                        "line.append",
-                        "make_sheet",
-                        "np.isfinite",
-                        "phase",
-                        "record.get",
-                        "root.mkdir",
-                        "sheet._writer.cleanup",
-                        "sheet.append",
-                        "sheet.close",
-                        "shutil.rmtree",
-                        "stage.rename",
-                        "str",
-                        "t",
-                        "tempfile.mkdtemp",
-                        "tuple",
-                        "uuid.uuid4",
-                        "wb.close"
-                    ],
-                    "called_by": [
-                        "backend.research.indicator_research.save_formula_export"
                     ]
                 }
             },
@@ -42115,9 +41863,8 @@
                 "backend.computing.computing_profile.create_computing_profile",
                 "backend.market.yfinance_backtest.YFinanceDataError",
                 "backend.market.yfinance_backtest.download_twse_snapshot",
-                "backend.research.formula_values.calculate_values",
-                "backend.research.formula_values.compile_formula",
                 "backend.research.xlsx_safe_update.update_existing",
+                "backend.research.xlsx_values.convert_xlsx_values",
                 "backend.settings.app_settings.DEFAULTS",
                 "backend.settings.app_settings.validate_market_data_policy",
                 "backend.settings.app_settings.validate_research_excel_options",
@@ -42129,7 +41876,6 @@
                 "numba.njit",
                 "numpy",
                 "openpyxl.Workbook",
-                "openpyxl.cell.WriteOnlyCell",
                 "openpyxl.formula.Tokenizer",
                 "openpyxl.formula.translate.Translator",
                 "openpyxl.load_workbook",
@@ -42144,6 +41890,7 @@
                 "re",
                 "shutil",
                 "tempfile",
+                "time.perf_counter",
                 "uuid"
             ],
             "import_aliases": {
@@ -42178,19 +41925,18 @@
                 "Translator": "openpyxl.formula.translate.Translator",
                 "CalcProperties": "openpyxl.workbook.properties.CalcProperties",
                 "Alignment": "openpyxl.styles.Alignment",
-                "calculate_values": "backend.research.formula_values.calculate_values",
-                "WriteOnlyCell": "openpyxl.cell.WriteOnlyCell",
-                "compile_formula": "backend.research.formula_values.compile_formula",
                 "njit": "numba.njit",
-                "update_existing": "backend.research.xlsx_safe_update.update_existing"
+                "update_existing": "backend.research.xlsx_safe_update.update_existing",
+                "convert_xlsx_values": "backend.research.xlsx_values.convert_xlsx_values",
+                "perf_counter": "time.perf_counter"
             },
             "internal_dependencies": [
                 "backend.computing.backend_registry",
                 "backend.computing.computing_engine",
                 "backend.computing.computing_profile",
                 "backend.market.yfinance_backtest",
-                "backend.research.formula_values",
                 "backend.research.xlsx_safe_update",
+                "backend.research.xlsx_values",
                 "backend.settings.app_settings"
             ],
             "external_dependencies": [
@@ -42209,16 +41955,17 @@
                 "re",
                 "shutil",
                 "tempfile",
+                "time",
                 "uuid"
             ],
             "unresolved_imports": [],
             "required_by": [
                 "backend.research.xlsx_safe_update",
-                "backend.research.xlsx_values",
                 "frontend.pages.backtest_page",
                 "frontend.pages.indicator_research_page",
                 "frontend.pages.stock_research_page",
                 "tests.test_ex12_fast_values",
+                "tests.test_ex13_excel_values",
                 "tests.test_excel_header_localization",
                 "tests.test_r8_yfinance",
                 "tests.test_xlsx_safe_update"
@@ -43108,8 +42855,7 @@
                         "parser.Parse"
                     ],
                     "called_by": [
-                        "backend.research.xlsx_safe_update._replace_sheet",
-                        "backend.research.xlsx_values._native_conversion"
+                        "backend.research.xlsx_safe_update._replace_sheet"
                     ]
                 },
                 "backend.research.xlsx_safe_update._replace_sheet": {
@@ -43448,113 +43194,72 @@
             "unresolved_imports": [],
             "required_by": [
                 "backend.research.indicator_research",
-                "backend.research.xlsx_values",
                 "frontend.pages.indicator_research_page",
                 "tests.test_xlsx_safe_update"
             ]
         },
         "backend.research.xlsx_values": {
             "path": "backend/research/xlsx_values.py",
-            "description": "",
+            "description": "Freeze a freshly recalculated Excel workbook without copying cells through COM.",
             "public_functions": [
                 "convert_xlsx_values"
             ],
             "private_functions": [
-                "_convert_with_excel",
+                "_recalculate_with_excel",
                 "_package",
-                "_formula_edits",
+                "_validate_tables",
+                "_parser",
+                "_tag_end",
+                "_apply_edits",
                 "_strip_cached",
-                "_cached_conversion",
-                "_native_conversion"
+                "_reset_calculation",
+                "_cached_conversion"
             ],
             "classes": [
                 "CachedValuesUnavailable"
             ],
             "functions": {
-                "backend.research.xlsx_values._convert_with_excel": {
-                    "name": "_convert_with_excel",
-                    "qualified_name": "backend.research.xlsx_values._convert_with_excel",
+                "backend.research.xlsx_values._recalculate_with_excel": {
+                    "name": "_recalculate_with_excel",
+                    "qualified_name": "backend.research.xlsx_values._recalculate_with_excel",
                     "module": "backend.research.xlsx_values",
                     "class": null,
                     "description": "",
                     "visibility": "private",
                     "parameters": [
                         {
-                            "name": "source",
+                            "name": "path",
                             "type": null,
                             "kind": "positional_or_keyword",
                             "default": null,
                             "required": true
-                        },
-                        {
-                            "name": "destination",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        },
-                        {
-                            "name": "phase",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": "None",
-                            "required": false
                         }
                     ],
                     "return_type": null,
-                    "line_start": 54,
-                    "line_end": 75,
+                    "line_start": 68,
+                    "line_end": 77,
                     "debuggable": false,
                     "async": false,
                     "calls": [
-                        "Path",
-                        "Path(destination).resolve",
-                        "Path(source).resolve",
+                        "(result.stderr or result.stdout).decode",
                         "RuntimeError",
-                        "ValueError",
                         "_PS.encode",
-                        "_formula_edits",
-                        "_package",
                         "base64.b64encode",
                         "base64.b64encode(_PS.encode('utf-16-le')).decode",
-                        "destination.exists",
-                        "destination.suffix.lower",
                         "dict",
-                        "shutil.copy2",
-                        "source.is_file",
-                        "source.suffix.lower",
                         "str",
-                        "subprocess.run",
-                        "temp.rename",
-                        "tempfile.TemporaryDirectory",
-                        "z.read",
-                        "zipfile.ZipFile"
+                        "subprocess.run"
                     ],
-                    "resolved_calls": [
-                        "backend.research.xlsx_values._formula_edits",
-                        "backend.research.xlsx_values._package"
-                    ],
+                    "resolved_calls": [],
                     "unresolved_calls": [
-                        "Path",
-                        "Path(destination).resolve",
-                        "Path(source).resolve",
+                        "(result.stderr or result.stdout).decode",
                         "RuntimeError",
-                        "ValueError",
                         "_PS.encode",
                         "base64.b64encode",
                         "base64.b64encode(_PS.encode('utf-16-le')).decode",
-                        "destination.exists",
-                        "destination.suffix.lower",
                         "dict",
-                        "shutil.copy2",
-                        "source.is_file",
-                        "source.suffix.lower",
                         "str",
-                        "subprocess.run",
-                        "temp.rename",
-                        "tempfile.TemporaryDirectory",
-                        "z.read",
-                        "zipfile.ZipFile"
+                        "subprocess.run"
                     ],
                     "called_by": [
                         "backend.research.xlsx_values.convert_xlsx_values"
@@ -43577,8 +43282,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 86,
-                    "line_end": 109,
+                    "line_start": 80,
+                    "line_end": 105,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -43587,6 +43292,7 @@
                         "ValueError",
                         "any",
                         "chains.append",
+                        "dict",
                         "len",
                         "n.lower",
                         "n.split",
@@ -43610,6 +43316,7 @@
                         "ValueError",
                         "any",
                         "chains.append",
+                        "dict",
                         "len",
                         "n.lower",
                         "n.split",
@@ -43628,16 +43335,89 @@
                     ],
                     "called_by": [
                         "backend.research.xlsx_values._cached_conversion",
-                        "backend.research.xlsx_values._convert_with_excel",
-                        "backend.research.xlsx_values._native_conversion"
+                        "backend.research.xlsx_values.convert_xlsx_values"
                     ]
                 },
-                "backend.research.xlsx_values._formula_edits": {
-                    "name": "_formula_edits",
-                    "qualified_name": "backend.research.xlsx_values._formula_edits",
+                "backend.research.xlsx_values._validate_tables": {
+                    "name": "_validate_tables",
+                    "qualified_name": "backend.research.xlsx_values._validate_tables",
                     "module": "backend.research.xlsx_values",
                     "class": null,
-                    "description": "Locate only formula tags in worksheet cells; keep other bytes unchanged.",
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "z",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 108,
+                    "line_end": 114,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "CachedValuesUnavailable",
+                        "ET.fromstring",
+                        "Q",
+                        "any",
+                        "name.endswith",
+                        "name.startswith",
+                        "root.iter",
+                        "z.namelist",
+                        "z.read"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "CachedValuesUnavailable",
+                        "ET.fromstring",
+                        "Q",
+                        "any",
+                        "name.endswith",
+                        "name.startswith",
+                        "root.iter",
+                        "z.namelist",
+                        "z.read"
+                    ],
+                    "called_by": [
+                        "backend.research.xlsx_values._cached_conversion",
+                        "backend.research.xlsx_values.convert_xlsx_values"
+                    ]
+                },
+                "backend.research.xlsx_values._parser": {
+                    "name": "_parser",
+                    "qualified_name": "backend.research.xlsx_values._parser",
+                    "module": "backend.research.xlsx_values",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [],
+                    "return_type": null,
+                    "line_start": 117,
+                    "line_end": 122,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "expat.ParserCreate"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "expat.ParserCreate"
+                    ],
+                    "called_by": [
+                        "backend.research.xlsx_values._reset_calculation",
+                        "backend.research.xlsx_values._strip_cached"
+                    ]
+                },
+                "backend.research.xlsx_values._tag_end": {
+                    "name": "_tag_end",
+                    "qualified_name": "backend.research.xlsx_values._tag_end",
+                    "module": "backend.research.xlsx_values",
+                    "class": null,
+                    "description": "",
                     "visibility": "private",
                     "parameters": [
                         {
@@ -43648,36 +43428,34 @@
                             "required": true
                         },
                         {
-                            "name": "check_only",
+                            "name": "pos",
                             "type": null,
                             "kind": "positional_or_keyword",
-                            "default": "False",
-                            "required": false
+                            "default": null,
+                            "required": true
                         }
                     ],
                     "return_type": null,
-                    "line_start": 112,
-                    "line_end": 159,
+                    "line_start": 125,
+                    "line_end": 133,
                     "debuggable": false,
                     "async": false,
                     "calls": [
-                        "expat.ParserCreate",
-                        "parser.Parse"
+                        "ValueError",
+                        "len",
+                        "range"
                     ],
                     "resolved_calls": [],
                     "unresolved_calls": [
-                        "expat.ParserCreate",
-                        "parser.Parse"
+                        "ValueError",
+                        "len",
+                        "range"
                     ],
-                    "called_by": [
-                        "backend.research.xlsx_values._convert_with_excel",
-                        "backend.research.xlsx_values._native_conversion",
-                        "backend.research.xlsx_values._strip_cached"
-                    ]
+                    "called_by": []
                 },
-                "backend.research.xlsx_values._strip_cached": {
-                    "name": "_strip_cached",
-                    "qualified_name": "backend.research.xlsx_values._strip_cached",
+                "backend.research.xlsx_values._apply_edits": {
+                    "name": "_apply_edits",
+                    "qualified_name": "backend.research.xlsx_values._apply_edits",
                     "module": "backend.research.xlsx_values",
                     "class": null,
                     "description": "",
@@ -43689,29 +43467,130 @@
                             "kind": "positional_or_keyword",
                             "default": null,
                             "required": true
+                        },
+                        {
+                            "name": "edits",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
                         }
                     ],
                     "return_type": null,
-                    "line_start": 162,
-                    "line_end": 169,
+                    "line_start": 136,
+                    "line_end": 144,
                     "debuggable": false,
                     "async": false,
                     "calls": [
-                        "_formula_edits",
+                        "ValueError",
                         "b''.join",
                         "chunks.append",
-                        "chunks.extend"
+                        "chunks.extend",
+                        "sorted"
                     ],
-                    "resolved_calls": [
-                        "backend.research.xlsx_values._formula_edits"
-                    ],
+                    "resolved_calls": [],
                     "unresolved_calls": [
+                        "ValueError",
                         "b''.join",
                         "chunks.append",
-                        "chunks.extend"
+                        "chunks.extend",
+                        "sorted"
                     ],
                     "called_by": [
-                        "backend.research.xlsx_values._cached_conversion"
+                        "backend.research.xlsx_values._reset_calculation",
+                        "backend.research.xlsx_values._strip_cached"
+                    ]
+                },
+                "backend.research.xlsx_values._strip_cached": {
+                    "name": "_strip_cached",
+                    "qualified_name": "backend.research.xlsx_values._strip_cached",
+                    "module": "backend.research.xlsx_values",
+                    "class": null,
+                    "description": "Scan worksheet XML once; remove formulas and preserve their saved values.",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "xml",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "common_column",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "None",
+                            "required": false
+                        },
+                        {
+                            "name": "counts",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "None",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 147,
+                    "line_end": 211,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "_apply_edits",
+                        "_parser",
+                        "counts.append",
+                        "parser.Parse"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.xlsx_values._apply_edits",
+                        "backend.research.xlsx_values._parser"
+                    ],
+                    "unresolved_calls": [
+                        "counts.append",
+                        "parser.Parse"
+                    ],
+                    "called_by": [
+                        "backend.research.xlsx_values._cached_conversion",
+                        "tests.test_ex13_excel_values.ExcelValuesTests.test_reject_incomplete_and_special_formulas"
+                    ]
+                },
+                "backend.research.xlsx_values._reset_calculation": {
+                    "name": "_reset_calculation",
+                    "qualified_name": "backend.research.xlsx_values._reset_calculation",
+                    "module": "backend.research.xlsx_values",
+                    "class": null,
+                    "description": "Restore auto mode in the output, without asking Excel to recalculate again.",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "xml",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 214,
+                    "line_end": 230,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "_apply_edits",
+                        "_parser",
+                        "parser.Parse"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.xlsx_values._apply_edits",
+                        "backend.research.xlsx_values._parser"
+                    ],
+                    "unresolved_calls": [
+                        "parser.Parse"
+                    ],
+                    "called_by": [
+                        "backend.research.xlsx_values._cached_conversion",
+                        "tests.test_ex13_excel_values.ExcelValuesTests.test_reject_incomplete_and_special_formulas"
                     ]
                 },
                 "backend.research.xlsx_values._cached_conversion": {
@@ -43719,7 +43598,7 @@
                     "qualified_name": "backend.research.xlsx_values._cached_conversion",
                     "module": "backend.research.xlsx_values",
                     "class": null,
-                    "description": "",
+                    "description": "Only call after a successful full Excel rebuild and save of this copy.",
                     "visibility": "private",
                     "parameters": [
                         {
@@ -43742,66 +43621,68 @@
                             "kind": "positional_or_keyword",
                             "default": null,
                             "required": true
+                        },
+                        {
+                            "name": "common_columns",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
+                        },
+                        {
+                            "name": "common_counts",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
                         }
                     ],
                     "return_type": null,
-                    "line_start": 172,
-                    "line_end": 204,
+                    "line_start": 233,
+                    "line_end": 263,
                     "debuggable": false,
                     "async": false,
                     "calls": [
+                        "(common_columns or {}).get",
                         "CachedValuesUnavailable",
                         "ET.fromstring",
                         "ET.tostring",
-                        "Q",
                         "_package",
+                        "_reset_calculation",
                         "_strip_cached",
-                        "any",
-                        "book.find",
-                        "calc.get",
+                        "_validate_tables",
                         "item.get",
                         "item.get('PartName', '').lstrip",
                         "len",
                         "list",
-                        "name.endswith",
-                        "name.startswith",
                         "new.writestr",
                         "old.infolist",
-                        "old.namelist",
                         "old.read",
                         "phase",
                         "rels.remove",
-                        "root.iter",
-                        "set",
                         "types.remove",
                         "zipfile.ZipFile"
                     ],
                     "resolved_calls": [
                         "backend.research.xlsx_values._package",
-                        "backend.research.xlsx_values._strip_cached"
+                        "backend.research.xlsx_values._reset_calculation",
+                        "backend.research.xlsx_values._strip_cached",
+                        "backend.research.xlsx_values._validate_tables"
                     ],
                     "unresolved_calls": [
+                        "(common_columns or {}).get",
                         "CachedValuesUnavailable",
                         "ET.fromstring",
                         "ET.tostring",
-                        "Q",
-                        "any",
-                        "book.find",
-                        "calc.get",
                         "item.get",
                         "item.get('PartName', '').lstrip",
                         "len",
                         "list",
-                        "name.endswith",
-                        "name.startswith",
                         "new.writestr",
                         "old.infolist",
-                        "old.namelist",
                         "old.read",
                         "phase",
                         "rels.remove",
-                        "root.iter",
-                        "set",
                         "types.remove",
                         "zipfile.ZipFile"
                     ],
@@ -43814,7 +43695,7 @@
                     "qualified_name": "backend.research.xlsx_values.convert_xlsx_values",
                     "module": "backend.research.xlsx_values",
                     "class": null,
-                    "description": "",
+                    "description": "Always recalculate a private copy, then freeze its freshly saved caches.",
                     "visibility": "public",
                     "parameters": [
                         {
@@ -43839,14 +43720,14 @@
                             "required": false
                         },
                         {
-                            "name": "allow_excel",
+                            "name": "common_columns",
                             "type": null,
                             "kind": "keyword_only",
-                            "default": "True",
+                            "default": "None",
                             "required": false
                         },
                         {
-                            "name": "backend",
+                            "name": "common_counts",
                             "type": null,
                             "kind": "keyword_only",
                             "default": "None",
@@ -43854,8 +43735,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 207,
-                    "line_end": 234,
+                    "line_start": 266,
+                    "line_end": 290,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -43865,20 +43746,26 @@
                         "Path(source).resolve",
                         "ValueError",
                         "_cached_conversion",
-                        "_convert_with_excel",
-                        "_native_conversion",
+                        "_package",
+                        "_recalculate_with_excel",
+                        "_validate_tables",
+                        "copy_dir.mkdir",
                         "destination.exists",
                         "destination.suffix.lower",
+                        "perf_counter",
                         "phase",
+                        "shutil.copyfile",
                         "source.is_file",
                         "source.suffix.lower",
                         "temp.rename",
-                        "tempfile.TemporaryDirectory"
+                        "tempfile.TemporaryDirectory",
+                        "zipfile.ZipFile"
                     ],
                     "resolved_calls": [
                         "backend.research.xlsx_values._cached_conversion",
-                        "backend.research.xlsx_values._convert_with_excel",
-                        "backend.research.xlsx_values._native_conversion"
+                        "backend.research.xlsx_values._package",
+                        "backend.research.xlsx_values._recalculate_with_excel",
+                        "backend.research.xlsx_values._validate_tables"
                     ],
                     "unresolved_calls": [
                         "FileExistsError",
@@ -43886,195 +43773,28 @@
                         "Path(destination).resolve",
                         "Path(source).resolve",
                         "ValueError",
+                        "copy_dir.mkdir",
                         "destination.exists",
                         "destination.suffix.lower",
+                        "perf_counter",
                         "phase",
+                        "shutil.copyfile",
                         "source.is_file",
                         "source.suffix.lower",
                         "temp.rename",
-                        "tempfile.TemporaryDirectory"
+                        "tempfile.TemporaryDirectory",
+                        "zipfile.ZipFile"
                     ],
                     "called_by": [
+                        "backend.research.indicator_research.save_formula_export",
                         "frontend.pages.indicator_research_page.IndicatorResearchWorker.run",
-                        "tests.test_ex12_fast_values.FastValuesTests.test_cached_conversion_chart_chain_and_refusal",
-                        "tests.test_ex12_fast_values.FastValuesTests.test_uncached_native_conversion_no_excel"
-                    ]
-                },
-                "backend.research.xlsx_values._native_conversion": {
-                    "name": "_native_conversion",
-                    "qualified_name": "backend.research.xlsx_values._native_conversion",
-                    "module": "backend.research.xlsx_values",
-                    "class": null,
-                    "description": "Recalculate unmodified Backtest_v4 research formula sheets without Excel.\n\nRefuse altered formula layouts, other formula sheets and unsupported syntax;\nnever reinterpret arbitrary workbook formulas as our research templates.",
-                    "visibility": "private",
-                    "parameters": [
-                        {
-                            "name": "source",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        },
-                        {
-                            "name": "temp",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        },
-                        {
-                            "name": "backend",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        },
-                        {
-                            "name": "phase",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        }
-                    ],
-                    "return_type": null,
-                    "line_start": 237,
-                    "line_end": 356,
-                    "debuggable": false,
-                    "async": false,
-                    "calls": [
-                        "Translator",
-                        "ValueError",
-                        "_aliases",
-                        "_cell_spans",
-                        "_formula_edits",
-                        "_header_matches",
-                        "_package",
-                        "_xlsx_header",
-                        "actual.append",
-                        "any",
-                        "b''.join",
-                        "bool",
-                        "calculate_values",
-                        "chunks.append",
-                        "chunks.extend",
-                        "compile_formula",
-                        "data.append",
-                        "day.date",
-                        "dict",
-                        "edits.append",
-                        "enumerate",
-                        "float",
-                        "format",
-                        "format(float(values[j][r]), '.16g').encode",
-                        "formula_coords.items",
-                        "get_column_letter",
-                        "isinstance",
-                        "iter",
-                        "len",
-                        "load_workbook",
-                        "mask.copy",
-                        "math.isfinite",
-                        "n.startswith",
-                        "new.writestr",
-                        "next",
-                        "np.asarray",
-                        "np.isfinite",
-                        "observed.append",
-                        "old.infolist",
-                        "old.namelist",
-                        "old.read",
-                        "phase",
-                        "re.fullmatch",
-                        "sorted",
-                        "translators[j - 9].translate_formula",
-                        "tuple",
-                        "type",
-                        "unsupported",
-                        "validate_formula_specs",
-                        "wb.close",
-                        "zip",
-                        "zipfile.ZipFile"
-                    ],
-                    "resolved_calls": [
-                        "backend.research.formula_values.calculate_values",
-                        "backend.research.formula_values.compile_formula",
-                        "backend.research.indicator_research._aliases",
-                        "backend.research.indicator_research._header_matches",
-                        "backend.research.indicator_research._xlsx_header",
-                        "backend.research.indicator_research.validate_formula_specs",
-                        "backend.research.xlsx_safe_update._cell_spans",
-                        "backend.research.xlsx_values._formula_edits",
-                        "backend.research.xlsx_values._package"
-                    ],
-                    "unresolved_calls": [
-                        "Translator",
-                        "ValueError",
-                        "actual.append",
-                        "any",
-                        "b''.join",
-                        "bool",
-                        "chunks.append",
-                        "chunks.extend",
-                        "data.append",
-                        "day.date",
-                        "dict",
-                        "edits.append",
-                        "enumerate",
-                        "float",
-                        "format",
-                        "format(float(values[j][r]), '.16g').encode",
-                        "formula_coords.items",
-                        "get_column_letter",
-                        "isinstance",
-                        "iter",
-                        "len",
-                        "load_workbook",
-                        "mask.copy",
-                        "math.isfinite",
-                        "n.startswith",
-                        "new.writestr",
-                        "next",
-                        "np.asarray",
-                        "np.isfinite",
-                        "observed.append",
-                        "old.infolist",
-                        "old.namelist",
-                        "old.read",
-                        "phase",
-                        "re.fullmatch",
-                        "sorted",
-                        "translators[j - 9].translate_formula",
-                        "tuple",
-                        "type",
-                        "unsupported",
-                        "wb.close",
-                        "zip",
-                        "zipfile.ZipFile"
-                    ],
-                    "called_by": [
-                        "backend.research.xlsx_values.convert_xlsx_values"
+                        "tests.test_ex13_excel_values.ExcelValuesTests.test_missing_cache_or_excel_failure_never_publish",
+                        "tests.test_ex13_excel_values.ExcelValuesTests.test_recalculate_even_when_source_has_cache"
                     ]
                 }
             },
             "imports": [
-                "backend.research.formula_values.calculate_values",
-                "backend.research.formula_values.compile_formula",
-                "backend.research.indicator_research.FORMULA_ANCHOR",
-                "backend.research.indicator_research.FORMULA_HEADERS",
-                "backend.research.indicator_research._aliases",
-                "backend.research.indicator_research._header_matches",
-                "backend.research.indicator_research._xlsx_header",
-                "backend.research.indicator_research.validate_formula_specs",
-                "backend.research.xlsx_safe_update._cell_spans",
                 "base64",
-                "datetime.date",
-                "datetime.datetime",
-                "math",
-                "numpy",
-                "openpyxl.formula.translate.Translator",
-                "openpyxl.load_workbook",
-                "openpyxl.utils.get_column_letter",
                 "os",
                 "pathlib.Path",
                 "posixpath",
@@ -44082,52 +43802,31 @@
                 "shutil",
                 "subprocess",
                 "tempfile",
+                "time.perf_counter",
                 "xml.etree.ElementTree",
                 "xml.parsers.expat",
+                "xml.sax.saxutils.escape",
                 "zipfile"
             ],
             "import_aliases": {
                 "Path": "pathlib.Path",
                 "base64": "base64",
                 "os": "os",
+                "posixpath": "posixpath",
+                "re": "re",
                 "shutil": "shutil",
                 "subprocess": "subprocess",
                 "tempfile": "tempfile",
-                "zipfile": "zipfile",
-                "posixpath": "posixpath",
+                "perf_counter": "time.perf_counter",
                 "ET": "xml.etree.ElementTree",
                 "expat": "xml.parsers.expat",
-                "re": "re",
-                "math": "math",
-                "np": "numpy",
-                "load_workbook": "openpyxl.load_workbook",
-                "Translator": "openpyxl.formula.translate.Translator",
-                "get_column_letter": "openpyxl.utils.get_column_letter",
-                "FORMULA_ANCHOR": "backend.research.indicator_research.FORMULA_ANCHOR",
-                "FORMULA_HEADERS": "backend.research.indicator_research.FORMULA_HEADERS",
-                "_aliases": "backend.research.indicator_research._aliases",
-                "_header_matches": "backend.research.indicator_research._header_matches",
-                "_xlsx_header": "backend.research.indicator_research._xlsx_header",
-                "validate_formula_specs": "backend.research.indicator_research.validate_formula_specs",
-                "calculate_values": "backend.research.formula_values.calculate_values",
-                "compile_formula": "backend.research.formula_values.compile_formula",
-                "_cell_spans": "backend.research.xlsx_safe_update._cell_spans",
-                "date": "datetime.date",
-                "datetime": "datetime.datetime"
+                "escape": "xml.sax.saxutils.escape",
+                "zipfile": "zipfile"
             },
-            "internal_dependencies": [
-                "backend.research.formula_values",
-                "backend.research.indicator_research",
-                "backend.research.xlsx_safe_update"
-            ],
-            "external_dependencies": [
-                "numpy",
-                "openpyxl"
-            ],
+            "internal_dependencies": [],
+            "external_dependencies": [],
             "standard_dependencies": [
                 "base64",
-                "datetime",
-                "math",
                 "os",
                 "pathlib",
                 "posixpath",
@@ -44135,13 +43834,15 @@
                 "shutil",
                 "subprocess",
                 "tempfile",
+                "time",
                 "xml",
                 "zipfile"
             ],
             "unresolved_imports": [],
             "required_by": [
+                "backend.research.indicator_research",
                 "frontend.pages.indicator_research_page",
-                "tests.test_ex12_fast_values"
+                "tests.test_ex13_excel_values"
             ]
         },
         "backend.settings": {
@@ -77024,17 +76725,10 @@
                             "kind": "keyword_only",
                             "default": "None",
                             "required": false
-                        },
-                        {
-                            "name": "convert_backend",
-                            "type": null,
-                            "kind": "keyword_only",
-                            "default": "None",
-                            "required": false
                         }
                     ],
                     "return_type": null,
-                    "line_start": 23,
+                    "line_start": 24,
                     "line_end": 33,
                     "debuggable": false,
                     "async": false,
@@ -77067,15 +76761,15 @@
                     ],
                     "return_type": null,
                     "line_start": 35,
-                    "line_end": 49,
+                    "line_end": 50,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "Path",
                         "convert_xlsx_values",
+                        "perf_counter",
                         "run_indicator_research",
                         "self.failed.emit",
-                        "self.phase.emit",
                         "self.succeeded.emit",
                         "source.with_name",
                         "str",
@@ -77087,8 +76781,8 @@
                     ],
                     "unresolved_calls": [
                         "Path",
+                        "perf_counter",
                         "self.failed.emit",
-                        "self.phase.emit",
                         "self.succeeded.emit",
                         "source.with_name",
                         "str",
@@ -77127,8 +76821,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 53,
-                    "line_end": 122,
+                    "line_start": 54,
+                    "line_end": 123,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77245,8 +76939,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 124,
-                    "line_end": 125,
+                    "line_start": 125,
+                    "line_end": 126,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77280,8 +76974,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 127,
-                    "line_end": 135,
+                    "line_start": 128,
+                    "line_end": 136,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77328,8 +77022,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 137,
-                    "line_end": 155,
+                    "line_start": 138,
+                    "line_end": 156,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77387,8 +77081,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 157,
-                    "line_end": 177,
+                    "line_start": 158,
+                    "line_end": 178,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77460,8 +77154,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 179,
-                    "line_end": 226,
+                    "line_start": 180,
+                    "line_end": 227,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77566,8 +77260,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 228,
-                    "line_end": 247,
+                    "line_start": 229,
+                    "line_end": 248,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77605,6 +77299,55 @@
                         "frontend.pages.indicator_research_page.IndicatorResearchPage._execute"
                     ]
                 },
+                "frontend.pages.indicator_research_page.IndicatorResearchPage._phase": {
+                    "name": "_phase",
+                    "qualified_name": "frontend.pages.indicator_research_page.IndicatorResearchPage._phase",
+                    "module": "frontend.pages.indicator_research_page",
+                    "class": "IndicatorResearchPage",
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "text",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 250,
+                    "line_end": 258,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "map",
+                        "match.groups",
+                        "re.match",
+                        "self.progress.setRange",
+                        "self.progress.setValue",
+                        "self.status.setText",
+                        "text.startswith"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "map",
+                        "match.groups",
+                        "re.match",
+                        "self.progress.setRange",
+                        "self.progress.setValue",
+                        "self.status.setText",
+                        "text.startswith"
+                    ],
+                    "called_by": []
+                },
                 "frontend.pages.indicator_research_page.IndicatorResearchPage._progress": {
                     "name": "_progress",
                     "qualified_name": "frontend.pages.indicator_research_page.IndicatorResearchPage._progress",
@@ -77636,8 +77379,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 249,
-                    "line_end": 251,
+                    "line_start": 260,
+                    "line_end": 262,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77677,8 +77420,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 253,
-                    "line_end": 270,
+                    "line_start": 264,
+                    "line_end": 283,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77728,11 +77471,13 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 272,
-                    "line_end": 274,
+                    "line_start": 285,
+                    "line_end": 289,
                     "debuggable": false,
                     "async": false,
                     "calls": [
+                        "self.progress.setRange",
+                        "self.progress.setValue",
                         "self.status.setText",
                         "show_error"
                     ],
@@ -77740,6 +77485,8 @@
                         "frontend.components.ui_common.show_error"
                     ],
                     "unresolved_calls": [
+                        "self.progress.setRange",
+                        "self.progress.setValue",
                         "self.status.setText"
                     ],
                     "called_by": []
@@ -77761,8 +77508,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 276,
-                    "line_end": 282,
+                    "line_start": 291,
+                    "line_end": 297,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77797,8 +77544,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 284,
-                    "line_end": 286,
+                    "line_start": 299,
+                    "line_end": 301,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77851,6 +77598,8 @@
                 "frontend.pages.backtest_page.MarketMissingConfirmation",
                 "json",
                 "pathlib.Path",
+                "re",
+                "time.perf_counter",
                 "traceback"
             ],
             "import_aliases": {
@@ -77861,6 +77610,7 @@
                 "QUrl": "PySide6.QtCore.QUrl",
                 "Path": "pathlib.Path",
                 "json": "json",
+                "re": "re",
                 "QDesktopServices": "PySide6.QtGui.QDesktopServices",
                 "QWidget": "PySide6.QtWidgets.QWidget",
                 "QVBoxLayout": "PySide6.QtWidgets.QVBoxLayout",
@@ -77887,6 +77637,7 @@
                 "resolve_start_date": "backend.market.date_range_rules.resolve_start_date",
                 "validate_research_excel_options": "backend.settings.app_settings.validate_research_excel_options",
                 "convert_xlsx_values": "backend.research.xlsx_values.convert_xlsx_values",
+                "perf_counter": "time.perf_counter",
                 "traceback": "traceback",
                 "inspect_sheets": "backend.research.xlsx_safe_update.inspect_sheets"
             },
@@ -77906,6 +77657,8 @@
                 "__future__",
                 "json",
                 "pathlib",
+                "re",
+                "time",
                 "traceback"
             ],
             "unresolved_imports": [],
@@ -84852,8 +84605,8 @@
                     "visibility": "public",
                     "parameters": [],
                     "return_type": null,
-                    "line_start": 18,
-                    "line_end": 19,
+                    "line_start": 13,
+                    "line_end": 14,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -84864,67 +84617,8 @@
                         "pd.DataFrame"
                     ],
                     "called_by": [
-                        "tests.test_ex12_fast_values.FastValuesTests.test_direct_all_backends_and_guards",
-                        "tests.test_ex12_fast_values.FastValuesTests.test_task_policy",
-                        "tests.test_ex12_fast_values.FastValuesTests.test_uncached_native_conversion_no_excel"
+                        "tests.test_ex12_fast_values.FastValuesTests.test_task_policy"
                     ]
-                },
-                "tests.test_ex12_fast_values.FastValuesTests.test_direct_all_backends_and_guards": {
-                    "name": "test_direct_all_backends_and_guards",
-                    "qualified_name": "tests.test_ex12_fast_values.FastValuesTests.test_direct_all_backends_and_guards",
-                    "module": "tests.test_ex12_fast_values",
-                    "class": "FastValuesTests",
-                    "description": "",
-                    "visibility": "public",
-                    "parameters": [
-                        {
-                            "name": "self",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        }
-                    ],
-                    "return_type": null,
-                    "line_start": 22,
-                    "line_end": 47,
-                    "debuggable": false,
-                    "async": false,
-                    "calls": [
-                        "Path",
-                        "all",
-                        "isinstance",
-                        "list",
-                        "load_workbook",
-                        "record",
-                        "save_formula_export",
-                        "self.assertAlmostEqual",
-                        "self.assertEqual",
-                        "self.assertIsNone",
-                        "self.assertTrue",
-                        "tempfile.TemporaryDirectory",
-                        "w.close",
-                        "zip"
-                    ],
-                    "resolved_calls": [
-                        "backend.research.indicator_research.save_formula_export",
-                        "tests.test_ex12_fast_values.record"
-                    ],
-                    "unresolved_calls": [
-                        "Path",
-                        "all",
-                        "isinstance",
-                        "list",
-                        "load_workbook",
-                        "self.assertAlmostEqual",
-                        "self.assertEqual",
-                        "self.assertIsNone",
-                        "self.assertTrue",
-                        "tempfile.TemporaryDirectory",
-                        "w.close",
-                        "zip"
-                    ],
-                    "called_by": []
                 },
                 "tests.test_ex12_fast_values.FastValuesTests.test_formula_errors_and_unsupported": {
                     "name": "test_formula_errors_and_unsupported",
@@ -84943,8 +84637,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 48,
-                    "line_end": 56,
+                    "line_start": 17,
+                    "line_end": 25,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -84990,8 +84684,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 57,
-                    "line_end": 64,
+                    "line_start": 26,
+                    "line_end": 33,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -85012,164 +84706,6 @@
                     ],
                     "called_by": []
                 },
-                "tests.test_ex12_fast_values.FastValuesTests.test_uncached_native_conversion_no_excel": {
-                    "name": "test_uncached_native_conversion_no_excel",
-                    "qualified_name": "tests.test_ex12_fast_values.FastValuesTests.test_uncached_native_conversion_no_excel",
-                    "module": "tests.test_ex12_fast_values",
-                    "class": "FastValuesTests",
-                    "description": "",
-                    "visibility": "public",
-                    "parameters": [
-                        {
-                            "name": "self",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        }
-                    ],
-                    "return_type": null,
-                    "line_start": 65,
-                    "line_end": 80,
-                    "debuggable": false,
-                    "async": false,
-                    "calls": [
-                        "Path",
-                        "all",
-                        "bad.exists",
-                        "convert_xlsx_values",
-                        "load_workbook",
-                        "record",
-                        "save_formula_export",
-                        "self.assertAlmostEqual",
-                        "self.assertEqual",
-                        "self.assertFalse",
-                        "self.assertIsNone",
-                        "self.assertRaises",
-                        "self.assertTrue",
-                        "source.read_bytes",
-                        "tempfile.TemporaryDirectory",
-                        "w.close",
-                        "w.save"
-                    ],
-                    "resolved_calls": [
-                        "backend.research.indicator_research.save_formula_export",
-                        "backend.research.xlsx_values.convert_xlsx_values",
-                        "tests.test_ex12_fast_values.record"
-                    ],
-                    "unresolved_calls": [
-                        "Path",
-                        "all",
-                        "bad.exists",
-                        "load_workbook",
-                        "self.assertAlmostEqual",
-                        "self.assertEqual",
-                        "self.assertFalse",
-                        "self.assertIsNone",
-                        "self.assertRaises",
-                        "self.assertTrue",
-                        "source.read_bytes",
-                        "tempfile.TemporaryDirectory",
-                        "w.close",
-                        "w.save"
-                    ],
-                    "called_by": []
-                },
-                "tests.test_ex12_fast_values.FastValuesTests.test_cached_conversion_chart_chain_and_refusal": {
-                    "name": "test_cached_conversion_chart_chain_and_refusal",
-                    "qualified_name": "tests.test_ex12_fast_values.FastValuesTests.test_cached_conversion_chart_chain_and_refusal",
-                    "module": "tests.test_ex12_fast_values",
-                    "class": "FastValuesTests",
-                    "description": "",
-                    "visibility": "public",
-                    "parameters": [
-                        {
-                            "name": "self",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        }
-                    ],
-                    "return_type": null,
-                    "line_start": 81,
-                    "line_end": 115,
-                    "debuggable": false,
-                    "async": false,
-                    "calls": [
-                        "CalcProperties",
-                        "LineChart",
-                        "Path",
-                        "Reference",
-                        "Workbook",
-                        "ZipFile",
-                        "a.namelist",
-                        "a.read",
-                        "b.namelist",
-                        "b.read",
-                        "chart.add_data",
-                        "convert_xlsx_values",
-                        "data.replace",
-                        "data.replace(b'<f>2+3</f><v></v>', b'<f>2+3</f><v>5</v>').replace",
-                        "data.replace(b'<f>2+3</f><v></v>', b'<f>2+3</f><v>5</v>').replace(b'<c r=\"B1\"><f>\"\"</f><v></v>', b'<c r=\"B1\" t=\"str\"><f>\"\"</f><v></v>').replace",
-                        "data.replace(b'<f>2+3</f><v></v>', b'<f>2+3</f><v>5</v>').replace(b'<c r=\"B1\"><f>\"\"</f><v></v>', b'<c r=\"B1\" t=\"str\"><f>\"\"</f><v></v>').replace(b'<c r=\"C1\"><f>TRUE()</f><v></v>', b'<c r=\"C1\" t=\"b\"><f>TRUE()</f><v>1</v>').replace",
-                        "fail.exists",
-                        "len",
-                        "load_workbook",
-                        "n.startswith",
-                        "new.writestr",
-                        "old.infolist",
-                        "old.read",
-                        "s.add_chart",
-                        "self.assertEqual",
-                        "self.assertFalse",
-                        "self.assertIsNone",
-                        "self.assertNotIn",
-                        "self.assertRaises",
-                        "source.read_bytes",
-                        "tempfile.TemporaryDirectory",
-                        "w.close",
-                        "w.save"
-                    ],
-                    "resolved_calls": [
-                        "backend.research.xlsx_values.convert_xlsx_values"
-                    ],
-                    "unresolved_calls": [
-                        "CalcProperties",
-                        "LineChart",
-                        "Path",
-                        "Reference",
-                        "Workbook",
-                        "ZipFile",
-                        "a.namelist",
-                        "a.read",
-                        "b.namelist",
-                        "b.read",
-                        "chart.add_data",
-                        "data.replace",
-                        "data.replace(b'<f>2+3</f><v></v>', b'<f>2+3</f><v>5</v>').replace",
-                        "data.replace(b'<f>2+3</f><v></v>', b'<f>2+3</f><v>5</v>').replace(b'<c r=\"B1\"><f>\"\"</f><v></v>', b'<c r=\"B1\" t=\"str\"><f>\"\"</f><v></v>').replace",
-                        "data.replace(b'<f>2+3</f><v></v>', b'<f>2+3</f><v>5</v>').replace(b'<c r=\"B1\"><f>\"\"</f><v></v>', b'<c r=\"B1\" t=\"str\"><f>\"\"</f><v></v>').replace(b'<c r=\"C1\"><f>TRUE()</f><v></v>', b'<c r=\"C1\" t=\"b\"><f>TRUE()</f><v>1</v>').replace",
-                        "fail.exists",
-                        "len",
-                        "load_workbook",
-                        "n.startswith",
-                        "new.writestr",
-                        "old.infolist",
-                        "old.read",
-                        "s.add_chart",
-                        "self.assertEqual",
-                        "self.assertFalse",
-                        "self.assertIsNone",
-                        "self.assertNotIn",
-                        "self.assertRaises",
-                        "source.read_bytes",
-                        "tempfile.TemporaryDirectory",
-                        "w.close",
-                        "w.save"
-                    ],
-                    "called_by": []
-                },
                 "tests.test_ex12_fast_values.FastValuesTests.test_task_policy": {
                     "name": "test_task_policy",
                     "qualified_name": "tests.test_ex12_fast_values.FastValuesTests.test_task_policy",
@@ -85187,24 +84723,24 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 116,
-                    "line_end": 121,
+                    "line_start": 34,
+                    "line_end": 38,
                     "debuggable": false,
                     "async": false,
                     "calls": [
+                        "ValueError",
                         "patch",
                         "record",
                         "research_task",
                         "self.assertIsNone",
-                        "self.assertRaises",
-                        "validate_formula_specs"
+                        "self.assertRaises"
                     ],
                     "resolved_calls": [
                         "backend.research.indicator_research.research_task",
-                        "backend.research.indicator_research.validate_formula_specs",
                         "tests.test_ex12_fast_values.record"
                     ],
                     "unresolved_calls": [
+                        "ValueError",
                         "patch",
                         "self.assertIsNone",
                         "self.assertRaises"
@@ -85220,9 +84756,479 @@
                 "backend.research.indicator_research.save_formula_environment",
                 "backend.research.indicator_research.save_formula_export",
                 "backend.research.indicator_research.validate_formula_specs",
-                "backend.research.xlsx_values.CachedValuesUnavailable",
-                "backend.research.xlsx_values.convert_xlsx_values",
                 "numpy",
+                "pandas",
+                "pathlib.Path",
+                "tempfile",
+                "unittest",
+                "unittest.mock.patch"
+            ],
+            "import_aliases": {
+                "tempfile": "tempfile",
+                "unittest": "unittest",
+                "Path": "pathlib.Path",
+                "patch": "unittest.mock.patch",
+                "np": "numpy",
+                "pd": "pandas",
+                "save_formula_export": "backend.research.indicator_research.save_formula_export",
+                "save_formula_environment": "backend.research.indicator_research.save_formula_environment",
+                "load_formula_environment": "backend.research.indicator_research.load_formula_environment",
+                "validate_formula_specs": "backend.research.indicator_research.validate_formula_specs",
+                "research_task": "backend.research.indicator_research.research_task",
+                "calculate_values": "backend.research.formula_values.calculate_values",
+                "compile_formula": "backend.research.formula_values.compile_formula"
+            },
+            "internal_dependencies": [
+                "backend.research.formula_values",
+                "backend.research.indicator_research"
+            ],
+            "external_dependencies": [
+                "numpy",
+                "pandas"
+            ],
+            "standard_dependencies": [
+                "pathlib",
+                "tempfile",
+                "unittest"
+            ],
+            "unresolved_imports": [],
+            "required_by": []
+        },
+        "tests.test_ex13_excel_values": {
+            "path": "tests/test_ex13_excel_values.py",
+            "description": "Cross-platform tests: emulate Excel's saved cache, do not claim real COM execution.",
+            "public_functions": [
+                "replace_archive",
+                "example",
+                "calculate_fixture"
+            ],
+            "private_functions": [],
+            "classes": [
+                "ExcelValuesTests"
+            ],
+            "functions": {
+                "tests.test_ex13_excel_values.replace_archive": {
+                    "name": "replace_archive",
+                    "qualified_name": "tests.test_ex13_excel_values.replace_archive",
+                    "module": "tests.test_ex13_excel_values",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "path",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "transform",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "extra",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "()",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 16,
+                    "line_end": 22,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "ZipFile",
+                        "new.writestr",
+                        "old.infolist",
+                        "old.read",
+                        "path.with_suffix",
+                        "temp.replace",
+                        "transform"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "ZipFile",
+                        "new.writestr",
+                        "old.infolist",
+                        "old.read",
+                        "path.with_suffix",
+                        "temp.replace",
+                        "transform"
+                    ],
+                    "called_by": [
+                        "tests.test_ex13_excel_values.calculate_fixture"
+                    ]
+                },
+                "tests.test_ex13_excel_values.example": {
+                    "name": "example",
+                    "qualified_name": "tests.test_ex13_excel_values.example",
+                    "module": "tests.test_ex13_excel_values",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "path",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 25,
+                    "line_end": 30,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "CalcProperties",
+                        "LineChart",
+                        "Reference",
+                        "Workbook",
+                        "chart.add_data",
+                        "s.add_chart",
+                        "w.close",
+                        "w.save"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "CalcProperties",
+                        "LineChart",
+                        "Reference",
+                        "Workbook",
+                        "chart.add_data",
+                        "s.add_chart",
+                        "w.close",
+                        "w.save"
+                    ],
+                    "called_by": [
+                        "tests.test_ex13_excel_values.ExcelValuesTests.test_missing_cache_or_excel_failure_never_publish",
+                        "tests.test_ex13_excel_values.ExcelValuesTests.test_recalculate_even_when_source_has_cache"
+                    ]
+                },
+                "tests.test_ex13_excel_values.calculate_fixture": {
+                    "name": "calculate_fixture",
+                    "qualified_name": "tests.test_ex13_excel_values.calculate_fixture",
+                    "module": "tests.test_ex13_excel_values",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "path",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "numeric",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "b'5'",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 33,
+                    "line_end": 46,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "replace_archive"
+                    ],
+                    "resolved_calls": [
+                        "tests.test_ex13_excel_values.replace_archive"
+                    ],
+                    "unresolved_calls": [],
+                    "called_by": [
+                        "tests.test_ex13_excel_values.ExcelValuesTests.test_recalculate_even_when_source_has_cache"
+                    ]
+                },
+                "tests.test_ex13_excel_values.ExcelValuesTests.test_recalculate_even_when_source_has_cache": {
+                    "name": "test_recalculate_even_when_source_has_cache",
+                    "qualified_name": "tests.test_ex13_excel_values.ExcelValuesTests.test_recalculate_even_when_source_has_cache",
+                    "module": "tests.test_ex13_excel_values",
+                    "class": "ExcelValuesTests",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 50,
+                    "line_end": 78,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "Path",
+                        "TemporaryDirectory",
+                        "ZipFile",
+                        "a.namelist",
+                        "a.read",
+                        "all",
+                        "any",
+                        "b.namelist",
+                        "b.read",
+                        "calculate_fixture",
+                        "convert_xlsx_values",
+                        "example",
+                        "len",
+                        "load_workbook",
+                        "mock.assert_called_once",
+                        "n.startswith",
+                        "patch",
+                        "self.assertEqual",
+                        "self.assertFalse",
+                        "self.assertIn",
+                        "self.assertNotIn",
+                        "self.assertTrue",
+                        "source.read_bytes",
+                        "w.close"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.xlsx_values.convert_xlsx_values",
+                        "tests.test_ex13_excel_values.calculate_fixture",
+                        "tests.test_ex13_excel_values.example"
+                    ],
+                    "unresolved_calls": [
+                        "Path",
+                        "TemporaryDirectory",
+                        "ZipFile",
+                        "a.namelist",
+                        "a.read",
+                        "all",
+                        "any",
+                        "b.namelist",
+                        "b.read",
+                        "len",
+                        "load_workbook",
+                        "mock.assert_called_once",
+                        "n.startswith",
+                        "patch",
+                        "self.assertEqual",
+                        "self.assertFalse",
+                        "self.assertIn",
+                        "self.assertNotIn",
+                        "self.assertTrue",
+                        "source.read_bytes",
+                        "w.close"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_ex13_excel_values.ExcelValuesTests.test_missing_cache_or_excel_failure_never_publish": {
+                    "name": "test_missing_cache_or_excel_failure_never_publish",
+                    "qualified_name": "tests.test_ex13_excel_values.ExcelValuesTests.test_missing_cache_or_excel_failure_never_publish",
+                    "module": "tests.test_ex13_excel_values",
+                    "class": "ExcelValuesTests",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 80,
+                    "line_end": 88,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "Path",
+                        "Path(d).iterdir",
+                        "RuntimeError",
+                        "TemporaryDirectory",
+                        "convert_xlsx_values",
+                        "example",
+                        "list",
+                        "mock.assert_called_once",
+                        "out.exists",
+                        "patch",
+                        "self.assertEqual",
+                        "self.assertFalse",
+                        "self.assertRaises",
+                        "source.read_bytes"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.xlsx_values.convert_xlsx_values",
+                        "tests.test_ex13_excel_values.example"
+                    ],
+                    "unresolved_calls": [
+                        "Path",
+                        "Path(d).iterdir",
+                        "RuntimeError",
+                        "TemporaryDirectory",
+                        "list",
+                        "mock.assert_called_once",
+                        "out.exists",
+                        "patch",
+                        "self.assertEqual",
+                        "self.assertFalse",
+                        "self.assertRaises",
+                        "source.read_bytes"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_ex13_excel_values.ExcelValuesTests.test_reject_incomplete_and_special_formulas": {
+                    "name": "test_reject_incomplete_and_special_formulas",
+                    "qualified_name": "tests.test_ex13_excel_values.ExcelValuesTests.test_reject_incomplete_and_special_formulas",
+                    "module": "tests.test_ex13_excel_values",
+                    "class": "ExcelValuesTests",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 90,
+                    "line_end": 97,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "_reset_calculation",
+                        "_strip_cached",
+                        "f'<workbook xmlns=\"{ns}\"><calcPr calcCompleted=\"0\"/></workbook>'.encode",
+                        "f'<worksheet xmlns=\"{ns}\"><sheetData><row><c r=\"A1\"><f t=\"array\" ref=\"A1:A2\">1</f><v>1</v></c></row></sheetData></worksheet>'.encode",
+                        "f'<worksheet xmlns=\"{ns}\"><sheetData><row><c r=\"A1\"><f t=\"shared\" si=\"0\" ref=\"A1:A2\">1</f><v>1</v></c></row><row><c r=\"A2\"><f t=\"shared\" si=\"0\"/><v>2</v></c></row></sheetData></worksheet>'.encode",
+                        "self.assertIn",
+                        "self.assertNotIn",
+                        "self.assertRaises"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.xlsx_values._reset_calculation",
+                        "backend.research.xlsx_values._strip_cached"
+                    ],
+                    "unresolved_calls": [
+                        "f'<workbook xmlns=\"{ns}\"><calcPr calcCompleted=\"0\"/></workbook>'.encode",
+                        "f'<worksheet xmlns=\"{ns}\"><sheetData><row><c r=\"A1\"><f t=\"array\" ref=\"A1:A2\">1</f><v>1</v></c></row></sheetData></worksheet>'.encode",
+                        "f'<worksheet xmlns=\"{ns}\"><sheetData><row><c r=\"A1\"><f t=\"shared\" si=\"0\" ref=\"A1:A2\">1</f><v>1</v></c></row><row><c r=\"A2\"><f t=\"shared\" si=\"0\"/><v>2</v></c></row></sheetData></worksheet>'.encode",
+                        "self.assertIn",
+                        "self.assertNotIn",
+                        "self.assertRaises"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_ex13_excel_values.ExcelValuesTests.test_new_values_uses_excel_and_preserves_formula_mode": {
+                    "name": "test_new_values_uses_excel_and_preserves_formula_mode",
+                    "qualified_name": "tests.test_ex13_excel_values.ExcelValuesTests.test_new_values_uses_excel_and_preserves_formula_mode",
+                    "module": "tests.test_ex13_excel_values",
+                    "class": "ExcelValuesTests",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 99,
+                    "line_end": 128,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "Path",
+                        "TemporaryDirectory",
+                        "all",
+                        "load_workbook",
+                        "mock.assert_called_once",
+                        "mock.assert_not_called",
+                        "patch",
+                        "pd.DataFrame",
+                        "save_formula_export",
+                        "self.assertEqual",
+                        "self.assertGreaterEqual",
+                        "self.assertTrue",
+                        "w.close"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.indicator_research.save_formula_export"
+                    ],
+                    "unresolved_calls": [
+                        "Path",
+                        "TemporaryDirectory",
+                        "all",
+                        "load_workbook",
+                        "mock.assert_called_once",
+                        "mock.assert_not_called",
+                        "patch",
+                        "pd.DataFrame",
+                        "self.assertEqual",
+                        "self.assertGreaterEqual",
+                        "self.assertTrue",
+                        "w.close"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_ex13_excel_values.ExcelValuesTests.test_com_script_only_calculates_and_saves": {
+                    "name": "test_com_script_only_calculates_and_saves",
+                    "qualified_name": "tests.test_ex13_excel_values.ExcelValuesTests.test_com_script_only_calculates_and_saves",
+                    "module": "tests.test_ex13_excel_values",
+                    "class": "ExcelValuesTests",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 130,
+                    "line_end": 133,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "_PS.count",
+                        "self.assertEqual",
+                        "self.assertIn",
+                        "self.assertNotIn"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "_PS.count",
+                        "self.assertEqual",
+                        "self.assertIn",
+                        "self.assertNotIn"
+                    ],
+                    "called_by": []
+                }
+            },
+            "imports": [
+                "backend.research.indicator_research.save_formula_export",
+                "backend.research.xlsx_values.CachedValuesUnavailable",
+                "backend.research.xlsx_values._PS",
+                "backend.research.xlsx_values._reset_calculation",
+                "backend.research.xlsx_values._strip_cached",
+                "backend.research.xlsx_values.convert_xlsx_values",
                 "openpyxl.Workbook",
                 "openpyxl.chart.LineChart",
                 "openpyxl.chart.Reference",
@@ -85230,46 +85236,43 @@
                 "openpyxl.workbook.properties.CalcProperties",
                 "pandas",
                 "pathlib.Path",
-                "tempfile",
-                "unittest",
+                "re",
+                "tempfile.TemporaryDirectory",
+                "unittest.TestCase",
                 "unittest.mock.patch",
                 "zipfile.ZipFile"
             ],
             "import_aliases": {
-                "tempfile": "tempfile",
-                "unittest": "unittest",
                 "Path": "pathlib.Path",
-                "ZipFile": "zipfile.ZipFile",
+                "TemporaryDirectory": "tempfile.TemporaryDirectory",
+                "TestCase": "unittest.TestCase",
                 "patch": "unittest.mock.patch",
-                "np": "numpy",
-                "pd": "pandas",
+                "ZipFile": "zipfile.ZipFile",
                 "Workbook": "openpyxl.Workbook",
                 "load_workbook": "openpyxl.load_workbook",
                 "LineChart": "openpyxl.chart.LineChart",
                 "Reference": "openpyxl.chart.Reference",
                 "CalcProperties": "openpyxl.workbook.properties.CalcProperties",
-                "save_formula_export": "backend.research.indicator_research.save_formula_export",
-                "save_formula_environment": "backend.research.indicator_research.save_formula_environment",
-                "load_formula_environment": "backend.research.indicator_research.load_formula_environment",
-                "validate_formula_specs": "backend.research.indicator_research.validate_formula_specs",
-                "research_task": "backend.research.indicator_research.research_task",
-                "calculate_values": "backend.research.formula_values.calculate_values",
-                "compile_formula": "backend.research.formula_values.compile_formula",
+                "pd": "pandas",
                 "convert_xlsx_values": "backend.research.xlsx_values.convert_xlsx_values",
-                "CachedValuesUnavailable": "backend.research.xlsx_values.CachedValuesUnavailable"
+                "CachedValuesUnavailable": "backend.research.xlsx_values.CachedValuesUnavailable",
+                "_strip_cached": "backend.research.xlsx_values._strip_cached",
+                "_reset_calculation": "backend.research.xlsx_values._reset_calculation",
+                "_PS": "backend.research.xlsx_values._PS",
+                "save_formula_export": "backend.research.indicator_research.save_formula_export",
+                "re": "re"
             },
             "internal_dependencies": [
-                "backend.research.formula_values",
                 "backend.research.indicator_research",
                 "backend.research.xlsx_values"
             ],
             "external_dependencies": [
-                "numpy",
                 "openpyxl",
                 "pandas"
             ],
             "standard_dependencies": [
                 "pathlib",
+                "re",
                 "tempfile",
                 "unittest",
                 "zipfile"

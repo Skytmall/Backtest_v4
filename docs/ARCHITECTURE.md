@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-11-30T14:27:35.818923+00:00
-- 模組數量：196
-- 函式數量：1757
+- 掃描時間：2026-11-30T14:50:16.137188+00:00
+- 模組數量：197
+- 函式數量：1764
 
 ## 2. 專案結構
 
@@ -215,6 +215,7 @@
 |   |-- test_backtest_task_plan.py
 |   |-- test_builtin_factors.py
 |   |-- test_ex12_fast_values.py
+|   |-- test_ex13_excel_values.py
 |   |-- test_excel_header_localization.py
 |   |-- test_factor_cache.py
 |   |-- test_factor_engine_cache.py
@@ -4039,7 +4040,7 @@ Restricted array evaluator for a deliberately limited Excel formula subset.
 - 公開函式：`compile_formula`、`evaluate`、`calculate_values`
 - 類別：無
 - 依賴模組：無
-- 被依賴模組：`backend.research.indicator_research`、`backend.research.xlsx_values`、`tests.test_ex12_fast_values`
+- 被依賴模組：`tests.test_ex12_fast_values`
 - 外部套件：`numba`、`numpy`、`openpyxl`
 
 #### `compile_formula`
@@ -4061,8 +4062,8 @@ Daily indicator observations for offline research, not trading signals.
 - 路徑：`backend/research/indicator_research.py`
 - 公開函式：`parse_periods`、`parse_symbols`、`build_observations`、`research_task`、`run_indicator_research`、`save_export`、`validate_formula_specs`、`default_formula_specs`、`write_table_xlsx`、`save_formula_environment`、`load_formula_environment`、`save_formula_export`
 - 類別：無
-- 依賴模組：`backend.computing.backend_registry`、`backend.computing.computing_engine`、`backend.computing.computing_profile`、`backend.market.yfinance_backtest`、`backend.research.formula_values`、`backend.research.xlsx_safe_update`、`backend.settings.app_settings`
-- 被依賴模組：`backend.research.xlsx_safe_update`、`backend.research.xlsx_values`、`frontend.pages.backtest_page`、`frontend.pages.indicator_research_page`、`frontend.pages.stock_research_page`、`tests.test_ex12_fast_values`、`tests.test_excel_header_localization`、`tests.test_r8_yfinance`、`tests.test_xlsx_safe_update`
+- 依賴模組：`backend.computing.backend_registry`、`backend.computing.computing_engine`、`backend.computing.computing_profile`、`backend.market.yfinance_backtest`、`backend.research.xlsx_safe_update`、`backend.research.xlsx_values`、`backend.settings.app_settings`
+- 被依賴模組：`backend.research.xlsx_safe_update`、`frontend.pages.backtest_page`、`frontend.pages.indicator_research_page`、`frontend.pages.stock_research_page`、`tests.test_ex12_fast_values`、`tests.test_ex13_excel_values`、`tests.test_excel_header_localization`、`tests.test_r8_yfinance`、`tests.test_xlsx_safe_update`
 - 外部套件：`numba`、`numpy`、`openpyxl`、`pandas`
 
 #### `parse_periods`
@@ -4178,7 +4179,7 @@ Fail-closed update of existing research worksheet cells, without workbook resave
 - 公開函式：`inspect_sheets`、`update_existing`
 - 類別：無
 - 依賴模組：`backend.research.indicator_research`
-- 被依賴模組：`backend.research.indicator_research`、`backend.research.xlsx_values`、`frontend.pages.indicator_research_page`、`tests.test_xlsx_safe_update`
+- 被依賴模組：`backend.research.indicator_research`、`frontend.pages.indicator_research_page`、`tests.test_xlsx_safe_update`
 - 外部套件：`openpyxl`
 
 #### `inspect_sheets`
@@ -4191,18 +4192,18 @@ Fail-closed update of existing research worksheet cells, without workbook resave
 
 ### backend.research.xlsx_values
 
-尚未提供模組說明
+Freeze a freshly recalculated Excel workbook without copying cells through COM.
 
 - 路徑：`backend/research/xlsx_values.py`
 - 公開函式：`convert_xlsx_values`
 - 類別：`CachedValuesUnavailable`
-- 依賴模組：`backend.research.formula_values`、`backend.research.indicator_research`、`backend.research.xlsx_safe_update`
-- 被依賴模組：`frontend.pages.indicator_research_page`、`tests.test_ex12_fast_values`
-- 外部套件：`numpy`、`openpyxl`
+- 依賴模組：無
+- 被依賴模組：`backend.research.indicator_research`、`frontend.pages.indicator_research_page`、`tests.test_ex13_excel_values`
+- 外部套件：無
 
 #### `convert_xlsx_values`
 
-尚未提供函式說明
+Always recalculate a private copy, then freeze its freshly saved caches.
 
 ### backend.settings
 
@@ -6822,15 +6823,11 @@ Verify task planning and identified batch execution.
 - 路徑：`tests/test_ex12_fast_values.py`
 - 公開函式：`record`
 - 類別：`FastValuesTests`
-- 依賴模組：`backend.research.formula_values`、`backend.research.indicator_research`、`backend.research.xlsx_values`
+- 依賴模組：`backend.research.formula_values`、`backend.research.indicator_research`
 - 被依賴模組：無
-- 外部套件：`numpy`、`openpyxl`、`pandas`
+- 外部套件：`numpy`、`pandas`
 
 #### `record`
-
-尚未提供函式說明
-
-#### `test_direct_all_backends_and_guards`
 
 尚未提供函式說明
 
@@ -6842,15 +6839,50 @@ Verify task planning and identified batch execution.
 
 尚未提供函式說明
 
-#### `test_uncached_native_conversion_no_excel`
-
-尚未提供函式說明
-
-#### `test_cached_conversion_chart_chain_and_refusal`
-
-尚未提供函式說明
-
 #### `test_task_policy`
+
+尚未提供函式說明
+
+### tests.test_ex13_excel_values
+
+Cross-platform tests: emulate Excel's saved cache, do not claim real COM execution.
+
+- 路徑：`tests/test_ex13_excel_values.py`
+- 公開函式：`replace_archive`、`example`、`calculate_fixture`
+- 類別：`ExcelValuesTests`
+- 依賴模組：`backend.research.indicator_research`、`backend.research.xlsx_values`
+- 被依賴模組：無
+- 外部套件：`openpyxl`、`pandas`
+
+#### `replace_archive`
+
+尚未提供函式說明
+
+#### `example`
+
+尚未提供函式說明
+
+#### `calculate_fixture`
+
+尚未提供函式說明
+
+#### `test_recalculate_even_when_source_has_cache`
+
+尚未提供函式說明
+
+#### `test_missing_cache_or_excel_failure_never_publish`
+
+尚未提供函式說明
+
+#### `test_reject_incomplete_and_special_formulas`
+
+尚未提供函式說明
+
+#### `test_new_values_uses_excel_and_preserves_formula_mode`
+
+尚未提供函式說明
+
+#### `test_com_script_only_calculates_and_saves`
 
 尚未提供函式說明
 
@@ -8280,8 +8312,8 @@ backend.research.indicator_research -> backend.computing.backend_registry
 backend.research.indicator_research -> backend.computing.computing_engine
 backend.research.indicator_research -> backend.computing.computing_profile
 backend.research.indicator_research -> backend.market.yfinance_backtest
-backend.research.indicator_research -> backend.research.formula_values
 backend.research.indicator_research -> backend.research.xlsx_safe_update
+backend.research.indicator_research -> backend.research.xlsx_values
 backend.research.indicator_research -> backend.settings.app_settings
 backend.research.stock_research -> backend.computing.backend_registry
 backend.research.stock_research -> backend.computing.computing_engine
@@ -8291,9 +8323,6 @@ backend.research.stock_research -> backend.research.stock_classification
 backend.research.stock_research -> backend.research.stock_features
 backend.research.stock_research -> backend.settings.app_settings
 backend.research.xlsx_safe_update -> backend.research.indicator_research
-backend.research.xlsx_values -> backend.research.formula_values
-backend.research.xlsx_values -> backend.research.indicator_research
-backend.research.xlsx_values -> backend.research.xlsx_safe_update
 backend.storage.market_database -> backend.market.schema
 backend.storage.market_database -> backend.market.validator
 backend.storage.market_excel_export -> backend.storage.market_database
@@ -8450,7 +8479,8 @@ tests.test_builtin_factors -> backend.factors.factor_engine
 tests.test_builtin_factors -> backend.factors.factor_registry
 tests.test_ex12_fast_values -> backend.research.formula_values
 tests.test_ex12_fast_values -> backend.research.indicator_research
-tests.test_ex12_fast_values -> backend.research.xlsx_values
+tests.test_ex13_excel_values -> backend.research.indicator_research
+tests.test_ex13_excel_values -> backend.research.xlsx_values
 tests.test_excel_header_localization -> backend.research.indicator_research
 tests.test_excel_header_localization -> backend.settings.app_settings
 tests.test_excel_header_localization -> backend.storage.market_excel_export

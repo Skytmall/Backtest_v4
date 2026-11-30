@@ -3,6 +3,7 @@ from __future__ import annotations
 from PySide6.QtCore import QDate, QThread, Signal, QUrl
 from pathlib import Path
 import json
+import re
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QFormLayout, QPlainTextEdit,
     QLineEdit, QDateEdit, QComboBox, QCheckBox, QLabel, QPushButton, QProgressBar, QFileDialog, QMessageBox, QHBoxLayout, QInputDialog)
@@ -20,7 +21,7 @@ class IndicatorResearchWorker(QThread):
     progress = Signal(int, int)
     phase = Signal(str)
 
-    def __init__(self, args, parent, *, policy_source="explicit", confirm_missing=None, formula_specs=None, update_target=None, update_sheets=(), values_only=False, convert_source=None, convert_backend=None):
+    def __init__(self, args, parent, *, policy_source="explicit", confirm_missing=None, formula_specs=None, update_target=None, update_sheets=(), values_only=False, convert_source=None):
         super().__init__(parent)
         self.args = args
         self.policy_source = policy_source
@@ -30,16 +31,16 @@ class IndicatorResearchWorker(QThread):
         self.update_sheets = update_sheets
         self.values_only = values_only
         self.convert_source = convert_source
-        self.convert_backend = convert_backend
 
     def run(self):
         try:
             if self.convert_source is not None:
                 from backend.research.xlsx_values import convert_xlsx_values
                 source = Path(self.convert_source)
-                self.phase.emit('檢查已儲存的公式結果……')
-                target = convert_xlsx_values(source, source.with_name(source.stem+'_values.xlsx'), phase=self.phase.emit, backend=self.convert_backend)
-                self.succeeded.emit({'converted_xlsx':str(target), 'directory':str(target.parent)})
+                from time import perf_counter
+                started = perf_counter()
+                target = convert_xlsx_values(source, source.with_name(source.stem+'_values.xlsx'), phase=self.phase.emit)
+                self.succeeded.emit({'converted_xlsx':str(target), 'directory':str(target.parent), 'elapsed_seconds':perf_counter()-started})
                 return
             self.succeeded.emit(run_indicator_research(*self.args,
                 progress=self.progress.emit, phase=self.phase.emit,
@@ -62,7 +63,7 @@ class IndicatorResearchPage(QWidget):
         title = QLabel('通用公式研究')
         title.setStyleSheet('font-size: 22px; font-weight: bold;')
         layout.addWidget(title)
-        layout.addWidget(QLabel('每日行情與自訂公式；可直接計算純數值或保留 Excel 公式，不執行買賣。'))
+        layout.addWidget(QLabel('每日行情與自訂 Excel 公式；純數值模式由 Excel 完整重算後轉換，不執行買賣。'))
         form = QFormLayout()
         self.symbols = QPlainTextEdit(effective['market']['default_instrument'])
         self.symbols.setMaximumHeight(100)
@@ -188,8 +189,8 @@ class IndicatorResearchPage(QWidget):
             if self.output_mode.currentData() == 'convert':
                 filename, _ = QFileDialog.getOpenFileName(self, '選擇 XLSX（請先關閉 Excel）', str(self.settings.output_directory('exports')), 'Excel (*.xlsx)')
                 if filename and QMessageBox.question(self, '確認純數值轉換',
-                        '優先使用已儲存的公式結果（可能不是最新計算結果）。請先確認來源已完成計算並儲存。若無完整快取，優先直接計算原生研究檔；其他檔案才使用 Excel 計算。原檔不覆寫。') == QMessageBox.StandardButton.Yes:
-                    self._start_worker(IndicatorResearchWorker((), self, convert_source=filename, convert_backend=self.settings.load_global()["computing"]["backend"]))
+                        '將在暫存副本中以 Excel 強制完整重算，確認完成並儲存後轉為純數值。原檔不覆寫。') == QMessageBox.StandardButton.Yes:
+                    self._start_worker(IndicatorResearchWorker((), self, convert_source=filename))
                 return
             effective = self.settings.effective()
             effective['computing'] = self.settings.load_global()['computing']
@@ -229,7 +230,7 @@ class IndicatorResearchPage(QWidget):
         window = self.window()
         worker.succeeded.connect(self._completed)
         worker.failed.connect(self._failed)
-        worker.phase.connect(self.status.setText)
+        worker.phase.connect(self._phase)
         worker.progress.connect(self._progress)
         worker.finished.connect(self._finished)
         self._worker = worker
@@ -246,6 +247,16 @@ class IndicatorResearchPage(QWidget):
                 widget.setEnabled(False)
         worker.start()
 
+    def _phase(self, text):
+        self.status.setText(text)
+        match = re.match(r"快取轉數值：(\d+)/(\d+) 張工作表", text)
+        if match:
+            current, total = map(int, match.groups())
+            self.progress.setRange(0, total)
+            self.progress.setValue(current-1)
+        elif text.startswith(("Excel 強制完整重算", "Excel 計算及儲存完成")):
+            self.progress.setRange(0, 0)
+
     def _progress(self,done,total):
         self.progress.setRange(0,max(total,1))
         self.progress.setValue(done)
@@ -256,9 +267,11 @@ class IndicatorResearchPage(QWidget):
         if result.get('converted_xlsx'):
             self.progress.setRange(0, 1)
             self.progress.setValue(1)
-            self.status.setText('轉換完成：'+result['converted_xlsx'])
+            self.status.setText('轉換完成：'+result['converted_xlsx']+f"\n耗時：{result['elapsed_seconds']:.2f} 秒")
             return
         calculation = '公式已轉為數值' if result.get('formula_calculation') == 'values_only' else '共同有效列由 Excel 開啟後計算'
+        if 'conversion_elapsed_seconds' in result:
+            calculation += f"；Excel 重算及轉換耗時：{result['conversion_elapsed_seconds']:.2f} 秒"
         audits = [record.get('audit', {}) for record in result.get('audits', [])]
         conflicts = sum(a.get('calendar_conflict_count', 0) for a in audits)
         excluded = sum(a.get('excluded_row_count', 0) for a in audits)
@@ -270,6 +283,8 @@ class IndicatorResearchPage(QWidget):
             + (f"\n已更新：{result['updated_xlsx']}\n備份：{result['backup_xlsx']}" if result.get("updated_xlsx") else ""))
 
     def _failed(self,message):
+        self.progress.setRange(0, 1)
+        self.progress.setValue(0)
         self.status.setText('研究資料匯出失敗')
         show_error(self,'研究資料匯出失敗',message)
 

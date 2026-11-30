@@ -165,13 +165,10 @@ def build_observations(symbol, snapshot, audit, periods, horizons, basis, includ
     return result
 
 
-def research_task(symbol, snapshot, audit, periods, horizons, basis, include_ohlcv, backend, error_policy, value_specs=None):
+def research_task(symbol, snapshot, audit, periods, horizons, basis, include_ohlcv, backend, error_policy):
     try:
         frame = build_observations(symbol, snapshot, audit, periods, horizons, basis, include_ohlcv, backend)
-        record = {'symbol': symbol, 'frame': frame, 'audit': audit, 'error': ''}
-        if value_specs is not None:
-            record['computed'] = _compute_formula_record(record, value_specs, backend)
-        return record
+        return {'symbol': symbol, 'frame': frame, 'audit': audit, 'error': ''}
     except (ValueError, KeyError, ArithmeticError) as exc:
         if error_policy == 'strict':
             raise
@@ -189,14 +186,8 @@ def run_indicator_research(symbols, start, end, periods, horizons, basis, includ
         raise ValueError('純數值模式僅支援新建公式研究 XLSX')
     if update_target is not None and formula_specs is None:
         raise ValueError("更新既有 XLSX 僅支援公式研究模式")
-    value_specs = None
     if formula_specs is not None:
-        validated = validate_formula_specs(formula_specs)
-        if values_only:
-            from backend.research.formula_values import compile_formula
-            for _, formula, _, _ in validated:
-                compile_formula(formula, FORMULA_ANCHOR)
-            value_specs = validated
+        validate_formula_specs(formula_specs)
         periods, horizons, include_ohlcv = (), (), True
     if start > end:
         raise ValueError('開始日期不得晚於結束日期')
@@ -229,8 +220,7 @@ def run_indicator_research(symbols, start, end, periods, horizons, basis, includ
                 snapshot, audit = download_twse_snapshot(symbol, start, end,
                     missing_data_policy=missing_policy, include_adjusted_close=(basis == 'adjusted'),
                     confirm_missing=confirm_missing, policy_source=policy_source)
-                tasks.append((symbol, snapshot, audit, periods, horizons, basis, include_ohlcv, backend, error_policy)
-                             + ((value_specs,) if values_only else ()))
+                tasks.append((symbol, snapshot, audit, periods, horizons, basis, include_ohlcv, backend, error_policy))
             except YFinanceDataError as exc:
                 if error_policy == 'strict':
                     raise
@@ -260,11 +250,7 @@ def run_indicator_research(symbols, start, end, periods, horizons, basis, includ
         result = save_export(ordered, directory, metadata)
     else:
         metadata['implementation'] = 'excel_formulas_pending_recalculation'
-        if values_only:
-            metadata['implementation'] = f'{backend}_formula_values'
-            if phase:
-                phase('數值運算完成，正在串流寫入 XLSX……')
-        result = save_formula_export(ordered, directory, metadata, formula_specs, values_only=values_only, backend=backend, phase=phase)
+        result = save_formula_export(ordered, directory, metadata, formula_specs, values_only=values_only, phase=phase)
         if update_target is not None:
             from backend.research.xlsx_safe_update import update_existing
             result.update(update_existing(update_target, Path(result["directory"]) / "research_data.xlsx", update_sheets, result))
@@ -667,6 +653,9 @@ def _write_formula_sheet(sheet, record, specs, excel_options=None):
         raise ValueError('One symbol exceeds Excel row limit; refusing to split a formula window.')
     _append_literals(sheet, (*(_xlsx_header(n, language) for n in FORMULA_HEADERS), *(name for name, _, _, _ in specs), _xlsx_header('CommonValid', language)))
     last = len(dates)+1
+    # Parse each template once per sheet; translate the same tokens for each row.
+    translations = [(j, get_column_letter(j), Translator(formula, origin=f'{get_column_letter(j)}{FORMULA_ANCHOR}'), lo, hi)
+                    for j, (_, formula, lo, hi) in enumerate(specs, len(FORMULA_HEADERS)+1)]
     for r, day in enumerate(dates, 2):
         values = [frame.at[day, k] if day in observed else None for k in FORMULA_HEADERS[2:7]]
         _append_literals(sheet, (date.fromisoformat(day), record['symbol'], *values, int(day in observed)))
@@ -675,11 +664,10 @@ def _write_formula_sheet(sheet, record, specs, excel_options=None):
             sheet.cell(r,col).number_format = _number_format(digits)
         for col in (7, 8):
             sheet.cell(r,col).number_format = '0'
-        for j, (_, formula, lo, hi) in enumerate(specs, len(FORMULA_HEADERS)+1):
+        for j, col, translator, lo, hi in translations:
             if r+lo < 2 or r+hi > last:
                 continue
-            col = get_column_letter(j)
-            expr = Translator(formula, origin=f'{col}{FORMULA_ANCHOR}').translate_formula(f'{col}{r}')[1:]
+            expr = translator.translate_formula(f'{col}{r}')[1:]
             n = hi-lo+1
             sheet.cell(r,j, f'=IF(COUNTIF($H{r+lo}:$H{r+hi},1)={n},{expr},"")').number_format = _number_format(digits)
         j = len(FORMULA_HEADERS)+len(specs)+1
@@ -692,14 +680,10 @@ def _write_formula_sheet(sheet, record, specs, excel_options=None):
     return len(dates)
 
 
-def save_formula_export(records, directory, metadata, formula_specs, *, values_only=False, backend=None, phase=None):
+def save_formula_export(records, directory, metadata, formula_specs, *, values_only=False, phase=None):
     from openpyxl import Workbook
     from openpyxl.workbook.properties import CalcProperties
     specs = validate_formula_specs(formula_specs)
-    if values_only:
-        if backend is None:
-            raise ValueError("純數值匯出須提供目前生效運算後端")
-        return _save_numeric_export(records, directory, metadata, specs, backend, phase)
     options = _excel_options(metadata)
     language, digits = options
     t = lambda text: _localized(text, language)
@@ -711,7 +695,7 @@ def save_formula_export(records, directory, metadata, formula_specs, *, values_o
     wb.calculation = CalcProperties(calcMode='auto', fullCalcOnLoad=True, forceFullCalc=True)
     info = wb.active
     info.title = t('Info')
-    for row in [('Item','Content'), ('formula_anchor',FORMULA_ANCHOR), ('calculation','Excel recalculates on open; cached results not available'), ('purpose','Research only; forward returns must not enter trading signals'), ('price_basis',metadata['price_basis']), ('missing_rule','One row per expected session; missing sessions blank with Observed=0')]:
+    for row in [('Item','Content'), ('formula_anchor',FORMULA_ANCHOR), ('calculation','Calculated by Excel; cell formulas replaced with values' if values_only else 'Excel recalculates on open; cached results not available'), ('purpose','Research only; forward returns must not enter trading signals'), ('price_basis',metadata['price_basis']), ('missing_rule','One row per expected session; missing sessions blank with Observed=0')]:
         _append_literals(info, tuple(t(value) for value in row))
     _format_sheet(info)
     info.column_dimensions['A'].width = 32
@@ -729,6 +713,7 @@ def save_formula_export(records, directory, metadata, formula_specs, *, values_o
                 failures.append((record['symbol'],record['error']))
             else:
                 sheet = wb.create_sheet(f'{i:04d}_{record["symbol"]}')
+                if phase: phase(f'寫入公式 XLSX {i}/{len(records)}：{record["symbol"]}')
                 worksheet_rows += _write_formula_sheet(sheet, record, specs, options)
                 rows += len(record['frame'])
                 audit.update(rows=len(record['frame']), sheet=sheet.title)
@@ -745,129 +730,32 @@ def save_formula_export(records, directory, metadata, formula_specs, *, values_o
             _append_literals(sheet, item)
         _format_sheet(sheet)
         _save_workbook(wb, stage/'research_data.xlsx')
+        common_valid_rows = None
+        if values_only:
+            from backend.research.xlsx_values import convert_xlsx_values
+            from openpyxl.utils import get_column_letter
+            from time import perf_counter
+            started = perf_counter()
+            common_column = get_column_letter(len(FORMULA_HEADERS)+len(specs)+1)
+            columns = {a['sheet']:common_column for a in audits if 'sheet' in a}
+            counts = {}
+            converted = convert_xlsx_values(stage/'research_data.xlsx', stage/'values.xlsx', phase=phase,
+                                            common_columns=columns, common_counts=counts)
+            converted.replace(stage/'research_data.xlsx')
+            if set(counts) != set(columns):
+                raise RuntimeError('純數值結果工作表不完整')
+            for audit in audits:
+                if 'sheet' in audit: audit['common_valid'] = counts[audit['sheet']]
+            common_valid_rows = sum(counts.values())
+            metadata = {**metadata, 'implementation':'excel_full_rebuild_xml_values',
+                        'conversion_elapsed_seconds':perf_counter()-started}
         manifest = {**metadata, 'files':['research_data.xlsx'], 'rows':rows, 'worksheet_rows':worksheet_rows,
-            'common_valid_rows':None, 'excel_language':language, 'excel_decimal_places':digits, 'formula_calculation':'pending_excel', 'formula_specs':[(x[0],x[1]) for x in specs],
+            'common_valid_rows':common_valid_rows, 'excel_language':language, 'excel_decimal_places':digits, 'formula_calculation':'values_only' if values_only else 'pending_excel', 'formula_specs':[(x[0],x[1]) for x in specs],
             'successful_symbols':len(records)-len(failures), 'failed_symbols':len(failures), 'audits':audits}
         (stage/'metadata.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2,default=str,allow_nan=False),encoding='utf-8')
         stage.rename(target)
         return {**manifest,'directory':str(target)}
     except BaseException:
-        shutil.rmtree(stage,ignore_errors=True)
-        raise
-    finally:
-        wb.close()
-
-
-
-def _compute_formula_record(record, specs, backend):
-    from backend.research.formula_values import calculate_values
-    frame = record['frame'].set_index('Date')
-    frame.index = frame.index.astype(str)
-    if frame.empty or frame.index.has_duplicates:
-        raise ValueError('Invalid research observations.')
-    observed = set(frame.index)
-    missing = set(record['audit']['missing_dates'])
-    if observed & missing:
-        raise ValueError('Observed/missing overlap.')
-    dates = sorted(observed | missing)
-    if len(dates) > EXCEL_ROWS:
-        raise ValueError('One symbol exceeds Excel row limit.')
-    mask = np.asarray([d in observed for d in dates], dtype=bool)
-    data = frame.reindex(dates)[list(FORMULA_HEADERS[2:7])].to_numpy(dtype=np.float64)
-    values = calculate_values(data, mask, specs, FORMULA_ANCHOR, backend)
-    common = mask.copy()
-    for v in values:
-        common &= np.isfinite(v)
-    return dates, mask, data, values, common
-
-
-def _save_numeric_export(records, directory, metadata, specs, backend, phase=None):
-    """Write actual values in one streaming pass, with no formula workbook or COM."""
-    from datetime import date
-    from openpyxl import Workbook
-    from openpyxl.cell import WriteOnlyCell
-    from openpyxl.styles import Font, PatternFill, Alignment
-    from openpyxl.utils import get_column_letter
-    from openpyxl.workbook.properties import CalcProperties
-    from backend.research.formula_values import compile_formula
-    for _, formula, _, _ in specs:
-        compile_formula(formula, FORMULA_ANCHOR)
-    language, digits = _excel_options(metadata)
-    t = lambda text: _localized(text, language)
-    root = Path(directory)
-    root.mkdir(parents=True, exist_ok=True)
-    target = root / ('formula_research_'+datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:8])
-    stage = Path(tempfile.mkdtemp(prefix='.research-', dir=root))
-    wb = Workbook(write_only=True)
-    wb.calculation = CalcProperties(calcMode='auto', fullCalcOnLoad=False, forceFullCalc=False)
-    bold = Font(bold=True, color='FFFFFF')
-    fill = PatternFill('solid', fgColor='25465C')
-    decimal_format = _number_format(digits)
-    def make_sheet(title, headers, count, widths=None):
-        sheet = wb.create_sheet(title)
-        sheet.freeze_panes = 'C2'
-        sheet.auto_filter.ref = f'A1:{get_column_letter(len(headers))}{count+1}'
-        for j,h in enumerate(headers,1):
-            sheet.column_dimensions[get_column_letter(j)].width = (widths or {}).get(j,min(42,max(14,len(str(h))+3)))
-        cells=[]
-        for h in headers:
-            c=WriteOnlyCell(sheet); _literal(c,h); c.font=bold; c.fill=fill; cells.append(c)
-        sheet.append(cells)
-        return sheet
-    def append(sheet, row):
-        cells=[]
-        for v in row:
-            c=WriteOnlyCell(sheet); _literal(c,v); cells.append(c)
-        sheet.append(cells)
-    failures=[]; audits=[]; rows=worksheet_rows=common_count=0
-    try:
-        info_rows=[('formula_anchor',FORMULA_ANCHOR), ('calculation','Calculated directly; no cell formulas'), ('purpose','Research only; forward returns must not enter trading signals'), ('price_basis',metadata['price_basis']), ('missing_rule','One row per expected session; missing sessions blank with Observed=0')]
-        info=make_sheet(t('Info'),(t('Item'),t('Content')),len(info_rows),{1:32,2:95})
-        for row in info_rows: append(info,tuple(t(v) for v in row))
-        headers=(*(_xlsx_header(n,language) for n in FORMULA_HEADERS),*(n for n,_,_,_ in specs),_xlsx_header('CommonValid',language))
-        for i,record in enumerate(records,1):
-            symbol=record['symbol']; audit={'symbol':symbol,'audit':record['audit'],'error':record['error']}
-            if record['frame'] is None:
-                failures.append((symbol,record['error'])); audits.append(audit); continue
-            if phase: phase(f'寫入純數值 XLSX {i}/{len(records)}：{symbol}')
-            calculated=record.get('computed')
-            if calculated is None:
-                calculated=_compute_formula_record(record,specs,backend)
-            dates,mask,data,values,common=calculated
-            sheet=make_sheet(f'{i:04d}_{symbol}',headers,len(dates))
-            # Reuse three cell styles; only these value cells need formatting.
-            for r,day in enumerate(dates):
-                c=WriteOnlyCell(sheet,value=date.fromisoformat(day)); c.number_format='yyyy-mm-dd'
-                symbol_cell=WriteOnlyCell(sheet); _literal(symbol_cell,symbol)
-                line=[c,symbol_cell]
-                for j,v in enumerate(data[r]):
-                    if not mask[r]: line.append(None); continue
-                    c=WriteOnlyCell(sheet,value=float(v)); c.number_format=decimal_format if j<4 else '0'; line.append(c)
-                line.append(int(mask[r]))
-                for a in values:
-                    v=a[r]
-                    if not np.isfinite(v): line.append(None); continue
-                    c=WriteOnlyCell(sheet,value=float(v)); c.number_format=decimal_format; line.append(c)
-                line.append(bool(common[r])); sheet.append(line)
-            rows+=len(record['frame']); worksheet_rows+=len(dates); common_count+=int(common.sum())
-            audit.update(rows=len(record['frame']),sheet=sheet.title,common_valid=int(common.sum())); audits.append(audit)
-        sheet=make_sheet(t('Formulas'),tuple(t(n) for n in ('Name','Template','MinOffset','MaxOffset')),len(specs),{2:100})
-        for item in specs: append(sheet,item)
-        sheet=make_sheet(t('Failures'),tuple(_xlsx_header(n,language) for n in ('Symbol','Error')),len(failures))
-        for item in failures: append(sheet,item)
-        _save_workbook(wb,stage/'research_data.xlsx')
-        manifest={**metadata,'implementation':f'{backend}_formula_values','files':['research_data.xlsx'],'rows':rows,'worksheet_rows':worksheet_rows,'common_valid_rows':common_count,'excel_language':language,'excel_decimal_places':digits,'formula_calculation':'values_only','formula_specs':[(x[0],x[1]) for x in specs],'successful_symbols':len(records)-len(failures),'failed_symbols':len(failures),'audits':audits}
-        (stage/'metadata.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2,default=str,allow_nan=False),encoding='utf-8')
-        stage.rename(target)
-        return {**manifest,'directory':str(target)}
-    except BaseException:
-        # Close unfinished streaming worksheets before deleting temporary outputs.
-        for sheet in wb.worksheets:
-            try:
-                if not sheet.closed: sheet.close()
-            except Exception: pass
-            try: sheet._writer.cleanup()
-            except Exception: pass
         shutil.rmtree(stage,ignore_errors=True)
         raise
     finally:
