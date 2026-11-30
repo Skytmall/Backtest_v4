@@ -1,9 +1,9 @@
 {
     "scanner_version": "1.0.1",
-    "files_scanned": 164,
+    "files_scanned": 163,
     "package_count": 13,
-    "import_count": 355,
-    "call_count": 1908,
+    "import_count": 353,
+    "call_count": 1864,
     "packages": {
         "PySide6": {
             "category": "external",
@@ -1145,10 +1145,18 @@
                 },
                 {
                     "package": "PySide6",
+                    "import_path": "PySide6.QtCore.QTimer",
+                    "alias": "QTimer",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 3,
+                    "category": "external"
+                },
+                {
+                    "package": "PySide6",
                     "import_path": "PySide6.QtGui.QDesktopServices",
                     "alias": "QDesktopServices",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 7,
+                    "line": 8,
                     "category": "external"
                 },
                 {
@@ -1156,7 +1164,7 @@
                     "import_path": "PySide6.QtWidgets.QWidget",
                     "alias": "QWidget",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1164,7 +1172,7 @@
                     "import_path": "PySide6.QtWidgets.QVBoxLayout",
                     "alias": "QVBoxLayout",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1172,7 +1180,7 @@
                     "import_path": "PySide6.QtWidgets.QFormLayout",
                     "alias": "QFormLayout",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1180,7 +1188,7 @@
                     "import_path": "PySide6.QtWidgets.QPlainTextEdit",
                     "alias": "QPlainTextEdit",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1188,7 +1196,7 @@
                     "import_path": "PySide6.QtWidgets.QLineEdit",
                     "alias": "QLineEdit",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1196,7 +1204,7 @@
                     "import_path": "PySide6.QtWidgets.QDateEdit",
                     "alias": "QDateEdit",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1204,7 +1212,7 @@
                     "import_path": "PySide6.QtWidgets.QComboBox",
                     "alias": "QComboBox",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1212,7 +1220,7 @@
                     "import_path": "PySide6.QtWidgets.QCheckBox",
                     "alias": "QCheckBox",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1220,7 +1228,7 @@
                     "import_path": "PySide6.QtWidgets.QLabel",
                     "alias": "QLabel",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1228,7 +1236,7 @@
                     "import_path": "PySide6.QtWidgets.QPushButton",
                     "alias": "QPushButton",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1236,7 +1244,7 @@
                     "import_path": "PySide6.QtWidgets.QProgressBar",
                     "alias": "QProgressBar",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1244,7 +1252,7 @@
                     "import_path": "PySide6.QtWidgets.QFileDialog",
                     "alias": "QFileDialog",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1252,7 +1260,7 @@
                     "import_path": "PySide6.QtWidgets.QMessageBox",
                     "alias": "QMessageBox",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1260,7 +1268,7 @@
                     "import_path": "PySide6.QtWidgets.QHBoxLayout",
                     "alias": "QHBoxLayout",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -1268,7 +1276,7 @@
                     "import_path": "PySide6.QtWidgets.QInputDialog",
                     "alias": "QInputDialog",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 8,
+                    "line": 9,
                     "category": "external"
                 },
                 {
@@ -7420,17 +7428,8 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.Signal",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 19,
-                    "column": 16,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "PySide6",
-                    "api": "PySide6.QtCore.Signal",
-                    "file": "frontend/pages/indicator_research_page.py",
                     "line": 20,
-                    "column": 13,
+                    "column": 16,
                     "category": "external",
                     "confidence": "direct"
                 },
@@ -7439,7 +7438,7 @@
                     "api": "PySide6.QtCore.Signal",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 21,
-                    "column": 15,
+                    "column": 13,
                     "category": "external",
                     "confidence": "direct"
                 },
@@ -7448,6 +7447,15 @@
                     "api": "PySide6.QtCore.Signal",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 22,
+                    "column": 15,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtCore.Signal",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 23,
                     "column": 12,
                     "category": "external",
                     "confidence": "direct"
@@ -7456,7 +7464,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QVBoxLayout",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 62,
+                    "line": 63,
                     "column": 17,
                     "category": "external",
                     "confidence": "direct"
@@ -7465,7 +7473,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 63,
+                    "line": 64,
                     "column": 16,
                     "category": "external",
                     "confidence": "direct"
@@ -7473,15 +7481,6 @@
                 {
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel().setStyleSheet",
-                    "file": "frontend/pages/indicator_research_page.py",
-                    "line": 64,
-                    "column": 8,
-                    "category": "external",
-                    "confidence": "inferred"
-                },
-                {
-                    "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 65,
                     "column": 8,
@@ -7499,9 +7498,18 @@
                 },
                 {
                     "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 67,
+                    "column": 8,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 66,
+                    "line": 67,
                     "column": 25,
                     "category": "external",
                     "confidence": "direct"
@@ -7510,7 +7518,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFormLayout",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 67,
+                    "line": 68,
                     "column": 15,
                     "category": "external",
                     "confidence": "direct"
@@ -7519,7 +7527,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QPlainTextEdit",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 68,
+                    "line": 69,
                     "column": 23,
                     "category": "external",
                     "confidence": "direct"
@@ -7528,7 +7536,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 70,
+                    "line": 71,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7537,7 +7545,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QDateEdit",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 71,
+                    "line": 72,
                     "column": 31,
                     "category": "external",
                     "confidence": "direct"
@@ -7546,7 +7554,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QDateEdit",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 71,
+                    "line": 72,
                     "column": 44,
                     "category": "external",
                     "confidence": "direct"
@@ -7555,7 +7563,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QDate.currentDate().addDays",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 75,
+                    "line": 76,
                     "column": 14,
                     "category": "external",
                     "confidence": "inferred"
@@ -7564,7 +7572,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QDate.currentDate",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 75,
+                    "line": 76,
                     "column": 14,
                     "category": "external",
                     "confidence": "direct"
@@ -7573,7 +7581,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QDate.currentDate().addDays().toPython",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 77,
+                    "line": 78,
                     "column": 35,
                     "category": "external",
                     "confidence": "inferred"
@@ -7582,19 +7590,10 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QDate",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 78,
+                    "line": 79,
                     "column": 27,
                     "category": "external",
                     "confidence": "direct"
-                },
-                {
-                    "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
-                    "file": "frontend/pages/indicator_research_page.py",
-                    "line": 80,
-                    "column": 8,
-                    "category": "external",
-                    "confidence": "inferred"
                 },
                 {
                     "package": "PySide6",
@@ -7607,9 +7606,18 @@
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QPlainTextEdit",
+                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 82,
+                    "column": 8,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QPlainTextEdit",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 83,
                     "column": 24,
                     "category": "external",
                     "confidence": "direct"
@@ -7618,7 +7626,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 85,
+                    "line": 86,
                     "column": 21,
                     "category": "external",
                     "confidence": "direct"
@@ -7626,15 +7634,6 @@
                 {
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel().setWordWrap",
-                    "file": "frontend/pages/indicator_research_page.py",
-                    "line": 86,
-                    "column": 8,
-                    "category": "external",
-                    "confidence": "inferred"
-                },
-                {
-                    "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 87,
                     "column": 8,
@@ -7652,19 +7651,19 @@
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QHBoxLayout",
+                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 89,
-                    "column": 22,
+                    "column": 8,
                     "category": "external",
-                    "confidence": "direct"
+                    "confidence": "inferred"
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QPushButton",
+                    "api": "PySide6.QtWidgets.QHBoxLayout",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 90,
-                    "column": 34,
+                    "column": 22,
                     "category": "external",
                     "confidence": "direct"
                 },
@@ -7679,12 +7678,12 @@
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QHBoxLayout().addWidget",
+                    "api": "PySide6.QtWidgets.QPushButton",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 94,
-                    "column": 8,
+                    "line": 92,
+                    "column": 34,
                     "category": "external",
-                    "confidence": "inferred"
+                    "confidence": "direct"
                 },
                 {
                     "package": "PySide6",
@@ -7697,7 +7696,7 @@
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
+                    "api": "PySide6.QtWidgets.QHBoxLayout().addWidget",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 96,
                     "column": 8,
@@ -7706,9 +7705,18 @@
                 },
                 {
                     "package": "PySide6",
-                    "api": "PySide6.QtWidgets.QComboBox",
+                    "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
                     "line": 97,
+                    "column": 8,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QComboBox",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 98,
                     "column": 21,
                     "category": "external",
                     "confidence": "direct"
@@ -7717,7 +7725,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 101,
+                    "line": 102,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7726,7 +7734,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 102,
+                    "line": 103,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7735,7 +7743,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 102,
+                    "line": 103,
                     "column": 35,
                     "category": "external",
                     "confidence": "direct"
@@ -7744,7 +7752,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 103,
+                    "line": 104,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7753,7 +7761,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 103,
+                    "line": 104,
                     "column": 35,
                     "category": "external",
                     "confidence": "direct"
@@ -7762,7 +7770,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QComboBox",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 104,
+                    "line": 105,
                     "column": 27,
                     "category": "external",
                     "confidence": "direct"
@@ -7771,7 +7779,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFormLayout().addRow",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 109,
+                    "line": 110,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7780,7 +7788,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QVBoxLayout().addLayout",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 110,
+                    "line": 111,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7789,7 +7797,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QPushButton",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 111,
+                    "line": 112,
                     "column": 26,
                     "category": "external",
                     "confidence": "direct"
@@ -7798,7 +7806,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 113,
+                    "line": 114,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7807,7 +7815,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QPushButton",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 114,
+                    "line": 115,
                     "column": 27,
                     "category": "external",
                     "confidence": "direct"
@@ -7816,7 +7824,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 117,
+                    "line": 118,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7825,7 +7833,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QLabel",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 118,
+                    "line": 119,
                     "column": 22,
                     "category": "external",
                     "confidence": "direct"
@@ -7834,7 +7842,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 120,
+                    "line": 121,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7843,7 +7851,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QProgressBar",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 121,
+                    "line": 122,
                     "column": 24,
                     "category": "external",
                     "confidence": "direct"
@@ -7852,16 +7860,43 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 122,
+                    "line": 123,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
                 },
                 {
                     "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QLabel",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 124,
+                    "column": 29,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtWidgets.QVBoxLayout().addWidget",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 125,
+                    "column": 8,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "PySide6",
+                    "api": "PySide6.QtCore.QTimer",
+                    "file": "frontend/pages/indicator_research_page.py",
+                    "line": 126,
+                    "column": 30,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "PySide6",
                     "api": "PySide6.QtWidgets.QVBoxLayout().addStretch",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 123,
+                    "line": 130,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -7870,7 +7905,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFileDialog.getOpenFileName",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 143,
+                    "line": 150,
                     "column": 26,
                     "category": "external",
                     "confidence": "direct"
@@ -7879,7 +7914,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QDate.fromString",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 148,
+                    "line": 155,
                     "column": 31,
                     "category": "external",
                     "confidence": "direct"
@@ -7888,7 +7923,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QDate.fromString",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 149,
+                    "line": 156,
                     "column": 29,
                     "category": "external",
                     "confidence": "direct"
@@ -7897,7 +7932,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFileDialog.getSaveFileName",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 164,
+                    "line": 171,
                     "column": 26,
                     "category": "external",
                     "confidence": "direct"
@@ -7906,7 +7941,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QMessageBox.question",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 168,
+                    "line": 175,
                     "column": 33,
                     "category": "external",
                     "confidence": "direct"
@@ -7915,7 +7950,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFileDialog.getOpenFileName",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 190,
+                    "line": 197,
                     "column": 30,
                     "category": "external",
                     "confidence": "direct"
@@ -7924,7 +7959,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QMessageBox.question",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 191,
+                    "line": 198,
                     "column": 32,
                     "category": "external",
                     "confidence": "direct"
@@ -7933,7 +7968,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QFileDialog.getOpenFileName",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 207,
+                    "line": 214,
                     "column": 30,
                     "category": "external",
                     "confidence": "direct"
@@ -7942,7 +7977,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QInputDialog.getText",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 211,
+                    "line": 218,
                     "column": 27,
                     "category": "external",
                     "confidence": "direct"
@@ -7951,7 +7986,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtWidgets.QMessageBox.question",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 217,
+                    "line": 224,
                     "column": 19,
                     "category": "external",
                     "confidence": "direct"
@@ -7960,7 +7995,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtGui.QDesktopServices.openUrl",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 300,
+                    "line": 317,
                     "column": 34,
                     "category": "external",
                     "confidence": "direct"
@@ -7969,7 +8004,7 @@
                     "package": "PySide6",
                     "api": "PySide6.QtCore.QUrl.fromLocalFile",
                     "file": "frontend/pages/indicator_research_page.py",
-                    "line": 300,
+                    "line": 317,
                     "column": 59,
                     "category": "external",
                     "confidence": "direct"
@@ -10638,7 +10673,6 @@
             },
             "files": [
                 "backend/backtest/numerical/numerical_jit.py",
-                "backend/research/formula_values.py",
                 "backend/research/indicator_research.py",
                 "backend/research/stock_features.py"
             ],
@@ -10695,14 +10729,6 @@
                     "package": "numba",
                     "import_path": "numba.njit",
                     "alias": "njit",
-                    "file": "backend/research/formula_values.py",
-                    "line": 248,
-                    "category": "external"
-                },
-                {
-                    "package": "numba",
-                    "import_path": "numba.njit",
-                    "alias": "njit",
                     "file": "backend/research/indicator_research.py",
                     "line": 103,
                     "category": "external"
@@ -10743,33 +10769,6 @@
                     "column": 11,
                     "category": "external",
                     "confidence": "direct"
-                },
-                {
-                    "package": "numba",
-                    "api": "numba.njit()",
-                    "file": "backend/research/formula_values.py",
-                    "line": 249,
-                    "column": 25,
-                    "category": "external",
-                    "confidence": "inferred"
-                },
-                {
-                    "package": "numba",
-                    "api": "numba.njit",
-                    "file": "backend/research/formula_values.py",
-                    "line": 249,
-                    "column": 25,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numba",
-                    "api": "numba.njit()()",
-                    "file": "backend/research/formula_values.py",
-                    "line": 250,
-                    "column": 15,
-                    "category": "external",
-                    "confidence": "inferred"
                 },
                 {
                     "package": "numba",
@@ -10837,7 +10836,6 @@
                 "backend/market/session_alignment.py",
                 "backend/market/timeframe_data_store.py",
                 "backend/market/validator.py",
-                "backend/research/formula_values.py",
                 "backend/research/indicator_research.py",
                 "backend/research/stock_classification.py",
                 "backend/research/stock_features.py",
@@ -11030,14 +11028,6 @@
                     "alias": "np",
                     "file": "backend/market/validator.py",
                     "line": 18,
-                    "category": "external"
-                },
-                {
-                    "package": "numpy",
-                    "import_path": "numpy",
-                    "alias": "np",
-                    "file": "backend/research/formula_values.py",
-                    "line": 4,
                     "category": "external"
                 },
                 {
@@ -13061,393 +13051,6 @@
                 },
                 {
                     "package": "numpy",
-                    "api": "numpy.isfinite",
-                    "file": "backend/research/formula_values.py",
-                    "line": 49,
-                    "column": 19,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.where",
-                    "file": "backend/research/formula_values.py",
-                    "line": 99,
-                    "column": 25,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isfinite",
-                    "file": "backend/research/formula_values.py",
-                    "line": 99,
-                    "column": 34,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.broadcast_to",
-                    "file": "backend/research/formula_values.py",
-                    "line": 100,
-                    "column": 26,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.arange",
-                    "file": "backend/research/formula_values.py",
-                    "line": 106,
-                    "column": 46,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.where",
-                    "file": "backend/research/formula_values.py",
-                    "line": 115,
-                    "column": 26,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.where",
-                    "file": "backend/research/formula_values.py",
-                    "line": 116,
-                    "column": 19,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isfinite",
-                    "file": "backend/research/formula_values.py",
-                    "line": 116,
-                    "column": 28,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isfinite",
-                    "file": "backend/research/formula_values.py",
-                    "line": 116,
-                    "column": 43,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.where",
-                    "file": "backend/research/formula_values.py",
-                    "line": 118,
-                    "column": 30,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isfinite",
-                    "file": "backend/research/formula_values.py",
-                    "line": 118,
-                    "column": 39,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.where",
-                    "file": "backend/research/formula_values.py",
-                    "line": 118,
-                    "column": 54,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.where",
-                    "file": "backend/research/formula_values.py",
-                    "line": 119,
-                    "column": 35,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isinf",
-                    "file": "backend/research/formula_values.py",
-                    "line": 119,
-                    "column": 44,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.full",
-                    "file": "backend/research/formula_values.py",
-                    "line": 120,
-                    "column": 33,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.std",
-                    "file": "backend/research/formula_values.py",
-                    "line": 123,
-                    "column": 97,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.errstate",
-                    "file": "backend/research/formula_values.py",
-                    "line": 126,
-                    "column": 9,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.asarray",
-                    "file": "backend/research/formula_values.py",
-                    "line": 132,
-                    "column": 9,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.asarray",
-                    "file": "backend/research/formula_values.py",
-                    "line": 132,
-                    "column": 48,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isfinite().all",
-                    "file": "backend/research/formula_values.py",
-                    "line": 133,
-                    "column": 11,
-                    "category": "external",
-                    "confidence": "inferred"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isfinite",
-                    "file": "backend/research/formula_values.py",
-                    "line": 133,
-                    "column": 11,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.cumsum",
-                    "file": "backend/research/formula_values.py",
-                    "line": 134,
-                    "column": 19,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.full",
-                    "file": "backend/research/formula_values.py",
-                    "line": 138,
-                    "column": 12,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.arange",
-                    "file": "backend/research/formula_values.py",
-                    "line": 139,
-                    "column": 13,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isinf().any",
-                    "file": "backend/research/formula_values.py",
-                    "line": 144,
-                    "column": 15,
-                    "category": "external",
-                    "confidence": "inferred"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isinf",
-                    "file": "backend/research/formula_values.py",
-                    "line": 144,
-                    "column": 15,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.asarray",
-                    "file": "backend/research/formula_values.py",
-                    "line": 173,
-                    "column": 11,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.empty",
-                    "file": "backend/research/formula_values.py",
-                    "line": 177,
-                    "column": 8,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.empty",
-                    "file": "backend/research/formula_values.py",
-                    "line": 178,
-                    "column": 10,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isfinite",
-                    "file": "backend/research/formula_values.py",
-                    "line": 188,
-                    "column": 23,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isfinite",
-                    "file": "backend/research/formula_values.py",
-                    "line": 188,
-                    "column": 45,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.power",
-                    "file": "backend/research/formula_values.py",
-                    "line": 193,
-                    "column": 31,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isfinite",
-                    "file": "backend/research/formula_values.py",
-                    "line": 200,
-                    "column": 23,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isfinite",
-                    "file": "backend/research/formula_values.py",
-                    "line": 203,
-                    "column": 23,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.sqrt",
-                    "file": "backend/research/formula_values.py",
-                    "line": 208,
-                    "column": 31,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.log",
-                    "file": "backend/research/formula_values.py",
-                    "line": 209,
-                    "column": 31,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.exp",
-                    "file": "backend/research/formula_values.py",
-                    "line": 210,
-                    "column": 24,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isfinite",
-                    "file": "backend/research/formula_values.py",
-                    "line": 211,
-                    "column": 23,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.sqrt",
-                    "file": "backend/research/formula_values.py",
-                    "line": 228,
-                    "column": 35,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isfinite",
-                    "file": "backend/research/formula_values.py",
-                    "line": 229,
-                    "column": 23,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isfinite",
-                    "file": "backend/research/formula_values.py",
-                    "line": 232,
-                    "column": 40,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isinf",
-                    "file": "backend/research/formula_values.py",
-                    "line": 235,
-                    "column": 23,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.errstate",
-                    "file": "backend/research/formula_values.py",
-                    "line": 252,
-                    "column": 13,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
                     "api": "numpy.full",
                     "file": "backend/research/indicator_research.py",
                     "line": 64,
@@ -13976,20 +13579,11 @@
                 "openpyxl": "3.1.5"
             },
             "files": [
-                "backend/research/formula_values.py",
                 "backend/research/indicator_research.py",
                 "backend/research/xlsx_safe_update.py",
                 "backend/storage/market_excel_export.py"
             ],
             "imports": [
-                {
-                    "package": "openpyxl",
-                    "import_path": "openpyxl.formula.Tokenizer",
-                    "alias": "Tokenizer",
-                    "file": "backend/research/formula_values.py",
-                    "line": 5,
-                    "category": "external"
-                },
                 {
                     "package": "openpyxl",
                     "import_path": "openpyxl.formula.Tokenizer",
@@ -14136,15 +13730,6 @@
                 }
             ],
             "calls": [
-                {
-                    "package": "openpyxl",
-                    "api": "openpyxl.formula.Tokenizer",
-                    "file": "backend/research/formula_values.py",
-                    "line": 15,
-                    "column": 25,
-                    "category": "external",
-                    "confidence": "direct"
-                },
                 {
                     "package": "openpyxl",
                     "api": "openpyxl.formula.Tokenizer",
@@ -20360,5 +19945,5 @@
         }
     ],
     "errors": [],
-    "generated_at": "2026-11-30T14:50:17.130163+00:00"
+    "generated_at": "2026-11-30T20:14:16.588063+00:00"
 }

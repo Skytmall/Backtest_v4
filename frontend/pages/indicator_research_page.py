@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from PySide6.QtCore import QDate, QThread, Signal, QUrl
+from PySide6.QtCore import QDate, QThread, Signal, QUrl, QTimer
 from pathlib import Path
 import json
 import re
+from time import perf_counter
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QFormLayout, QPlainTextEdit,
     QLineEdit, QDateEdit, QComboBox, QCheckBox, QLabel, QPushButton, QProgressBar, QFileDialog, QMessageBox, QHBoxLayout, QInputDialog)
@@ -120,6 +121,12 @@ class IndicatorResearchPage(QWidget):
         layout.addWidget(self.status)
         self.progress = QProgressBar()
         layout.addWidget(self.progress)
+        self.elapsed_label = QLabel("執行時間：—")
+        layout.addWidget(self.elapsed_label)
+        self._elapsed_timer = QTimer(self)
+        self._elapsed_timer.setInterval(1000)
+        self._elapsed_timer.timeout.connect(self._update_elapsed)
+        self._started_at = None
         layout.addStretch()
 
     def _set_formulas(self, specs):
@@ -245,16 +252,23 @@ class IndicatorResearchPage(QWidget):
             if widget is not None:
                 self._locks.append((widget,widget.isEnabled()))
                 widget.setEnabled(False)
+        self._started_at = perf_counter()
+        self._update_elapsed()
+        self._elapsed_timer.start()
         worker.start()
+
+    def _update_elapsed(self):
+        if self._started_at is not None:
+            self.elapsed_label.setText(f"執行時間：{perf_counter()-self._started_at:.1f} 秒")
 
     def _phase(self, text):
         self.status.setText(text)
-        match = re.match(r"快取轉數值：(\d+)/(\d+) 張工作表", text)
+        match = re.match(r"Excel 轉數值：(\d+)/(\d+) 張工作表", text)
         if match:
             current, total = map(int, match.groups())
             self.progress.setRange(0, total)
-            self.progress.setValue(current-1)
-        elif text.startswith(("Excel 強制完整重算", "Excel 計算及儲存完成")):
+            self.progress.setValue(current)
+        elif text.startswith(("Excel 正在開啟", "Excel 強制完整重算", "Excel 儲存")):
             self.progress.setRange(0, 0)
 
     def _progress(self,done,total):
@@ -289,6 +303,9 @@ class IndicatorResearchPage(QWidget):
         show_error(self,'研究資料匯出失敗',message)
 
     def _finished(self):
+        self._elapsed_timer.stop()
+        self._update_elapsed()
+        self._started_at = None
         for widget, enabled in self._locks:
             widget.setEnabled(enabled)
         self._locks.clear()

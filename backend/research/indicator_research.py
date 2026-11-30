@@ -747,7 +747,7 @@ def save_formula_export(records, directory, metadata, formula_specs, *, values_o
             for audit in audits:
                 if 'sheet' in audit: audit['common_valid'] = counts[audit['sheet']]
             common_valid_rows = sum(counts.values())
-            metadata = {**metadata, 'implementation':'excel_full_rebuild_xml_values',
+            metadata = {**metadata, 'implementation':'excel_full_rebuild_value2',
                         'conversion_elapsed_seconds':perf_counter()-started}
         manifest = {**metadata, 'files':['research_data.xlsx'], 'rows':rows, 'worksheet_rows':worksheet_rows,
             'common_valid_rows':common_valid_rows, 'excel_language':language, 'excel_decimal_places':digits, 'formula_calculation':'values_only' if values_only else 'pending_excel', 'formula_specs':[(x[0],x[1]) for x in specs],

@@ -283,3 +283,12 @@ Phase 4.5 與 Phase 5 的待驗證項目見第 5 節。其他交接待辦如下�
 - Changed paths: backend/research/indicator_research.py, backend/research/xlsx_values.py, frontend/pages/indicator_research_page.py, tests/test_ex12_fast_values.py, tests/test_ex13_excel_values.py
 - Passed tests: ['{python}', '-m', 'py_compile', 'backend/research/indicator_research.py', 'backend/research/xlsx_values.py', 'frontend/pages/indicator_research_page.py']; ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_ex13_excel_values.py', '-v']; ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_ex12_fast_values.py', '-v']; ['{python}', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_xlsx_safe_update.py', '-v']
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: EX-14 Excel Value2 conversion and execution timing
+
+- Date: 2026-12-01T04:14:09+08:00
+- Base: `a2fc4cce5905c2fe5c88de9b06c8c97c442ed536`
+- Patch SHA-256: `d222b2e4497142ac6068dcfa59cdb6e3e2ced5361470281d1a2672e4d4f172bb`
+- Changed paths: backend/research/formula_values.py, backend/research/indicator_research.py, backend/research/xlsx_values.py, frontend/pages/indicator_research_page.py, tests/test_ex12_fast_values.py, tests/test_ex13_excel_values.py, tests/test_ex14_value2.py
+- Passed tests: ['{python}', '-m', 'py_compile', 'backend/research/xlsx_values.py', 'backend/research/indicator_research.py', 'frontend/pages/indicator_research_page.py']
+- Manual GUI and external-service acceptance: not implied by these tests.
