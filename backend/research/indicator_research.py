@@ -340,9 +340,9 @@ _XLSX_TEXT = {
     'Formula environment v1': '公式研究環境 v1', 'Anchor row': '公式基準列',
     'Columns': '欄位位置', 'Editing': '編輯方式', 'Limits': '公式限制', 'Policy': '資料政策',
     'A Date / B Symbol / C Close / D Open / E High / F Low / G Volume / H Observed': 'A 交易日期 / B 股票代碼 / C 收盤價 / D 開盤價 / E 最高價 / F 最低價 / G 成交量 / H 實際有行情',
-    'Use relative row references to C:G at anchor 10001. e.g. =AVERAGE(C9997:C10001)': '以第 10001 列為當日，使用 C:G 的相對列引用，例如 =AVERAGE(C9997:C10001)',
+    'Use local A1 references at anchor 10001; relative, absolute and mixed references are supported.': '以第 10001 列為當日，支援本表 A1 相對、絕對及混合引用。',
     'Formula cells are stored as text. Excel calculates only generated result workbooks.': '環境檔的公式以文字儲存，只有研究結果活頁簿會由 Excel 計算。',
-    'Local C:G only; no other sheet, workbook names, external data, absolute row, macros or dynamic references.': '僅限本工作表 C:G；允許 LET/LAMBDA 區域名稱；禁止跨表、活頁簿名稱、外部資料、絕對列、巨集或動態引用。',
+    'Local A1 references only; no other sheet, workbook names, external data, macros or dynamic references.': '支援本表 A1 引用及 LET/LAMBDA 區域名稱；禁止跨表、活頁簿名稱、外部資料、巨集或動態引用。',
     'Global/ENV market and task policies are resolved by Backtest_v4, not overridden by this file.': '行情及任務政策由 Backtest_v4 全域與 ENV 設定決定，不由本檔覆蓋。',
 }
 
@@ -419,9 +419,54 @@ def _formula_local_names(tokens):
     return bindings
 
 
+def _formula_windows(formula):
+    """Return direct local reference bounds, separating fixed and relative rows."""
+    from openpyxl.formula import Tokenizer
+    from openpyxl.utils import column_index_from_string
+    tokens = Tokenizer(formula).items
+    bindings = _formula_local_names(tokens)
+    relative, absolute = [0], []
+    whole_column = False
+    for index, token in enumerate(tokens):
+        if token.type == 'FUNC' and token.subtype == 'OPEN':
+            function = token.value[:-1].upper().removeprefix('_XLFN.').removeprefix('_XLWS.')
+            if (any(c in function for c in "![]|\\:/") or function in {
+                'INDIRECT', 'OFFSET', 'WEBSERVICE', 'RTD', 'STOCKHISTORY',
+                'IMAGE', 'HYPERLINK', 'CALL', 'REGISTER.ID', 'EXEC', 'RUN',
+            } or function.startswith('CUBE')):
+                raise ValueError(f'External data or dynamic references are not allowed: {token.value}')
+        elif token.type == 'OPERAND' and token.subtype == 'RANGE':
+            if any(local == token.value.casefold() and lo <= index < hi for local, lo, hi in bindings):
+                continue
+            parts = token.value.split(':')
+            cells = [re.fullmatch(r'\$?([A-Za-z]{1,3})(\$?)([1-9][0-9]*)', x) for x in parts]
+            cols = [re.fullmatch(r'\$?([A-Za-z]{1,3})', x) for x in parts]
+            rows = [re.fullmatch(r'(\$?)([1-9][0-9]*)', x) for x in parts]
+            if len(parts) in (1, 2) and all(cells):
+                if any(column_index_from_string(m[1]) > EXCEL_COLUMNS for m in cells):
+                    raise ValueError(f'Column outside Excel limits: {token.value}')
+                refs = [(m[2], int(m[3])) for m in cells]
+            elif len(parts) == 2 and all(cols):
+                if any(column_index_from_string(m[1]) > EXCEL_COLUMNS for m in cols):
+                    raise ValueError(f'Column outside Excel limits: {token.value}')
+                whole_column = True
+                refs = []
+            elif len(parts) == 2 and all(rows):
+                refs = [(m[1], int(m[2])) for m in rows]
+            else:
+                raise ValueError(f'Only local A1 references and LET/LAMBDA names are allowed: {token.value}')
+            for fixed, row in refs:
+                if row > EXCEL_ROWS + 1:
+                    raise ValueError(f'Row outside Excel limits: {token.value}')
+                if fixed:
+                    absolute.append(row)
+                else:
+                    relative.append(row - FORMULA_ANCHOR)
+    return min(relative), max(relative), min(absolute, default=None), max(absolute, default=None), whole_column
+
+
 def validate_formula_specs(specs):
     """Enforce local data boundaries; Excel validates functions and calculation."""
-    from openpyxl.formula import Tokenizer
     if len(specs) + len(FORMULA_HEADERS) + 1 > EXCEL_COLUMNS:
         raise ValueError('Too many formula columns.')
     used = {x.casefold() for x in (*FORMULA_HEADERS, 'CommonValid')}
@@ -433,37 +478,11 @@ def validate_formula_specs(specs):
         name, formula = name.strip(), formula.strip()
         if not name or len(name) > 128 or name.casefold() in used or any(c in name for c in '\r\n\t'):
             raise ValueError(f'Invalid or duplicate column: {name!r}')
-        if not formula.startswith('=') or len(formula) > 7500 or any(c in formula for c in '\r\n\t'):
+        if not formula.startswith('=') or len(formula) > 8192 or any(c in formula for c in '\r\n\t'):
             raise ValueError(f'Invalid formula: {name}')
-        offsets = [0]
-        tokens = Tokenizer(formula).items
-        bindings = _formula_local_names(tokens)
-        for index, token in enumerate(tokens):
-            if token.type == 'FUNC' and token.subtype == 'OPEN':
-                function = token.value[:-1].upper().removeprefix('_XLFN.').removeprefix('_XLWS.')
-                if (any(c in function for c in "![]|\\:/") or function in {
-                    'INDIRECT', 'OFFSET', 'WEBSERVICE', 'RTD', 'STOCKHISTORY',
-                    'IMAGE', 'HYPERLINK', 'CALL', 'REGISTER.ID', 'EXEC', 'RUN',
-                } or function.startswith('CUBE')):
-                    raise ValueError(f'External data or dynamic references are not allowed: {token.value}')
-            elif token.type == 'OPERAND' and token.subtype == 'RANGE':
-                match = re.fullmatch(r'\$?([C-Gc-g])([1-9][0-9]*)(?::\$?([C-Gc-g])([1-9][0-9]*))?', token.value)
-                if not match and any(local == token.value.casefold() and lo <= index < hi for local, lo, hi in bindings):
-                    continue
-                if not match:
-                    raise ValueError(f'Only relative-row local C:G references are allowed: {token.value}')
-                for row in (match[2], match[4]):
-                    if row:
-                        offset = int(row) - FORMULA_ANCHOR
-                        if abs(offset) > 10000:
-                            raise ValueError('Formula window exceeds 10000 sessions.')
-                        offsets.append(offset)
-            elif token.type == 'OPERAND' and token.subtype not in ('NUMBER', 'TEXT', 'LOGICAL'):
-                raise ValueError(f'Unsupported operand: {token.value}')
-            elif token.type not in ('FUNC', 'OPERAND', 'OPERATOR-PREFIX', 'OPERATOR-INFIX', 'OPERATOR-POSTFIX', 'PAREN', 'SEP', 'WHITE-SPACE', 'WSPACE'):
-                raise ValueError(f'Unsupported formula syntax: {token.value}')
+        lo, hi, _, _, _ = _formula_windows(formula)
         used.add(name.casefold())
-        result.append((name, formula, min(offsets), max(offsets)))
+        result.append((name, formula, lo, hi))
     return result
 
 
@@ -589,9 +608,9 @@ def save_formula_environment(destination, configuration, specs, *, excel_options
     sheet = wb.create_sheet(t('Instructions'))
     for row in [(f'Formula environment v{version}',), ('Anchor row', FORMULA_ANCHOR),
                 ('Columns', 'A Date / B Symbol / C Close / D Open / E High / F Low / G Volume / H Observed'),
-                ('Formula', 'Use relative row references to C:G at anchor 10001. e.g. =AVERAGE(C9997:C10001)'),
+                ('Formula', 'Use local A1 references at anchor 10001; relative, absolute and mixed references are supported.'),
                 ('Editing', 'Formula cells are stored as text. Excel calculates only generated result workbooks.'),
-                ('Limits', 'Local C:G only; no other sheet, workbook names, external data, absolute row, macros or dynamic references.'),
+                ('Limits', 'Local A1 references only; no other sheet, workbook names, external data, macros or dynamic references.'),
                 ('Policy', 'Global/ENV market and task policies are resolved by Backtest_v4, not overridden by this file.')]:
         _append_literals(sheet, tuple(t(value) for value in row))
     sheet.column_dimensions['A'].width = 28
@@ -681,7 +700,7 @@ def _write_formula_sheet(sheet, record, specs, excel_options=None):
     _append_literals(sheet, (*(_xlsx_header(n, language) for n in FORMULA_HEADERS), *(name for name, _, _, _ in specs), _xlsx_header('CommonValid', language)))
     last = len(dates)+1
     # Parse each template once per sheet; translate the same tokens for each row.
-    translations = [(j, get_column_letter(j), Translator(formula, origin=f'{get_column_letter(j)}{FORMULA_ANCHOR}'), lo, hi)
+    translations = [(j, get_column_letter(j), Translator(formula, origin=f'{get_column_letter(j)}{FORMULA_ANCHOR}'), _formula_windows(formula))
                     for j, (_, formula, lo, hi) in enumerate(specs, len(FORMULA_HEADERS)+1)]
     for r, day in enumerate(dates, 2):
         values = [frame.at[day, k] if day in observed else None for k in FORMULA_HEADERS[2:7]]
@@ -691,12 +710,21 @@ def _write_formula_sheet(sheet, record, specs, excel_options=None):
             sheet.cell(r,col).number_format = _number_format(digits)
         for col in (7, 8):
             sheet.cell(r,col).number_format = '0'
-        for j, col, translator, lo, hi in translations:
-            if r+lo < 2 or r+hi > last:
+        for j, col, translator, (lo, hi, fixed_lo, fixed_hi, whole_column) in translations:
+            first, end = r+lo, r+hi
+            if first < 2 or end > last or (fixed_hi is not None and fixed_hi > last):
                 continue
+            if fixed_lo is not None:
+                first = min(first, max(2, fixed_lo))
+                end = max(end, fixed_hi)
+            if whole_column:
+                first, end = 2, last
             expr = translator.translate_formula(f'{col}{r}')[1:]
-            n = hi-lo+1
-            sheet.cell(r,j, f'=IF(COUNTIF($H{r+lo}:$H{r+hi},1)={n},{expr},"")').number_format = _number_format(digits)
+            n = end-first+1
+            guarded = f'=IF(COUNTIF($H{first}:$H{end},1)={n},{expr},"")'
+            if len(guarded) > 8192:
+                raise ValueError('Generated formula exceeds Excel length limit.')
+            sheet.cell(r,j, guarded).number_format = _number_format(digits)
         j = len(FORMULA_HEADERS)+len(specs)+1
         if specs:
             end = get_column_letter(j-1)

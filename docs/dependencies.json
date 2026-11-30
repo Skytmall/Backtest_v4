@@ -1,8 +1,8 @@
 {
     "version": "1.3.1",
-    "generated_at": "2026-11-30T20:24:49.385686+00:00",
+    "generated_at": "2026-11-30T20:31:59.359308+00:00",
     "module_count": 196,
-    "function_count": 1746,
+    "function_count": 1747,
     "circular_dependencies": [
         [
             "backend.backtest.numerical.numerical_backtest",
@@ -39327,6 +39327,7 @@
                 "_environment_sheet",
                 "_header_matches",
                 "_formula_local_names",
+                "_formula_windows",
                 "_excel_value",
                 "_literal",
                 "_append_literals",
@@ -40595,6 +40596,78 @@
                         "token.value[:-1].upper().removeprefix"
                     ],
                     "called_by": [
+                        "backend.research.indicator_research._formula_windows"
+                    ]
+                },
+                "backend.research.indicator_research._formula_windows": {
+                    "name": "_formula_windows",
+                    "qualified_name": "backend.research.indicator_research._formula_windows",
+                    "module": "backend.research.indicator_research",
+                    "class": null,
+                    "description": "Return direct local reference bounds, separating fixed and relative rows.",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "formula",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 422,
+                    "line_end": 465,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "Tokenizer",
+                        "ValueError",
+                        "_formula_local_names",
+                        "absolute.append",
+                        "all",
+                        "any",
+                        "column_index_from_string",
+                        "enumerate",
+                        "function.startswith",
+                        "int",
+                        "len",
+                        "max",
+                        "min",
+                        "re.fullmatch",
+                        "relative.append",
+                        "token.value.casefold",
+                        "token.value.split",
+                        "token.value[:-1].upper",
+                        "token.value[:-1].upper().removeprefix",
+                        "token.value[:-1].upper().removeprefix('_XLFN.').removeprefix"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.indicator_research._formula_local_names"
+                    ],
+                    "unresolved_calls": [
+                        "Tokenizer",
+                        "ValueError",
+                        "absolute.append",
+                        "all",
+                        "any",
+                        "column_index_from_string",
+                        "enumerate",
+                        "function.startswith",
+                        "int",
+                        "len",
+                        "max",
+                        "min",
+                        "re.fullmatch",
+                        "relative.append",
+                        "token.value.casefold",
+                        "token.value.split",
+                        "token.value[:-1].upper",
+                        "token.value[:-1].upper().removeprefix",
+                        "token.value[:-1].upper().removeprefix('_XLFN.').removeprefix"
+                    ],
+                    "called_by": [
+                        "backend.research.indicator_research._write_formula_sheet",
                         "backend.research.indicator_research.validate_formula_specs"
                     ]
                 },
@@ -40615,68 +40688,42 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 422,
-                    "line_end": 467,
+                    "line_start": 468,
+                    "line_end": 486,
                     "debuggable": false,
                     "async": false,
                     "calls": [
-                        "Tokenizer",
                         "ValueError",
-                        "_formula_local_names",
+                        "_formula_windows",
                         "_xlsx_header",
                         "_xlsx_header(x, lang).casefold",
-                        "abs",
                         "any",
-                        "enumerate",
                         "formula.startswith",
                         "formula.strip",
-                        "function.startswith",
-                        "int",
                         "isinstance",
                         "len",
-                        "max",
-                        "min",
                         "name.casefold",
                         "name.strip",
-                        "offsets.append",
-                        "re.fullmatch",
                         "result.append",
-                        "token.value.casefold",
-                        "token.value[:-1].upper",
-                        "token.value[:-1].upper().removeprefix",
-                        "token.value[:-1].upper().removeprefix('_XLFN.').removeprefix",
                         "used.add",
                         "used.update",
                         "x.casefold"
                     ],
                     "resolved_calls": [
-                        "backend.research.indicator_research._formula_local_names",
+                        "backend.research.indicator_research._formula_windows",
                         "backend.research.indicator_research._xlsx_header"
                     ],
                     "unresolved_calls": [
-                        "Tokenizer",
                         "ValueError",
                         "_xlsx_header(x, lang).casefold",
-                        "abs",
                         "any",
-                        "enumerate",
                         "formula.startswith",
                         "formula.strip",
-                        "function.startswith",
-                        "int",
                         "isinstance",
                         "len",
-                        "max",
-                        "min",
                         "name.casefold",
                         "name.strip",
-                        "offsets.append",
-                        "re.fullmatch",
                         "result.append",
-                        "token.value.casefold",
-                        "token.value[:-1].upper",
-                        "token.value[:-1].upper().removeprefix",
-                        "token.value[:-1].upper().removeprefix('_XLFN.').removeprefix",
                         "used.add",
                         "used.update",
                         "x.casefold"
@@ -40716,8 +40763,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 470,
-                    "line_end": 479,
+                    "line_start": 489,
+                    "line_end": 498,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40751,8 +40798,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 482,
-                    "line_end": 500,
+                    "line_start": 501,
+                    "line_end": 519,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40802,8 +40849,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 503,
-                    "line_end": 509,
+                    "line_start": 522,
+                    "line_end": 528,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40848,8 +40895,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 512,
-                    "line_end": 516,
+                    "line_start": 531,
+                    "line_end": 535,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40890,8 +40937,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 519,
-                    "line_end": 527,
+                    "line_start": 538,
+                    "line_end": 546,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40942,8 +40989,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 530,
-                    "line_end": 543,
+                    "line_start": 549,
+                    "line_end": 562,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41015,8 +41062,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 546,
-                    "line_end": 566,
+                    "line_start": 565,
+                    "line_end": 585,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41109,8 +41156,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 569,
-                    "line_end": 599,
+                    "line_start": 588,
+                    "line_end": 618,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41166,8 +41213,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 602,
-                    "line_end": 629,
+                    "line_start": 621,
+                    "line_end": 648,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41220,8 +41267,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 632,
-                    "line_end": 661,
+                    "line_start": 651,
+                    "line_end": 680,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41304,8 +41351,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 664,
-                    "line_end": 707,
+                    "line_start": 683,
+                    "line_end": 735,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41314,6 +41361,7 @@
                         "_append_literals",
                         "_excel_options",
                         "_format_sheet",
+                        "_formula_windows",
                         "_number_format",
                         "_xlsx_header",
                         "date.fromisoformat",
@@ -41325,6 +41373,8 @@
                         "get_column_letter",
                         "int",
                         "len",
+                        "max",
+                        "min",
                         "range",
                         "record['frame'].copy",
                         "set",
@@ -41336,6 +41386,7 @@
                         "backend.research.indicator_research._append_literals",
                         "backend.research.indicator_research._excel_options",
                         "backend.research.indicator_research._format_sheet",
+                        "backend.research.indicator_research._formula_windows",
                         "backend.research.indicator_research._number_format",
                         "backend.research.indicator_research._xlsx_header"
                     ],
@@ -41351,6 +41402,8 @@
                         "get_column_letter",
                         "int",
                         "len",
+                        "max",
+                        "min",
                         "range",
                         "record['frame'].copy",
                         "set",
@@ -41414,8 +41467,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 710,
-                    "line_end": 789,
+                    "line_start": 738,
+                    "line_end": 817,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41539,6 +41592,7 @@
                 "openpyxl.styles.Alignment",
                 "openpyxl.styles.Font",
                 "openpyxl.styles.PatternFill",
+                "openpyxl.utils.column_index_from_string",
                 "openpyxl.utils.get_column_letter",
                 "openpyxl.workbook.properties.CalcProperties",
                 "os",
@@ -41571,6 +41625,7 @@
                 "YFinanceDataError": "backend.market.yfinance_backtest.YFinanceDataError",
                 "validate_market_data_policy": "backend.settings.app_settings.validate_market_data_policy",
                 "Tokenizer": "openpyxl.formula.Tokenizer",
+                "column_index_from_string": "openpyxl.utils.column_index_from_string",
                 "date": "datetime.date",
                 "Decimal": "decimal.Decimal",
                 "Font": "openpyxl.styles.Font",

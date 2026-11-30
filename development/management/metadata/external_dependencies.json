@@ -2,8 +2,8 @@
     "scanner_version": "1.0.1",
     "files_scanned": 163,
     "package_count": 13,
-    "import_count": 353,
-    "call_count": 1864,
+    "import_count": 354,
+    "call_count": 1866,
     "packages": {
         "PySide6": {
             "category": "external",
@@ -13197,7 +13197,7 @@
                     "package": "numpy",
                     "api": "numpy.isfinite",
                     "file": "backend/research/indicator_research.py",
-                    "line": 497,
+                    "line": 516,
                     "column": 44,
                     "category": "external",
                     "confidence": "direct"
@@ -13594,10 +13594,18 @@
                 },
                 {
                     "package": "openpyxl",
+                    "import_path": "openpyxl.utils.column_index_from_string",
+                    "alias": "column_index_from_string",
+                    "file": "backend/research/indicator_research.py",
+                    "line": 425,
+                    "category": "external"
+                },
+                {
+                    "package": "openpyxl",
                     "import_path": "openpyxl.styles.Font",
                     "alias": "Font",
                     "file": "backend/research/indicator_research.py",
-                    "line": 520,
+                    "line": 539,
                     "category": "external"
                 },
                 {
@@ -13605,7 +13613,7 @@
                     "import_path": "openpyxl.styles.PatternFill",
                     "alias": "PatternFill",
                     "file": "backend/research/indicator_research.py",
-                    "line": 520,
+                    "line": 539,
                     "category": "external"
                 },
                 {
@@ -13613,7 +13621,7 @@
                     "import_path": "openpyxl.utils.get_column_letter",
                     "alias": "get_column_letter",
                     "file": "backend/research/indicator_research.py",
-                    "line": 521,
+                    "line": 540,
                     "category": "external"
                 },
                 {
@@ -13621,7 +13629,7 @@
                     "import_path": "openpyxl.Workbook",
                     "alias": "Workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 548,
+                    "line": 567,
                     "category": "external"
                 },
                 {
@@ -13629,7 +13637,7 @@
                     "import_path": "openpyxl.Workbook",
                     "alias": "Workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 570,
+                    "line": 589,
                     "category": "external"
                 },
                 {
@@ -13637,7 +13645,7 @@
                     "import_path": "openpyxl.load_workbook",
                     "alias": "load_workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 633,
+                    "line": 652,
                     "category": "external"
                 },
                 {
@@ -13645,7 +13653,7 @@
                     "import_path": "openpyxl.formula.translate.Translator",
                     "alias": "Translator",
                     "file": "backend/research/indicator_research.py",
-                    "line": 665,
+                    "line": 684,
                     "category": "external"
                 },
                 {
@@ -13653,7 +13661,7 @@
                     "import_path": "openpyxl.utils.get_column_letter",
                     "alias": "get_column_letter",
                     "file": "backend/research/indicator_research.py",
-                    "line": 666,
+                    "line": 685,
                     "category": "external"
                 },
                 {
@@ -13661,7 +13669,7 @@
                     "import_path": "openpyxl.Workbook",
                     "alias": "Workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 711,
+                    "line": 739,
                     "category": "external"
                 },
                 {
@@ -13669,7 +13677,7 @@
                     "import_path": "openpyxl.workbook.properties.CalcProperties",
                     "alias": "CalcProperties",
                     "file": "backend/research/indicator_research.py",
-                    "line": 712,
+                    "line": 740,
                     "category": "external"
                 },
                 {
@@ -13677,7 +13685,7 @@
                     "import_path": "openpyxl.styles.Alignment",
                     "alias": "Alignment",
                     "file": "backend/research/indicator_research.py",
-                    "line": 730,
+                    "line": 758,
                     "category": "external"
                 },
                 {
@@ -13685,7 +13693,7 @@
                     "import_path": "openpyxl.utils.get_column_letter",
                     "alias": "get_column_letter",
                     "file": "backend/research/indicator_research.py",
-                    "line": 763,
+                    "line": 791,
                     "category": "external"
                 },
                 {
@@ -13734,8 +13742,26 @@
                     "package": "openpyxl",
                     "api": "openpyxl.formula.Tokenizer",
                     "file": "backend/research/indicator_research.py",
-                    "line": 439,
-                    "column": 17,
+                    "line": 426,
+                    "column": 13,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "openpyxl",
+                    "api": "openpyxl.utils.column_index_from_string",
+                    "file": "backend/research/indicator_research.py",
+                    "line": 446,
+                    "column": 23,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "openpyxl",
+                    "api": "openpyxl.utils.column_index_from_string",
+                    "file": "backend/research/indicator_research.py",
+                    "line": 450,
+                    "column": 23,
                     "category": "external",
                     "confidence": "direct"
                 },
@@ -13743,7 +13769,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.styles.Font",
                     "file": "backend/research/indicator_research.py",
-                    "line": 525,
+                    "line": 544,
                     "column": 20,
                     "category": "external",
                     "confidence": "direct"
@@ -13752,7 +13778,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.styles.PatternFill",
                     "file": "backend/research/indicator_research.py",
-                    "line": 526,
+                    "line": 545,
                     "column": 20,
                     "category": "external",
                     "confidence": "direct"
@@ -13761,7 +13787,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 552,
+                    "line": 571,
                     "column": 9,
                     "category": "external",
                     "confidence": "direct"
@@ -13770,7 +13796,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().remove",
                     "file": "backend/research/indicator_research.py",
-                    "line": 553,
+                    "line": 572,
                     "column": 4,
                     "category": "external",
                     "confidence": "inferred"
@@ -13779,7 +13805,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().create_sheet",
                     "file": "backend/research/indicator_research.py",
-                    "line": 556,
+                    "line": 575,
                     "column": 16,
                     "category": "external",
                     "confidence": "inferred"
@@ -13788,7 +13814,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().create_sheet().cell",
                     "file": "backend/research/indicator_research.py",
-                    "line": 562,
+                    "line": 581,
                     "column": 27,
                     "category": "external",
                     "confidence": "inferred"
@@ -13797,7 +13823,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 575,
+                    "line": 594,
                     "column": 9,
                     "category": "external",
                     "confidence": "direct"
@@ -13806,7 +13832,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().create_sheet",
                     "file": "backend/research/indicator_research.py",
-                    "line": 583,
+                    "line": 602,
                     "column": 12,
                     "category": "external",
                     "confidence": "inferred"
@@ -13815,7 +13841,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().create_sheet",
                     "file": "backend/research/indicator_research.py",
-                    "line": 589,
+                    "line": 608,
                     "column": 12,
                     "category": "external",
                     "confidence": "inferred"
@@ -13824,7 +13850,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.load_workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 636,
+                    "line": 655,
                     "column": 9,
                     "category": "external",
                     "confidence": "direct"
@@ -13833,7 +13859,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.load_workbook().close",
                     "file": "backend/research/indicator_research.py",
-                    "line": 661,
+                    "line": 680,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -13842,7 +13868,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.utils.get_column_letter",
                     "file": "backend/research/indicator_research.py",
-                    "line": 684,
+                    "line": 703,
                     "column": 24,
                     "category": "external",
                     "confidence": "direct"
@@ -13851,7 +13877,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.formula.translate.Translator",
                     "file": "backend/research/indicator_research.py",
-                    "line": 684,
+                    "line": 703,
                     "column": 46,
                     "category": "external",
                     "confidence": "direct"
@@ -13860,7 +13886,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.utils.get_column_letter",
                     "file": "backend/research/indicator_research.py",
-                    "line": 684,
+                    "line": 703,
                     "column": 76,
                     "category": "external",
                     "confidence": "direct"
@@ -13869,7 +13895,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.utils.get_column_letter",
                     "file": "backend/research/indicator_research.py",
-                    "line": 702,
+                    "line": 730,
                     "column": 18,
                     "category": "external",
                     "confidence": "direct"
@@ -13878,7 +13904,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook",
                     "file": "backend/research/indicator_research.py",
-                    "line": 721,
+                    "line": 749,
                     "column": 9,
                     "category": "external",
                     "confidence": "direct"
@@ -13887,7 +13913,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.workbook.properties.CalcProperties",
                     "file": "backend/research/indicator_research.py",
-                    "line": 722,
+                    "line": 750,
                     "column": 21,
                     "category": "external",
                     "confidence": "direct"
@@ -13896,7 +13922,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().active.iter_rows",
                     "file": "backend/research/indicator_research.py",
-                    "line": 731,
+                    "line": 759,
                     "column": 15,
                     "category": "external",
                     "confidence": "inferred"
@@ -13905,7 +13931,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.styles.Alignment",
                     "file": "backend/research/indicator_research.py",
-                    "line": 732,
+                    "line": 760,
                     "column": 27,
                     "category": "external",
                     "confidence": "direct"
@@ -13914,7 +13940,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().create_sheet",
                     "file": "backend/research/indicator_research.py",
-                    "line": 742,
+                    "line": 770,
                     "column": 24,
                     "category": "external",
                     "confidence": "inferred"
@@ -13923,7 +13949,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().create_sheet",
                     "file": "backend/research/indicator_research.py",
-                    "line": 748,
+                    "line": 776,
                     "column": 16,
                     "category": "external",
                     "confidence": "inferred"
@@ -13932,7 +13958,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().create_sheet",
                     "file": "backend/research/indicator_research.py",
-                    "line": 754,
+                    "line": 782,
                     "column": 16,
                     "category": "external",
                     "confidence": "inferred"
@@ -13941,7 +13967,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.utils.get_column_letter",
                     "file": "backend/research/indicator_research.py",
-                    "line": 766,
+                    "line": 794,
                     "column": 28,
                     "category": "external",
                     "confidence": "direct"
@@ -13950,7 +13976,7 @@
                     "package": "openpyxl",
                     "api": "openpyxl.Workbook().close",
                     "file": "backend/research/indicator_research.py",
-                    "line": 789,
+                    "line": 817,
                     "column": 8,
                     "category": "external",
                     "confidence": "inferred"
@@ -18030,7 +18056,7 @@
                     "package": "pandas",
                     "api": "pandas.isna",
                     "file": "backend/research/indicator_research.py",
-                    "line": 488,
+                    "line": 507,
                     "column": 24,
                     "category": "external",
                     "confidence": "direct"
@@ -19945,5 +19971,5 @@
         }
     ],
     "errors": [],
-    "generated_at": "2026-11-30T20:24:50.507525+00:00"
+    "generated_at": "2026-11-30T20:32:00.332997+00:00"
 }

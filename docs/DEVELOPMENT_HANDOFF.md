@@ -215,3 +215,12 @@
 - Changed paths: backend/research/indicator_research.py
 - Passed tests: ['{python}', '-B', '-c', 'import ast; from pathlib import Path; from backend.research.indicator_research import validate_formula_specs as v, default_formula_specs; ast.parse(Path(\'backend/research/indicator_research.py\').read_text(encoding=\'utf-8\')); assert v([(\'RSV_5\',\'=LET(lo,MIN(F9997:F10001),hi,MAX(E9997:E10001),100*(C10001-lo)/(hi-lo))\')])[0][2:]==(-4,0); assert v([(\'L\',\'=LAMBDA(x,x+C10001)(2)\')])[0][2:]==(0,0); assert v([(\'N\',\'=LET(x,2,LET(y,3,x+y)+x)\')]); assert v([(\'F\',\'=UNKNOWN_FUNCTION(C10001)\')]); default_formula_specs([5],[1]); bad=[\'=C$10001\',\'=H10001\',\'=Other!C10001\', \'=[book.xlsx]Sheet!C10001\',\'=outside\',\'=LET(x,1,x)+x\',\'=WEBSERVICE("https://example.com")\',\'=INDIRECT("Other!C10001")\',\'=OFFSET(C10001,1,0)\'];\nfor f in bad:\n try: v([(\'bad\',f)])\n except ValueError: pass\n else: raise AssertionError(f)\nprint(\'PASS: syntax, LET, LAMBDA, nested scope, Excel function delegation, existing formulas, reference restrictions\')']
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: EX-14.2 Support native local Excel reference modes
+
+- Date: 2026-12-01T04:31:57+08:00
+- Base: `ee8c1da70b6df5f32835a759baaecfc39d63c05f`
+- Patch SHA-256: `95c82ff151ec61c1cc82064348457c1babc70196c9afa7c730f32b07cd90d48f`
+- Changed paths: backend/research/indicator_research.py
+- Passed tests: ['{python}', '-m', 'py_compile', 'backend/research/indicator_research.py']; ['{python}', '-c', "from backend.research.indicator_research import validate_formula_specs as v, _formula_windows as w; assert w('=MAX($E$2:E10001)')==(0,0,2,2,False); assert v([('RSV_5','=LET(lo,MIN($E$2:E10001),lo)')]); assert v([('x','=SUM(E:E)')]); print('EX14.2 PASS')"]
+- Manual GUI and external-service acceptance: not implied by these tests.
