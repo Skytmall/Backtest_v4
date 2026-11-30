@@ -342,7 +342,7 @@ _XLSX_TEXT = {
     'A Date / B Symbol / C Close / D Open / E High / F Low / G Volume / H Observed': 'A 交易日期 / B 股票代碼 / C 收盤價 / D 開盤價 / E 最高價 / F 最低價 / G 成交量 / H 實際有行情',
     'Use relative row references to C:G at anchor 10001. e.g. =AVERAGE(C9997:C10001)': '以第 10001 列為當日，使用 C:G 的相對列引用，例如 =AVERAGE(C9997:C10001)',
     'Formula cells are stored as text. Excel calculates only generated result workbooks.': '環境檔的公式以文字儲存，只有研究結果活頁簿會由 Excel 計算。',
-    'Local C:G only; no other sheet, named ranges, external links, absolute row, macros or arbitrary functions.': '僅限本工作表 C:G；不得引用其他工作表、命名範圍、外部連結、絕對列、巨集或未允許函式。',
+    'Local C:G only; no other sheet, workbook names, external data, absolute row, macros or dynamic references.': '僅限本工作表 C:G；不得引用其他工作表、命名範圍、外部連結、絕對列、巨集或未允許函式。',
     'Global/ENV market and task policies are resolved by Backtest_v4, not overridden by this file.': '行情及任務政策由 Backtest_v4 全域與 ENV 設定決定，不由本檔覆蓋。',
 }
 
@@ -397,11 +397,30 @@ def _header_matches(row, names):
     return tuple(row) in {tuple(_localized(n, lang) for n in names) for lang in ('en','zh','both')}
 
 
-_ALLOWED_FUNCTIONS = frozenset('ABS AVERAGE AVERAGEIF AVERAGEIFS COUNT COUNTA COUNTIF COUNTIFS IF IFERROR AND OR NOT ISNUMBER MAX MIN MEDIAN SUM SUMIF SUMIFS PRODUCT ROUND ROUNDUP ROUNDDOWN INT MOD SQRT POWER LOG LN EXP STDEV STDEV.S STDEV.P VAR.S VAR.P PERCENTILE.INC PERCENTILE.EXC RANK.EQ CORREL SIGN'.split())
+def _formula_local_names(tokens):
+    """Locate LET bindings and LAMBDA parameters without evaluating Excel syntax."""
+    stack, bindings = [], []
+    for index, token in enumerate(tokens):
+        if token.subtype == 'OPEN' and token.type in ('FUNC', 'PAREN', 'ARRAY'):
+            stack.append((token.value[:-1].upper().removeprefix('_XLFN.'), index + 1, []))
+        elif token.type == 'SEP' and token.subtype == 'ARG' and stack:
+            kind, begin, args = stack[-1]
+            args.append((begin, index))
+            stack[-1] = (kind, index + 1, args)
+        elif token.subtype == 'CLOSE' and stack:
+            kind, begin, args = stack.pop()
+            args.append((begin, index))
+            declarations = args[:-1:2] if kind == 'LET' else args[:-1] if kind == 'LAMBDA' else []
+            for lo, hi in declarations:
+                parts = [t for t in tokens[lo:hi] if t.type not in ('WHITE-SPACE', 'WSPACE')]
+                if len(parts) == 1 and re.fullmatch(r'[^\W\d]\w*', parts[0].value, re.UNICODE):
+                    # The declaration itself and subsequent uses stay inside this call.
+                    bindings.append((parts[0].value.casefold(), lo, index))
+    return bindings
 
 
 def validate_formula_specs(specs):
-    """Only local raw-data cell references and explicitly supported functions."""
+    """Enforce local data boundaries; Excel validates functions and calculation."""
     from openpyxl.formula import Tokenizer
     if len(specs) + len(FORMULA_HEADERS) + 1 > EXCEL_COLUMNS:
         raise ValueError('Too many formula columns.')
@@ -417,12 +436,20 @@ def validate_formula_specs(specs):
         if not formula.startswith('=') or len(formula) > 7500 or any(c in formula for c in '\r\n\t'):
             raise ValueError(f'Invalid formula: {name}')
         offsets = [0]
-        for token in Tokenizer(formula).items:
+        tokens = Tokenizer(formula).items
+        bindings = _formula_local_names(tokens)
+        for index, token in enumerate(tokens):
             if token.type == 'FUNC' and token.subtype == 'OPEN':
-                if token.value[:-1].upper() not in _ALLOWED_FUNCTIONS:
-                    raise ValueError(f'Unsupported function in {name}: {token.value}')
+                function = token.value[:-1].upper().removeprefix('_XLFN.').removeprefix('_XLWS.')
+                if (any(c in function for c in "![]|\\:/") or function in {
+                    'INDIRECT', 'OFFSET', 'WEBSERVICE', 'RTD', 'STOCKHISTORY',
+                    'IMAGE', 'HYPERLINK', 'CALL', 'REGISTER.ID', 'EXEC', 'RUN',
+                } or function.startswith('CUBE')):
+                    raise ValueError(f'External data or dynamic references are not allowed: {token.value}')
             elif token.type == 'OPERAND' and token.subtype == 'RANGE':
                 match = re.fullmatch(r'\$?([C-Gc-g])([1-9][0-9]*)(?::\$?([C-Gc-g])([1-9][0-9]*))?', token.value)
+                if not match and any(local == token.value.casefold() and lo <= index < hi for local, lo, hi in bindings):
+                    continue
                 if not match:
                     raise ValueError(f'Only relative-row local C:G references are allowed: {token.value}')
                 for row in (match[2], match[4]):
@@ -564,7 +591,7 @@ def save_formula_environment(destination, configuration, specs, *, excel_options
                 ('Columns', 'A Date / B Symbol / C Close / D Open / E High / F Low / G Volume / H Observed'),
                 ('Formula', 'Use relative row references to C:G at anchor 10001. e.g. =AVERAGE(C9997:C10001)'),
                 ('Editing', 'Formula cells are stored as text. Excel calculates only generated result workbooks.'),
-                ('Limits', 'Local C:G only; no other sheet, named ranges, external links, absolute row, macros or arbitrary functions.'),
+                ('Limits', 'Local C:G only; no other sheet, workbook names, external data, absolute row, macros or dynamic references.'),
                 ('Policy', 'Global/ENV market and task policies are resolved by Backtest_v4, not overridden by this file.')]:
         _append_literals(sheet, tuple(t(value) for value in row))
     sheet.column_dimensions['A'].width = 28

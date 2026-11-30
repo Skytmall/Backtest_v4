@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-11-30T20:14:14.483870+00:00
+- 掃描時間：2026-11-30T20:23:52.354780+00:00
 - 模組數量：196
-- 函式數量：1745
+- 函式數量：1746
 
 ## 2. 專案結構
 
@@ -4068,7 +4068,7 @@ Keep observed dates; use missing expected sessions as NaN barriers.
 
 #### `validate_formula_specs`
 
-Only local raw-data cell references and explicitly supported functions.
+Enforce local data boundaries; Excel validates functions and calculation.
 
 #### `default_formula_specs`
 

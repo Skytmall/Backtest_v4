@@ -292,3 +292,12 @@ Phase 4.5 與 Phase 5 的待驗證項目見第 5 節。其他交接待辦如下�
 - Changed paths: backend/research/formula_values.py, backend/research/indicator_research.py, backend/research/xlsx_values.py, frontend/pages/indicator_research_page.py, tests/test_ex12_fast_values.py, tests/test_ex13_excel_values.py, tests/test_ex14_value2.py
 - Passed tests: ['{python}', '-m', 'py_compile', 'backend/research/xlsx_values.py', 'backend/research/indicator_research.py', 'frontend/pages/indicator_research_page.py']
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: EX-14.1 Delegate formula functions to Excel and support local bindings
+
+- Date: 2026-12-01T04:23:50+08:00
+- Base: `ad0b1f00ca6456288a8cd2ae8e575107a763d362`
+- Patch SHA-256: `f2f209717428b0f31ccd4be3062e056abb6182034e364496c6117d2012cef24d`
+- Changed paths: backend/research/indicator_research.py
+- Passed tests: ['{python}', '-B', '-c', 'import ast; from pathlib import Path; from backend.research.indicator_research import validate_formula_specs as v, default_formula_specs; ast.parse(Path(\'backend/research/indicator_research.py\').read_text(encoding=\'utf-8\')); assert v([(\'RSV_5\',\'=LET(lo,MIN(F9997:F10001),hi,MAX(E9997:E10001),100*(C10001-lo)/(hi-lo))\')])[0][2:]==(-4,0); assert v([(\'L\',\'=LAMBDA(x,x+C10001)(2)\')])[0][2:]==(0,0); assert v([(\'N\',\'=LET(x,2,LET(y,3,x+y)+x)\')]); assert v([(\'F\',\'=UNKNOWN_FUNCTION(C10001)\')]); default_formula_specs([5],[1]); bad=[\'=C$10001\',\'=H10001\',\'=Other!C10001\', \'=[book.xlsx]Sheet!C10001\',\'=outside\',\'=LET(x,1,x)+x\',\'=WEBSERVICE("https://example.com")\',\'=INDIRECT("Other!C10001")\',\'=OFFSET(C10001,1,0)\'];\nfor f in bad:\n try: v([(\'bad\',f)])\n except ValueError: pass\n else: raise AssertionError(f)\nprint(\'PASS: syntax, LET, LAMBDA, nested scope, Excel function delegation, existing formulas, reference restrictions\')']
+- Manual GUI and external-service acceptance: not implied by these tests.

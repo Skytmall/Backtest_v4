@@ -1,8 +1,8 @@
 {
     "version": "1.3.1",
-    "generated_at": "2026-11-30T20:14:14.483870+00:00",
+    "generated_at": "2026-11-30T20:23:52.354780+00:00",
     "module_count": 196,
-    "function_count": 1745,
+    "function_count": 1746,
     "circular_dependencies": [
         [
             "backend.backtest.numerical.numerical_backtest",
@@ -39326,6 +39326,7 @@
                 "_canonical",
                 "_environment_sheet",
                 "_header_matches",
+                "_formula_local_names",
                 "_excel_value",
                 "_literal",
                 "_append_literals",
@@ -40547,12 +40548,62 @@
                         "backend.research.indicator_research.load_formula_environment"
                     ]
                 },
+                "backend.research.indicator_research._formula_local_names": {
+                    "name": "_formula_local_names",
+                    "qualified_name": "backend.research.indicator_research._formula_local_names",
+                    "module": "backend.research.indicator_research",
+                    "class": null,
+                    "description": "Locate LET bindings and LAMBDA parameters without evaluating Excel syntax.",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "tokens",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 400,
+                    "line_end": 419,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "args.append",
+                        "bindings.append",
+                        "enumerate",
+                        "len",
+                        "parts[0].value.casefold",
+                        "re.fullmatch",
+                        "stack.append",
+                        "stack.pop",
+                        "token.value[:-1].upper",
+                        "token.value[:-1].upper().removeprefix"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "args.append",
+                        "bindings.append",
+                        "enumerate",
+                        "len",
+                        "parts[0].value.casefold",
+                        "re.fullmatch",
+                        "stack.append",
+                        "stack.pop",
+                        "token.value[:-1].upper",
+                        "token.value[:-1].upper().removeprefix"
+                    ],
+                    "called_by": [
+                        "backend.research.indicator_research.validate_formula_specs"
+                    ]
+                },
                 "backend.research.indicator_research.validate_formula_specs": {
                     "name": "validate_formula_specs",
                     "qualified_name": "backend.research.indicator_research.validate_formula_specs",
                     "module": "backend.research.indicator_research",
                     "class": null,
-                    "description": "Only local raw-data cell references and explicitly supported functions.",
+                    "description": "Enforce local data boundaries; Excel validates functions and calculation.",
                     "visibility": "public",
                     "parameters": [
                         {
@@ -40564,19 +40615,22 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 403,
-                    "line_end": 440,
+                    "line_start": 422,
+                    "line_end": 467,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "Tokenizer",
                         "ValueError",
+                        "_formula_local_names",
                         "_xlsx_header",
                         "_xlsx_header(x, lang).casefold",
                         "abs",
                         "any",
+                        "enumerate",
                         "formula.startswith",
                         "formula.strip",
+                        "function.startswith",
                         "int",
                         "isinstance",
                         "len",
@@ -40587,12 +40641,16 @@
                         "offsets.append",
                         "re.fullmatch",
                         "result.append",
+                        "token.value.casefold",
                         "token.value[:-1].upper",
+                        "token.value[:-1].upper().removeprefix",
+                        "token.value[:-1].upper().removeprefix('_XLFN.').removeprefix",
                         "used.add",
                         "used.update",
                         "x.casefold"
                     ],
                     "resolved_calls": [
+                        "backend.research.indicator_research._formula_local_names",
                         "backend.research.indicator_research._xlsx_header"
                     ],
                     "unresolved_calls": [
@@ -40601,8 +40659,10 @@
                         "_xlsx_header(x, lang).casefold",
                         "abs",
                         "any",
+                        "enumerate",
                         "formula.startswith",
                         "formula.strip",
+                        "function.startswith",
                         "int",
                         "isinstance",
                         "len",
@@ -40613,7 +40673,10 @@
                         "offsets.append",
                         "re.fullmatch",
                         "result.append",
+                        "token.value.casefold",
                         "token.value[:-1].upper",
+                        "token.value[:-1].upper().removeprefix",
+                        "token.value[:-1].upper().removeprefix('_XLFN.').removeprefix",
                         "used.add",
                         "used.update",
                         "x.casefold"
@@ -40653,8 +40716,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 443,
-                    "line_end": 452,
+                    "line_start": 470,
+                    "line_end": 479,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40688,8 +40751,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 455,
-                    "line_end": 473,
+                    "line_start": 482,
+                    "line_end": 500,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40739,8 +40802,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 476,
-                    "line_end": 482,
+                    "line_start": 503,
+                    "line_end": 509,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40785,8 +40848,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 485,
-                    "line_end": 489,
+                    "line_start": 512,
+                    "line_end": 516,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40827,8 +40890,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 492,
-                    "line_end": 500,
+                    "line_start": 519,
+                    "line_end": 527,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40879,8 +40942,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 503,
-                    "line_end": 516,
+                    "line_start": 530,
+                    "line_end": 543,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40952,8 +41015,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 519,
-                    "line_end": 539,
+                    "line_start": 546,
+                    "line_end": 566,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41046,8 +41109,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 542,
-                    "line_end": 572,
+                    "line_start": 569,
+                    "line_end": 599,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41103,8 +41166,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 575,
-                    "line_end": 602,
+                    "line_start": 602,
+                    "line_end": 629,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41157,8 +41220,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 605,
-                    "line_end": 634,
+                    "line_start": 632,
+                    "line_end": 661,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41241,8 +41304,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 637,
-                    "line_end": 680,
+                    "line_start": 664,
+                    "line_end": 707,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -41351,8 +41414,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 683,
-                    "line_end": 762,
+                    "line_start": 710,
+                    "line_end": 789,
                     "debuggable": false,
                     "async": false,
                     "calls": [
