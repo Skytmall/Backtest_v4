@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-12-01T02:43:03.586518+00:00
+- 掃描時間：2026-12-01T02:43:09.940141+00:00
 - 模組數量：198
-- 函式數量：1758
+- 函式數量：1764
 
 ## 2. 專案結構
 
@@ -4026,7 +4026,7 @@ Portable per-run DuckDB storage. No pickle and no rerun on read.
 - 公開函式：`write_database`、`read_database`、`restore_result`
 - 類別：無
 - 依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.execution_portfolio`、`backend.backtest.numerical.numerical_full_result`、`backend.strategies.strategy_contract`
-- 被依賴模組：`backend.research.batch_research_result`
+- 被依賴模組：`backend.research.batch_research_result`、`frontend.components.research_views`
 - 外部套件：`duckdb`、`numpy`、`pandas`
 
 #### `write_database`
@@ -5899,6 +5899,18 @@ Native PySide6 equity and drawdown chart.
 
 尚未提供函式說明
 
+#### `wheelEvent`
+
+尚未提供函式說明
+
+#### `mouseDoubleClickEvent`
+
+尚未提供函式說明
+
+#### `mouseMoveEvent`
+
+尚未提供函式說明
+
 #### `paintEvent`
 
 尚未提供函式說明
@@ -5947,8 +5959,8 @@ Historical results and parameter composition views.
 
 - 路徑：`frontend/components/research_views.py`
 - 公開函式：`read_results`、`choose_files`、`choose_directory`、`parameter_columns`、`parameter_colors`、`choose_fixed_parameters`
-- 類別：`FrameModel`、`HistoricalResultsPage`、`CompositionView`、`LayerHeatmapView`
-- 依賴模組：`backend.research.batch_research_result`
+- 類別：`FrameModel`、`HistoricalResultsPage`、`BatchComparisonDialog`、`CompositionView`、`LayerHeatmapView`
+- 依賴模組：`backend.research.batch_duckdb`、`backend.research.batch_research_result`
 - 被依賴模組：`frontend.app`、`frontend.pages.advanced_analysis_page`
 - 外部套件：`PySide6`、`matplotlib`、`numpy`、`pandas`
 
@@ -6020,11 +6032,19 @@ Historical results and parameter composition views.
 
 尚未提供函式說明
 
+#### `compare_batches`
+
+尚未提供函式說明
+
 #### `clear`
 
 尚未提供函式說明
 
 #### `transfer`
+
+尚未提供函式說明
+
+#### `refresh`
 
 尚未提供函式說明
 
@@ -8414,6 +8434,7 @@ frontend.app -> frontend.pages.stock_research_page
 frontend.app -> frontend.pages.task_queue_page
 frontend.charts.equity_chart -> frontend.components.ui_common
 frontend.charts.lightweight_chart -> frontend.components.ui_common
+frontend.components.research_views -> backend.research.batch_duckdb
 frontend.components.research_views -> backend.research.batch_research_result
 frontend.pages.advanced_analysis_page -> backend.research.batch_research_result
 frontend.pages.advanced_analysis_page -> frontend.components.research_views

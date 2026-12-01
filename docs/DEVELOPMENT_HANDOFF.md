@@ -242,3 +242,12 @@
 - Changed paths: backend/research/batch_duckdb.py, backend/research/batch_research_result.py, requirements.txt
 - Passed tests: ['{python}', '-B', '-c', 'import ast; from pathlib import Path; [ast.parse(Path(p).read_text(encoding="utf-8-sig")) for p in [\'backend/research/batch_duckdb.py\', \'backend/research/batch_research_result.py\']]; print("Syntax PASS")']; ['{python}', '-B', '-c', 'import duckdb; import backend.research.batch_duckdb; c=duckdb.connect(":memory:"); assert c.execute("SELECT 1").fetchone()==(1,); c.close()']
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: BV17 P03 partial result metrics comparison and equity chart
+
+- Date: 2026-12-01T10:43:07+08:00
+- Base: `d8be3808a7e27603d1bc644f2088f53db088aad3`
+- Patch SHA-256: `6becf3dd0ddf6b8bbbbef9a3c15998cb067bc06bf71c2e331ea2280e6a5df348`
+- Changed paths: frontend/charts/equity_chart.py, frontend/components/research_views.py, frontend/pages/backtest_page.py
+- Passed tests: ['{python}', '-B', '-c', 'import ast; from pathlib import Path; [ast.parse(Path(p).read_text(encoding="utf-8-sig")) for p in [\'frontend/pages/backtest_page.py\', \'frontend/components/research_views.py\', \'frontend/charts/equity_chart.py\']]; print("Syntax PASS")']
+- Manual GUI and external-service acceptance: not implied by these tests.

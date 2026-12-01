@@ -18,6 +18,11 @@ class EquityChart(QWidget):
         super().__init__(parent)
         self._equity: list[float] = []
         self._drawdown: list[float] = []
+        self._dates = []
+        self._start = 0
+        self._end = 0
+        self._hover = None
+        self.setMouseTracking(True)
         self.setMinimumHeight(340)
 
     def set_equity(self, frame: pd.DataFrame, initial_equity=None) -> None:
@@ -51,15 +56,21 @@ class EquityChart(QWidget):
             )
 
         self._drawdown = drawdown
+        self._dates = pd.to_datetime(frame["as_of"], utc=True).dt.tz_convert("Asia/Taipei").dt.strftime("%Y-%m-%d").tolist() if "as_of" in frame else [str(i+1) for i in range(len(values))]
+        self._start, self._end = 0, len(values)
+        self._hover = None
         self.update()
 
     def clear_chart(self) -> None:
         self._equity = []
         self._drawdown = []
+        self._dates = []
+        self._start = self._end = 0
+        self._hover = None
         self.update()
 
-    @staticmethod
     def _draw_series(
+        self,
         painter: QPainter,
         area: QRectF,
         values: list[float],
@@ -94,6 +105,21 @@ class EquityChart(QWidget):
             QPointF(area.left(), area.top()),
             QPointF(area.left(), area.bottom()),
         )
+
+        painter.setPen(self.palette().text().color())
+        for i in range(5):
+            y = area.bottom() - i * area.height() / 4
+            amount = minimum + i * (maximum - minimum) / 4
+            painter.drawText(QRectF(0, y - 9, area.left() - 4, 18),
+                             Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
+                             f"{amount:,.2f}{unit}")
+        visible_dates = self._dates[self._start:self._end]
+        if visible_dates:
+            for fraction in (0, .5, 1):
+                i = round(fraction * (len(visible_dates) - 1))
+                x = area.left() + fraction * area.width()
+                painter.drawText(QRectF(x - 53, area.bottom() + 2, 106, 18),
+                                 Qt.AlignmentFlag.AlignHCenter, visible_dates[i])
 
         path = QPainterPath()
 
@@ -186,6 +212,31 @@ class EquityChart(QWidget):
                 "單一估值點（非趨勢）" if len(values) == 1 else "回撤 0.00%",
             )
 
+    def wheelEvent(self, event):
+        # Ctrl-wheel zoom; ordinary wheel remains available to the enclosing page.
+        if not self._equity or not (event.modifiers() & Qt.KeyboardModifier.ControlModifier):
+            event.ignore()
+            return
+        count = self._end - self._start
+        new_count = max(min(10, len(self._equity)), min(len(self._equity), round(count * (.8 if event.angleDelta().y() > 0 else 1.25))))
+        frac = max(0., min(1., (event.position().x() - 110) / max(1, self.width() - 170)))
+        anchor = self._start + frac * max(count - 1, 0)
+        self._start = max(0, min(len(self._equity) - new_count, round(anchor - frac * (new_count - 1))))
+        self._end = self._start + new_count
+        self.update()
+        event.accept()
+
+    def mouseDoubleClickEvent(self, event):
+        self._start, self._end = 0, len(self._equity)
+        self.update()
+
+    def mouseMoveEvent(self, event):
+        if not self._equity:
+            return
+        frac = max(0., min(1., (event.position().x() - 110) / max(1, self.width() - 170)))
+        index = self._start + round(frac * max(self._end - self._start - 1, 0))
+        self.setToolTip(f"{self._dates[index]}\n資產：{self._equity[index]:,.2f}\n回撤：{self._drawdown[index]:.2f}%\nCtrl+滾輪縮放，雙擊重設")
+
     def paintEvent(self, event) -> None:
         painter = QPainter(self)
         painter.setRenderHint(
@@ -207,12 +258,12 @@ class EquityChart(QWidget):
         width = self.width()
         height = self.height()
 
-        if width < 140 or height < 200:
+        if width < 240 or height < 200:
             painter.end()
             return
 
-        margin_left = 52
-        margin_right = 22
+        margin_left = 110
+        margin_right = 60
         chart_width = max(
             20, width - margin_left - margin_right
         )
@@ -246,7 +297,7 @@ class EquityChart(QWidget):
         self._draw_series(
             painter,
             equity_area,
-            self._equity,
+            self._equity[self._start:self._end],
             QColor("#3979b9"),
             "資產曲線",
             "",
@@ -255,7 +306,7 @@ class EquityChart(QWidget):
         self._draw_series(
             painter,
             drawdown_area,
-            self._drawdown,
+            self._drawdown[self._start:self._end],
             QColor(DOWN),
             "回撤",
             "%",

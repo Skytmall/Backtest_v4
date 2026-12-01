@@ -594,7 +594,7 @@ class BacktestWorker(QThread):
             audit_info["execution_safety"] = "missing_sessions_skipped"
             audit_info["warnings"] = [
                 "Missing sessions are not filled; execution and metrics may be affected.",
-                "Sharpe unavailable.",
+                "Sharpe uses successive observed daily returns; gaps may affect annualization.",
             ]
         return frame, audit_info
 
@@ -685,8 +685,8 @@ class BacktestWorker(QThread):
                     )
                     raise ValueError(
                         f"策略「{definition.label}」與 "
-                        f"{backend_name} 後端不相容。\\n"
-                        f"參數：{task.parameters}\\n"
+                        f"{backend_name} 後端不相容。\n"
+                        f"參數：{task.parameters}\n"
                         "請為該策略選擇相容後端。"
                     )
 
@@ -1341,6 +1341,7 @@ class BacktestPage(QWidget):
         for index, title in enumerate((
             "總報酬率", "最大回撤", "年化複合報酬率", "夏普比率",
             "交易次數", "勝率", "平均交易報酬", "獲利因子",
+            "年度平均交易次數", "年度交易次數中位數",
         )):
             cell = QWidget()
             cell_layout = QVBoxLayout(cell)
@@ -1360,6 +1361,7 @@ class BacktestPage(QWidget):
         self.equity_table = TriStateTable()
         self.rejections_table = TriStateTable()
         self.batch_table = TriStateTable()
+        self.batch_table.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
         self.batch_table.cellClicked.connect(self._select_batch_result)
         self.equity_chart = EquityChart()
         self.market_chart = MarketChart()
@@ -1780,10 +1782,10 @@ class BacktestPage(QWidget):
             )
 
             self.task_count_label.setText(
-                f"股票：{len(symbols)} 檔\\n"
-                f"策略：{len(entries)} 個\\n"
-                f"有效參數：{combinations} 組\\n"
-                f"排除參數：{excluded} 組\\n"
+                f"股票：{len(symbols)} 檔\n"
+                f"策略：{len(entries)} 個\n"
+                f"有效參數：{combinations} 組\n"
+                f"排除參數：{excluded} 組\n"
                 f"總任務：{count:,} 組"
             )
 
@@ -3241,7 +3243,8 @@ class BacktestPage(QWidget):
                 )
 
             headers = identity_headers + [
-                "總報酬率 (%)", "最大回撤 (%)", "年化複合報酬率 (%)", "夏普比率", "交易次數", "狀態"
+                "總報酬率 (%)", "最大回撤 (%)", "年化複合報酬率 (%)", "夏普比率", "交易次數", "勝率 (%)", "平均交易報酬 (%)", "獲利因子",
+                "年度平均交易次數", "年度交易次數中位數", "狀態"
             ]
             table = self.batch_table
             table.setSortingEnabled(False)
@@ -3302,15 +3305,14 @@ class BacktestPage(QWidget):
                         advanced = analyze_advanced(
                             result.equity_curve, result.fills
                         )
-                    sharpe = (
-                        None if row_audit.get("missing_dates")
-                        else advanced["sharpe"]
-                    )
+                    sharpe = advanced["sharpe"]
                     values += [performance["total_return_pct"], performance["max_drawdown_pct"],
                                None if advanced["cagr"] is None else advanced["cagr"] * 100,
-                               sharpe, advanced["completed_trades"], "完成"]
+                               sharpe, advanced["completed_trades"], advanced.get("win_rate"),
+                               advanced.get("average_trade_return_pct"), advanced.get("profit_factor"),
+                               advanced.get("annual_trade_count_mean"), advanced.get("annual_trade_count_median"), "完成"]
                 else:
-                    values += [None, None, None, None, None, error]
+                    values += [None] * (len(headers) - len(values) - 1) + [error]
                 for column, value in enumerate(values):
                     text = "不適用" if value is None else str(value)
                     if isinstance(value, (float, Decimal)):
@@ -3428,8 +3430,6 @@ class BacktestPage(QWidget):
         performance = result.performance
         advanced = dict(performance)
 
-        if getattr(self, "_audit_info", {}).get("missing_dates"):
-            advanced["sharpe"] = None
 
         self._advanced_performance = advanced
 
@@ -3449,6 +3449,8 @@ class BacktestPage(QWidget):
                 advanced["average_trade_return_pct"], "%"
             ),
             "獲利因子": metric(advanced["profit_factor"]),
+            "年度平均交易次數": metric(advanced.get("annual_trade_count_mean")),
+            "年度交易次數中位數": metric(advanced.get("annual_trade_count_median")),
         }
 
         for title, value in values.items():
@@ -3531,11 +3533,7 @@ class BacktestPage(QWidget):
         audit = getattr(self, "_audit_info", {})
 
         if audit.get("missing_dates"):
-            advanced["sharpe"] = None
-            advanced["rules"]["sharpe"] = (
-                "N/A: missing confirmed trading-session "
-                "valuations in the downloaded dataset"
-            )
+            advanced["rules"]["sharpe"] += "; missing sessions may affect annualization"
 
         self._advanced_performance = advanced
         def metric(value, suffix="", scale=1):
@@ -3547,6 +3545,8 @@ class BacktestPage(QWidget):
             "勝率": metric(advanced["win_rate"], "%"),
             "平均交易報酬": metric(advanced["average_trade_return_pct"], "%"),
             "獲利因子": metric(advanced["profit_factor"]),
+            "年度平均交易次數": metric(advanced.get("annual_trade_count_mean")),
+            "年度交易次數中位數": metric(advanced.get("annual_trade_count_median")),
         }.items():
             self.metric_values[title].setText(value)
 
@@ -3723,7 +3723,7 @@ class BacktestPage(QWidget):
             if audit.get("calendar_validation_reason"):
                 quality_lines.append(str(audit["calendar_validation_reason"]))
             if audit.get("missing_dates"):
-                quality_lines.append(f"缺漏交易日：{audit['missing_dates']}；不提供夏普比率。")
+                quality_lines.append(f"缺漏交易日：{audit['missing_dates']}；夏普比率按有效估值計算，可能受缺漏影響。")
         quality_lines.append(f"政策來源：{audit.get('policy_source', 'unknown')}")
         if audit.get("closed_blank_dates"):
             quality_lines.append(f"排除休市空白占位：{audit['closed_blank_dates']}")
@@ -3827,6 +3827,8 @@ class BacktestPage(QWidget):
                 self, "_audits_by_instrument", {}
             ),
             source_environment=source_environment,
+            market_frames=(getattr(self, "_market_frames", {}) or
+                           ({records[0].instrument: self._market_frame} if records and self._market_frame is not None else {})),
         )
 
     def _save_queued_research_result(self, records):

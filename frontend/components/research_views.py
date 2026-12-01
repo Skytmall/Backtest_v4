@@ -34,7 +34,8 @@ IDENTITY = [
     "strategy", "backend", "status",
 ]
 
-REQUIRED = set(IDENTITY + ["parameters"] + list(METRICS))
+OPTIONAL_METRICS = {"annual_trade_count_mean", "annual_trade_count_median"}
+REQUIRED = set(IDENTITY + ["parameters"] + list(METRICS)) - OPTIONAL_METRICS
 
 METRIC_LABELS = {
     "total_return_pct": "總報酬率 (%)",
@@ -46,6 +47,8 @@ METRIC_LABELS = {
     "average_trade_return_pct": "平均交易報酬 (%)",
     "profit_factor": "獲利因子",
     "final_equity": "期末總資產",
+    "annual_trade_count_mean": "年度平均交易次數",
+    "annual_trade_count_median": "年度交易次數中位數",
 }
 
 
@@ -55,14 +58,18 @@ def read_results(paths, existing=None):
 
     for path in dict.fromkeys(map(str, paths)):
         try:
-            frame = pd.read_csv(
-                path,
-                dtype={
-                    key: str
-                    for key in IDENTITY + ["parameters"]
-                },
-                keep_default_na=False,
-            )
+            if Path(path).suffix.lower() == ".duckdb":
+                from backend.research.batch_duckdb import read_database
+                frame, metadata = read_database(path)
+            else:
+                frame = pd.read_csv(path, dtype={key: str for key in IDENTITY + ["parameters"]},
+                                    keep_default_na=False)
+                meta_path = Path(path).with_name("metadata.json")
+                metadata = json.loads(meta_path.read_text(encoding="utf-8-sig")) if meta_path.is_file() else {}
+            frame["environment_name"] = Path(metadata.get("source_environment") or path).stem
+            for key in OPTIONAL_METRICS:
+                if key not in frame:
+                    frame[key] = np.nan
 
             if not REQUIRED.issubset(frame.columns):
                 raise ValueError("結果欄位不相容")
@@ -133,7 +140,7 @@ def choose_files(settings, parent):
     paths, _ = QFileDialog.getOpenFileNames(
         parent, "載入批次結果",
         str(settings.output_directory("backtests")),
-        "CSV Files (*.csv)",
+        "回測結果 (*.duckdb *.csv);;DuckDB (*.duckdb);;CSV (*.csv)",
     )
 
     return paths
@@ -148,9 +155,9 @@ def choose_directory(settings, parent):
     if not folder:
         return []
 
-    return sorted(
-        Path(folder).rglob("results.csv")
-    )
+    databases = sorted(Path(folder).rglob("results.duckdb"))
+    return databases + [p for p in sorted(Path(folder).rglob("results.csv"))
+                        if not p.with_name("results.duckdb").is_file()]
 
 
 def parameter_columns(frame):
@@ -247,7 +254,7 @@ class FrameModel(QAbstractTableModel):
         if orientation == Qt.Orientation.Horizontal:
             key = self.frame.columns[section]
             return METRIC_LABELS.get(
-                key, key.removeprefix("param:")
+                key, str(key).removeprefix("param:")
             )
 
         return str(self.frame.index[section] + 1)
@@ -268,9 +275,10 @@ class HistoricalResultsPage(QWidget):
         actions = QHBoxLayout()
 
         for title, callback in (
-            ("載入 CSV", self.load_files),
+            ("匯入結果", self.load_files),
             ("載入資料夾", self.load_folder),
-            ("追加 CSV", lambda: self.load_files(True)),
+            ("追加結果", lambda: self.load_files(True)),
+            ("批次間比較", self.compare_batches),
             ("清除", self.clear),
             ("傳送至進階分析", self.transfer),
         ):
@@ -467,7 +475,7 @@ class HistoricalResultsPage(QWidget):
 
         columns = [
             key for key in (
-                *IDENTITY,
+                "environment_name", *IDENTITY,
                 *parameter_columns(frame),
                 *METRICS,
                 "error",
@@ -482,6 +490,13 @@ class HistoricalResultsPage(QWidget):
             f"{len(self.filtered):,} 組"
         )
 
+    def compare_batches(self):
+        if self.data.empty:
+            self.info.setText("尚未載入結果")
+            return
+        dialog = BatchComparisonDialog(self.filtered, self)
+        dialog.exec()
+
     def clear(self):
         self.set_data(pd.DataFrame())
         self.info.setText("已清除載入資料")
@@ -489,6 +504,76 @@ class HistoricalResultsPage(QWidget):
     def transfer(self):
         if not self.filtered.empty:
             self.on_transfer(self.filtered.copy())
+
+
+class BatchComparisonDialog(QDialog):
+    """Separate comparison view so the existing result page remains compact."""
+    def __init__(self, data, parent=None):
+        super().__init__(parent)
+        self.data = data
+        self.setWindowTitle("批次間比較")
+        self.resize(1000, 700)
+        layout = QVBoxLayout(self)
+        self.rows, self.cols, self.metric, self.stat = (QComboBox() for _ in range(4))
+        choices = [("ENV / 批次", "run_id"), ("股票", "instrument"), ("策略", "strategy"),
+                   ("完整參數", "parameters"), ("運算後端", "backend")]
+        choices += [(c.removeprefix("param:"), c) for c in parameter_columns(data)]
+        self.cols.addItem("不分組", None)
+        for title, key in choices:
+            self.rows.addItem(title, key)
+            self.cols.addItem(title, key)
+        self.rows.setCurrentIndex(1)
+        self.cols.setCurrentIndex(1)
+        for key in METRICS:
+            self.metric.addItem(METRIC_LABELS.get(key, key), key)
+        for title, key in (("平均數", "mean"), ("中位數", "median"), ("標準差", "std"),
+                           ("最大值", "max"), ("最小值", "min"), ("有效樣本數", "count")):
+            self.stat.addItem(title, key)
+        controls = QFormLayout()
+        for title, combo in (("列分組", self.rows), ("欄分組", self.cols),
+                             ("績效指標", self.metric), ("統計方式", self.stat)):
+            controls.addRow(title, combo)
+            combo.currentIndexChanged.connect(self.refresh)
+        layout.addLayout(controls)
+        self.info = QLabel("各批次及總計為樣本統計，非合併投資組合績效。")
+        layout.addWidget(self.info)
+        self.totals, self.pivot = FrameModel(self), FrameModel(self)
+        for title, model, weight in (("批次總計", self.totals, 1), ("樞紐比較", self.pivot, 3)):
+            layout.addWidget(QLabel(title))
+            view = QTableView()
+            view.setModel(model)
+            view.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
+            layout.addWidget(view, weight)
+        self.refresh()
+
+    def refresh(self, *_):
+        if self.data.empty:
+            self.totals.set_frame(pd.DataFrame())
+            self.pivot.set_frame(pd.DataFrame())
+            return
+        metric, stat = self.metric.currentData(), self.stat.currentData()
+        frame = self.data
+        valid = frame.loc[frame["status"].eq("completed")].copy()
+        totals = []
+        for run, group in list(frame.groupby("run_id", sort=False)) + [("總計", frame)]:
+            success = group.loc[group["status"].eq("completed")]
+            values = success[metric]
+            totals.append({"批次": run, "總組數": len(group), "成功": len(success),
+                           "非成功": len(group)-len(success), "有效指標數": int(values.count()),
+                           "指標統計": values.agg(stat) if len(values) else np.nan,
+                           "交易次數合計": success["completed_trades"].sum(min_count=1)})
+        self.totals.set_frame(pd.DataFrame(totals))
+        row, col = self.rows.currentData(), self.cols.currentData()
+        if valid.empty or col == row:
+            self.pivot.set_frame(pd.DataFrame())
+            self.info.setText("沒有成功樣本，或列欄分組相同。")
+            return
+        self.info.setText("各批次及總計為樣本統計，非合併投資組合績效。")
+        if col is None:
+            result = valid.groupby(row, dropna=False)[metric].agg(stat).reset_index()
+        else:
+            result = valid.groupby([row, col], dropna=False)[metric].agg(stat).unstack(col).reset_index()
+        self.pivot.set_frame(result)
 
 
 class CompositionView(QWidget):
