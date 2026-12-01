@@ -1,0 +1,1 @@
+{"name":"weekly_kd_snapshot","version":"1.0.0","module":"backend.factors.registered.weekly_kd","class_name":"WeeklyKDFactor","description":"Completed weekly OHLC and KD, aligned to daily rows"}

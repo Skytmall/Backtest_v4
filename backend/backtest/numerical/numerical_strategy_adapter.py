@@ -336,7 +336,7 @@ register_strategy_adapter(
     WeeklyKDStrategy,
     generate_kd_signals,
     prefix_safe=True,
-    numerical_fields_supported=False,
+    numerical_fields_supported=True,
 )
 
 register_strategy_adapter(

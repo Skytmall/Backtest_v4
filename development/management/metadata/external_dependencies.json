@@ -1,9 +1,9 @@
 {
     "scanner_version": "1.0.1",
-    "files_scanned": 182,
+    "files_scanned": 183,
     "package_count": 14,
-    "import_count": 473,
-    "call_count": 2455,
+    "import_count": 475,
+    "call_count": 2481,
     "packages": {
         "PySide6": {
             "category": "external",
@@ -14500,6 +14500,7 @@
                 "backend/computing/backends/numpy_backend.py",
                 "backend/factors/factor_cache.py",
                 "backend/factors/registered/regression_slope.py",
+                "backend/factors/registered/weekly_kd.py",
                 "backend/factors/snapshot_factor_engine.py",
                 "backend/factors/technical_indicators.py",
                 "backend/market/adapters/scipy_adapter.py",
@@ -14652,6 +14653,14 @@
                     "alias": "np",
                     "file": "backend/factors/registered/regression_slope.py",
                     "line": 1,
+                    "category": "external"
+                },
+                {
+                    "package": "numpy",
+                    "import_path": "numpy",
+                    "alias": "np",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 2,
                     "category": "external"
                 },
                 {
@@ -16537,6 +16546,51 @@
                     "file": "backend/factors/registered/regression_slope.py",
                     "line": 32,
                     "column": 12,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "numpy",
+                    "api": "numpy.full",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 29,
+                    "column": 10,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "numpy",
+                    "api": "numpy.asarray",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 31,
+                    "column": 17,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "numpy",
+                    "api": "numpy.full",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 37,
+                    "column": 10,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "numpy",
+                    "api": "numpy.flatnonzero",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 38,
+                    "column": 11,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "numpy",
+                    "api": "numpy.asarray",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 39,
+                    "column": 21,
                     "category": "external",
                     "confidence": "direct"
                 },
@@ -18597,6 +18651,7 @@
                 "backend/factors/factor_engine.py",
                 "backend/factors/factor_interface.py",
                 "backend/factors/registered/snapshot_factors.py",
+                "backend/factors/registered/weekly_kd.py",
                 "backend/factors/snapshot_factor_engine.py",
                 "backend/factors/technical_indicators.py",
                 "backend/market/adapters/talib_adapter.py",
@@ -18767,6 +18822,14 @@
                     "alias": "pd",
                     "file": "backend/factors/registered/snapshot_factors.py",
                     "line": 6,
+                    "category": "external"
+                },
+                {
+                    "package": "pandas",
+                    "import_path": "pandas",
+                    "alias": "pd",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 3,
                     "category": "external"
                 },
                 {
@@ -20710,6 +20773,195 @@
                     "column": 24,
                     "category": "external",
                     "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 9,
+                    "column": 12,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.to_datetime",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 9,
+                    "column": 29,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 10,
+                    "column": 16,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.to_datetime",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 10,
+                    "column": 33,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().tz_convert().tz_localize().normalize",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 13,
+                    "column": 11,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().tz_convert().tz_localize",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 13,
+                    "column": 11,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().tz_convert",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 13,
+                    "column": 11,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().tz_convert().tz_localize().normalize().to_period",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 16,
+                    "column": 14,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Timedelta",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 18,
+                    "column": 46,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 19,
+                    "column": 15,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().tz_convert().tz_localize().normalize().isin().all",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 20,
+                    "column": 11,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().tz_convert().tz_localize().normalize().isin",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 20,
+                    "column": 11,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Series().groupby",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 22,
+                    "column": 13,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Series",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 22,
+                    "column": 13,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().to_period",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 22,
+                    "column": 39,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Series().groupby().size",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 23,
+                    "column": 25,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 23,
+                    "column": 40,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Series().groupby().max",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 23,
+                    "column": 57,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Series",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 40,
+                    "column": 11,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Series",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 70,
+                    "column": 23,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Series",
+                    "file": "backend/factors/registered/weekly_kd.py",
+                    "line": 89,
+                    "column": 15,
+                    "category": "external",
+                    "confidence": "direct"
                 },
                 {
                     "package": "pandas",
@@ -24081,7 +24333,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 46,
+                    "line": 73,
                     "column": 16,
                     "category": "external",
                     "confidence": "direct"
@@ -24090,7 +24342,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 47,
+                    "line": 74,
                     "column": 20,
                     "category": "external",
                     "confidence": "direct"
@@ -24099,7 +24351,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex().tz_convert().tz_localize().normalize",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 53,
+                    "line": 80,
                     "column": 15,
                     "category": "external",
                     "confidence": "inferred"
@@ -24108,7 +24360,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex().tz_convert().tz_localize",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 53,
+                    "line": 80,
                     "column": 15,
                     "category": "external",
                     "confidence": "inferred"
@@ -24117,7 +24369,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex().tz_convert",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 53,
+                    "line": 80,
                     "column": 15,
                     "category": "external",
                     "confidence": "inferred"
@@ -24126,7 +24378,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex().tz_convert().tz_localize().normalize().to_period",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 56,
+                    "line": 83,
                     "column": 18,
                     "category": "external",
                     "confidence": "inferred"
@@ -24135,7 +24387,7 @@
                     "package": "pandas",
                     "api": "pandas.Timedelta",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 58,
+                    "line": 85,
                     "column": 50,
                     "category": "external",
                     "confidence": "direct"
@@ -24144,7 +24396,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 59,
+                    "line": 86,
                     "column": 19,
                     "category": "external",
                     "confidence": "direct"
@@ -24153,7 +24405,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex().tz_convert().tz_localize().normalize().isin().all",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 60,
+                    "line": 87,
                     "column": 15,
                     "category": "external",
                     "confidence": "inferred"
@@ -24162,7 +24414,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex().tz_convert().tz_localize().normalize().isin",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 60,
+                    "line": 87,
                     "column": 15,
                     "category": "external",
                     "confidence": "inferred"
@@ -24171,7 +24423,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex().to_period",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 62,
+                    "line": 89,
                     "column": 27,
                     "category": "external",
                     "confidence": "inferred"
@@ -24180,7 +24432,7 @@
                     "package": "pandas",
                     "api": "pandas.DataFrame",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 63,
+                    "line": 90,
                     "column": 25,
                     "category": "external",
                     "confidence": "direct"
@@ -24189,7 +24441,7 @@
                     "package": "pandas",
                     "api": "pandas.DataFrame().groupby",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 64,
+                    "line": 91,
                     "column": 25,
                     "category": "external",
                     "confidence": "inferred"
@@ -24198,7 +24450,7 @@
                     "package": "pandas",
                     "api": "pandas.DataFrame().groupby().size",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 65,
+                    "line": 92,
                     "column": 17,
                     "category": "external",
                     "confidence": "inferred"
@@ -24207,7 +24459,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex",
                     "file": "backend/strategies/kd_weekly_strategy.py",
-                    "line": 78,
+                    "line": 105,
                     "column": 23,
                     "category": "external",
                     "confidence": "direct"
@@ -26275,5 +26527,5 @@
         }
     ],
     "errors": [],
-    "generated_at": "2026-12-01T22:22:11.734487+00:00"
+    "generated_at": "2026-12-01T22:29:34.594010+00:00"
 }

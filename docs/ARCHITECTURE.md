@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-12-01T22:22:07.972214+00:00
-- 模組數量：223
-- 函式數量：1978
+- 掃描時間：2026-12-01T22:29:32.444035+00:00
+- 模組數量：224
+- 函式數量：1987
 
 ## 2. 專案結構
 
@@ -70,7 +70,8 @@
 |   |   |   |-- ema.py
 |   |   |   |-- regression_slope.py
 |   |   |   |-- sma.py
-|   |   |   `-- snapshot_factors.py
+|   |   |   |-- snapshot_factors.py
+|   |   |   `-- weekly_kd.py
 |   |   |-- snapshot_factor_engine.py
 |   |   `-- technical_indicators.py
 |   |-- market
@@ -472,7 +473,7 @@ Optional backtest stage profiling for Backtest_v4.
 - 公開函式：`activate_profiler`、`get_active_profiler`、`profiling_enabled`、`profile_stage`、`profile_count`、`aggregate_profiles`、`get_backtest_profiler_info`
 - 類別：`StageStatistics`、`BacktestProfiler`
 - 依賴模組：無
-- 被依賴模組：`backend.backtest.backtest_task`、`backend.backtest.numerical.numerical_backtest`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_market_data`、`backend.backtest.numerical.numerical_result_adapter`、`backend.backtest.numerical.numerical_strategy_adapter`、`backend.backtest.worker_market_manager`、`backend.computing.backends.numpy_backend`、`backend.factors.snapshot_factor_engine`、`benchmarks.benchmark_multi_market`、`benchmarks.benchmark_multithreading`、`benchmarks.benchmark_persistent`、`benchmarks.benchmark_workers`、`tests.test_factor_cache`、`tests.test_multithreading`、`tests.test_zero_copy`
+- 被依賴模組：`backend.backtest.backtest_task`、`backend.backtest.numerical.numerical_backtest`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_market_data`、`backend.backtest.numerical.numerical_result_adapter`、`backend.backtest.numerical.numerical_strategy_adapter`、`backend.backtest.worker_market_manager`、`backend.computing.backends.numpy_backend`、`backend.factors.snapshot_factor_engine`、`benchmarks.benchmark_multi_market`、`benchmarks.benchmark_multithreading`、`benchmarks.benchmark_persistent`、`benchmarks.benchmark_workers`、`tests.test_factor_cache`、`tests.test_kd_weekly`、`tests.test_multithreading`、`tests.test_zero_copy`
 - 外部套件：無
 
 #### `update`
@@ -1124,7 +1125,7 @@ Shared numerical market data for Backtest_v4.
 - 公開函式：`prepare_numerical_market_data`、`get_numerical_market_data_info`
 - 類別：`NumericalMarketData`、`PreparedMarketContext`
 - 依賴模組：`backend.backtest.backtest_profiler`、`backend.backtest.backtest_runner`、`backend.backtest.numerical.numerical_field_view`、`backend.factors.snapshot_factor_engine`
-- 被依賴模組：`backend.backtest.numerical.numerical_backtest`、`backend.backtest.numerical.numerical_result_adapter`、`backend.backtest.numerical.numerical_strategy_adapter`、`backend.backtest.worker_market_manager`、`backend.computing.backends.numpy_backend`、`tests.test_factor_cache`、`tests.test_multithreading`、`tests.test_zero_copy`
+- 被依賴模組：`backend.backtest.numerical.numerical_backtest`、`backend.backtest.numerical.numerical_result_adapter`、`backend.backtest.numerical.numerical_strategy_adapter`、`backend.backtest.worker_market_manager`、`backend.computing.backends.numpy_backend`、`tests.test_factor_cache`、`tests.test_kd_weekly`、`tests.test_multithreading`、`tests.test_zero_copy`
 - 外部套件：`numpy`、`pandas`
 
 #### `bar_count`
@@ -2190,7 +2191,7 @@ Factor Interface
 - 公開函式：`get_factor_interface_info`
 - 類別：`Factor`
 - 依賴模組：無
-- 被依賴模組：`backend.factors.factor_registry`、`backend.factors.registered.ema`、`backend.factors.registered.regression_slope`、`backend.factors.registered.sma`、`backend.factors.registered.snapshot_factors`、`tests.test_factor_engine_cache`
+- 被依賴模組：`backend.factors.factor_registry`、`backend.factors.registered.ema`、`backend.factors.registered.regression_slope`、`backend.factors.registered.sma`、`backend.factors.registered.snapshot_factors`、`backend.factors.registered.weekly_kd`、`tests.test_factor_engine_cache`
 - 外部套件：`pandas`
 
 #### `normalize_parameters`
@@ -2434,6 +2435,29 @@ Prefix-safe factors preserving existing backtest formulas.
 #### `register_snapshot_factors`
 
 Register built-ins through the existing FactorRegistry.
+
+### backend.factors.registered.weekly_kd
+
+Completed-week KD factors. Outputs aligned to daily snapshots.
+
+- 路徑：`backend/factors/registered/weekly_kd.py`
+- 公開函式：無
+- 類別：`WeeklyKDFactor`
+- 依賴模組：`backend.factors.factor_interface`、`backend.strategies.kd_weekly_strategy`
+- 被依賴模組：無
+- 外部套件：`numpy`、`pandas`
+
+#### `normalize_parameters`
+
+尚未提供函式說明
+
+#### `required_history`
+
+尚未提供函式說明
+
+#### `calculate`
+
+尚未提供函式說明
 
 ### backend.factors.snapshot_factor_engine
 
@@ -5005,8 +5029,16 @@ and valuation are untouched.
 - 公開函式：無
 - 類別：`WeeklyKDStrategy`
 - 依賴模組：`backend.market.calendar_providers.exchange_provider`、`backend.strategies.kd_strategy`
-- 被依賴模組：`backend.backtest.numerical.numerical_strategy_adapter`、`backend.strategies.strategy_registry`、`tests.test_kd_weekly`
+- 被依賴模組：`backend.backtest.numerical.numerical_strategy_adapter`、`backend.factors.registered.weekly_kd`、`backend.strategies.strategy_registry`、`tests.test_kd_weekly`
 - 外部套件：`pandas`
+
+#### `generate_factor_requests`
+
+尚未提供函式說明
+
+#### `generate_cached_indicators`
+
+尚未提供函式說明
 
 #### `generate_indicators`
 
@@ -7904,9 +7936,9 @@ Isolated Git integration tests; never modify the real project's work tree.
 Weekly KD correctness and installed-backend acceptance (no network).
 
 - 路徑：`tests/test_kd_weekly.py`
-- 公開函式：`fixture`、`normalized`、`test_weekly`、`test_backends`
+- 公開函式：`fixture`、`normalized`、`test_weekly`、`test_backends`、`test_weekly_cache`
 - 類別：無
-- 依賴模組：`backend.backtest.backtest_task`、`backend.backtest.numerical.numerical_strategy_adapter`、`backend.strategies.kd_strategy`、`backend.strategies.kd_weekly_strategy`、`backend.strategies.strategy_registry`
+- 依賴模組：`backend.backtest.backtest_profiler`、`backend.backtest.backtest_task`、`backend.backtest.numerical.numerical_market_data`、`backend.backtest.numerical.numerical_strategy_adapter`、`backend.strategies.kd_strategy`、`backend.strategies.kd_weekly_strategy`、`backend.strategies.strategy_registry`
 - 被依賴模組：無
 - 外部套件：`numpy`、`pandas`
 
@@ -7923,6 +7955,10 @@ Weekly KD correctness and installed-backend acceptance (no network).
 尚未提供函式說明
 
 #### `test_backends`
+
+尚未提供函式說明
+
+#### `test_weekly_cache`
 
 尚未提供函式說明
 
@@ -9137,6 +9173,8 @@ backend.factors.registered.sma -> backend.factors.factor_interface
 backend.factors.registered.sma -> backend.market.adapters.talib_adapter
 backend.factors.registered.snapshot_factors -> backend.factors.factor_interface
 backend.factors.registered.snapshot_factors -> backend.factors.factor_registry
+backend.factors.registered.weekly_kd -> backend.factors.factor_interface
+backend.factors.registered.weekly_kd -> backend.strategies.kd_weekly_strategy
 backend.factors.snapshot_factor_engine -> backend.backtest.backtest_profiler
 backend.factors.snapshot_factor_engine -> backend.factors.factor_cache
 backend.factors.snapshot_factor_engine -> backend.factors.factor_registry
@@ -9463,7 +9501,9 @@ tests.test_factor_engine_cache -> backend.factors.factor_cache
 tests.test_factor_engine_cache -> backend.factors.factor_engine
 tests.test_factor_engine_cache -> backend.factors.factor_interface
 tests.test_factor_engine_cache -> backend.factors.factor_registry
+tests.test_kd_weekly -> backend.backtest.backtest_profiler
 tests.test_kd_weekly -> backend.backtest.backtest_task
+tests.test_kd_weekly -> backend.backtest.numerical.numerical_market_data
 tests.test_kd_weekly -> backend.backtest.numerical.numerical_strategy_adapter
 tests.test_kd_weekly -> backend.strategies.kd_strategy
 tests.test_kd_weekly -> backend.strategies.kd_weekly_strategy

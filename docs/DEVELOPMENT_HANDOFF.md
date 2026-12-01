@@ -332,3 +332,12 @@
 - Changed paths: backend/backtest/backtest_runner.py, backend/backtest/numerical/numerical_strategy_adapter.py, backend/strategies/kd_weekly_strategy.py, backend/strategies/strategy_registry.py, tests/test_kd_weekly.py
 - Passed tests: ['{python}', '-B', '-c', "import runpy; runpy.run_path('tests/test_kd_weekly.py', run_name='__main__')"]
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: KD weekly snapshot factor cache and zero-copy adapter
+
+- Date: 2026-12-02T06:29:29+08:00
+- Base: `4b97423bc029bd66acc6e510507903257d8b138b`
+- Patch SHA-256: `3d7e038360251b791924616da8440bf8f47fca77d92276197fa60fc8a4222b6c`
+- Changed paths: backend/backtest/numerical/numerical_strategy_adapter.py, backend/factors/registered/weekly_kd.factor.json, backend/factors/registered/weekly_kd.py, backend/strategies/kd_weekly_strategy.py, tests/test_kd_weekly.py
+- Passed tests: ['{python}', '-B', '-c', "import runpy; runpy.run_path('tests/test_kd_weekly.py', run_name='__main__')"]
+- Manual GUI and external-service acceptance: not implied by these tests.

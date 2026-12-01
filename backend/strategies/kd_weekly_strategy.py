@@ -21,11 +21,38 @@ def _expected_sessions(start, end):
 
 
 class WeeklyKDStrategy(KDStrategy):
-    # The inherited daily factor graph is NOT valid for weekly OHLC.
-    # Use the existing dataframe numerical adapter instead of falsely
-    # claiming zero-copy or daily factor-cache compatibility.
-    generate_factor_requests = None
-    generate_cached_indicators = None
+    def generate_factor_requests(self, factors):
+        # Read immutable snapshot metadata only; no history DataFrame copy.
+        # The existing engine owns the cache and its capacity/locking policy.
+        with factors._history_lock:
+            units = getattr(factors, '_weekly_kd_units', None)
+            if units is None:
+                history = factors._history
+                if 'instrument_id' in history and not history['instrument_id'].astype(str).str.startswith('TWSE:').all():
+                    raise ValueError('週 KD 目前僅支援 TWSE 日線。')
+                if 'interval' in history and not history['interval'].eq('1d').all():
+                    raise ValueError('週 KD 必須使用日線行情。')
+                t, a = history['timestamp'].dtype, history['available_at'].dtype
+                if not isinstance(t, pd.DatetimeTZDtype) or not isinstance(a, pd.DatetimeTZDtype):
+                    raise ValueError('週 KD 需要有效的含時區行情時間。')
+                units = (t.unit, a.unit)
+                factors._weekly_kd_units = units
+        dates = {key: factors.field(key) for key in ('timestamp','available_at')}
+        units = {'unit': units[0], 'available_unit': units[1]}
+        name = 'weekly_kd_snapshot'
+        index = factors.factor(name, dates, {'kind':'index', **units})
+        source = {**dates, **{key:factors.field(key) for key in ('high','low','close')}}
+        bars = {key:factors.factor(name, source, {'kind':key, **units}) for key in ('high','low','close')}
+        rsv = factors.factor(name, {'week_index':index, **bars}, {'kind':'rsv','period':self.window})
+        k = factors.factor(name, {'week_index':index,'value':rsv}, {'kind':'sma','period':self.k_smooth})
+        d = factors.factor(name, {'week_index':index,'value':k}, {'kind':'sma','period':self.d_smooth})
+        return {'RSV':rsv,'K':k,'D':d}
+
+    def generate_cached_indicators(self, df, factors):
+        result = df.copy()
+        for name, request in self.generate_factor_requests(factors).items():
+            result[name] = factors.evaluate(request)
+        return result
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

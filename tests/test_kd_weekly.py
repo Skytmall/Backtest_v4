@@ -73,14 +73,14 @@ def test_backends():
     params = dict(window=2, k_smooth=1, d_smooth=2, oversold=45, overbought=55, quantity=100)
     strategy = create_strategy_with_parameters('kd_weekly', params)
     assert supports_indicator_adapter(strategy)
-    assert not supports_zero_copy_indicator_adapter(strategy)
+    assert supports_zero_copy_indicator_adapter(strategy)
     frame = fixture()
     results = []
     for backend in ('python', 'numpy', 'numba'):
         _, result, err = run_backtest_task('TWSE:2330', frame, 'kd_weekly', params,
             dict(backend=backend, initial_cash='1000000', commission_rate='0.001425',
                  sell_tax_rate='0.003', result_mode='full', allow_backend_fallback=False,
-                 verify_signals=True, legacy_full_result=True))
+                 verify_signals=False, legacy_full_result=True))
         assert err is None, (backend, err)
         results.append(result)
     ref = results[0]
@@ -102,6 +102,49 @@ def test_backends():
     print('Weekly KD Python / Numerical Py / Numba end-to-end PASS')
 
 
+def test_weekly_cache():
+    from backend.backtest.numerical.numerical_market_data import PreparedMarketContext
+    from backend.backtest.numerical.numerical_strategy_adapter import adapt_indicator_strategy
+    from backend.backtest.backtest_profiler import BacktestProfiler, activate_profiler
+    frame = fixture()
+    # Include an incomplete and an entirely absent week.
+    weeks = pd.DatetimeIndex(frame.timestamp).tz_localize(None).to_period('W-SUN')
+    frame = frame.loc[weeks != weeks.unique()[10]].drop(index=30, errors='ignore').reset_index(drop=True)
+    context = PreparedMarketContext('TWSE:2330', frame)
+    market = context.market_data
+    factors = context.get_factor_engine(market)
+    params = dict(window=2, k_smooth=1, d_smooth=2, oversold=45, overbought=55, quantity=100)
+    wrapped = create_strategy_with_parameters('kd_weekly', params)
+    prof = BacktestProfiler()
+    with activate_profiler(prof):
+        fast = adapt_indicator_strategy(wrapped, context, market)
+        again = adapt_indicator_strategy(wrapped, context, market)
+    counters = prof.report()['counters']
+    assert counters.get('history_zero_copy_used') == 2, counters
+    assert counters.get('history_copy_fallback', 0) == 0, counters
+    assert counters.get('factor_cache_hit', 0) >= 3, counters
+    reference = adapt_indicator_strategy(wrapped, context, market, mode='reference')
+    for attr in ('entry_signals','exit_signals'):
+        np.testing.assert_array_equal(getattr(fast,attr),getattr(reference,attr))
+        np.testing.assert_array_equal(getattr(fast,attr),getattr(again,attr))
+    # Compare raw cached arrays against original weekly computation, including NaNs.
+    normalized_history = normalized(context.copy_history(market))
+    expected = wrapped.strategy.generate_indicators(normalized_history)
+    requests = wrapped.strategy.generate_factor_requests(factors)
+    for key, req in requests.items():
+        arr = factors.evaluate(req)
+        np.testing.assert_allclose(arr, expected[key], rtol=0, atol=1e-12, equal_nan=True)
+        assert not arr.flags.writeable
+        assert np.shares_memory(arr, factors.evaluate(req))
+    changed = create_strategy_with_parameters('kd_weekly', {**params,'d_smooth':3})
+    other = changed.strategy.generate_factor_requests(factors)
+    assert requests['RSV'].identity == other['RSV'].identity
+    assert requests['K'].identity == other['K'].identity
+    assert requests['D'].identity != other['D'].identity
+    print('Weekly KD factor reuse, immutable arrays and zero-copy PASS')
+
+
 if __name__ == '__main__':
     test_weekly()
+    test_weekly_cache()
     test_backends()
