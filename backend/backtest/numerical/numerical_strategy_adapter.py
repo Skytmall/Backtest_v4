@@ -43,6 +43,7 @@ from backend.backtest.numerical.numerical_field_view import (
 
 from backend.strategies.ma_strategy import MAStrategy
 from backend.strategies.kd_strategy import KDStrategy
+from backend.strategies.kd_weekly_strategy import WeeklyKDStrategy
 from backend.strategies.macd_strategy import MACDStrategy
 from backend.strategies.rsi_strategy import RSIStrategy
 
@@ -329,6 +330,13 @@ register_strategy_adapter(
     generate_kd_signals,
     prefix_safe=True,
     numerical_fields_supported=True,
+)
+
+register_strategy_adapter(
+    WeeklyKDStrategy,
+    generate_kd_signals,
+    prefix_safe=True,
+    numerical_fields_supported=False,
 )
 
 register_strategy_adapter(

@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-12-01T11:28:27.763151+00:00
-- 模組數量：221
-- 函式數量：1971
+- 掃描時間：2026-12-01T22:22:07.972214+00:00
+- 模組數量：223
+- 函式數量：1978
 
 ## 2. 專案結構
 
@@ -147,6 +147,7 @@
 |       |-- indicator_strategy.py
 |       |-- indicator_strategy_contract.py
 |       |-- kd_strategy.py
+|       |-- kd_weekly_strategy.py
 |       |-- ma_strategy.py
 |       |-- macd_strategy.py
 |       |-- rsi_strategy.py
@@ -242,6 +243,7 @@
 |   |-- test_factor_cache.py
 |   |-- test_factor_engine_cache.py
 |   |-- test_git_tools.py
+|   |-- test_kd_weekly.py
 |   |-- test_market_data_export.py
 |   |-- test_market_excel_export.py
 |   |-- test_multi_market.py
@@ -554,7 +556,7 @@ Importable, GUI-independent task for one complete backtest.
 - 公開函式：`run_backtest_task`、`initialize_backtest_worker`、`initialize_shared_backtest_worker`、`run_initialized_backtest_task`、`run_profiled_backtest_task`、`run_profiled_initialized_backtest_task`、`initialize_persistent_backtest_worker`、`warmup_backtest_worker`、`get_initialized_worker_market_info`
 - 類別：`_WorkerState`
 - 依賴模組：`backend.backtest.backtest_profiler`、`backend.backtest.backtest_runner`、`backend.backtest.position_management`、`backend.backtest.worker_market_manager`、`backend.computing.backend_registry`、`backend.strategies.strategy_registry`
-- 被依賴模組：`backend.backtest.backtest_batch_executor`、`benchmarks.benchmark_batching`、`benchmarks.benchmark_multi_market`、`benchmarks.benchmark_multithreading`、`benchmarks.benchmark_persistent`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_backends`、`tests.test_backtest_task_plan`、`tests.test_factor_cache`、`tests.test_multi_market`、`tests.test_multithreading`、`tests.test_numerical_full_result`、`tests.test_zero_copy`
+- 被依賴模組：`backend.backtest.backtest_batch_executor`、`benchmarks.benchmark_batching`、`benchmarks.benchmark_multi_market`、`benchmarks.benchmark_multithreading`、`benchmarks.benchmark_persistent`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_backends`、`tests.test_backtest_task_plan`、`tests.test_factor_cache`、`tests.test_kd_weekly`、`tests.test_multi_market`、`tests.test_multithreading`、`tests.test_numerical_full_result`、`tests.test_zero_copy`
 - 外部套件：無
 
 #### `run_backtest_task`
@@ -1435,8 +1437,8 @@ without modifying their original implementations.
 - 路徑：`backend/backtest/numerical/numerical_strategy_adapter.py`
 - 公開函式：`generate_ma_signals`、`generate_kd_signals`、`generate_macd_signals`、`generate_rsi_signals`、`register_strategy_adapter`、`supports_indicator_adapter`、`supports_zero_copy_indicator_adapter`、`generate_reference_signals`、`generate_fast_signals`、`compare_signal_arrays`、`adapt_indicator_strategy`、`get_numerical_strategy_adapter_info`
 - 類別：`UnsupportedNumericalStrategy`、`StrategyAdapterSpec`
-- 依賴模組：`backend.backtest.backtest_profiler`、`backend.backtest.indicator_snapshot`、`backend.backtest.numerical.numerical_field_view`、`backend.backtest.numerical.numerical_market_data`、`backend.backtest.numerical.numerical_strategy`、`backend.strategies.indicator_strategy`、`backend.strategies.indicator_strategy_contract`、`backend.strategies.kd_strategy`、`backend.strategies.ma_strategy`、`backend.strategies.macd_strategy`、`backend.strategies.rsi_strategy`
-- 被依賴模組：`backend.computing.backends.numpy_backend`、`tests.test_factor_cache`、`tests.test_zero_copy`
+- 依賴模組：`backend.backtest.backtest_profiler`、`backend.backtest.indicator_snapshot`、`backend.backtest.numerical.numerical_field_view`、`backend.backtest.numerical.numerical_market_data`、`backend.backtest.numerical.numerical_strategy`、`backend.strategies.indicator_strategy`、`backend.strategies.indicator_strategy_contract`、`backend.strategies.kd_strategy`、`backend.strategies.kd_weekly_strategy`、`backend.strategies.ma_strategy`、`backend.strategies.macd_strategy`、`backend.strategies.rsi_strategy`
+- 被依賴模組：`backend.computing.backends.numpy_backend`、`tests.test_factor_cache`、`tests.test_kd_weekly`、`tests.test_zero_copy`
 - 外部套件：`numpy`、`pandas`
 
 #### `generate_ma_signals`
@@ -2938,7 +2940,7 @@ Exchange Calendar Provider
 - 公開函式：`list_exchange_calendars`、`fetch_market_calendar`、`get_provider_info`
 - 類別：無
 - 依賴模組：`backend.market.market_calendar`
-- 被依賴模組：`backend.backtest.benchmark_analysis`、`backend.market.yfinance_backtest`、`frontend.pages.backtest_page`
+- 被依賴模組：`backend.backtest.benchmark_analysis`、`backend.market.yfinance_backtest`、`backend.strategies.kd_weekly_strategy`、`frontend.pages.backtest_page`
 - 外部套件：`exchange_calendars`、`pandas`
 
 #### `list_exchange_calendars`
@@ -4967,7 +4969,7 @@ Stochastic KD crossover strategy with SMA-smoothed K/D.
 - 公開函式：無
 - 類別：`KDStrategy`
 - 依賴模組：無
-- 被依賴模組：`backend.backtest.numerical.numerical_strategy_adapter`、`backend.strategies.strategy_registry`、`tests.test_bv17_indicator_roundtrip`
+- 被依賴模組：`backend.backtest.numerical.numerical_strategy_adapter`、`backend.strategies.kd_weekly_strategy`、`backend.strategies.strategy_registry`、`tests.test_bv17_indicator_roundtrip`、`tests.test_kd_weekly`
 - 外部套件：`pandas`
 
 #### `generate_indicators`
@@ -4987,6 +4989,26 @@ Stochastic KD crossover strategy with SMA-smoothed K/D.
 尚未提供函式說明
 
 #### `check_exit_signal`
+
+尚未提供函式說明
+
+### backend.strategies.kd_weekly_strategy
+
+KD using completed TWSE weekly OHLC bars, aligned to daily decisions.
+
+The original daily KD uses SMA smoothing. Reuse it without changing its
+formulas or crossover rules. A week is available only on its final scheduled
+session, and only when every scheduled daily bar is present. Daily execution
+and valuation are untouched.
+
+- 路徑：`backend/strategies/kd_weekly_strategy.py`
+- 公開函式：無
+- 類別：`WeeklyKDStrategy`
+- 依賴模組：`backend.market.calendar_providers.exchange_provider`、`backend.strategies.kd_strategy`
+- 被依賴模組：`backend.backtest.numerical.numerical_strategy_adapter`、`backend.strategies.strategy_registry`、`tests.test_kd_weekly`
+- 外部套件：`pandas`
+
+#### `generate_indicators`
 
 尚未提供函式說明
 
@@ -5116,8 +5138,8 @@ Explicit registry and parameter contracts for backtest strategies.
 - 路徑：`backend/strategies/strategy_registry.py`
 - 公開函式：`list_strategies`、`get_strategy_definition`、`validate_parameter`、`validate_strategy_parameters`、`create_strategy_with_parameters`、`create_strategy`、`allows_annotated_gaps`
 - 類別：`StrategyParameter`、`StrategyDefinition`
-- 依賴模組：`backend.strategies.basic_strategies`、`backend.strategies.buy_and_hold`、`backend.strategies.indicator_strategy`、`backend.strategies.kd_strategy`、`backend.strategies.ma_strategy`、`backend.strategies.macd_strategy`、`backend.strategies.rsi_strategy`、`backend.strategies.strategy_contract`
-- 被依賴模組：`backend.backtest.backtest_task`、`backend.backtest.backtest_task_plan`、`backend.research.batch_research_result`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_factor_cache`、`tests.test_numerical_full_result`、`tests.test_numerical_jit`、`tests.test_prepared_market`、`tests.test_strategy_parameters`、`tests.test_strategy_registry`、`tests.test_zero_copy`、`workspace.d0_tests.test_d0_gui`
+- 依賴模組：`backend.strategies.basic_strategies`、`backend.strategies.buy_and_hold`、`backend.strategies.indicator_strategy`、`backend.strategies.kd_strategy`、`backend.strategies.kd_weekly_strategy`、`backend.strategies.ma_strategy`、`backend.strategies.macd_strategy`、`backend.strategies.rsi_strategy`、`backend.strategies.strategy_contract`
+- 被依賴模組：`backend.backtest.backtest_task`、`backend.backtest.backtest_task_plan`、`backend.research.batch_research_result`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_factor_cache`、`tests.test_kd_weekly`、`tests.test_numerical_full_result`、`tests.test_numerical_jit`、`tests.test_prepared_market`、`tests.test_strategy_parameters`、`tests.test_strategy_registry`、`tests.test_zero_copy`、`workspace.d0_tests.test_d0_gui`
 - 外部套件：無
 
 #### `list_strategies`
@@ -7877,6 +7899,33 @@ Isolated Git integration tests; never modify the real project's work tree.
 
 尚未提供函式說明
 
+### tests.test_kd_weekly
+
+Weekly KD correctness and installed-backend acceptance (no network).
+
+- 路徑：`tests/test_kd_weekly.py`
+- 公開函式：`fixture`、`normalized`、`test_weekly`、`test_backends`
+- 類別：無
+- 依賴模組：`backend.backtest.backtest_task`、`backend.backtest.numerical.numerical_strategy_adapter`、`backend.strategies.kd_strategy`、`backend.strategies.kd_weekly_strategy`、`backend.strategies.strategy_registry`
+- 被依賴模組：無
+- 外部套件：`numpy`、`pandas`
+
+#### `fixture`
+
+尚未提供函式說明
+
+#### `normalized`
+
+尚未提供函式說明
+
+#### `test_weekly`
+
+尚未提供函式說明
+
+#### `test_backends`
+
+尚未提供函式說明
+
 ### tests.test_market_data_export
 
 Offline regression for raw market export, no Excel process or network.
@@ -9047,6 +9096,7 @@ backend.backtest.numerical.numerical_strategy_adapter -> backend.backtest.numeri
 backend.backtest.numerical.numerical_strategy_adapter -> backend.strategies.indicator_strategy
 backend.backtest.numerical.numerical_strategy_adapter -> backend.strategies.indicator_strategy_contract
 backend.backtest.numerical.numerical_strategy_adapter -> backend.strategies.kd_strategy
+backend.backtest.numerical.numerical_strategy_adapter -> backend.strategies.kd_weekly_strategy
 backend.backtest.numerical.numerical_strategy_adapter -> backend.strategies.ma_strategy
 backend.backtest.numerical.numerical_strategy_adapter -> backend.strategies.macd_strategy
 backend.backtest.numerical.numerical_strategy_adapter -> backend.strategies.rsi_strategy
@@ -9179,10 +9229,13 @@ backend.storage.market_excel_export -> backend.storage.market_database
 backend.strategies.basic_strategies -> backend.strategies.strategy_contract
 backend.strategies.buy_and_hold -> backend.strategies.strategy_contract
 backend.strategies.indicator_strategy -> backend.strategies.strategy_contract
+backend.strategies.kd_weekly_strategy -> backend.market.calendar_providers.exchange_provider
+backend.strategies.kd_weekly_strategy -> backend.strategies.kd_strategy
 backend.strategies.strategy_registry -> backend.strategies.basic_strategies
 backend.strategies.strategy_registry -> backend.strategies.buy_and_hold
 backend.strategies.strategy_registry -> backend.strategies.indicator_strategy
 backend.strategies.strategy_registry -> backend.strategies.kd_strategy
+backend.strategies.strategy_registry -> backend.strategies.kd_weekly_strategy
 backend.strategies.strategy_registry -> backend.strategies.ma_strategy
 backend.strategies.strategy_registry -> backend.strategies.macd_strategy
 backend.strategies.strategy_registry -> backend.strategies.rsi_strategy
@@ -9410,6 +9463,11 @@ tests.test_factor_engine_cache -> backend.factors.factor_cache
 tests.test_factor_engine_cache -> backend.factors.factor_engine
 tests.test_factor_engine_cache -> backend.factors.factor_interface
 tests.test_factor_engine_cache -> backend.factors.factor_registry
+tests.test_kd_weekly -> backend.backtest.backtest_task
+tests.test_kd_weekly -> backend.backtest.numerical.numerical_strategy_adapter
+tests.test_kd_weekly -> backend.strategies.kd_strategy
+tests.test_kd_weekly -> backend.strategies.kd_weekly_strategy
+tests.test_kd_weekly -> backend.strategies.strategy_registry
 tests.test_market_data_export -> backend.research.market_data_export
 tests.test_market_data_export -> backend.settings.app_settings
 tests.test_market_excel_export -> backend.storage.market_excel_export

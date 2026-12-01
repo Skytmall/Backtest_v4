@@ -323,3 +323,12 @@
 - Changed paths: backend/research/market_data_export.py, frontend/app.py, frontend/pages/indicator_research_page.py, frontend/pages/settings_editor.py, tests/test_market_data_export.py
 - Passed tests: ['{python}', '-B', '-c', 'import ast,pathlib; files=[\'backend/research/market_data_export.py\', \'frontend/app.py\', \'frontend/pages/indicator_research_page.py\', \'frontend/pages/settings_editor.py\', \'tests/test_market_data_export.py\']; [ast.parse(pathlib.Path(f).read_text(encoding="utf-8-sig"),filename=f) for f in files]; print("Syntax PASS",len(files))']; ['{python}', '-B', '-c', 'import runpy; runpy.run_path("tests/test_market_data_export.py")["test_export"]()']
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: KD weekly strategy and Python indicator snapshot name collision fix
+
+- Date: 2026-12-02T06:22:01+08:00
+- Base: `d1f4fa6748f51a19c658848df5e7f8d27bddf759`
+- Patch SHA-256: `30f36432fe41aeeccb1fbab8f970320cec07047a137063e2ec8b00144aa6d519`
+- Changed paths: backend/backtest/backtest_runner.py, backend/backtest/numerical/numerical_strategy_adapter.py, backend/strategies/kd_weekly_strategy.py, backend/strategies/strategy_registry.py, tests/test_kd_weekly.py
+- Passed tests: ['{python}', '-B', '-c', "import runpy; runpy.run_path('tests/test_kd_weekly.py', run_name='__main__')"]
+- Manual GUI and external-service acceptance: not implied by these tests.

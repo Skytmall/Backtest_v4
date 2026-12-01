@@ -1,9 +1,9 @@
 {
     "scanner_version": "1.0.1",
-    "files_scanned": 181,
+    "files_scanned": 182,
     "package_count": 14,
-    "import_count": 472,
-    "call_count": 2440,
+    "import_count": 473,
+    "call_count": 2455,
     "packages": {
         "PySide6": {
             "category": "external",
@@ -16301,7 +16301,7 @@
                     "package": "numpy",
                     "api": "numpy.asarray",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 98,
+                    "line": 99,
                     "column": 15,
                     "category": "external",
                     "confidence": "direct"
@@ -16310,7 +16310,7 @@
                     "package": "numpy",
                     "api": "numpy.minimum",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 163,
+                    "line": 164,
                     "column": 23,
                     "category": "external",
                     "confidence": "direct"
@@ -16319,7 +16319,7 @@
                     "package": "numpy",
                     "api": "numpy.maximum",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 168,
+                    "line": 169,
                     "column": 23,
                     "category": "external",
                     "confidence": "direct"
@@ -16328,7 +16328,7 @@
                     "package": "numpy",
                     "api": "numpy.zeros",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 226,
+                    "line": 227,
                     "column": 14,
                     "category": "external",
                     "confidence": "direct"
@@ -16337,17 +16337,8 @@
                     "package": "numpy",
                     "api": "numpy.zeros",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 231,
+                    "line": 232,
                     "column": 12,
-                    "category": "external",
-                    "confidence": "direct"
-                },
-                {
-                    "package": "numpy",
-                    "api": "numpy.isnan",
-                    "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 240,
-                    "column": 9,
                     "category": "external",
                     "confidence": "direct"
                 },
@@ -16356,6 +16347,15 @@
                     "api": "numpy.isnan",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
                     "line": 241,
+                    "column": 9,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "numpy",
+                    "api": "numpy.isnan",
+                    "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
+                    "line": 242,
                     "column": 11,
                     "category": "external",
                     "confidence": "direct"
@@ -16364,7 +16364,7 @@
                     "package": "numpy",
                     "api": "numpy.zeros",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 555,
+                    "line": 563,
                     "column": 14,
                     "category": "external",
                     "confidence": "direct"
@@ -16373,7 +16373,7 @@
                     "package": "numpy",
                     "api": "numpy.zeros",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 560,
+                    "line": 568,
                     "column": 12,
                     "category": "external",
                     "confidence": "direct"
@@ -16382,7 +16382,7 @@
                     "package": "numpy",
                     "api": "numpy.asarray",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 608,
+                    "line": 616,
                     "column": 16,
                     "category": "external",
                     "confidence": "direct"
@@ -16391,7 +16391,7 @@
                     "package": "numpy",
                     "api": "numpy.flatnonzero",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 703,
+                    "line": 711,
                     "column": 23,
                     "category": "external",
                     "confidence": "direct"
@@ -16400,7 +16400,7 @@
                     "package": "numpy",
                     "api": "numpy.flatnonzero",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 707,
+                    "line": 715,
                     "column": 22,
                     "category": "external",
                     "confidence": "direct"
@@ -16409,7 +16409,7 @@
                     "package": "numpy",
                     "api": "numpy.flatnonzero().tolist",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 724,
+                    "line": 732,
                     "column": 12,
                     "category": "external",
                     "confidence": "inferred"
@@ -16418,7 +16418,7 @@
                     "package": "numpy",
                     "api": "numpy.flatnonzero().tolist",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 727,
+                    "line": 735,
                     "column": 12,
                     "category": "external",
                     "confidence": "inferred"
@@ -16427,7 +16427,7 @@
                     "package": "numpy",
                     "api": "numpy.array_equal",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 930,
+                    "line": 938,
                     "column": 23,
                     "category": "external",
                     "confidence": "direct"
@@ -16436,7 +16436,7 @@
                     "package": "numpy",
                     "api": "numpy.array_equal",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 948,
+                    "line": 956,
                     "column": 23,
                     "category": "external",
                     "confidence": "direct"
@@ -18633,6 +18633,7 @@
                 "backend/strategies/indicator_strategy.py",
                 "backend/strategies/indicator_strategy_contract.py",
                 "backend/strategies/kd_strategy.py",
+                "backend/strategies/kd_weekly_strategy.py",
                 "backend/strategies/ma_strategy.py",
                 "backend/strategies/macd_strategy.py",
                 "backend/strategies/rsi_strategy.py",
@@ -19054,6 +19055,14 @@
                     "alias": "pd",
                     "file": "backend/strategies/kd_strategy.py",
                     "line": 2,
+                    "category": "external"
+                },
+                {
+                    "package": "pandas",
+                    "import_path": "pandas",
+                    "alias": "pd",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 10,
                     "category": "external"
                 },
                 {
@@ -20157,7 +20166,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 915,
+                    "line": 923,
                     "column": 29,
                     "category": "external",
                     "confidence": "direct"
@@ -20166,7 +20175,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex().tz_convert().as_unit",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 925,
+                    "line": 933,
                     "column": 20,
                     "category": "external",
                     "confidence": "inferred"
@@ -20175,7 +20184,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex().tz_convert",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 925,
+                    "line": 933,
                     "column": 20,
                     "category": "external",
                     "confidence": "inferred"
@@ -20184,7 +20193,7 @@
                     "package": "pandas",
                     "api": "pandas.to_numeric().to_numpy",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 943,
+                    "line": 951,
                     "column": 25,
                     "category": "external",
                     "confidence": "inferred"
@@ -20193,7 +20202,7 @@
                     "package": "pandas",
                     "api": "pandas.to_numeric",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 943,
+                    "line": 951,
                     "column": 25,
                     "category": "external",
                     "confidence": "direct"
@@ -20202,7 +20211,7 @@
                     "package": "pandas",
                     "api": "pandas.testing.assert_frame_equal",
                     "file": "backend/backtest/numerical/numerical_strategy_adapter.py",
-                    "line": 1013,
+                    "line": 1021,
                     "column": 16,
                     "category": "external",
                     "confidence": "direct"
@@ -24070,6 +24079,141 @@
                 },
                 {
                     "package": "pandas",
+                    "api": "pandas.DatetimeIndex",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 46,
+                    "column": 16,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 47,
+                    "column": 20,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().tz_convert().tz_localize().normalize",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 53,
+                    "column": 15,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().tz_convert().tz_localize",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 53,
+                    "column": 15,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().tz_convert",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 53,
+                    "column": 15,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().tz_convert().tz_localize().normalize().to_period",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 56,
+                    "column": 18,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Timedelta",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 58,
+                    "column": 50,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 59,
+                    "column": 19,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().tz_convert().tz_localize().normalize().isin().all",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 60,
+                    "column": 15,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().tz_convert().tz_localize().normalize().isin",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 60,
+                    "column": 15,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex().to_period",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 62,
+                    "column": 27,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DataFrame",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 63,
+                    "column": 25,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DataFrame().groupby",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 64,
+                    "column": 25,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DataFrame().groupby().size",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 65,
+                    "column": 17,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DatetimeIndex",
+                    "file": "backend/strategies/kd_weekly_strategy.py",
+                    "line": 78,
+                    "column": 23,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
                     "api": "pandas.to_numeric",
                     "file": "backend/strategies/ma_strategy.py",
                     "line": 15,
@@ -26131,5 +26275,5 @@
         }
     ],
     "errors": [],
-    "generated_at": "2026-12-01T11:28:28.834970+00:00"
+    "generated_at": "2026-12-01T22:22:11.734487+00:00"
 }

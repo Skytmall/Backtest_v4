@@ -12,6 +12,7 @@ from backend.strategies.strategy_contract import Strategy
 from backend.strategies.indicator_strategy import IndicatorStrategy
 from backend.strategies.ma_strategy import MAStrategy
 from backend.strategies.kd_strategy import KDStrategy
+from backend.strategies.kd_weekly_strategy import WeeklyKDStrategy
 from backend.strategies.macd_strategy import MACDStrategy
 from backend.strategies.rsi_strategy import RSIStrategy
 
@@ -88,6 +89,12 @@ _STRATEGIES: tuple[StrategyDefinition, ...] = (
     StrategyDefinition(key="kd", label="KD 隨機指標", factory=_indicator_factory(KDStrategy), parameters=(
         _QUANTITY, _parameter("window", "回看期數", "9"),
         _parameter("k_smooth", "K 平滑期數", "3"), _parameter("d_smooth", "D 平滑期數", "3"),
+        _parameter("oversold", "超賣值", "20", "0", "100", "decimal"),
+        _parameter("overbought", "超買值", "80", "0", "100", "decimal"),
+    )),
+    StrategyDefinition(key="kd_weekly", label="週 KD 隨機指標", factory=_indicator_factory(WeeklyKDStrategy), parameters=(
+        _QUANTITY, _parameter("window", "RSV 回看週數", "9"),
+        _parameter("k_smooth", "K 平滑週數", "3"), _parameter("d_smooth", "D 平滑週數", "3"),
         _parameter("oversold", "超賣值", "20", "0", "100", "decimal"),
         _parameter("overbought", "超買值", "80", "0", "100", "decimal"),
     )),

@@ -21,7 +21,7 @@ from typing import Any, Callable
 
 import pandas as pd
 
-from backend.backtest.indicator_snapshot import calculated_columns, snapshot, timestamp_ns
+from backend.backtest.indicator_snapshot import calculated_columns, snapshot as indicator_snapshot, timestamp_ns
 from backend.backtest.performance_analysis import StreamingPerformance
 from backend.backtest.execution_portfolio import (
     MarketOrder,
@@ -591,7 +591,7 @@ class BacktestRunner:
         if callable(get_indicators):
             prepared = get_indicators()
             if prepared is not None and prepared.index.equals(frame.index):
-                indicator_data = snapshot(calculated_columns(prepared, frame.columns),
+                indicator_data = indicator_snapshot(calculated_columns(prepared, frame.columns),
                                           timestamp_ns(frame["timestamp"]),
                                           timestamp_ns(frame["available_at"]))
         return BacktestResult(
