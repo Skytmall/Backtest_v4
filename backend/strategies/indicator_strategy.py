@@ -60,6 +60,10 @@ class IndicatorStrategy:
 
         self._prepared_indicators = indicators
 
+    def get_prepared_indicators(self):
+        """Expose the actual precomputed series without rerunning the strategy."""
+        return self._prepared_indicators
+
     def _get_indicators(
         self,
         history: pd.DataFrame,

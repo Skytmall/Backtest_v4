@@ -13,6 +13,7 @@ from backend.backtest.backtest_profiler import (
 )
 
 from dataclasses import dataclass
+from backend.backtest.indicator_snapshot import calculated_columns
 from typing import Callable
 
 import numpy as np
@@ -795,6 +796,7 @@ def _adapt_zero_copy_indicator_strategy(
             entry_signals=entries,
             exit_signals=exits,
             quantity=strategy.quantity,
+            indicator_columns={name: _indicator_array(indicators, name) for name in requests},
             liquidate_at_final_open=(
                 getattr(
                     strategy,
@@ -1057,6 +1059,7 @@ def adapt_indicator_strategy(
             entry_signals=entries,
             exit_signals=exits,
             quantity=strategy.quantity,
+            indicator_columns=calculated_columns(indicators, history.columns),
             liquidate_at_final_open=(
                 getattr(
                     strategy,

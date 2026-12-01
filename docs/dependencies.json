@@ -1,8 +1,8 @@
 {
     "version": "1.3.1",
-    "generated_at": "2026-12-01T03:03:09.391246+00:00",
-    "module_count": 201,
-    "function_count": 1807,
+    "generated_at": "2026-12-01T03:56:36.517797+00:00",
+    "module_count": 204,
+    "function_count": 1821,
     "circular_dependencies": [
         [
             "backend.backtest.benchmark_analysis",
@@ -2794,8 +2794,8 @@
                         }
                     ],
                     "return_type": "Decimal",
-                    "line_start": 69,
-                    "line_end": 81,
+                    "line_start": 71,
+                    "line_end": 83,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -2838,8 +2838,8 @@
                         }
                     ],
                     "return_type": "bool",
-                    "line_start": 84,
-                    "line_end": 106,
+                    "line_start": 86,
+                    "line_end": 108,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -2883,8 +2883,8 @@
                         }
                     ],
                     "return_type": "pd.DataFrame",
-                    "line_start": 109,
-                    "line_end": 181,
+                    "line_start": 111,
+                    "line_end": 183,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -2993,8 +2993,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 187,
-                    "line_end": 221,
+                    "line_start": 189,
+                    "line_end": 223,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -3063,8 +3063,8 @@
                         }
                     ],
                     "return_type": "BacktestResult | BacktestSummary",
-                    "line_start": 223,
-                    "line_end": 577,
+                    "line_start": 225,
+                    "line_end": 588,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -3083,6 +3083,7 @@
                         "_prepare_bars",
                         "_supports_history_cow",
                         "available_at_index.searchsorted",
+                        "calculated_columns",
                         "callable",
                         "dict",
                         "enumerate",
@@ -3096,6 +3097,7 @@
                         "frame.select_dtypes",
                         "frame.select_dtypes(include=['object']).columns.tolist",
                         "frame['open_at'].max",
+                        "get_indicators",
                         "getattr",
                         "int",
                         "len",
@@ -3111,11 +3113,13 @@
                         "portfolio.position",
                         "portfolio.snapshot",
                         "prepare_history",
+                        "prepared.index.equals",
                         "print",
                         "progress_callback",
                         "rejected.append",
                         "remaining.append",
                         "replace",
+                        "snapshot",
                         "snapshot.positions.get",
                         "statistics.finalize",
                         "statistics.update_equity",
@@ -3123,6 +3127,7 @@
                         "str",
                         "strategy.on_bar",
                         "timestamp_index.searchsorted",
+                        "timestamp_ns",
                         "tuple",
                         "validate_strategy_signal"
                     ],
@@ -3130,6 +3135,9 @@
                         "backend.backtest.backtest_runner._number",
                         "backend.backtest.backtest_runner._prepare_bars",
                         "backend.backtest.backtest_runner._supports_history_cow",
+                        "backend.backtest.indicator_snapshot.calculated_columns",
+                        "backend.backtest.indicator_snapshot.snapshot",
+                        "backend.backtest.indicator_snapshot.timestamp_ns",
                         "backend.strategies.strategy_contract.validate_strategy_signal"
                     ],
                     "unresolved_calls": [
@@ -3158,6 +3166,7 @@
                         "frame.select_dtypes",
                         "frame.select_dtypes(include=['object']).columns.tolist",
                         "frame['open_at'].max",
+                        "get_indicators",
                         "getattr",
                         "int",
                         "len",
@@ -3173,6 +3182,7 @@
                         "portfolio.position",
                         "portfolio.snapshot",
                         "prepare_history",
+                        "prepared.index.equals",
                         "print",
                         "progress_callback",
                         "rejected.append",
@@ -3195,12 +3205,16 @@
                 "backend.backtest.execution_portfolio.MarketOrder",
                 "backend.backtest.execution_portfolio.Portfolio",
                 "backend.backtest.execution_portfolio.TradeFill",
+                "backend.backtest.indicator_snapshot.calculated_columns",
+                "backend.backtest.indicator_snapshot.snapshot",
+                "backend.backtest.indicator_snapshot.timestamp_ns",
                 "backend.backtest.performance_analysis.StreamingPerformance",
                 "backend.strategies.strategy_contract.SignalAction",
                 "backend.strategies.strategy_contract.Strategy",
                 "backend.strategies.strategy_contract.StrategyContext",
                 "backend.strategies.strategy_contract.validate_strategy_signal",
                 "dataclasses.dataclass",
+                "dataclasses.field",
                 "dataclasses.replace",
                 "datetime.datetime",
                 "decimal.Decimal",
@@ -3213,12 +3227,16 @@
                 "annotations": "__future__.annotations",
                 "dataclass": "dataclasses.dataclass",
                 "replace": "dataclasses.replace",
+                "field": "dataclasses.field",
                 "datetime": "datetime.datetime",
                 "Decimal": "decimal.Decimal",
                 "InvalidOperation": "decimal.InvalidOperation",
                 "Any": "typing.Any",
                 "Callable": "typing.Callable",
                 "pd": "pandas",
+                "calculated_columns": "backend.backtest.indicator_snapshot.calculated_columns",
+                "snapshot": "backend.backtest.indicator_snapshot.snapshot",
+                "timestamp_ns": "backend.backtest.indicator_snapshot.timestamp_ns",
                 "StreamingPerformance": "backend.backtest.performance_analysis.StreamingPerformance",
                 "MarketOrder": "backend.backtest.execution_portfolio.MarketOrder",
                 "Portfolio": "backend.backtest.execution_portfolio.Portfolio",
@@ -3230,6 +3248,7 @@
             },
             "internal_dependencies": [
                 "backend.backtest.execution_portfolio",
+                "backend.backtest.indicator_snapshot",
                 "backend.backtest.performance_analysis",
                 "backend.strategies.strategy_contract"
             ],
@@ -3255,6 +3274,7 @@
                 "benchmarks.benchmark_numerical_full_result",
                 "benchmarks.benchmark_workers",
                 "frontend.pages.backtest_page",
+                "tests.test_bv17_indicator_roundtrip",
                 "tests.test_normal_market_regression",
                 "tests.test_numerical_full_result",
                 "tests.test_r7_runner_regression"
@@ -6099,6 +6119,278 @@
                 "backend.research.batch_duckdb"
             ]
         },
+        "backend.backtest.indicator_snapshot": {
+            "path": "backend/backtest/indicator_snapshot.py",
+            "description": "Capture actual calculated indicator values, not reconstructed signals.",
+            "public_functions": [
+                "timestamp_ns",
+                "calculated_columns",
+                "snapshot",
+                "freeze_snapshot",
+                "indicator_frame"
+            ],
+            "private_functions": [],
+            "classes": [],
+            "functions": {
+                "backend.backtest.indicator_snapshot.timestamp_ns": {
+                    "name": "timestamp_ns",
+                    "qualified_name": "backend.backtest.indicator_snapshot.timestamp_ns",
+                    "module": "backend.backtest.indicator_snapshot",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "values",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 9,
+                    "line_end": 10,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "pd.DatetimeIndex",
+                        "pd.DatetimeIndex(pd.to_datetime(values, utc=True)).as_unit",
+                        "pd.to_datetime"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "pd.DatetimeIndex",
+                        "pd.DatetimeIndex(pd.to_datetime(values, utc=True)).as_unit",
+                        "pd.to_datetime"
+                    ],
+                    "called_by": [
+                        "backend.backtest.backtest_runner.BacktestRunner.run",
+                        "tests.test_bv17_indicator_roundtrip.test_duckdb",
+                        "tests.test_bv17_indicator_roundtrip.test_snapshot"
+                    ]
+                },
+                "backend.backtest.indicator_snapshot.calculated_columns": {
+                    "name": "calculated_columns",
+                    "qualified_name": "backend.backtest.indicator_snapshot.calculated_columns",
+                    "module": "backend.backtest.indicator_snapshot",
+                    "class": null,
+                    "description": "Exclude input history columns; include numeric calculated columns only.",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "indicators",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "market_columns",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "()",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 13,
+                    "line_end": 34,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "ValueError",
+                        "isinstance",
+                        "name.casefold",
+                        "np.asarray",
+                        "pd.api.types.is_numeric_dtype",
+                        "raw.to_numpy",
+                        "str",
+                        "str(c).casefold"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "ValueError",
+                        "isinstance",
+                        "name.casefold",
+                        "np.asarray",
+                        "pd.api.types.is_numeric_dtype",
+                        "raw.to_numpy",
+                        "str",
+                        "str(c).casefold"
+                    ],
+                    "called_by": [
+                        "backend.backtest.backtest_runner.BacktestRunner.run",
+                        "backend.backtest.numerical.numerical_strategy_adapter.adapt_indicator_strategy",
+                        "tests.test_bv17_indicator_roundtrip.test_snapshot"
+                    ]
+                },
+                "backend.backtest.indicator_snapshot.snapshot": {
+                    "name": "snapshot",
+                    "qualified_name": "backend.backtest.indicator_snapshot.snapshot",
+                    "module": "backend.backtest.indicator_snapshot",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "columns",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "timestamp",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "available_at",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 37,
+                    "line_end": 43,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "freeze_snapshot",
+                        "np.asarray",
+                        "result.update"
+                    ],
+                    "resolved_calls": [
+                        "backend.backtest.indicator_snapshot.freeze_snapshot"
+                    ],
+                    "unresolved_calls": [
+                        "np.asarray",
+                        "result.update"
+                    ],
+                    "called_by": [
+                        "backend.backtest.backtest_runner.BacktestRunner.run",
+                        "backend.backtest.numerical.numerical_backtest.run_numerical_backtest",
+                        "tests.test_bv17_indicator_roundtrip.test_duckdb",
+                        "tests.test_bv17_indicator_roundtrip.test_snapshot"
+                    ]
+                },
+                "backend.backtest.indicator_snapshot.freeze_snapshot": {
+                    "name": "freeze_snapshot",
+                    "qualified_name": "backend.backtest.indicator_snapshot.freeze_snapshot",
+                    "module": "backend.backtest.indicator_snapshot",
+                    "class": null,
+                    "description": "Independent immutable arrays; do not retain worker factor cache objects.",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "data",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 46,
+                    "line_end": 61,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "ValueError",
+                        "any",
+                        "array.tobytes",
+                        "data.items",
+                        "isinstance",
+                        "len",
+                        "np.asarray",
+                        "np.frombuffer"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "ValueError",
+                        "any",
+                        "array.tobytes",
+                        "data.items",
+                        "isinstance",
+                        "len",
+                        "np.asarray",
+                        "np.frombuffer"
+                    ],
+                    "called_by": [
+                        "backend.backtest.indicator_snapshot.snapshot",
+                        "backend.backtest.numerical.numerical_full_result.NumericalFullResult.__init__",
+                        "backend.backtest.numerical.numerical_full_result._restore_numerical_full_result",
+                        "backend.research.batch_duckdb._read_indicators"
+                    ]
+                },
+                "backend.backtest.indicator_snapshot.indicator_frame": {
+                    "name": "indicator_frame",
+                    "qualified_name": "backend.backtest.indicator_snapshot.indicator_frame",
+                    "module": "backend.backtest.indicator_snapshot",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "data",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 64,
+                    "line_end": 69,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "data.items",
+                        "pd.DataFrame",
+                        "pd.to_datetime"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "data.items",
+                        "pd.DataFrame",
+                        "pd.to_datetime"
+                    ],
+                    "called_by": [
+                        "frontend.charts.indicator_chart.IndicatorChart._refresh",
+                        "tests.test_bv17_indicator_roundtrip.test_snapshot"
+                    ]
+                }
+            },
+            "imports": [
+                "numpy",
+                "pandas"
+            ],
+            "import_aliases": {
+                "np": "numpy",
+                "pd": "pandas"
+            },
+            "internal_dependencies": [],
+            "external_dependencies": [
+                "numpy",
+                "pandas"
+            ],
+            "standard_dependencies": [],
+            "unresolved_imports": [],
+            "required_by": [
+                "backend.backtest.backtest_runner",
+                "backend.backtest.numerical.numerical_backtest",
+                "backend.backtest.numerical.numerical_full_result",
+                "backend.backtest.numerical.numerical_strategy_adapter",
+                "backend.research.batch_duckdb",
+                "frontend.charts.indicator_chart",
+                "tests.test_bv17_indicator_roundtrip"
+            ]
+        },
         "backend.backtest.numerical": {
             "path": "backend/backtest/numerical/__init__.py",
             "description": "",
@@ -6215,8 +6507,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 60,
-                    "line_end": 115,
+                    "line_start": 62,
+                    "line_end": 117,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -6433,8 +6725,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 122,
-                    "line_end": 704,
+                    "line_start": 124,
+                    "line_end": 706,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -6496,8 +6788,8 @@
                         }
                     ],
                     "return_type": "bool",
-                    "line_start": 733,
-                    "line_end": 735,
+                    "line_start": 736,
+                    "line_end": 738,
                     "debuggable": false,
                     "async": false,
                     "calls": [],
@@ -6578,8 +6870,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 742,
-                    "line_end": 1025,
+                    "line_start": 745,
+                    "line_end": 1030,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -6608,11 +6900,13 @@
                         "np.zeros",
                         "nullcontext",
                         "profile_count",
-                        "profile_stage"
+                        "profile_stage",
+                        "snapshot"
                     ],
                     "resolved_calls": [
                         "backend.backtest.backtest_profiler.profile_count",
                         "backend.backtest.backtest_profiler.profile_stage",
+                        "backend.backtest.indicator_snapshot.snapshot",
                         "backend.backtest.numerical.numerical_jit.get_jit_cache_counters",
                         "backend.backtest.numerical.numerical_jit.get_numba_backtest_kernel",
                         "backend.backtest.numerical.numerical_jit.jit_initialization_guard",
@@ -6654,8 +6948,8 @@
                     "visibility": "public",
                     "parameters": [],
                     "return_type": null,
-                    "line_start": 1032,
-                    "line_end": 1071,
+                    "line_start": 1037,
+                    "line_end": 1076,
                     "debuggable": true,
                     "async": false,
                     "calls": [],
@@ -6668,6 +6962,7 @@
                 "__future__.annotations",
                 "backend.backtest.backtest_profiler.profile_count",
                 "backend.backtest.backtest_profiler.profile_stage",
+                "backend.backtest.indicator_snapshot.snapshot",
                 "backend.backtest.numerical.numerical_jit.get_jit_cache_counters",
                 "backend.backtest.numerical.numerical_jit.get_numba_backtest_kernel",
                 "backend.backtest.numerical.numerical_jit.jit_initialization_guard",
@@ -6689,6 +6984,7 @@
                 "backend.backtest.numerical.numerical_strategy.resolve_indicator_signal",
                 "contextlib.nullcontext",
                 "dataclasses.dataclass",
+                "dataclasses.field",
                 "numpy"
             ],
             "import_aliases": {
@@ -6697,7 +6993,9 @@
                 "profile_count": "backend.backtest.backtest_profiler.profile_count",
                 "profile_stage": "backend.backtest.backtest_profiler.profile_stage",
                 "dataclass": "dataclasses.dataclass",
+                "field": "dataclasses.field",
                 "np": "numpy",
+                "snapshot": "backend.backtest.indicator_snapshot.snapshot",
                 "NumericalMarketData": "backend.backtest.numerical.numerical_market_data.NumericalMarketData",
                 "EVENT_OPEN": "backend.backtest.numerical.numerical_market_data.EVENT_OPEN",
                 "ACTION_HOLD": "backend.backtest.numerical.numerical_portfolio.ACTION_HOLD",
@@ -6720,6 +7018,7 @@
             },
             "internal_dependencies": [
                 "backend.backtest.backtest_profiler",
+                "backend.backtest.indicator_snapshot",
                 "backend.backtest.numerical.numerical_jit",
                 "backend.backtest.numerical.numerical_market_data",
                 "backend.backtest.numerical.numerical_performance",
@@ -7406,8 +7705,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 77,
-                    "line_end": 113,
+                    "line_start": 78,
+                    "line_end": 114,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -7450,8 +7749,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 115,
-                    "line_end": 120,
+                    "line_start": 116,
+                    "line_end": 121,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -7484,8 +7783,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 123,
-                    "line_end": 125,
+                    "line_start": 124,
+                    "line_end": 126,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -7521,8 +7820,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 146,
-                    "line_end": 154,
+                    "line_start": 147,
+                    "line_end": 155,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -7562,8 +7861,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 157,
-                    "line_end": 177,
+                    "line_start": 158,
+                    "line_end": 178,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -7607,8 +7906,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 180,
-                    "line_end": 207,
+                    "line_start": 181,
+                    "line_end": 208,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -7648,8 +7947,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 214,
-                    "line_end": 223,
+                    "line_start": 215,
+                    "line_end": 224,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -7690,8 +7989,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 226,
-                    "line_end": 235,
+                    "line_start": 227,
+                    "line_end": 236,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -7725,8 +8024,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 238,
-                    "line_end": 248,
+                    "line_start": 239,
+                    "line_end": 249,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -7758,8 +8057,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 251,
-                    "line_end": 262,
+                    "line_start": 252,
+                    "line_end": 263,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -7820,8 +8119,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 265,
-                    "line_end": 307,
+                    "line_start": 266,
+                    "line_end": 308,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -7859,8 +8158,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 310,
-                    "line_end": 410,
+                    "line_start": 311,
+                    "line_end": 413,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -7869,6 +8168,7 @@
                         "ValueError",
                         "all",
                         "fields.items",
+                        "freeze_snapshot",
                         "isinstance",
                         "len",
                         "object.__new__",
@@ -7876,7 +8176,8 @@
                         "profile_count"
                     ],
                     "resolved_calls": [
-                        "backend.backtest.backtest_profiler.profile_count"
+                        "backend.backtest.backtest_profiler.profile_count",
+                        "backend.backtest.indicator_snapshot.freeze_snapshot"
                     ],
                     "unresolved_calls": [
                         "RLock",
@@ -7933,11 +8234,18 @@
                             "kind": "keyword_only",
                             "default": null,
                             "required": true
+                        },
+                        {
+                            "name": "indicator_data",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "None",
+                            "required": false
                         }
                     ],
                     "return_type": null,
-                    "line_start": 469,
-                    "line_end": 770,
+                    "line_start": 473,
+                    "line_end": 777,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -7951,6 +8259,7 @@
                         "deepcopy",
                         "dict",
                         "final_positions.items",
+                        "freeze_snapshot",
                         "instrument_id.strip",
                         "isinstance",
                         "object.__setattr__",
@@ -7958,6 +8267,7 @@
                         "tuple"
                     ],
                     "resolved_calls": [
+                        "backend.backtest.indicator_snapshot.freeze_snapshot",
                         "backend.backtest.numerical.numerical_full_result._ImmutableArray.from_array",
                         "backend.backtest.numerical.numerical_full_result._validate_count",
                         "backend.backtest.numerical.numerical_full_result._validate_decimal",
@@ -7995,8 +8305,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 777,
-                    "line_end": 779,
+                    "line_start": 784,
+                    "line_end": 786,
                     "debuggable": false,
                     "async": false,
                     "calls": [],
@@ -8021,8 +8331,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 782,
-                    "line_end": 784,
+                    "line_start": 789,
+                    "line_end": 791,
                     "debuggable": false,
                     "async": false,
                     "calls": [],
@@ -8047,8 +8357,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 787,
-                    "line_end": 791,
+                    "line_start": 794,
+                    "line_end": 798,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8077,8 +8387,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 794,
-                    "line_end": 798,
+                    "line_start": 801,
+                    "line_end": 805,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8107,8 +8417,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 801,
-                    "line_end": 803,
+                    "line_start": 808,
+                    "line_end": 810,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8137,8 +8447,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 805,
-                    "line_end": 825,
+                    "line_start": 812,
+                    "line_end": 832,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8176,8 +8486,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 831,
-                    "line_end": 841,
+                    "line_start": 838,
+                    "line_end": 848,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8219,8 +8529,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 844,
-                    "line_end": 855,
+                    "line_start": 851,
+                    "line_end": 862,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8251,8 +8561,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 858,
-                    "line_end": 862,
+                    "line_start": 865,
+                    "line_end": 869,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8281,8 +8591,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 865,
-                    "line_end": 869,
+                    "line_start": 872,
+                    "line_end": 876,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8311,8 +8621,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 872,
-                    "line_end": 876,
+                    "line_start": 879,
+                    "line_end": 883,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8341,8 +8651,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 879,
-                    "line_end": 883,
+                    "line_start": 886,
+                    "line_end": 890,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8371,8 +8681,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 886,
-                    "line_end": 890,
+                    "line_start": 893,
+                    "line_end": 897,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8401,8 +8711,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 893,
-                    "line_end": 897,
+                    "line_start": 900,
+                    "line_end": 904,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8431,8 +8741,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 900,
-                    "line_end": 904,
+                    "line_start": 907,
+                    "line_end": 911,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8461,8 +8771,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 907,
-                    "line_end": 911,
+                    "line_start": 914,
+                    "line_end": 918,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8505,8 +8815,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 917,
-                    "line_end": 939,
+                    "line_start": 924,
+                    "line_end": 946,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8560,8 +8870,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 941,
-                    "line_end": 979,
+                    "line_start": 948,
+                    "line_end": 986,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8601,8 +8911,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 981,
-                    "line_end": 1009,
+                    "line_start": 988,
+                    "line_end": 1016,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8640,8 +8950,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1012,
-                    "line_end": 1017,
+                    "line_start": 1019,
+                    "line_end": 1024,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8670,8 +8980,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1023,
-                    "line_end": 1085,
+                    "line_start": 1030,
+                    "line_end": 1092,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8719,8 +9029,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1088,
-                    "line_end": 1093,
+                    "line_start": 1095,
+                    "line_end": 1100,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8749,8 +9059,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1099,
-                    "line_end": 1131,
+                    "line_start": 1106,
+                    "line_end": 1138,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8795,8 +9105,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1133,
-                    "line_end": 1177,
+                    "line_start": 1140,
+                    "line_end": 1184,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8837,8 +9147,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1183,
-                    "line_end": 1246,
+                    "line_start": 1190,
+                    "line_end": 1253,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8888,8 +9198,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1249,
-                    "line_end": 1254,
+                    "line_start": 1256,
+                    "line_end": 1261,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8918,8 +9228,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1260,
-                    "line_end": 1298,
+                    "line_start": 1267,
+                    "line_end": 1305,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8959,8 +9269,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1301,
-                    "line_end": 1306,
+                    "line_start": 1308,
+                    "line_end": 1313,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -8989,8 +9299,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1312,
-                    "line_end": 1377,
+                    "line_start": 1319,
+                    "line_end": 1384,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -9036,8 +9346,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1380,
-                    "line_end": 1393,
+                    "line_start": 1387,
+                    "line_end": 1400,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -9071,8 +9381,8 @@
                         }
                     ],
                     "return_type": "BacktestResult",
-                    "line_start": 1399,
-                    "line_end": 1434,
+                    "line_start": 1406,
+                    "line_end": 1442,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -9106,8 +9416,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1440,
-                    "line_end": 1487,
+                    "line_start": 1448,
+                    "line_end": 1497,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -9152,8 +9462,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1493,
-                    "line_end": 1525,
+                    "line_start": 1503,
+                    "line_end": 1535,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -9192,8 +9502,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1527,
-                    "line_end": 1545,
+                    "line_start": 1537,
+                    "line_end": 1555,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -9224,8 +9534,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1547,
-                    "line_end": 1555,
+                    "line_start": 1557,
+                    "line_end": 1565,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -9257,15 +9567,17 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1562,
-                    "line_end": 1567,
+                    "line_start": 1572,
+                    "line_end": 1577,
                     "debuggable": false,
                     "async": false,
                     "calls": [
+                        "(self.indicator_data or {}).values",
                         "sum"
                     ],
                     "resolved_calls": [],
                     "unresolved_calls": [
+                        "(self.indicator_data or {}).values",
                         "sum"
                     ],
                     "called_by": []
@@ -9287,8 +9599,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1569,
-                    "line_end": 1580,
+                    "line_start": 1579,
+                    "line_end": 1590,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -9319,8 +9631,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1586,
-                    "line_end": 1670,
+                    "line_start": 1596,
+                    "line_end": 1680,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -9356,8 +9668,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1672,
-                    "line_end": 1694,
+                    "line_start": 1682,
+                    "line_end": 1704,
                     "debuggable": false,
                     "async": false,
                     "calls": [],
@@ -9374,8 +9686,8 @@
                     "visibility": "public",
                     "parameters": [],
                     "return_type": null,
-                    "line_start": 1701,
-                    "line_end": 1821,
+                    "line_start": 1711,
+                    "line_end": 1831,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -9397,6 +9709,7 @@
                 "backend.backtest.backtest_runner.RejectedOrder",
                 "backend.backtest.execution_portfolio.MarketOrder",
                 "backend.backtest.execution_portfolio.TradeFill",
+                "backend.backtest.indicator_snapshot.freeze_snapshot",
                 "backend.backtest.numerical.numerical_backtest.STATUS_TERMINAL_BUY_REJECTED",
                 "backend.backtest.numerical.numerical_backtest.STATUS_TERMINAL_LIQUIDATION_FAILED",
                 "backend.backtest.numerical.numerical_portfolio.ACTION_BUY",
@@ -9421,6 +9734,7 @@
                 "RLock": "threading.RLock",
                 "np": "numpy",
                 "pd": "pandas",
+                "freeze_snapshot": "backend.backtest.indicator_snapshot.freeze_snapshot",
                 "BacktestResult": "backend.backtest.backtest_runner.BacktestResult",
                 "BacktestSummary": "backend.backtest.backtest_runner.BacktestSummary",
                 "RejectedOrder": "backend.backtest.backtest_runner.RejectedOrder",
@@ -9440,6 +9754,7 @@
                 "backend.backtest.backtest_profiler",
                 "backend.backtest.backtest_runner",
                 "backend.backtest.execution_portfolio",
+                "backend.backtest.indicator_snapshot",
                 "backend.backtest.numerical.numerical_backtest",
                 "backend.backtest.numerical.numerical_portfolio",
                 "backend.strategies.strategy_contract"
@@ -9464,6 +9779,7 @@
                 "benchmarks.benchmark_numerical_full_result",
                 "benchmarks.benchmark_workers",
                 "frontend.pages.backtest_page",
+                "tests.test_bv17_indicator_roundtrip",
                 "tests.test_numerical_full_result"
             ]
         },
@@ -12696,7 +13012,7 @@
                     ],
                     "return_type": "BacktestResult",
                     "line_start": 658,
-                    "line_end": 745,
+                    "line_end": 746,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -12755,8 +13071,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 752,
-                    "line_end": 782,
+                    "line_start": 753,
+                    "line_end": 783,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -12811,8 +13127,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 785,
-                    "line_end": 800,
+                    "line_start": 786,
+                    "line_end": 801,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -12859,8 +13175,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 803,
-                    "line_end": 835,
+                    "line_start": 804,
+                    "line_end": 836,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -12911,8 +13227,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 838,
-                    "line_end": 1065,
+                    "line_start": 839,
+                    "line_end": 1066,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -12975,8 +13291,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1068,
-                    "line_end": 1079,
+                    "line_start": 1069,
+                    "line_end": 1080,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13014,8 +13330,8 @@
                         }
                     ],
                     "return_type": "NumericalFullResult",
-                    "line_start": 1086,
-                    "line_end": 1219,
+                    "line_start": 1087,
+                    "line_end": 1221,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13078,8 +13394,8 @@
                         }
                     ],
                     "return_type": "BacktestResult | BacktestSummary",
-                    "line_start": 1226,
-                    "line_end": 1248,
+                    "line_start": 1228,
+                    "line_end": 1250,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13108,8 +13424,8 @@
                     "visibility": "public",
                     "parameters": [],
                     "return_type": null,
-                    "line_start": 1255,
-                    "line_end": 1359,
+                    "line_start": 1257,
+                    "line_end": 1361,
                     "debuggable": true,
                     "async": false,
                     "calls": [],
@@ -13334,8 +13650,8 @@
                         }
                     ],
                     "return_type": "int",
-                    "line_start": 126,
-                    "line_end": 128,
+                    "line_start": 127,
+                    "line_end": 129,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13364,8 +13680,8 @@
                         }
                     ],
                     "return_type": "int",
-                    "line_start": 131,
-                    "line_end": 138,
+                    "line_start": 132,
+                    "line_end": 139,
                     "debuggable": false,
                     "async": false,
                     "calls": [],
@@ -13415,11 +13731,18 @@
                             "kind": "keyword_only",
                             "default": "False",
                             "required": false
+                        },
+                        {
+                            "name": "indicator_columns",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "None",
+                            "required": false
                         }
                     ],
                     "return_type": null,
-                    "line_start": 145,
-                    "line_end": 222,
+                    "line_start": 146,
+                    "line_end": 225,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13476,8 +13799,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 229,
-                    "line_end": 263,
+                    "line_start": 232,
+                    "line_end": 266,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13521,8 +13844,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 266,
-                    "line_end": 300,
+                    "line_start": 269,
+                    "line_end": 303,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13566,8 +13889,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 303,
-                    "line_end": 328,
+                    "line_start": 306,
+                    "line_end": 331,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13609,8 +13932,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 331,
-                    "line_end": 356,
+                    "line_start": 334,
+                    "line_end": 359,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13680,8 +14003,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 363,
-                    "line_end": 420,
+                    "line_start": 366,
+                    "line_end": 423,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13718,8 +14041,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 427,
-                    "line_end": 440,
+                    "line_start": 430,
+                    "line_end": 443,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13767,8 +14090,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 443,
-                    "line_end": 491,
+                    "line_start": 446,
+                    "line_end": 494,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13805,8 +14128,8 @@
                     "visibility": "public",
                     "parameters": [],
                     "return_type": null,
-                    "line_start": 498,
-                    "line_end": 527,
+                    "line_start": 501,
+                    "line_end": 530,
                     "debuggable": true,
                     "async": false,
                     "calls": [],
@@ -13821,11 +14144,13 @@
                 "backend.backtest.numerical.numerical_portfolio.ACTION_HOLD",
                 "backend.backtest.numerical.numerical_portfolio.ACTION_SELL",
                 "dataclasses.dataclass",
+                "dataclasses.field",
                 "numpy"
             ],
             "import_aliases": {
                 "annotations": "__future__.annotations",
                 "dataclass": "dataclasses.dataclass",
+                "field": "dataclasses.field",
                 "np": "numpy",
                 "ACTION_HOLD": "backend.backtest.numerical.numerical_portfolio.ACTION_HOLD",
                 "ACTION_BUY": "backend.backtest.numerical.numerical_portfolio.ACTION_BUY",
@@ -13903,8 +14228,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 82,
-                    "line_end": 104,
+                    "line_start": 83,
+                    "line_end": 105,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13921,6 +14246,7 @@
                         "np.asarray"
                     ],
                     "called_by": [
+                        "backend.backtest.numerical.numerical_strategy_adapter._adapt_zero_copy_indicator_strategy",
                         "backend.backtest.numerical.numerical_strategy_adapter.generate_kd_signals",
                         "backend.backtest.numerical.numerical_strategy_adapter.generate_ma_signals",
                         "backend.backtest.numerical.numerical_strategy_adapter.generate_macd_signals",
@@ -13951,8 +14277,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 111,
-                    "line_end": 129,
+                    "line_start": 112,
+                    "line_end": 130,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -13990,8 +14316,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 136,
-                    "line_end": 180,
+                    "line_start": 137,
+                    "line_end": 181,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14036,8 +14362,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 187,
-                    "line_end": 205,
+                    "line_start": 188,
+                    "line_end": 206,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14075,8 +14401,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 212,
-                    "line_end": 255,
+                    "line_start": 213,
+                    "line_end": 256,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14135,8 +14461,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 265,
-                    "line_end": 316,
+                    "line_start": 266,
+                    "line_end": 317,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14177,8 +14503,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 352,
-                    "line_end": 360,
+                    "line_start": 353,
+                    "line_end": 361,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14213,8 +14539,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 363,
-                    "line_end": 399,
+                    "line_start": 364,
+                    "line_end": 400,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14255,8 +14581,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 402,
-                    "line_end": 451,
+                    "line_start": 403,
+                    "line_end": 452,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14310,8 +14636,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 458,
-                    "line_end": 515,
+                    "line_start": 459,
+                    "line_end": 516,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14368,8 +14694,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 522,
-                    "line_end": 587,
+                    "line_start": 523,
+                    "line_end": 588,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14430,8 +14756,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 594,
-                    "line_end": 628,
+                    "line_start": 595,
+                    "line_end": 629,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14477,8 +14803,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 635,
-                    "line_end": 688,
+                    "line_start": 636,
+                    "line_end": 689,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14546,8 +14872,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 695,
-                    "line_end": 727,
+                    "line_start": 696,
+                    "line_end": 728,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14600,13 +14926,14 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 734,
-                    "line_end": 805,
+                    "line_start": 735,
+                    "line_end": 807,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "UnsupportedNumericalStrategy",
                         "ValueError",
+                        "_indicator_array",
                         "create_numerical_signals",
                         "generate_fast_signals",
                         "getattr",
@@ -14622,6 +14949,7 @@
                         "backend.backtest.backtest_profiler.profile_count",
                         "backend.backtest.backtest_profiler.profile_stage",
                         "backend.backtest.numerical.numerical_strategy.create_numerical_signals",
+                        "backend.backtest.numerical.numerical_strategy_adapter._indicator_array",
                         "backend.backtest.numerical.numerical_strategy_adapter.generate_fast_signals",
                         "backend.backtest.numerical.numerical_strategy_adapter.supports_zero_copy_indicator_adapter"
                     ],
@@ -14683,8 +15011,8 @@
                         }
                     ],
                     "return_type": "NumericalStrategySignals",
-                    "line_start": 807,
-                    "line_end": 1067,
+                    "line_start": 809,
+                    "line_end": 1070,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14693,6 +15021,7 @@
                         "ValueError",
                         "_adapt_zero_copy_indicator_strategy",
                         "_prepare_indicators",
+                        "calculated_columns",
                         "callable",
                         "compare_signal_arrays",
                         "create_numerical_signals",
@@ -14722,6 +15051,7 @@
                     "resolved_calls": [
                         "backend.backtest.backtest_profiler.profile_count",
                         "backend.backtest.backtest_profiler.profile_stage",
+                        "backend.backtest.indicator_snapshot.calculated_columns",
                         "backend.backtest.numerical.numerical_strategy.create_numerical_signals",
                         "backend.backtest.numerical.numerical_strategy_adapter._adapt_zero_copy_indicator_strategy",
                         "backend.backtest.numerical.numerical_strategy_adapter._prepare_indicators",
@@ -14769,8 +15099,8 @@
                     "visibility": "public",
                     "parameters": [],
                     "return_type": null,
-                    "line_start": 1074,
-                    "line_end": 1142,
+                    "line_start": 1077,
+                    "line_end": 1145,
                     "debuggable": true,
                     "async": false,
                     "calls": [
@@ -14787,6 +15117,7 @@
                 "__future__.annotations",
                 "backend.backtest.backtest_profiler.profile_count",
                 "backend.backtest.backtest_profiler.profile_stage",
+                "backend.backtest.indicator_snapshot.calculated_columns",
                 "backend.backtest.numerical.numerical_field_view.NumericalFieldView",
                 "backend.backtest.numerical.numerical_market_data.PreparedMarketContext",
                 "backend.backtest.numerical.numerical_strategy.NumericalStrategySignals",
@@ -14808,6 +15139,7 @@
                 "profile_stage": "backend.backtest.backtest_profiler.profile_stage",
                 "profile_count": "backend.backtest.backtest_profiler.profile_count",
                 "dataclass": "dataclasses.dataclass",
+                "calculated_columns": "backend.backtest.indicator_snapshot.calculated_columns",
                 "Callable": "typing.Callable",
                 "np": "numpy",
                 "pd": "pandas",
@@ -14825,6 +15157,7 @@
             },
             "internal_dependencies": [
                 "backend.backtest.backtest_profiler",
+                "backend.backtest.indicator_snapshot",
                 "backend.backtest.numerical.numerical_field_view",
                 "backend.backtest.numerical.numerical_market_data",
                 "backend.backtest.numerical.numerical_strategy",
@@ -39827,6 +40160,7 @@
             "public_functions": [
                 "write_database",
                 "read_database",
+                "read_indicators",
                 "restore_result",
                 "read_market"
             ],
@@ -39835,7 +40169,8 @@
                 "_connect",
                 "_insert",
                 "_summary_payload",
-                "_read_summary"
+                "_read_summary",
+                "_read_indicators"
             ],
             "classes": [],
             "functions": {
@@ -39856,8 +40191,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 23,
-                    "line_end": 24,
+                    "line_start": 24,
+                    "line_end": 25,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39895,8 +40230,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 27,
-                    "line_end": 32,
+                    "line_start": 28,
+                    "line_end": 33,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39912,6 +40247,7 @@
                     ],
                     "called_by": [
                         "backend.research.batch_duckdb.read_database",
+                        "backend.research.batch_duckdb.read_indicators",
                         "backend.research.batch_duckdb.read_market",
                         "backend.research.batch_duckdb.restore_result",
                         "backend.research.batch_duckdb.write_database"
@@ -39948,8 +40284,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 35,
-                    "line_end": 42,
+                    "line_start": 36,
+                    "line_end": 43,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39982,8 +40318,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 45,
-                    "line_end": 47,
+                    "line_start": 46,
+                    "line_end": 48,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40018,8 +40354,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 50,
-                    "line_end": 60,
+                    "line_start": 51,
+                    "line_end": 61,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40093,8 +40429,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 63,
-                    "line_end": 141,
+                    "line_start": 64,
+                    "line_end": 162,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40116,6 +40452,9 @@
                         "enumerate",
                         "flush",
                         "getattr",
+                        "indicator_buffers['indicator_bars'].append",
+                        "indicator_buffers['indicator_fields'].append",
+                        "indicator_buffers['indicator_values'].append",
                         "int",
                         "isinstance",
                         "len",
@@ -40124,6 +40463,7 @@
                         "market.select_dtypes",
                         "market[col].map",
                         "np.arange",
+                        "np.int32",
                         "objects.append",
                         "part.insert",
                         "payload.update",
@@ -40159,6 +40499,9 @@
                         "enumerate",
                         "flush",
                         "getattr",
+                        "indicator_buffers['indicator_bars'].append",
+                        "indicator_buffers['indicator_fields'].append",
+                        "indicator_buffers['indicator_values'].append",
                         "int",
                         "isinstance",
                         "len",
@@ -40167,6 +40510,7 @@
                         "market.select_dtypes",
                         "market[col].map",
                         "np.arange",
+                        "np.int32",
                         "objects.append",
                         "part.insert",
                         "payload.update",
@@ -40182,7 +40526,8 @@
                         "type"
                     ],
                     "called_by": [
-                        "backend.research.batch_research_result.save_batch_result"
+                        "backend.research.batch_research_result.save_batch_result",
+                        "tests.test_bv17_indicator_roundtrip.test_duckdb"
                     ]
                 },
                 "backend.research.batch_duckdb.read_database": {
@@ -40202,8 +40547,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 144,
-                    "line_end": 152,
+                    "line_start": 165,
+                    "line_end": 173,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40228,7 +40573,121 @@
                     ],
                     "called_by": [
                         "frontend.components.research_views.read_results",
-                        "frontend.pages.backtest_page.BacktestPage.open_saved_result"
+                        "frontend.pages.backtest_page.BacktestPage.open_saved_result",
+                        "tests.test_bv17_indicator_roundtrip.test_duckdb"
+                    ]
+                },
+                "backend.research.batch_duckdb._read_indicators": {
+                    "name": "_read_indicators",
+                    "qualified_name": "backend.research.batch_duckdb._read_indicators",
+                    "module": "backend.research.batch_duckdb",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "con",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "task_id",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 176,
+                    "line_end": 200,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "ValueError",
+                        "bars['row_no'].to_numpy",
+                        "bars[name].to_numpy",
+                        "con.execute",
+                        "con.execute('SELECT field_no, name FROM indicator_fields WHERE task_id = ? ORDER BY field_no', [str(task_id)]).fetchall",
+                        "con.execute('SELECT field_no, row_no, value FROM indicator_values WHERE task_id = ? ORDER BY field_no, row_no', [str(task_id)]).fetchdf",
+                        "con.execute('SELECT row_no, timestamp_ns, available_at_ns FROM indicator_bars WHERE task_id = ? ORDER BY row_no', [str(task_id)]).fetchdf",
+                        "con.execute('SELECT schema_version FROM run_metadata').fetchone",
+                        "field['row_no'].to_numpy",
+                        "field['value'].to_numpy",
+                        "freeze_snapshot",
+                        "len",
+                        "np.arange",
+                        "np.array_equal",
+                        "str"
+                    ],
+                    "resolved_calls": [
+                        "backend.backtest.indicator_snapshot.freeze_snapshot"
+                    ],
+                    "unresolved_calls": [
+                        "ValueError",
+                        "bars['row_no'].to_numpy",
+                        "bars[name].to_numpy",
+                        "con.execute",
+                        "con.execute('SELECT field_no, name FROM indicator_fields WHERE task_id = ? ORDER BY field_no', [str(task_id)]).fetchall",
+                        "con.execute('SELECT field_no, row_no, value FROM indicator_values WHERE task_id = ? ORDER BY field_no, row_no', [str(task_id)]).fetchdf",
+                        "con.execute('SELECT row_no, timestamp_ns, available_at_ns FROM indicator_bars WHERE task_id = ? ORDER BY row_no', [str(task_id)]).fetchdf",
+                        "con.execute('SELECT schema_version FROM run_metadata').fetchone",
+                        "field['row_no'].to_numpy",
+                        "field['value'].to_numpy",
+                        "len",
+                        "np.arange",
+                        "np.array_equal",
+                        "str"
+                    ],
+                    "called_by": [
+                        "backend.research.batch_duckdb.read_indicators",
+                        "backend.research.batch_duckdb.restore_result"
+                    ]
+                },
+                "backend.research.batch_duckdb.read_indicators": {
+                    "name": "read_indicators",
+                    "qualified_name": "backend.research.batch_duckdb.read_indicators",
+                    "module": "backend.research.batch_duckdb",
+                    "class": null,
+                    "description": "Load only the requested task, without market downloads or signal recalculation.",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "path",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "task_id",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 203,
+                    "line_end": 209,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "_connect",
+                        "_read_indicators",
+                        "con.close"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.batch_duckdb._connect",
+                        "backend.research.batch_duckdb._read_indicators"
+                    ],
+                    "unresolved_calls": [
+                        "con.close"
+                    ],
+                    "called_by": [
+                        "tests.test_bv17_indicator_roundtrip.test_duckdb"
                     ]
                 },
                 "backend.research.batch_duckdb.restore_result": {
@@ -40255,8 +40714,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 155,
-                    "line_end": 195,
+                    "line_start": 212,
+                    "line_end": 254,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40269,6 +40728,7 @@
                         "RejectedOrder",
                         "ValueError",
                         "_connect",
+                        "_read_indicators",
                         "_read_summary",
                         "con.close",
                         "con.execute",
@@ -40289,6 +40749,7 @@
                     ],
                     "resolved_calls": [
                         "backend.research.batch_duckdb._connect",
+                        "backend.research.batch_duckdb._read_indicators",
                         "backend.research.batch_duckdb._read_summary"
                     ],
                     "unresolved_calls": [
@@ -40318,7 +40779,8 @@
                         "tuple"
                     ],
                     "called_by": [
-                        "frontend.pages.backtest_page.BacktestPage.open_saved_result"
+                        "frontend.pages.backtest_page.BacktestPage.open_saved_result",
+                        "tests.test_bv17_indicator_roundtrip.test_duckdb"
                     ]
                 },
                 "backend.research.batch_duckdb.read_market": {
@@ -40345,8 +40807,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 198,
-                    "line_end": 217,
+                    "line_start": 257,
+                    "line_end": 276,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40388,6 +40850,8 @@
                 "backend.backtest.backtest_runner.RejectedOrder",
                 "backend.backtest.execution_portfolio.MarketOrder",
                 "backend.backtest.execution_portfolio.TradeFill",
+                "backend.backtest.indicator_snapshot.TIME_KEYS",
+                "backend.backtest.indicator_snapshot.freeze_snapshot",
                 "backend.backtest.numerical.numerical_full_result.NumericalFullResult",
                 "backend.strategies.strategy_contract.SignalAction",
                 "dataclasses.asdict",
@@ -40405,6 +40869,8 @@
                 "Path": "pathlib.Path",
                 "np": "numpy",
                 "pd": "pandas",
+                "TIME_KEYS": "backend.backtest.indicator_snapshot.TIME_KEYS",
+                "freeze_snapshot": "backend.backtest.indicator_snapshot.freeze_snapshot",
                 "BacktestSummary": "backend.backtest.backtest_runner.BacktestSummary",
                 "BacktestResult": "backend.backtest.backtest_runner.BacktestResult",
                 "RejectedOrder": "backend.backtest.backtest_runner.RejectedOrder",
@@ -40417,6 +40883,7 @@
             "internal_dependencies": [
                 "backend.backtest.backtest_runner",
                 "backend.backtest.execution_portfolio",
+                "backend.backtest.indicator_snapshot",
                 "backend.backtest.numerical.numerical_full_result",
                 "backend.strategies.strategy_contract"
             ],
@@ -40435,7 +40902,8 @@
             "required_by": [
                 "backend.research.batch_research_result",
                 "frontend.components.research_views",
-                "frontend.pages.backtest_page"
+                "frontend.pages.backtest_page",
+                "tests.test_bv17_indicator_roundtrip"
             ]
         },
         "backend.research.batch_research_result": {
@@ -40621,7 +41089,7 @@
                     ],
                     "return_type": null,
                     "line_start": 152,
-                    "line_end": 255,
+                    "line_end": 258,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -40629,6 +41097,7 @@
                         "(staging / 'results.csv').open",
                         "Path",
                         "ValueError",
+                        "bool",
                         "csv.DictWriter",
                         "datetime.now",
                         "datetime.now().astimezone",
@@ -40636,6 +41105,7 @@
                         "datetime.now().strftime",
                         "directory.mkdir",
                         "environment.get",
+                        "getattr",
                         "int",
                         "json.dump",
                         "list",
@@ -40646,6 +41116,7 @@
                         "str",
                         "stream.fileno",
                         "stream.flush",
+                        "sum",
                         "tempfile.mkdtemp",
                         "uuid.uuid4",
                         "write_database",
@@ -40661,6 +41132,7 @@
                         "(staging / 'results.csv').open",
                         "Path",
                         "ValueError",
+                        "bool",
                         "csv.DictWriter",
                         "datetime.now",
                         "datetime.now().astimezone",
@@ -40668,6 +41140,7 @@
                         "datetime.now().strftime",
                         "directory.mkdir",
                         "environment.get",
+                        "getattr",
                         "int",
                         "json.dump",
                         "list",
@@ -40677,6 +41150,7 @@
                         "str",
                         "stream.fileno",
                         "stream.flush",
+                        "sum",
                         "tempfile.mkdtemp",
                         "uuid.uuid4",
                         "writer.writeheader",
@@ -47673,6 +48147,32 @@
                     ],
                     "called_by": []
                 },
+                "backend.strategies.indicator_strategy.IndicatorStrategy.get_prepared_indicators": {
+                    "name": "get_prepared_indicators",
+                    "qualified_name": "backend.strategies.indicator_strategy.IndicatorStrategy.get_prepared_indicators",
+                    "module": "backend.strategies.indicator_strategy",
+                    "class": "IndicatorStrategy",
+                    "description": "Expose the actual precomputed series without rerunning the strategy.",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 63,
+                    "line_end": 65,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [],
+                    "resolved_calls": [],
+                    "unresolved_calls": [],
+                    "called_by": []
+                },
                 "backend.strategies.indicator_strategy.IndicatorStrategy._get_indicators": {
                     "name": "_get_indicators",
                     "qualified_name": "backend.strategies.indicator_strategy.IndicatorStrategy._get_indicators",
@@ -47697,8 +48197,8 @@
                         }
                     ],
                     "return_type": "pd.DataFrame",
-                    "line_start": 63,
-                    "line_end": 85,
+                    "line_start": 67,
+                    "line_end": 89,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -47741,8 +48241,8 @@
                         }
                     ],
                     "return_type": "StrategySignal | None",
-                    "line_start": 87,
-                    "line_end": 138,
+                    "line_start": 91,
+                    "line_end": 142,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -48555,7 +49055,8 @@
             "unresolved_imports": [],
             "required_by": [
                 "backend.backtest.numerical.numerical_strategy_adapter",
-                "backend.strategies.strategy_registry"
+                "backend.strategies.strategy_registry",
+                "tests.test_bv17_indicator_roundtrip"
             ]
         },
         "backend.strategies.ma_strategy": {
@@ -48874,7 +49375,8 @@
             "unresolved_imports": [],
             "required_by": [
                 "backend.backtest.numerical.numerical_strategy_adapter",
-                "backend.strategies.strategy_registry"
+                "backend.strategies.strategy_registry",
+                "tests.test_bv17_indicator_roundtrip"
             ]
         },
         "backend.strategies.macd_strategy": {
@@ -49204,7 +49706,8 @@
             "unresolved_imports": [],
             "required_by": [
                 "backend.backtest.numerical.numerical_strategy_adapter",
-                "backend.strategies.strategy_registry"
+                "backend.strategies.strategy_registry",
+                "tests.test_bv17_indicator_roundtrip"
             ]
         },
         "backend.strategies.rsi_strategy": {
@@ -49536,7 +50039,8 @@
             "unresolved_imports": [],
             "required_by": [
                 "backend.backtest.numerical.numerical_strategy_adapter",
-                "backend.strategies.strategy_registry"
+                "backend.strategies.strategy_registry",
+                "tests.test_bv17_indicator_roundtrip"
             ]
         },
         "backend.strategies.strategy_contract": {
@@ -66772,6 +67276,320 @@
                 "frontend.pages.backtest_page"
             ]
         },
+        "frontend.charts.indicator_chart": {
+            "path": "frontend/charts/indicator_chart.py",
+            "description": "Display saved indicator series lazily, with no signal recalculation.",
+            "public_functions": [],
+            "private_functions": [],
+            "classes": [
+                "IndicatorChart"
+            ],
+            "functions": {
+                "frontend.charts.indicator_chart.IndicatorChart.__init__": {
+                    "name": "__init__",
+                    "qualified_name": "frontend.charts.indicator_chart.IndicatorChart.__init__",
+                    "module": "frontend.charts.indicator_chart",
+                    "class": "IndicatorChart",
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "parent",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 8,
+                    "line_end": 27,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "QComboBox",
+                        "QLabel",
+                        "QTabWidget",
+                        "QTableWidget",
+                        "QVBoxLayout",
+                        "QWidget",
+                        "layout.addWidget",
+                        "self.field.currentIndexChanged.connect",
+                        "self.info.setWordWrap",
+                        "self.plot_layout.addWidget",
+                        "self.tabs.addTab",
+                        "self.tabs.currentChanged.connect",
+                        "super",
+                        "super().__init__"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "QComboBox",
+                        "QLabel",
+                        "QTabWidget",
+                        "QTableWidget",
+                        "QVBoxLayout",
+                        "QWidget",
+                        "layout.addWidget",
+                        "self.field.currentIndexChanged.connect",
+                        "self.info.setWordWrap",
+                        "self.plot_layout.addWidget",
+                        "self.tabs.addTab",
+                        "self.tabs.currentChanged.connect",
+                        "super",
+                        "super().__init__"
+                    ],
+                    "called_by": []
+                },
+                "frontend.charts.indicator_chart.IndicatorChart.set_data": {
+                    "name": "set_data",
+                    "qualified_name": "frontend.charts.indicator_chart.IndicatorChart.set_data",
+                    "module": "frontend.charts.indicator_chart",
+                    "class": "IndicatorChart",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "data",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 29,
+                    "line_end": 42,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "self._canvas.draw_idle",
+                        "self._refresh",
+                        "self.field.addItems",
+                        "self.field.blockSignals",
+                        "self.field.clear",
+                        "self.figure.clear",
+                        "self.table.clear",
+                        "self.table.setRowCount"
+                    ],
+                    "resolved_calls": [
+                        "frontend.charts.indicator_chart.IndicatorChart._refresh"
+                    ],
+                    "unresolved_calls": [
+                        "self._canvas.draw_idle",
+                        "self.field.addItems",
+                        "self.field.blockSignals",
+                        "self.field.clear",
+                        "self.figure.clear",
+                        "self.table.clear",
+                        "self.table.setRowCount"
+                    ],
+                    "called_by": []
+                },
+                "frontend.charts.indicator_chart.IndicatorChart.showEvent": {
+                    "name": "showEvent",
+                    "qualified_name": "frontend.charts.indicator_chart.IndicatorChart.showEvent",
+                    "module": "frontend.charts.indicator_chart",
+                    "class": "IndicatorChart",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "event",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 44,
+                    "line_end": 46,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "self._refresh",
+                        "super",
+                        "super().showEvent"
+                    ],
+                    "resolved_calls": [
+                        "frontend.charts.indicator_chart.IndicatorChart._refresh"
+                    ],
+                    "unresolved_calls": [
+                        "super",
+                        "super().showEvent"
+                    ],
+                    "called_by": []
+                },
+                "frontend.charts.indicator_chart.IndicatorChart._refresh": {
+                    "name": "_refresh",
+                    "qualified_name": "frontend.charts.indicator_chart.IndicatorChart._refresh",
+                    "module": "frontend.charts.indicator_chart",
+                    "class": "IndicatorChart",
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "_",
+                            "type": null,
+                            "kind": "var_positional",
+                            "default": null,
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 48,
+                    "line_end": 88,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "Figure",
+                        "FigureCanvasQTAgg",
+                        "NavigationToolbar2QT",
+                        "QTableWidgetItem",
+                        "ax.grid",
+                        "ax.legend",
+                        "ax.plot",
+                        "enumerate",
+                        "float",
+                        "frame.itertuples",
+                        "indicator_frame",
+                        "len",
+                        "pd.isna",
+                        "pd.to_datetime",
+                        "pd.to_datetime(self._data['timestamp_ns'], unit='ns', utc=True).tz_convert",
+                        "repr",
+                        "self._canvas.draw_idle",
+                        "self.field.currentText",
+                        "self.figure.add_subplot",
+                        "self.figure.autofmt_xdate",
+                        "self.figure.clear",
+                        "self.info.setText",
+                        "self.isVisible",
+                        "self.plot_layout.addWidget",
+                        "self.table.setColumnCount",
+                        "self.table.setHorizontalHeaderLabels",
+                        "self.table.setItem",
+                        "self.table.setRowCount",
+                        "self.tabs.currentWidget",
+                        "str",
+                        "value.tz_convert",
+                        "value.tz_convert('Asia/Taipei').isoformat"
+                    ],
+                    "resolved_calls": [
+                        "backend.backtest.indicator_snapshot.indicator_frame"
+                    ],
+                    "unresolved_calls": [
+                        "Figure",
+                        "FigureCanvasQTAgg",
+                        "NavigationToolbar2QT",
+                        "QTableWidgetItem",
+                        "ax.grid",
+                        "ax.legend",
+                        "ax.plot",
+                        "enumerate",
+                        "float",
+                        "frame.itertuples",
+                        "len",
+                        "pd.isna",
+                        "pd.to_datetime",
+                        "pd.to_datetime(self._data['timestamp_ns'], unit='ns', utc=True).tz_convert",
+                        "repr",
+                        "self._canvas.draw_idle",
+                        "self.field.currentText",
+                        "self.figure.add_subplot",
+                        "self.figure.autofmt_xdate",
+                        "self.figure.clear",
+                        "self.info.setText",
+                        "self.isVisible",
+                        "self.plot_layout.addWidget",
+                        "self.table.setColumnCount",
+                        "self.table.setHorizontalHeaderLabels",
+                        "self.table.setItem",
+                        "self.table.setRowCount",
+                        "self.tabs.currentWidget",
+                        "str",
+                        "value.tz_convert",
+                        "value.tz_convert('Asia/Taipei').isoformat"
+                    ],
+                    "called_by": [
+                        "frontend.charts.indicator_chart.IndicatorChart.set_data",
+                        "frontend.charts.indicator_chart.IndicatorChart.showEvent"
+                    ]
+                }
+            },
+            "imports": [
+                "PySide6.QtWidgets.QComboBox",
+                "PySide6.QtWidgets.QLabel",
+                "PySide6.QtWidgets.QTabWidget",
+                "PySide6.QtWidgets.QTableWidget",
+                "PySide6.QtWidgets.QTableWidgetItem",
+                "PySide6.QtWidgets.QVBoxLayout",
+                "PySide6.QtWidgets.QWidget",
+                "backend.backtest.indicator_snapshot.TIME_KEYS",
+                "backend.backtest.indicator_snapshot.indicator_frame",
+                "matplotlib.backends.backend_qtagg.FigureCanvasQTAgg",
+                "matplotlib.backends.backend_qtagg.NavigationToolbar2QT",
+                "matplotlib.figure.Figure",
+                "pandas"
+            ],
+            "import_aliases": {
+                "QWidget": "PySide6.QtWidgets.QWidget",
+                "QVBoxLayout": "PySide6.QtWidgets.QVBoxLayout",
+                "QComboBox": "PySide6.QtWidgets.QComboBox",
+                "QLabel": "PySide6.QtWidgets.QLabel",
+                "QTabWidget": "PySide6.QtWidgets.QTabWidget",
+                "QTableWidget": "PySide6.QtWidgets.QTableWidget",
+                "QTableWidgetItem": "PySide6.QtWidgets.QTableWidgetItem",
+                "indicator_frame": "backend.backtest.indicator_snapshot.indicator_frame",
+                "TIME_KEYS": "backend.backtest.indicator_snapshot.TIME_KEYS",
+                "pd": "pandas",
+                "Figure": "matplotlib.figure.Figure",
+                "FigureCanvasQTAgg": "matplotlib.backends.backend_qtagg.FigureCanvasQTAgg",
+                "NavigationToolbar2QT": "matplotlib.backends.backend_qtagg.NavigationToolbar2QT"
+            },
+            "internal_dependencies": [
+                "backend.backtest.indicator_snapshot"
+            ],
+            "external_dependencies": [
+                "PySide6",
+                "matplotlib",
+                "pandas"
+            ],
+            "standard_dependencies": [],
+            "unresolved_imports": [],
+            "required_by": [
+                "frontend.pages.backtest_page"
+            ]
+        },
         "frontend.charts.lightweight_chart": {
             "path": "frontend/charts/lightweight_chart.py",
             "description": "Calendar-validated market chart for completed backtests.",
@@ -72070,8 +72888,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 113,
-                    "line_end": 135,
+                    "line_start": 114,
+                    "line_end": 136,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -72125,8 +72943,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 142,
-                    "line_end": 144,
+                    "line_start": 143,
+                    "line_end": 145,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -72166,8 +72984,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 147,
-                    "line_end": 162,
+                    "line_start": 148,
+                    "line_end": 163,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -72213,8 +73031,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 164,
-                    "line_end": 172,
+                    "line_start": 165,
+                    "line_end": 173,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -72326,8 +73144,8 @@
                         }
                     ],
                     "return_type": "tuple[pd.DataFrame, tuple[str, ...]]",
-                    "line_start": 175,
-                    "line_end": 276,
+                    "line_start": 176,
+                    "line_end": 277,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -72504,8 +73322,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 279,
-                    "line_end": 335,
+                    "line_start": 280,
+                    "line_end": 336,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -72821,8 +73639,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 347,
-                    "line_end": 418,
+                    "line_start": 348,
+                    "line_end": 419,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -72873,8 +73691,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 420,
-                    "line_end": 604,
+                    "line_start": 421,
+                    "line_end": 605,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -72952,8 +73770,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 606,
-                    "line_end": 652,
+                    "line_start": 607,
+                    "line_end": 653,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -73005,8 +73823,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 654,
-                    "line_end": 699,
+                    "line_start": 655,
+                    "line_end": 700,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -73056,8 +73874,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 701,
-                    "line_end": 880,
+                    "line_start": 702,
+                    "line_end": 881,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -73179,12 +73997,13 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 887,
-                    "line_end": 1531,
+                    "line_start": 888,
+                    "line_end": 1534,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "EquityChart",
+                        "IndicatorChart",
                         "MarketChart",
                         "PerformanceCharts",
                         "QCheckBox",
@@ -73438,6 +74257,7 @@
                     ],
                     "unresolved_calls": [
                         "EquityChart",
+                        "IndicatorChart",
                         "MarketChart",
                         "PerformanceCharts",
                         "QCheckBox",
@@ -73688,8 +74508,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1533,
-                    "line_end": 1534,
+                    "line_start": 1536,
+                    "line_end": 1537,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -73726,8 +74546,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1536,
-                    "line_end": 1539,
+                    "line_start": 1539,
+                    "line_end": 1542,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -73765,8 +74585,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1541,
-                    "line_end": 1547,
+                    "line_start": 1544,
+                    "line_end": 1550,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -73811,8 +74631,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1549,
-                    "line_end": 1554,
+                    "line_start": 1552,
+                    "line_end": 1557,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -73847,8 +74667,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1557,
-                    "line_end": 1571,
+                    "line_start": 1560,
+                    "line_end": 1574,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -73891,8 +74711,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1573,
-                    "line_end": 1601,
+                    "line_start": 1576,
+                    "line_end": 1604,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -73950,8 +74770,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1603,
-                    "line_end": 1609,
+                    "line_start": 1606,
+                    "line_end": 1612,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -73985,8 +74805,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1611,
-                    "line_end": 1629,
+                    "line_start": 1614,
+                    "line_end": 1632,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74034,8 +74854,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1631,
-                    "line_end": 1638,
+                    "line_start": 1634,
+                    "line_end": 1641,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74083,8 +74903,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1640,
-                    "line_end": 1642,
+                    "line_start": 1643,
+                    "line_end": 1645,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74122,8 +74942,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1644,
-                    "line_end": 1650,
+                    "line_start": 1647,
+                    "line_end": 1653,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74171,8 +74991,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1652,
-                    "line_end": 1706,
+                    "line_start": 1655,
+                    "line_end": 1709,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74234,8 +75054,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1708,
-                    "line_end": 1749,
+                    "line_start": 1711,
+                    "line_end": 1752,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74289,8 +75109,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1751,
-                    "line_end": 1766,
+                    "line_start": 1754,
+                    "line_end": 1769,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74336,8 +75156,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1768,
-                    "line_end": 1775,
+                    "line_start": 1771,
+                    "line_end": 1778,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74376,8 +75196,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 1777,
-                    "line_end": 1813,
+                    "line_start": 1780,
+                    "line_end": 1816,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74457,8 +75277,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1815,
-                    "line_end": 1821,
+                    "line_start": 1818,
+                    "line_end": 1824,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74526,8 +75346,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1823,
-                    "line_end": 1825,
+                    "line_start": 1826,
+                    "line_end": 1828,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74579,8 +75399,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1827,
-                    "line_end": 1837,
+                    "line_start": 1830,
+                    "line_end": 1840,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74624,8 +75444,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1839,
-                    "line_end": 1846,
+                    "line_start": 1842,
+                    "line_end": 1849,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74676,8 +75496,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1848,
-                    "line_end": 1880,
+                    "line_start": 1851,
+                    "line_end": 1883,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74751,8 +75571,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1882,
-                    "line_end": 1886,
+                    "line_start": 1885,
+                    "line_end": 1889,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74786,8 +75606,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 1888,
-                    "line_end": 1911,
+                    "line_start": 1891,
+                    "line_end": 1914,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74846,8 +75666,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 1913,
-                    "line_end": 1930,
+                    "line_start": 1916,
+                    "line_end": 1933,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74900,8 +75720,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 1932,
-                    "line_end": 1960,
+                    "line_start": 1935,
+                    "line_end": 1963,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74953,8 +75773,8 @@
                         }
                     ],
                     "return_type": "dict",
-                    "line_start": 1962,
-                    "line_end": 2032,
+                    "line_start": 1965,
+                    "line_end": 2035,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75049,8 +75869,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2035,
-                    "line_end": 2106,
+                    "line_start": 2038,
+                    "line_end": 2109,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75115,8 +75935,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 2109,
-                    "line_end": 2167,
+                    "line_start": 2112,
+                    "line_end": 2170,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75178,8 +75998,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 2169,
-                    "line_end": 2199,
+                    "line_start": 2172,
+                    "line_end": 2202,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75230,8 +76050,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2201,
-                    "line_end": 2205,
+                    "line_start": 2204,
+                    "line_end": 2208,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75274,8 +76094,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2207,
-                    "line_end": 2259,
+                    "line_start": 2210,
+                    "line_end": 2262,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75333,8 +76153,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2261,
-                    "line_end": 2287,
+                    "line_start": 2264,
+                    "line_end": 2290,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75391,8 +76211,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2289,
-                    "line_end": 2320,
+                    "line_start": 2292,
+                    "line_end": 2323,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75464,8 +76284,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2322,
-                    "line_end": 2345,
+                    "line_start": 2325,
+                    "line_end": 2348,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75502,8 +76322,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2347,
-                    "line_end": 2372,
+                    "line_start": 2350,
+                    "line_end": 2375,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75591,8 +76411,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2374,
-                    "line_end": 2452,
+                    "line_start": 2377,
+                    "line_end": 2455,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75677,8 +76497,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 2454,
-                    "line_end": 2607,
+                    "line_start": 2457,
+                    "line_end": 2610,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75788,8 +76608,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 2609,
-                    "line_end": 2731,
+                    "line_start": 2612,
+                    "line_end": 2734,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75907,8 +76727,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 2733,
-                    "line_end": 2745,
+                    "line_start": 2736,
+                    "line_end": 2748,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75953,8 +76773,8 @@
                         }
                     ],
                     "return_type": "tuple[ExecutionMode, int]",
-                    "line_start": 2747,
-                    "line_end": 2766,
+                    "line_start": 2750,
+                    "line_end": 2769,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75992,8 +76812,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 2768,
-                    "line_end": 3024,
+                    "line_start": 2771,
+                    "line_end": 3028,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76041,6 +76861,7 @@
                         "self.file_field.text",
                         "self.file_field.text().strip",
                         "self.filter_dates.isChecked",
+                        "self.indicator_chart.set_data",
                         "self.initial_cash.text",
                         "self.initial_cash.text().strip",
                         "self.instrument.setText",
@@ -76127,6 +76948,7 @@
                         "self.file_field.text",
                         "self.file_field.text().strip",
                         "self.filter_dates.isChecked",
+                        "self.indicator_chart.set_data",
                         "self.initial_cash.text",
                         "self.initial_cash.text().strip",
                         "self.instrument.setText",
@@ -76185,8 +77007,8 @@
                         }
                     ],
                     "return_type": "pd.DataFrame",
-                    "line_start": 3027,
-                    "line_end": 3043,
+                    "line_start": 3031,
+                    "line_end": 3047,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76230,8 +77052,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3046,
-                    "line_end": 3066,
+                    "line_start": 3050,
+                    "line_end": 3070,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76307,8 +77129,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3068,
-                    "line_end": 3114,
+                    "line_start": 3072,
+                    "line_end": 3118,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76364,8 +77186,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3116,
-                    "line_end": 3125,
+                    "line_start": 3120,
+                    "line_end": 3129,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76403,8 +77225,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3127,
-                    "line_end": 3137,
+                    "line_start": 3131,
+                    "line_end": 3141,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76445,8 +77267,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3139,
-                    "line_end": 3190,
+                    "line_start": 3143,
+                    "line_end": 3194,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76504,8 +77326,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3192,
-                    "line_end": 3343,
+                    "line_start": 3196,
+                    "line_end": 3347,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76627,8 +77449,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3345,
-                    "line_end": 3351,
+                    "line_start": 3349,
+                    "line_end": 3355,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76680,8 +77502,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3353,
-                    "line_end": 3381,
+                    "line_start": 3357,
+                    "line_end": 3385,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76738,8 +77560,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3383,
-                    "line_end": 3392,
+                    "line_start": 3387,
+                    "line_end": 3396,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76798,8 +77620,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3394,
-                    "line_end": 3401,
+                    "line_start": 3398,
+                    "line_end": 3405,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76849,8 +77671,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3403,
-                    "line_end": 3419,
+                    "line_start": 3407,
+                    "line_end": 3423,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76901,8 +77723,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3421,
-                    "line_end": 3439,
+                    "line_start": 3425,
+                    "line_end": 3443,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76969,8 +77791,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3441,
-                    "line_end": 3528,
+                    "line_start": 3445,
+                    "line_end": 3533,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76982,6 +77804,7 @@
                         "self._display_data_quality",
                         "self._update_benchmark_display",
                         "self.equity_chart.clear_chart",
+                        "self.indicator_chart.set_data",
                         "self.market_chart.clear_chart",
                         "self.metric_values[title].setText",
                         "self.performance_charts.set_result",
@@ -77005,6 +77828,7 @@
                         "dict",
                         "metric",
                         "self.equity_chart.clear_chart",
+                        "self.indicator_chart.set_data",
                         "self.market_chart.clear_chart",
                         "self.metric_values[title].setText",
                         "self.performance_charts.set_result",
@@ -77060,8 +77884,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3530,
-                    "line_end": 3558,
+                    "line_start": 3535,
+                    "line_end": 3563,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77134,8 +77958,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3560,
-                    "line_end": 3665,
+                    "line_start": 3565,
+                    "line_end": 3671,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77159,6 +77983,7 @@
                         "self.export_equity.setEnabled",
                         "self.export_fills.setEnabled",
                         "self.export_report.setEnabled",
+                        "self.indicator_chart.set_data",
                         "self.market_chart.clear_chart",
                         "self.market_chart.set_market",
                         "self.metric_values['最大回撤'].setText",
@@ -77197,6 +78022,7 @@
                         "self.export_equity.setEnabled",
                         "self.export_fills.setEnabled",
                         "self.export_report.setEnabled",
+                        "self.indicator_chart.set_data",
                         "self.market_chart.clear_chart",
                         "self.market_chart.set_market",
                         "self.metric_values['最大回撤'].setText",
@@ -77235,8 +78061,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3667,
-                    "line_end": 3796,
+                    "line_start": 3673,
+                    "line_end": 3802,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77307,8 +78133,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3798,
-                    "line_end": 3830,
+                    "line_start": 3804,
+                    "line_end": 3837,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77324,6 +78150,7 @@
                         "self.export_equity.setEnabled",
                         "self.export_fills.setEnabled",
                         "self.export_report.setEnabled",
+                        "self.indicator_chart.set_data",
                         "self.market_chart.clear_chart",
                         "self.metric_values.values",
                         "self.performance_summary.setText",
@@ -77348,6 +78175,7 @@
                         "self.export_equity.setEnabled",
                         "self.export_fills.setEnabled",
                         "self.export_report.setEnabled",
+                        "self.indicator_chart.set_data",
                         "self.market_chart.clear_chart",
                         "self.metric_values.values",
                         "self.performance_summary.setText",
@@ -77380,19 +78208,21 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3832,
-                    "line_end": 3858,
+                    "line_start": 3839,
+                    "line_end": 3866,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "owner.on_finished",
                         "self._worker.deleteLater",
+                        "self.indicator_chart.set_data",
                         "self.run_button.setEnabled"
                     ],
                     "resolved_calls": [],
                     "unresolved_calls": [
                         "owner.on_finished",
                         "self._worker.deleteLater",
+                        "self.indicator_chart.set_data",
                         "self.run_button.setEnabled"
                     ],
                     "called_by": []
@@ -77428,8 +78258,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3861,
-                    "line_end": 3882,
+                    "line_start": 3869,
+                    "line_end": 3890,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77475,8 +78305,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3884,
-                    "line_end": 3900,
+                    "line_start": 3892,
+                    "line_end": 3908,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77511,8 +78341,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3902,
-                    "line_end": 3925,
+                    "line_start": 3910,
+                    "line_end": 3933,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77552,8 +78382,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3927,
-                    "line_end": 4075,
+                    "line_start": 3935,
+                    "line_end": 4083,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77664,8 +78494,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 4077,
-                    "line_end": 4124,
+                    "line_start": 4085,
+                    "line_end": 4132,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77724,8 +78554,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 4126,
-                    "line_end": 4132,
+                    "line_start": 4134,
+                    "line_end": 4140,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77777,8 +78607,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 4134,
-                    "line_end": 4143,
+                    "line_start": 4142,
+                    "line_end": 4151,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77893,6 +78723,7 @@
                 "decimal.Decimal",
                 "decimal.InvalidOperation",
                 "frontend.charts.equity_chart.EquityChart",
+                "frontend.charts.indicator_chart.IndicatorChart",
                 "frontend.charts.lightweight_chart.MarketChart",
                 "frontend.charts.performance_charts.PerformanceCharts",
                 "frontend.components.ui_common.TriStateTable",
@@ -77977,6 +78808,7 @@
                 "benchmark_metrics": "backend.backtest.benchmark_analysis.benchmark_metrics",
                 "relative_metrics": "backend.backtest.benchmark_analysis.relative_metrics",
                 "PerformanceCharts": "frontend.charts.performance_charts.PerformanceCharts",
+                "IndicatorChart": "frontend.charts.indicator_chart.IndicatorChart",
                 "load_environment": "backend.backtest.backtest_environment.load_environment",
                 "save_environment": "backend.backtest.backtest_environment.save_environment",
                 "BacktestRunner": "backend.backtest.backtest_runner.BacktestRunner",
@@ -78054,6 +78886,7 @@
                 "backend.storage.market_database",
                 "backend.strategies.strategy_registry",
                 "frontend.charts.equity_chart",
+                "frontend.charts.indicator_chart",
                 "frontend.charts.lightweight_chart",
                 "frontend.charts.performance_charts",
                 "frontend.components.ui_common"
@@ -87956,6 +88789,240 @@
             ],
             "standard_dependencies": [
                 "unittest"
+            ],
+            "unresolved_imports": [],
+            "required_by": []
+        },
+        "tests.test_bv17_indicator_roundtrip": {
+            "path": "tests/test_bv17_indicator_roundtrip.py",
+            "description": "",
+            "public_functions": [
+                "test_snapshot",
+                "test_duckdb"
+            ],
+            "private_functions": [],
+            "classes": [],
+            "functions": {
+                "tests.test_bv17_indicator_roundtrip.test_snapshot": {
+                    "name": "test_snapshot",
+                    "qualified_name": "tests.test_bv17_indicator_roundtrip.test_snapshot",
+                    "module": "tests.test_bv17_indicator_roundtrip",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [],
+                    "return_type": null,
+                    "line_start": 10,
+                    "line_end": 35,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "AssertionError",
+                        "KDStrategy",
+                        "MACDStrategy",
+                        "MAStrategy",
+                        "RSIStrategy",
+                        "calculated_columns",
+                        "columns.keys",
+                        "indicator_frame",
+                        "indicators[name].to_numpy",
+                        "len",
+                        "np.arange",
+                        "np.sin",
+                        "np.testing.assert_array_equal",
+                        "pd.DataFrame",
+                        "pd.Timedelta",
+                        "pd.date_range",
+                        "print",
+                        "result[name].setflags",
+                        "set",
+                        "snapshot",
+                        "strategy.generate_indicators",
+                        "timestamp_ns"
+                    ],
+                    "resolved_calls": [
+                        "backend.backtest.indicator_snapshot.calculated_columns",
+                        "backend.backtest.indicator_snapshot.indicator_frame",
+                        "backend.backtest.indicator_snapshot.snapshot",
+                        "backend.backtest.indicator_snapshot.timestamp_ns"
+                    ],
+                    "unresolved_calls": [
+                        "AssertionError",
+                        "KDStrategy",
+                        "MACDStrategy",
+                        "MAStrategy",
+                        "RSIStrategy",
+                        "columns.keys",
+                        "indicators[name].to_numpy",
+                        "len",
+                        "np.arange",
+                        "np.sin",
+                        "np.testing.assert_array_equal",
+                        "pd.DataFrame",
+                        "pd.Timedelta",
+                        "pd.date_range",
+                        "print",
+                        "result[name].setflags",
+                        "set",
+                        "strategy.generate_indicators"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_bv17_indicator_roundtrip.test_duckdb": {
+                    "name": "test_duckdb",
+                    "qualified_name": "tests.test_bv17_indicator_roundtrip.test_duckdb",
+                    "module": "tests.test_bv17_indicator_roundtrip",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [],
+                    "return_type": null,
+                    "line_start": 38,
+                    "line_end": 78,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "BacktestResult",
+                        "BacktestSummary",
+                        "Decimal",
+                        "NumericalFullResult",
+                        "Path",
+                        "S",
+                        "TemporaryDirectory",
+                        "con.execute",
+                        "duckdb.connect",
+                        "int",
+                        "isinstance",
+                        "len",
+                        "np.array",
+                        "np.empty",
+                        "np.full",
+                        "np.testing.assert_array_equal",
+                        "pd.DataFrame",
+                        "pd.DataFrame({'task_id': ['one', 'two', 'three'], 'metric': [1, 2, 3]}).to_csv",
+                        "pd.Timedelta",
+                        "pd.date_range",
+                        "pickle.dumps",
+                        "pickle.loads",
+                        "print",
+                        "read_database",
+                        "read_indicators",
+                        "restore_result",
+                        "snapshot",
+                        "str",
+                        "timestamp_ns",
+                        "write_database"
+                    ],
+                    "resolved_calls": [
+                        "backend.backtest.indicator_snapshot.snapshot",
+                        "backend.backtest.indicator_snapshot.timestamp_ns",
+                        "backend.research.batch_duckdb.read_database",
+                        "backend.research.batch_duckdb.read_indicators",
+                        "backend.research.batch_duckdb.restore_result",
+                        "backend.research.batch_duckdb.write_database"
+                    ],
+                    "unresolved_calls": [
+                        "BacktestResult",
+                        "BacktestSummary",
+                        "Decimal",
+                        "NumericalFullResult",
+                        "Path",
+                        "S",
+                        "TemporaryDirectory",
+                        "con.execute",
+                        "duckdb.connect",
+                        "int",
+                        "isinstance",
+                        "len",
+                        "np.array",
+                        "np.empty",
+                        "np.full",
+                        "np.testing.assert_array_equal",
+                        "pd.DataFrame",
+                        "pd.DataFrame({'task_id': ['one', 'two', 'three'], 'metric': [1, 2, 3]}).to_csv",
+                        "pd.Timedelta",
+                        "pd.date_range",
+                        "pickle.dumps",
+                        "pickle.loads",
+                        "print",
+                        "str"
+                    ],
+                    "called_by": []
+                }
+            },
+            "imports": [
+                "backend.backtest.backtest_runner.BacktestResult",
+                "backend.backtest.backtest_runner.BacktestSummary",
+                "backend.backtest.indicator_snapshot.TIME_KEYS",
+                "backend.backtest.indicator_snapshot.calculated_columns",
+                "backend.backtest.indicator_snapshot.indicator_frame",
+                "backend.backtest.indicator_snapshot.snapshot",
+                "backend.backtest.indicator_snapshot.timestamp_ns",
+                "backend.backtest.numerical.numerical_full_result.NumericalFullResult",
+                "backend.research.batch_duckdb.read_database",
+                "backend.research.batch_duckdb.read_indicators",
+                "backend.research.batch_duckdb.restore_result",
+                "backend.research.batch_duckdb.write_database",
+                "backend.strategies.kd_strategy.KDStrategy",
+                "backend.strategies.ma_strategy.MAStrategy",
+                "backend.strategies.macd_strategy.MACDStrategy",
+                "backend.strategies.rsi_strategy.RSIStrategy",
+                "decimal.Decimal",
+                "duckdb",
+                "numpy",
+                "pandas",
+                "pathlib.Path",
+                "pickle",
+                "tempfile.TemporaryDirectory",
+                "types.SimpleNamespace"
+            ],
+            "import_aliases": {
+                "np": "numpy",
+                "pd": "pandas",
+                "calculated_columns": "backend.backtest.indicator_snapshot.calculated_columns",
+                "snapshot": "backend.backtest.indicator_snapshot.snapshot",
+                "indicator_frame": "backend.backtest.indicator_snapshot.indicator_frame",
+                "timestamp_ns": "backend.backtest.indicator_snapshot.timestamp_ns",
+                "TIME_KEYS": "backend.backtest.indicator_snapshot.TIME_KEYS",
+                "MAStrategy": "backend.strategies.ma_strategy.MAStrategy",
+                "KDStrategy": "backend.strategies.kd_strategy.KDStrategy",
+                "MACDStrategy": "backend.strategies.macd_strategy.MACDStrategy",
+                "RSIStrategy": "backend.strategies.rsi_strategy.RSIStrategy",
+                "TemporaryDirectory": "tempfile.TemporaryDirectory",
+                "Path": "pathlib.Path",
+                "Decimal": "decimal.Decimal",
+                "S": "types.SimpleNamespace",
+                "pickle": "pickle",
+                "duckdb": "duckdb",
+                "BacktestResult": "backend.backtest.backtest_runner.BacktestResult",
+                "BacktestSummary": "backend.backtest.backtest_runner.BacktestSummary",
+                "NumericalFullResult": "backend.backtest.numerical.numerical_full_result.NumericalFullResult",
+                "write_database": "backend.research.batch_duckdb.write_database",
+                "read_database": "backend.research.batch_duckdb.read_database",
+                "restore_result": "backend.research.batch_duckdb.restore_result",
+                "read_indicators": "backend.research.batch_duckdb.read_indicators"
+            },
+            "internal_dependencies": [
+                "backend.backtest.backtest_runner",
+                "backend.backtest.indicator_snapshot",
+                "backend.backtest.numerical.numerical_full_result",
+                "backend.research.batch_duckdb",
+                "backend.strategies.kd_strategy",
+                "backend.strategies.ma_strategy",
+                "backend.strategies.macd_strategy",
+                "backend.strategies.rsi_strategy"
+            ],
+            "external_dependencies": [
+                "duckdb",
+                "numpy",
+                "pandas"
+            ],
+            "standard_dependencies": [
+                "decimal",
+                "pathlib",
+                "pickle",
+                "tempfile",
+                "types"
             ],
             "unresolved_imports": [],
             "required_by": []

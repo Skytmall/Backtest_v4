@@ -221,6 +221,9 @@ def save_batch_result(
             "failed_count": total - successful,
             "metrics": list(METRICS),
             "position_management": environment.get("position_management"),
+            "indicator_series_schema": 1,
+            "indicator_task_count": sum(bool(getattr(r.result, "indicator_data", None))
+                                        for r in records if r.success),
         }
 
         with (staging / "metadata.json").open(

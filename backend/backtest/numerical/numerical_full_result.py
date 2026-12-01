@@ -25,6 +25,7 @@ from threading import RLock
 import numpy as np
 
 import pandas as pd
+from backend.backtest.indicator_snapshot import freeze_snapshot
 
 from backend.backtest.backtest_runner import (
     BacktestResult,
@@ -318,7 +319,7 @@ def _restore_numerical_full_result(state):
             "Invalid numerical FULL serialized state."
         )
 
-    if len(state) != 13:
+    if len(state) not in (13, 14):
         raise ValueError(
             "Invalid numerical FULL serialized state length."
         )
@@ -337,9 +338,9 @@ def _restore_numerical_full_result(state):
         final_positions,
         arrays,
         detail_names,
-    ) = state
+    ) = state[:13]
 
-    if schema_version != 1:
+    if schema_version not in (1, 2) or len(state) != (13 if schema_version == 1 else 14):
         raise ValueError(
             "Unsupported numerical FULL serialization version."
         )
@@ -388,6 +389,8 @@ def _restore_numerical_full_result(state):
         "_final_positions": final_positions,
 
         "_arrays": arrays,
+
+        "indicator_data": freeze_snapshot(state[13]) if schema_version == 2 else None,
 
         "_detail_cache": {},
 
@@ -463,6 +466,7 @@ class NumericalFullResult:
         _ImmutableArray, ...
     ]
 
+    indicator_data: dict | None
     _detail_cache: dict
     _detail_cache_lock: RLock
 
@@ -473,6 +477,7 @@ class NumericalFullResult:
         terminal_open_at,
         summary,
         details,
+        indicator_data=None,
     ):
 
         if (
@@ -756,6 +761,8 @@ class NumericalFullResult:
             "_arrays",
             arrays,
         )
+
+        object.__setattr__(self, "indicator_data", freeze_snapshot(indicator_data))
 
         object.__setattr__(
             self,
@@ -1420,6 +1427,7 @@ class NumericalFullResult:
                 pending_orders=self.pending_orders,
 
                 equity_curve=self.equity_curve,
+                indicator_data=self.indicator_data,
 
                 final_cash=self.final_cash,
 
@@ -1449,7 +1457,7 @@ class NumericalFullResult:
 
             state = (
 
-                1,
+                2,
 
                 self.instrument_id,
 
@@ -1474,6 +1482,8 @@ class NumericalFullResult:
                 self._arrays,
 
                 DETAIL_NAMES,
+
+                self.indicator_data,
 
             )
 
@@ -1564,7 +1574,7 @@ class NumericalFullResult:
         return sum(
             array.nbytes
             for array in self._arrays
-        )
+        ) + sum(a.nbytes for a in (self.indicator_data or {}).values())
 
     def get_detail_memory_info(self):
 
@@ -1655,7 +1665,7 @@ class NumericalFullResult:
 
             "pickle_serialization": True,
 
-            "serialization_schema_version": 1,
+            "serialization_schema_version": 2,
 
             "serialization_includes_cache": False,
 
@@ -1795,7 +1805,7 @@ def get_numerical_full_result_info():
 
         "pickle_serialization": True,
 
-        "serialization_schema_version": 1,
+        "serialization_schema_version": 2,
 
         "serialization_includes_cache": False,
 

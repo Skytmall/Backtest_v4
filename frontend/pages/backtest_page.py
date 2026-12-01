@@ -59,6 +59,7 @@ from backend.settings.app_settings import AppSettings, validate_market_data_poli
 from backend.research.batch_research_result import save_batch_result
 from backend.backtest.benchmark_analysis import BENCHMARK_KEY, normalize_benchmark, benchmark_metrics, relative_metrics
 from frontend.charts.performance_charts import PerformanceCharts
+from frontend.charts.indicator_chart import IndicatorChart
 from backend.backtest.backtest_environment import (
     load_environment,
     save_environment,
@@ -1397,6 +1398,7 @@ class BacktestPage(QWidget):
         self.batch_table.cellClicked.connect(self._select_batch_result)
         self.equity_chart = EquityChart()
         self.performance_charts = PerformanceCharts()
+        self.indicator_chart = IndicatorChart()
         self.market_chart = MarketChart()
 
         details = QWidget()
@@ -1465,6 +1467,7 @@ class BacktestPage(QWidget):
         results.currentChanged.connect(lambda _: self.performance_charts.draw_if_visible())
         results.addTab(self.batch_table, "參數回測結果")
         results.addTab(self.market_chart, "行情與成交")
+        results.addTab(self.indicator_chart, "技術指標")
         results.addTab(self.fills_table, "成交紀錄")
         results.addTab(self.equity_table, "資產資料")
         results.addTab(self.rejections_table, "拒絕訂單")
@@ -2961,6 +2964,7 @@ class BacktestPage(QWidget):
             self._configured_max_workers = max_workers
 
             self.result = None
+            self.indicator_chart.set_data(None)
             self.selected_result_label.setText("目前顯示：正在執行新回測")
             self._batch_results = []
             self._selected_result_index = None
@@ -3442,6 +3446,7 @@ class BacktestPage(QWidget):
         self, result, *, details_available=False
     ):
         self.result = None
+        self.indicator_chart.set_data(None)
         self._update_benchmark_display()
         self.performance_charts.set_result(None, None, None, None)
         performance = result.performance
@@ -3563,6 +3568,7 @@ class BacktestPage(QWidget):
             return
 
         self.result = result
+        self.indicator_chart.set_data(getattr(result, "indicator_data", None))
 
         fills = self._fills_frame(result)
         equity = result.equity_curve.copy()
@@ -3802,6 +3808,7 @@ class BacktestPage(QWidget):
             "回測已中止，ETA 不再更新"
         )
         self.result = None
+        self.indicator_chart.set_data(None)
         self._selected_result_index = None
         self.selected_result_label.setText("目前顯示：回測失敗，無可用結果")
         self.batch_table.clearSelection()
@@ -3851,6 +3858,7 @@ class BacktestPage(QWidget):
             self._audits_by_instrument = {}
             self._audit_info = {}
             self.result = None
+            self.indicator_chart.set_data(None)
 
             self._queue_saved_result = None
             self._queue_error = None

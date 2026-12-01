@@ -8,9 +8,11 @@ from backend.backtest.backtest_profiler import profile_count
 
 from backend.backtest.backtest_profiler import profile_stage
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
+
+from backend.backtest.indicator_snapshot import snapshot
 
 from backend.backtest.numerical.numerical_market_data import (
     NumericalMarketData,
@@ -728,6 +730,7 @@ class NumericalBacktestResult:
     pending_order_count: int
 
     details: dict | None
+    indicator_data: dict | None = field(default=None, compare=False, repr=False)
 
     @property
     def has_details(self) -> bool:
@@ -1022,6 +1025,8 @@ def run_numerical_backtest(
             pending_order_count
         ),
         details=details,
+        indicator_data=(snapshot(signals.indicator_columns, market_data.timestamp,
+                                 market_data.available_at) if record_details else None),
     )
 
 

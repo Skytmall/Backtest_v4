@@ -14,13 +14,14 @@ IOC scope:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, replace, field
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from typing import Any, Callable
 
 import pandas as pd
 
+from backend.backtest.indicator_snapshot import calculated_columns, snapshot, timestamp_ns
 from backend.backtest.performance_analysis import StreamingPerformance
 from backend.backtest.execution_portfolio import (
     MarketOrder,
@@ -53,6 +54,7 @@ class BacktestResult:
     equity_curve: pd.DataFrame
     final_cash: Decimal
     final_positions: dict[str, Decimal]
+    indicator_data: dict | None = field(default=None, compare=False, repr=False)
 
 
 @dataclass(frozen=True, slots=True)
@@ -566,12 +568,21 @@ class BacktestRunner:
                 pending_order_count=len(pending),
             )
 
+        indicator_data = None
+        get_indicators = getattr(strategy, "get_prepared_indicators", None)
+        if callable(get_indicators):
+            prepared = get_indicators()
+            if prepared is not None and prepared.index.equals(frame.index):
+                indicator_data = snapshot(calculated_columns(prepared, frame.columns),
+                                          timestamp_ns(frame["timestamp"]),
+                                          timestamp_ns(frame["available_at"]))
         return BacktestResult(
             orders=tuple(orders),
             fills=portfolio.fills(),
             rejections=tuple(rejected),
             pending_orders=tuple(pending),
             equity_curve=pd.DataFrame(equity_rows),
+            indicator_data=indicator_data,
             final_cash=snapshot.cash,
             final_positions=dict(snapshot.positions),
         )

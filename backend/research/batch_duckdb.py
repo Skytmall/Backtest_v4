@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from backend.backtest.indicator_snapshot import TIME_KEYS, freeze_snapshot
 from backend.backtest.backtest_runner import BacktestSummary, BacktestResult, RejectedOrder
 from backend.backtest.execution_portfolio import MarketOrder, TradeFill
 from backend.backtest.numerical.numerical_full_result import NumericalFullResult
@@ -69,7 +70,7 @@ def write_database(path, csv_path, metadata, records, metrics, market_frames=Non
     con = _connect(path)
     try:
         con.execute('CREATE TABLE run_metadata (schema_version INTEGER, payload VARCHAR)')
-        con.execute('INSERT INTO run_metadata VALUES (1, ?)', [_json(metadata)])
+        con.execute('INSERT INTO run_metadata VALUES (2, ?)', [_json(metadata)])
         frame = pd.read_csv(csv_path, dtype=str, keep_default_na=False)
         for key in metrics:
             frame[key] = pd.to_numeric(frame[key], errors='coerce')
@@ -82,6 +83,10 @@ def write_database(path, csv_path, metadata, records, metrics, market_frames=Non
             con.execute(f'CREATE TABLE detail_{name} (task_id VARCHAR, row_no BIGINT, {cols})')
         buffers = {name: [] for name in ARRAYS}
         objects = []
+        con.execute('CREATE TABLE indicator_bars (task_id VARCHAR, row_no BIGINT, timestamp_ns BIGINT, available_at_ns BIGINT)')
+        con.execute('CREATE TABLE indicator_fields (task_id VARCHAR, field_no INTEGER, name VARCHAR)')
+        con.execute('CREATE TABLE indicator_values (task_id VARCHAR, field_no INTEGER, row_no BIGINT, value DOUBLE)')
+        indicator_buffers = {name: [] for name in ('indicator_bars', 'indicator_fields', 'indicator_values')}
 
         def flush():
             if objects:
@@ -91,12 +96,28 @@ def write_database(path, csv_path, metadata, records, metrics, market_frames=Non
                 if parts:
                     _insert(con, 'detail_' + name, pd.concat(parts, ignore_index=True))
                     parts.clear()
+            for name, parts in indicator_buffers.items():
+                if parts:
+                    _insert(con, name, pd.concat(parts, ignore_index=True))
+                    parts.clear()
 
         for record in records:
             if not record.success:
                 continue
             task_id = str(record.task_id)
             result = record.result
+            data = getattr(result, 'indicator_data', None)
+            if data and not isinstance(result, BacktestSummary):
+                row_no = np.arange(len(data['timestamp_ns']), dtype=np.int64)
+                indicator_buffers['indicator_bars'].append(pd.DataFrame({
+                    'task_id': task_id, 'row_no': row_no,
+                    'timestamp_ns': data['timestamp_ns'], 'available_at_ns': data['available_at_ns']}))
+                names = [name for name in data if name not in TIME_KEYS]
+                indicator_buffers['indicator_fields'].append(pd.DataFrame({
+                    'task_id': task_id, 'field_no': np.arange(len(names), dtype=np.int32), 'name': names}))
+                for field_no, name in enumerate(names):
+                    indicator_buffers['indicator_values'].append(pd.DataFrame({
+                        'task_id': task_id, 'field_no': np.int32(field_no), 'row_no': row_no, 'value': data[name]}))
             if isinstance(result, NumericalFullResult):
                 payload = dict(summary=_summary_payload(result.to_summary()),
                                instrument_id=result.instrument_id, terminal_open_at=int(result.terminal_open_at))
@@ -145,9 +166,45 @@ def read_database(path):
     con = _connect(path, read_only=True)
     try:
         version, payload = con.execute('SELECT schema_version, payload FROM run_metadata').fetchone()
-        if version != 1:
+        if version not in (1, 2):
             raise ValueError('Unsupported DuckDB result schema')
         return con.execute('SELECT * FROM results').fetchdf(), json.loads(payload)
+    finally:
+        con.close()
+
+
+def _read_indicators(con, task_id):
+    version = con.execute('SELECT schema_version FROM run_metadata').fetchone()[0]
+    if version == 1:
+        return None
+    if version != 2:
+        raise ValueError('Unsupported DuckDB result schema')
+    bars = con.execute('SELECT row_no, timestamp_ns, available_at_ns FROM indicator_bars WHERE task_id = ? ORDER BY row_no', [str(task_id)]).fetchdf()
+    if bars.empty:
+        return None
+    rows = np.arange(len(bars), dtype=np.int64)
+    if not np.array_equal(bars['row_no'].to_numpy(), rows):
+        raise ValueError('Indicator bar alignment mismatch')
+    data = {name: bars[name].to_numpy(dtype=np.int64) for name in TIME_KEYS}
+    fields = con.execute('SELECT field_no, name FROM indicator_fields WHERE task_id = ? ORDER BY field_no', [str(task_id)]).fetchall()
+    if not fields:
+        raise ValueError('Missing indicator fields')
+    values = con.execute('SELECT field_no, row_no, value FROM indicator_values WHERE task_id = ? ORDER BY field_no, row_no', [str(task_id)]).fetchdf()
+    if len(values) != len(rows) * len(fields):
+        raise ValueError('Indicator value count mismatch')
+    for field_no, name in fields:
+        field = values[values['field_no'] == field_no]
+        if name in data or not np.array_equal(field['row_no'].to_numpy(), rows):
+            raise ValueError('Indicator field alignment mismatch')
+        data[name] = field['value'].to_numpy(dtype=np.float64, na_value=np.nan)
+    return freeze_snapshot(data)
+
+
+def read_indicators(path, task_id):
+    """Load only the requested task, without market downloads or signal recalculation."""
+    con = _connect(path, read_only=True)
+    try:
+        return _read_indicators(con, task_id)
     finally:
         con.close()
 
@@ -162,6 +219,7 @@ def restore_result(path, task_id):
         kind, payload = row[0], json.loads(row[1])
         if kind == 'summary':
             return _read_summary(payload)
+        indicator_data = _read_indicators(con, task_id)
         if kind == 'numerical_full':
             summary = _read_summary(payload['summary'])
             details = {}
@@ -172,7 +230,7 @@ def restore_result(path, task_id):
                 array = np.column_stack([values[f'v{i}'] for i in range(width)]).astype(dtype, copy=False)
                 details[name] = array[:, 0] if width == 1 else array
             return NumericalFullResult(instrument_id=payload['instrument_id'], terminal_open_at=payload['terminal_open_at'],
-                                       summary=summary, details=details)
+                                       summary=summary, details=details, indicator_data=indicator_data)
         if kind == 'legacy_full':
             def order(x):
                 return MarketOrder(**{**x, 'action': SignalAction(x['action'].split('.')[-1].lower()),
@@ -189,7 +247,8 @@ def restore_result(path, task_id):
                                   rejections=tuple(RejectedOrder(order(x['order']), x['reason']) for x in payload['rejections']),
                                   pending_orders=tuple(map(order, payload['pending_orders'])), equity_curve=equity,
                                   final_cash=Decimal(payload['final_cash']),
-                                  final_positions={k: Decimal(v) for k, v in payload['final_positions'].items()})
+                                  final_positions={k: Decimal(v) for k, v in payload['final_positions'].items()},
+                                  indicator_data=indicator_data)
         raise ValueError(f'Unsupported result kind: {kind}')
     finally:
         con.close()

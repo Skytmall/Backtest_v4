@@ -742,6 +742,7 @@ def convert_to_backtest_result(
         final_positions=_convert_positions(
             result.final_positions
         ),
+        indicator_data=result.indicator_data,
     )
 
 
@@ -1204,6 +1205,7 @@ def convert_to_numerical_full_result(
             summary=summary,
 
             details=independent_details,
+            indicator_data=result.indicator_data,
 
         )
 
@@ -1318,7 +1320,7 @@ def get_numerical_result_adapter_info():
 
         "pickle_serialization": True,
 
-        "serialization_schema_version": 1,
+        "serialization_schema_version": 2,
 
         "serialization_includes_cache": False,
 

@@ -7,7 +7,7 @@ order decisions and execution.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -121,6 +121,7 @@ class NumericalStrategySignals:
     liquidate_at_final_open: bool = False
     buy_cash_ratio: float = 0.0
     sell_position_ratio: float = 0.0
+    indicator_columns: dict | None = field(default=None, compare=False, repr=False)
 
     @property
     def bar_count(self) -> int:
@@ -149,6 +150,7 @@ def create_numerical_signals(
     *,
     valid_signals=None,
     liquidate_at_final_open=False,
+    indicator_columns=None,
 ):
     """Create validated numerical strategy signals.
 
@@ -216,6 +218,7 @@ def create_numerical_signals(
         exit_signals=exits,
         order_quantities=quantities,
         valid_signals=valid,
+        indicator_columns=indicator_columns,
         liquidate_at_final_open=(
             liquidate_at_final_open
         ),
