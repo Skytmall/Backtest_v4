@@ -6,6 +6,7 @@ from datetime import datetime
 import json
 import os
 import uuid
+from copy import deepcopy
 
 from PySide6.QtCore import QTimer, Qt
 from PySide6.QtWidgets import (
@@ -21,7 +22,7 @@ from PySide6.QtWidgets import (
     QPlainTextEdit,
 )
 
-from backend.backtest.backtest_environment import load_environment
+from backend.backtest.backtest_environment import load_environment, save_environment
 
 
 class TaskQueuePage(QWidget):
@@ -34,6 +35,7 @@ class TaskQueuePage(QWidget):
         self.active = False
         self.stop_requested = False
         self._pending = []
+        self._snapshots = {}
         self._current = None
         self._completed_count = 0
         self._task_total = 0
@@ -48,6 +50,8 @@ class TaskQueuePage(QWidget):
         layout.addWidget(QLabel("序列回測任務"))
 
         self.files = QListWidget()
+        self.files.setMinimumHeight(120)
+        self.files.itemDoubleClicked.connect(self._open_result)
         layout.addWidget(self.files, 1)
 
         row = QHBoxLayout()
@@ -55,10 +59,14 @@ class TaskQueuePage(QWidget):
 
         for label, callback in (
             ("加入 ENV", self._add),
+            ("載入所選設定", self._load_selected),
+            ("以目前設定更新", self._update_selected),
+            ("複製任務", self._clone_selected),
+            ("匯出所選 ENV", self._export_selected),
             ("移除", self._remove),
             ("上移", lambda: self._move(-1)),
             ("下移", lambda: self._move(1)),
-            ("清空", self.files.clear),
+            ("清空", self._clear),
         ):
             button = QPushButton(label)
             button.clicked.connect(callback)
@@ -116,25 +124,80 @@ class TaskQueuePage(QWidget):
                 "Environment Files (*.json *.env)",
             )
 
-            for filename in paths:
-                path = str(Path(filename).resolve())
-
-                params = load_environment(path)
-
-                count = self._count(params)
-
-                item = QListWidgetItem(
-                    f"{Path(path).name} | {count:,} 組"
-                )
-
-                item.setData(
-                    Qt.ItemDataRole.UserRole, path
-                )
-                item.setToolTip(path)
-                self.files.addItem(item)
-
+            self.add_paths(paths)
         except Exception as exc:
             self.log.appendPlainText(str(exc))
+
+    def _append(self, params, name):
+        key = str(name) + "_" + uuid.uuid4().hex[:8] + ".json"
+        self._snapshots[key] = deepcopy(params)
+        item = QListWidgetItem(f"{name} | {self._count(params):,} 組")
+        item.setData(Qt.ItemDataRole.UserRole, key)
+        item.setToolTip(str(name))
+        self.files.addItem(item)
+        return item
+
+    def add_paths(self, paths):
+        if self.active:
+            raise RuntimeError("序列任務執行中")
+        for filename in paths:
+            path = str(Path(filename).resolve())
+            try:
+                self._append(load_environment(path), Path(path).stem)
+            except Exception as exc:
+                self.log.appendPlainText(f"[ENV ERROR] {path}: {exc}")
+
+    def add_current(self):
+        if self.active or self.backtest._worker is not None:
+            return
+        try:
+            self._append(self.backtest._collect_environment_v2(), "目前環境")
+        except Exception as exc:
+            self.log.appendPlainText(str(exc))
+
+    def _params(self, key):
+        return deepcopy(self._snapshots[key])
+
+    def _load_selected(self):
+        item = self.files.currentItem()
+        if item is not None:
+            try:
+                self.backtest._load_environment_parameters(self._params(item.data(Qt.ItemDataRole.UserRole)))
+            except Exception as exc:
+                self.log.appendPlainText(str(exc))
+
+    def _update_selected(self):
+        item = self.files.currentItem()
+        if item is not None:
+            try:
+                params = self.backtest._collect_environment_v2()
+                self._snapshots[item.data(Qt.ItemDataRole.UserRole)] = deepcopy(params)
+                item.setData(Qt.ItemDataRole.UserRole + 1, None)
+                item.setText(f"{item.toolTip()} | {self._count(params):,} 組")
+            except Exception as exc:
+                self.log.appendPlainText(str(exc))
+
+    def _clone_selected(self):
+        item = self.files.currentItem()
+        if item is not None:
+            self._append(self._params(item.data(Qt.ItemDataRole.UserRole)), item.toolTip() + " (副本)")
+
+    def _export_selected(self):
+        item = self.files.currentItem()
+        if item is None:
+            return
+        filename, _ = QFileDialog.getSaveFileName(self, "匯出 ENV", str(self.settings.output_directory("environments") / (item.toolTip() + ".json")), "JSON (*.json)")
+        if filename:
+            try:
+                save_environment(filename, self._params(item.data(Qt.ItemDataRole.UserRole)))
+            except Exception as exc:
+                self.log.appendPlainText(str(exc))
+
+    def _open_result(self, item):
+        if not self.active:
+            path = item.data(Qt.ItemDataRole.UserRole + 1)
+            if path:
+                self.window()._open_imported_results([path], append=True)
 
     @staticmethod
     def _count(params):
@@ -151,10 +214,15 @@ class TaskQueuePage(QWidget):
             for entry in strategies
         )
 
+    def _clear(self):
+        self.files.clear()
+        self._snapshots.clear()
+
     def _remove(self):
         row = self.files.currentRow()
         if row >= 0:
-            self.files.takeItem(row)
+            item = self.files.takeItem(row)
+            self._snapshots.pop(item.data(Qt.ItemDataRole.UserRole), None)
 
     def _move(self, offset):
         row = self.files.currentRow()
@@ -201,7 +269,7 @@ class TaskQueuePage(QWidget):
                     Qt.ItemDataRole.UserRole
                 )
 
-                params = load_environment(path)
+                params = self._params(path)
                 count = self._count(params)
 
                 pending.append((i, path, count))
@@ -255,7 +323,6 @@ class TaskQueuePage(QWidget):
 
             # Lock other execution/configuration entry points.
             for name in (
-                "backtest_page",
                 "stock_research_page",
                 "settings_page",
             ):
@@ -266,6 +333,10 @@ class TaskQueuePage(QWidget):
                         (widget, widget.isEnabled())
                     )
                     widget.setEnabled(False)
+
+            for widget in self.backtest._queue_lock_widgets:
+                self._control_states.append((widget, widget.isEnabled()))
+                widget.setEnabled(False)
 
             self.start_button.setEnabled(False)
             self.stop_button.setEnabled(True)
@@ -318,15 +389,15 @@ class TaskQueuePage(QWidget):
         )
 
         try:
-            # Reload and verify the file before execution.
-            if self._count(load_environment(path)) != count:
+            # Execute the immutable in-memory snapshot.
+            if self._count(self._params(path)) != count:
                 raise RuntimeError("ENV 任務數已變更。")
 
             self.backtest._queue_environment_path = path
             self.backtest._queue_error = None
             self.backtest._queue_saved_result = None
 
-            self.backtest._load_environment_file(path)
+            self.backtest._load_environment_parameters(self._params(path))
             self.backtest._execute()
 
             if self.backtest._worker is None:
@@ -371,6 +442,14 @@ class TaskQueuePage(QWidget):
             )
             return
 
+        if self._current is not None:
+            item = self.files.item(self._current[0])
+            if item is not None:
+                item.setData(Qt.ItemDataRole.UserRole + 1, str(saved.get("duckdb", saved["csv"])))
+                item.setText(f"{item.toolTip()} | 成功 {saved['success']:,} / {saved['total']:,}")
+            history = getattr(self.window(), "historical_results_page", None)
+            if history is not None:
+                history.load_paths([str(saved.get("duckdb", saved["csv"]))], append=True)
         self._completed_count += saved["total"]
         self.current_progress.setValue(1000)
 

@@ -31,6 +31,9 @@ class StrategyDefinition:
     factory: Callable[..., Strategy]
     eligible_for_annotated_gaps: bool = False
     parameters: tuple[StrategyParameter, ...] = ()
+    # None: existing external fixed-share contract. Empty tuple: autonomous.
+    # Explicit sides require configure_capital_override(buy_ratio, sell_ratio).
+    position_override_sides: tuple[str, ...] | None = None
 
 _QUANTITY = StrategyParameter(
     key="quantity",

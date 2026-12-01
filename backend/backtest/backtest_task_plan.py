@@ -42,6 +42,7 @@ def normalize_settings(settings):
         "allow_backend_fallback": False,
         "verify_signals": False,
         "legacy_full_result": False,
+        "position_management": None,
     }
 
     if not isinstance(settings, dict):
@@ -55,6 +56,8 @@ def normalize_settings(settings):
         )
 
     values = {**defaults, **settings}
+    from backend.backtest.position_management import normalize_position_management
+    values["position_management"] = normalize_position_management(values["position_management"])
 
     for key in (
         "initial_cash",

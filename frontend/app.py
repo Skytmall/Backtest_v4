@@ -93,7 +93,6 @@ class DesktopWindow(QMainWindow):
             "策略研究",
             "股票研究",
             "股票回測",
-            "任務管理",
             "結果分析",
             "進階分析",
             "檔案管理",
@@ -144,9 +143,7 @@ class DesktopWindow(QMainWindow):
             parent=self,
         )
 
-        self.task_queue_index = self.tabs.addTab(
-            self.task_queue_page, "任務管理"
-        )
+        self.backtest_page.attach_task_queue(self.task_queue_page)
 
         self.advanced_analysis_page = AdvancedAnalysisPage(
             settings=self.settings,
@@ -163,7 +160,6 @@ class DesktopWindow(QMainWindow):
             6,  # 策略研究
             self.stock_research_index,  # 股票研究
             3,  # 股票回測
-            self.task_queue_index,
             4,  # 結果分析
             self.advanced_analysis_index,
             2,  # 檔案管理
@@ -367,11 +363,13 @@ class DesktopWindow(QMainWindow):
 
         layout.addWidget(self.backtest_page.selected_result_label)
         layout.addWidget(self.backtest_page.performance_panel)
+        layout.addWidget(self.backtest_page.benchmark_panel)
         layout.addWidget(self.results_tabs, stretch=1)
 
         self.historical_results_page = HistoricalResultsPage(
             settings=self.settings,
             on_transfer=self._transfer_history_to_analysis,
+            on_open_result=self.backtest_page.open_saved_result,
             parent=self,
         )
 
@@ -384,6 +382,13 @@ class DesktopWindow(QMainWindow):
         self.results_scroll.setWidgetResizable(True)
         self.results_scroll.setWidget(self.results_page)
         self.tabs.addTab(self.results_scroll, "結果分析")
+
+    def _open_imported_results(self, paths=None, append=False):
+        from frontend.components.research_views import choose_files
+        paths = paths or choose_files(self.settings, self)
+        if paths and self.historical_results_page.load_paths(paths, append=append):
+            self.nav.setCurrentRow(self._navigation_pages.index(4))
+            self.results_tabs.setCurrentWidget(self.historical_results_page)
 
     def _transfer_history_to_analysis(self, frame):
         self.advanced_analysis_page.set_results(frame)
@@ -504,6 +509,8 @@ class DesktopWindow(QMainWindow):
             raise
 
         self.workspace_label.setText(str(workspace))
+        if hasattr(self, "backtest_page"):
+            self.backtest_page._refresh_position_management_label()
 
         self.overview_label.setText(
             f"全局設定：{self.settings.global_path}\n"

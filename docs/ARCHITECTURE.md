@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-12-01T02:43:09.940141+00:00
-- 模組數量：198
-- 函式數量：1764
+- 掃描時間：2026-12-01T03:03:09.391246+00:00
+- 模組數量：201
+- 函式數量：1807
 
 ## 2. 專案結構
 
@@ -26,6 +26,7 @@
 |   |   |-- backtest_runner.py
 |   |   |-- backtest_task.py
 |   |   |-- backtest_task_plan.py
+|   |   |-- benchmark_analysis.py
 |   |   |-- execution_portfolio.py
 |   |   |-- numerical
 |   |   |   |-- __init__.py
@@ -41,6 +42,7 @@
 |   |   |   |-- numerical_strategy.py
 |   |   |   `-- numerical_strategy_adapter.py
 |   |   |-- performance_analysis.py
+|   |   |-- position_management.py
 |   |   `-- worker_market_manager.py
 |   |-- computing
 |   |   |-- __init__.py
@@ -184,7 +186,8 @@
 |   |-- charts
 |   |   |-- __init__.py
 |   |   |-- equity_chart.py
-|   |   `-- lightweight_chart.py
+|   |   |-- lightweight_chart.py
+|   |   `-- performance_charts.py
 |   |-- components
 |   |   |-- __init__.py
 |   |   |-- research_views.py
@@ -323,7 +326,7 @@ Version: 1.0.0
 - 路徑：`backend/backtest/backtest_environment.py`
 - 公開函式：`validate_environment`、`create_environment`、`load_environment`、`save_environment`
 - 類別：無
-- 依賴模組：無
+- 依賴模組：`backend.backtest.benchmark_analysis`、`backend.backtest.position_management`
 - 被依賴模組：`backend.backtest.backtest_environment_v2`、`benchmarks.benchmark_batching`、`benchmarks.benchmark_multi_market`、`benchmarks.benchmark_multithreading`、`benchmarks.benchmark_numerical_full_result`、`benchmarks.benchmark_persistent`、`benchmarks.benchmark_workers`、`benchmarks.benchmark_zero_copy`、`frontend.pages.backtest_page`、`frontend.pages.benchmark_page`、`frontend.pages.task_queue_page`、`tests.test_multi_market`、`tests.test_numerical_jit`、`tests.test_prepared_market`
 - 外部套件：無
 
@@ -397,7 +400,7 @@ No source database records are modified.
 - 公開函式：`expected_daily_sessions`、`daily_coverage_audit`、`classify_daily_rows`、`attach_daily_issues`、`needs_daily_policy`、`apply_daily_missing_policy`、`prepare_daily_backtest_bars`、`load_daily_backtest_bars`
 - 類別：無
 - 依賴模組：`backend.market.market_calendar`、`backend.settings.app_settings`、`backend.storage.market_database`
-- 被依賴模組：`backend.market.yfinance_backtest`、`frontend.pages.backtest_page`、`tests.test_r8_yfinance`
+- 被依賴模組：`backend.backtest.benchmark_analysis`、`backend.market.yfinance_backtest`、`frontend.pages.backtest_page`、`tests.test_r8_yfinance`
 - 外部套件：`pandas`
 
 #### `expected_daily_sessions`
@@ -530,7 +533,7 @@ Importable, GUI-independent task for one complete backtest.
 - 路徑：`backend/backtest/backtest_task.py`
 - 公開函式：`run_backtest_task`、`initialize_backtest_worker`、`initialize_shared_backtest_worker`、`run_initialized_backtest_task`、`run_profiled_backtest_task`、`run_profiled_initialized_backtest_task`、`initialize_persistent_backtest_worker`、`warmup_backtest_worker`、`get_initialized_worker_market_info`
 - 類別：`_WorkerState`
-- 依賴模組：`backend.backtest.backtest_profiler`、`backend.backtest.backtest_runner`、`backend.backtest.worker_market_manager`、`backend.computing.backend_registry`、`backend.strategies.strategy_registry`
+- 依賴模組：`backend.backtest.backtest_profiler`、`backend.backtest.backtest_runner`、`backend.backtest.position_management`、`backend.backtest.worker_market_manager`、`backend.computing.backend_registry`、`backend.strategies.strategy_registry`
 - 被依賴模組：`backend.backtest.backtest_batch_executor`、`benchmarks.benchmark_batching`、`benchmarks.benchmark_multi_market`、`benchmarks.benchmark_multithreading`、`benchmarks.benchmark_persistent`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_backends`、`tests.test_backtest_task_plan`、`tests.test_factor_cache`、`tests.test_multi_market`、`tests.test_multithreading`、`tests.test_numerical_full_result`、`tests.test_zero_copy`
 - 外部套件：無
 
@@ -580,7 +583,7 @@ GUI-independent backtest task planning.
 - 路徑：`backend/backtest/backtest_task_plan.py`
 - 公開函式：`normalize_settings`、`expand_parameter_values`、`parameter_candidates`、`get_backtest_task_plan_info`
 - 類別：`BacktestTaskSpec`、`RejectedCombination`、`BacktestTaskPlan`、`BacktestTaskResult`、`BacktestTaskGenerator`
-- 依賴模組：`backend.strategies.strategy_registry`
+- 依賴模組：`backend.backtest.position_management`、`backend.strategies.strategy_registry`
 - 被依賴模組：`backend.backtest.backtest_batch_executor`、`backend.backtest.backtest_environment_v2`、`frontend.pages.backtest_page`、`tests.test_backtest_task_plan`、`tests.test_numerical_full_result`、`tests.test_r8_yfinance`
 - 外部套件：無
 
@@ -659,6 +662,41 @@ GUI-independent backtest task planning.
 #### `get_backtest_task_plan_info`
 
 Describe task planning capabilities.
+
+### backend.backtest.benchmark_analysis
+
+One benchmark per ENV; no fabricated prices or re-download during result restore.
+
+- 路徑：`backend/backtest/benchmark_analysis.py`
+- 公開函式：`normalize_benchmark`、`download_benchmark`、`daily_equity`、`daily_benchmark`、`benchmark_metrics`、`relative_metrics`
+- 類別：無
+- 依賴模組：`backend.backtest.backtest_market_adapter`、`backend.market.calendar_providers.exchange_provider`
+- 被依賴模組：`backend.backtest.backtest_environment`、`backend.settings.app_settings`、`frontend.charts.performance_charts`、`frontend.pages.backtest_page`
+- 外部套件：`numpy`、`pandas`、`yfinance`
+
+#### `normalize_benchmark`
+
+尚未提供函式說明
+
+#### `download_benchmark`
+
+尚未提供函式說明
+
+#### `daily_equity`
+
+尚未提供函式說明
+
+#### `daily_benchmark`
+
+尚未提供函式說明
+
+#### `benchmark_metrics`
+
+尚未提供函式說明
+
+#### `relative_metrics`
+
+尚未提供函式說明
 
 ### backend.backtest.execution_portfolio
 
@@ -1421,6 +1459,27 @@ Completed sell fills by Taipei calendar year; zero-trade observed years included
 尚未提供函式說明
 
 #### `finalize`
+
+尚未提供函式說明
+
+### backend.backtest.position_management
+
+Optional global position sizing. Undeclared fixed-share strategies are external.
+Future autonomous strategies declare their allowed override sides in the registry.
+Ratios are percentages of cash (buy, including fees) or held shares (sell).
+
+- 路徑：`backend/backtest/position_management.py`
+- 公開函式：`normalize_position_management`、`effective_ratios`
+- 類別：無
+- 依賴模組：無
+- 被依賴模組：`backend.backtest.backtest_environment`、`backend.backtest.backtest_task`、`backend.backtest.backtest_task_plan`、`backend.research.batch_research_result`、`backend.settings.app_settings`、`frontend.pages.backtest_page`
+- 外部套件：無
+
+#### `normalize_position_management`
+
+尚未提供函式說明
+
+#### `effective_ratios`
 
 尚未提供函式說明
 
@@ -2792,7 +2851,7 @@ Exchange Calendar Provider
 - 公開函式：`list_exchange_calendars`、`fetch_market_calendar`、`get_provider_info`
 - 類別：無
 - 依賴模組：`backend.market.market_calendar`
-- 被依賴模組：`backend.market.yfinance_backtest`、`frontend.pages.backtest_page`
+- 被依賴模組：`backend.backtest.benchmark_analysis`、`backend.market.yfinance_backtest`、`frontend.pages.backtest_page`
 - 外部套件：`exchange_calendars`、`pandas`
 
 #### `list_exchange_calendars`
@@ -4023,10 +4082,10 @@ Download validated data with explicit policy handling.
 Portable per-run DuckDB storage. No pickle and no rerun on read.
 
 - 路徑：`backend/research/batch_duckdb.py`
-- 公開函式：`write_database`、`read_database`、`restore_result`
+- 公開函式：`write_database`、`read_database`、`restore_result`、`read_market`
 - 類別：無
 - 依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.execution_portfolio`、`backend.backtest.numerical.numerical_full_result`、`backend.strategies.strategy_contract`
-- 被依賴模組：`backend.research.batch_research_result`、`frontend.components.research_views`
+- 被依賴模組：`backend.research.batch_research_result`、`frontend.components.research_views`、`frontend.pages.backtest_page`
 - 外部套件：`duckdb`、`numpy`、`pandas`
 
 #### `write_database`
@@ -4043,6 +4102,10 @@ Native arrays are inserted in vectorized chunks, not materialized into orders/fi
 
 Restore a single result lazily; missing/failed tasks are not fabricated.
 
+#### `read_market`
+
+Read the shared saved market frame for a selected task only.
+
 ### backend.research.batch_research_result
 
 Persistent batch performance data for research.
@@ -4050,7 +4113,7 @@ Persistent batch performance data for research.
 - 路徑：`backend/research/batch_research_result.py`
 - 公開函式：`result_row`、`save_batch_result`
 - 類別：無
-- 依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.performance_analysis`、`backend.research.batch_duckdb`
+- 依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.performance_analysis`、`backend.backtest.position_management`、`backend.research.batch_duckdb`、`backend.strategies.strategy_registry`
 - 被依賴模組：`frontend.components.research_views`、`frontend.pages.advanced_analysis_page`、`frontend.pages.backtest_page`
 - 外部套件：無
 
@@ -4238,7 +4301,7 @@ All relative paths are resolved against the project root.
 - 路徑：`backend/settings/app_settings.py`
 - 公開函式：`validate_market_data_policy`、`validate_research_excel_options`
 - 類別：`AppSettings`
-- 依賴模組：無
+- 依賴模組：`backend.backtest.benchmark_analysis`、`backend.backtest.position_management`
 - 被依賴模組：`backend.backtest.backtest_market_adapter`、`backend.market.yfinance_backtest`、`backend.research.indicator_research`、`backend.research.stock_research`、`frontend.app`、`frontend.pages.backtest_page`、`frontend.pages.indicator_research_page`、`frontend.pages.settings_editor`、`tests.test_excel_header_localization`、`tests.test_r8_yfinance`
 - 外部套件：無
 
@@ -4725,7 +4788,7 @@ Explicit registry and parameter contracts for backtest strategies.
 - 公開函式：`list_strategies`、`get_strategy_definition`、`validate_parameter`、`validate_strategy_parameters`、`create_strategy_with_parameters`、`create_strategy`、`allows_annotated_gaps`
 - 類別：`StrategyParameter`、`StrategyDefinition`
 - 依賴模組：`backend.strategies.basic_strategies`、`backend.strategies.buy_and_hold`、`backend.strategies.indicator_strategy`、`backend.strategies.kd_strategy`、`backend.strategies.ma_strategy`、`backend.strategies.macd_strategy`、`backend.strategies.rsi_strategy`、`backend.strategies.strategy_contract`
-- 被依賴模組：`backend.backtest.backtest_task`、`backend.backtest.backtest_task_plan`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_factor_cache`、`tests.test_numerical_full_result`、`tests.test_numerical_jit`、`tests.test_prepared_market`、`tests.test_strategy_parameters`、`tests.test_strategy_registry`、`tests.test_zero_copy`、`workspace.d0_tests.test_d0_gui`
+- 被依賴模組：`backend.backtest.backtest_task`、`backend.backtest.backtest_task_plan`、`backend.research.batch_research_result`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_factor_cache`、`tests.test_numerical_full_result`、`tests.test_numerical_jit`、`tests.test_prepared_market`、`tests.test_strategy_parameters`、`tests.test_strategy_registry`、`tests.test_zero_copy`、`workspace.d0_tests.test_d0_gui`
 - 外部套件：無
 
 #### `list_strategies`
@@ -5584,7 +5647,7 @@ Read tracked source files, exact symbols, literal matches and Git differences.
 Local, fail-closed Git patch workflow for Backtest_v4. Run only trusted packages.
 
 - 路徑：`development/management/git_tools/update_manager.py`
-- 公開函式：`git`、`head`、`clean`、`paths`、`changed`、`untracked`、`read_package`、`apply_patch`、`run_tests`、`append_note`、`sync_index`、`rollback`、`execute`、`main`
+- 公開函式：`git`、`head`、`clean`、`paths`、`changed`、`untracked`、`read_package`、`apply_patch`、`run_tests`、`append_note`、`sync_index`、`patch_paths`、`check_conflicts`、`unrelated_state`、`rollback`、`execute`、`main`
 - 類別：無
 - 依賴模組：無
 - 被依賴模組：無
@@ -5631,6 +5694,18 @@ Local, fail-closed Git patch workflow for Backtest_v4. Run only trusted packages
 尚未提供函式說明
 
 #### `sync_index`
+
+尚未提供函式說明
+
+#### `patch_paths`
+
+尚未提供函式說明
+
+#### `check_conflicts`
+
+尚未提供函式說明
+
+#### `unrelated_state`
 
 尚未提供函式說明
 
@@ -5907,7 +5982,19 @@ Native PySide6 equity and drawdown chart.
 
 尚未提供函式說明
 
+#### `mousePressEvent`
+
+尚未提供函式說明
+
+#### `mouseReleaseEvent`
+
+尚未提供函式說明
+
 #### `mouseMoveEvent`
+
+尚未提供函式說明
+
+#### `leaveEvent`
 
 尚未提供函式說明
 
@@ -5942,6 +6029,33 @@ Apply the selected view after the tab becomes visible.
 
 尚未提供函式說明
 
+### frontend.charts.performance_charts
+
+Lazy single-result performance charts; no calculation until shown.
+
+- 路徑：`frontend/charts/performance_charts.py`
+- 公開函式：無
+- 類別：`PerformanceCharts`
+- 依賴模組：`backend.backtest.benchmark_analysis`
+- 被依賴模組：`frontend.pages.backtest_page`
+- 外部套件：`PySide6`、`matplotlib`、`numpy`、`pandas`
+
+#### `set_result`
+
+尚未提供函式說明
+
+#### `invalidate`
+
+尚未提供函式說明
+
+#### `showEvent`
+
+尚未提供函式說明
+
+#### `draw_if_visible`
+
+尚未提供函式說明
+
 ### frontend.components
 
 尚未提供模組說明
@@ -5962,7 +6076,7 @@ Historical results and parameter composition views.
 - 類別：`FrameModel`、`HistoricalResultsPage`、`BatchComparisonDialog`、`CompositionView`、`LayerHeatmapView`
 - 依賴模組：`backend.research.batch_duckdb`、`backend.research.batch_research_result`
 - 被依賴模組：`frontend.app`、`frontend.pages.advanced_analysis_page`
-- 外部套件：`PySide6`、`matplotlib`、`numpy`、`pandas`
+- 外部套件：`PySide6`、`duckdb`、`matplotlib`、`numpy`、`pandas`
 
 #### `read_results`
 
@@ -6029,6 +6143,10 @@ Historical results and parameter composition views.
 尚未提供函式說明
 
 #### `render_page`
+
+尚未提供函式說明
+
+#### `open_detail`
 
 尚未提供函式說明
 
@@ -6196,7 +6314,7 @@ No web services or market-data assumptions.
 - 路徑：`frontend/pages/backtest_page.py`
 - 公開函式：`parameter_combinations`、`load_ioc_sqlite_bars`、`audit_csv_daily_bars`
 - 類別：`MarketMissingConfirmation`、`BacktestWorker`、`BacktestPage`
-- 依賴模組：`backend.backtest.backtest_batch_executor`、`backend.backtest.backtest_environment`、`backend.backtest.backtest_market_adapter`、`backend.backtest.backtest_runner`、`backend.backtest.backtest_task`、`backend.backtest.backtest_task_plan`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.performance_analysis`、`backend.computing.backend_registry`、`backend.computing.computing_engine`、`backend.computing.computing_profile`、`backend.market.calendar_providers.exchange_provider`、`backend.market.yfinance_backtest`、`backend.research.batch_research_result`、`backend.research.indicator_research`、`backend.settings.app_settings`、`backend.storage.market_database`、`backend.strategies.strategy_registry`、`frontend.charts.equity_chart`、`frontend.charts.lightweight_chart`、`frontend.components.ui_common`
+- 依賴模組：`backend.backtest.backtest_batch_executor`、`backend.backtest.backtest_environment`、`backend.backtest.backtest_market_adapter`、`backend.backtest.backtest_runner`、`backend.backtest.backtest_task`、`backend.backtest.backtest_task_plan`、`backend.backtest.benchmark_analysis`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.performance_analysis`、`backend.backtest.position_management`、`backend.computing.backend_registry`、`backend.computing.computing_engine`、`backend.computing.computing_profile`、`backend.market.calendar_providers.exchange_provider`、`backend.market.yfinance_backtest`、`backend.research.batch_duckdb`、`backend.research.batch_research_result`、`backend.research.indicator_research`、`backend.settings.app_settings`、`backend.storage.market_database`、`backend.strategies.strategy_registry`、`frontend.charts.equity_chart`、`frontend.charts.lightweight_chart`、`frontend.charts.performance_charts`、`frontend.components.ui_common`
 - 被依賴模組：`benchmarks.benchmark_workers`、`frontend.app`、`frontend.pages.indicator_research_page`、`frontend.pages.stock_research_page`、`tests.test_r8_yfinance`
 - 外部套件：`PySide6`、`pandas`
 
@@ -6217,6 +6335,14 @@ Load daily SQLite bars with calendar-validated availability.
 尚未提供函式說明
 
 #### `run`
+
+尚未提供函式說明
+
+#### `attach_task_queue`
+
+尚未提供函式說明
+
+#### `open_saved_result`
 
 尚未提供函式說明
 
@@ -6355,6 +6481,14 @@ Sequential environment-file execution.
 - 依賴模組：`backend.backtest.backtest_environment`
 - 被依賴模組：`frontend.app`
 - 外部套件：`PySide6`
+
+#### `add_paths`
+
+尚未提供函式說明
+
+#### `add_current`
+
+尚未提供函式說明
 
 #### `start`
 
@@ -8182,6 +8316,8 @@ backend.backtest.backtest_batch_executor -> backend.backtest.backtest_task_plan
 backend.backtest.backtest_batch_executor -> backend.backtest.worker_market_manager
 backend.backtest.backtest_batch_executor -> backend.computing.computing_engine
 backend.backtest.backtest_batch_executor -> backend.computing.computing_profile
+backend.backtest.backtest_environment -> backend.backtest.benchmark_analysis
+backend.backtest.backtest_environment -> backend.backtest.position_management
 backend.backtest.backtest_environment_v2 -> backend.backtest.backtest_environment
 backend.backtest.backtest_environment_v2 -> backend.backtest.backtest_task_plan
 backend.backtest.backtest_market_adapter -> backend.market.market_calendar
@@ -8192,10 +8328,14 @@ backend.backtest.backtest_runner -> backend.backtest.performance_analysis
 backend.backtest.backtest_runner -> backend.strategies.strategy_contract
 backend.backtest.backtest_task -> backend.backtest.backtest_profiler
 backend.backtest.backtest_task -> backend.backtest.backtest_runner
+backend.backtest.backtest_task -> backend.backtest.position_management
 backend.backtest.backtest_task -> backend.backtest.worker_market_manager
 backend.backtest.backtest_task -> backend.computing.backend_registry
 backend.backtest.backtest_task -> backend.strategies.strategy_registry
+backend.backtest.backtest_task_plan -> backend.backtest.position_management
 backend.backtest.backtest_task_plan -> backend.strategies.strategy_registry
+backend.backtest.benchmark_analysis -> backend.backtest.backtest_market_adapter
+backend.backtest.benchmark_analysis -> backend.market.calendar_providers.exchange_provider
 backend.backtest.execution_portfolio -> backend.backtest.numerical.numerical_precision
 backend.backtest.execution_portfolio -> backend.strategies.strategy_contract
 backend.backtest.numerical.numerical_backtest -> backend.backtest.backtest_profiler
@@ -8334,7 +8474,9 @@ backend.research.batch_duckdb -> backend.strategies.strategy_contract
 backend.research.batch_research_result -> backend.backtest.backtest_runner
 backend.research.batch_research_result -> backend.backtest.numerical.numerical_full_result
 backend.research.batch_research_result -> backend.backtest.performance_analysis
+backend.research.batch_research_result -> backend.backtest.position_management
 backend.research.batch_research_result -> backend.research.batch_duckdb
+backend.research.batch_research_result -> backend.strategies.strategy_registry
 backend.research.indicator_research -> backend.computing.backend_registry
 backend.research.indicator_research -> backend.computing.computing_engine
 backend.research.indicator_research -> backend.computing.computing_profile
@@ -8350,6 +8492,8 @@ backend.research.stock_research -> backend.research.stock_classification
 backend.research.stock_research -> backend.research.stock_features
 backend.research.stock_research -> backend.settings.app_settings
 backend.research.xlsx_safe_update -> backend.research.indicator_research
+backend.settings.app_settings -> backend.backtest.benchmark_analysis
+backend.settings.app_settings -> backend.backtest.position_management
 backend.storage.market_database -> backend.market.schema
 backend.storage.market_database -> backend.market.validator
 backend.storage.market_excel_export -> backend.storage.market_database
@@ -8434,6 +8578,7 @@ frontend.app -> frontend.pages.stock_research_page
 frontend.app -> frontend.pages.task_queue_page
 frontend.charts.equity_chart -> frontend.components.ui_common
 frontend.charts.lightweight_chart -> frontend.components.ui_common
+frontend.charts.performance_charts -> backend.backtest.benchmark_analysis
 frontend.components.research_views -> backend.research.batch_duckdb
 frontend.components.research_views -> backend.research.batch_research_result
 frontend.pages.advanced_analysis_page -> backend.research.batch_research_result
@@ -8444,13 +8589,16 @@ frontend.pages.backtest_page -> backend.backtest.backtest_market_adapter
 frontend.pages.backtest_page -> backend.backtest.backtest_runner
 frontend.pages.backtest_page -> backend.backtest.backtest_task
 frontend.pages.backtest_page -> backend.backtest.backtest_task_plan
+frontend.pages.backtest_page -> backend.backtest.benchmark_analysis
 frontend.pages.backtest_page -> backend.backtest.numerical.numerical_full_result
 frontend.pages.backtest_page -> backend.backtest.performance_analysis
+frontend.pages.backtest_page -> backend.backtest.position_management
 frontend.pages.backtest_page -> backend.computing.backend_registry
 frontend.pages.backtest_page -> backend.computing.computing_engine
 frontend.pages.backtest_page -> backend.computing.computing_profile
 frontend.pages.backtest_page -> backend.market.calendar_providers.exchange_provider
 frontend.pages.backtest_page -> backend.market.yfinance_backtest
+frontend.pages.backtest_page -> backend.research.batch_duckdb
 frontend.pages.backtest_page -> backend.research.batch_research_result
 frontend.pages.backtest_page -> backend.research.indicator_research
 frontend.pages.backtest_page -> backend.settings.app_settings
@@ -8458,6 +8606,7 @@ frontend.pages.backtest_page -> backend.storage.market_database
 frontend.pages.backtest_page -> backend.strategies.strategy_registry
 frontend.pages.backtest_page -> frontend.charts.equity_chart
 frontend.pages.backtest_page -> frontend.charts.lightweight_chart
+frontend.pages.backtest_page -> frontend.charts.performance_charts
 frontend.pages.backtest_page -> frontend.components.ui_common
 frontend.pages.benchmark_page -> backend.backtest.backtest_environment
 frontend.pages.benchmark_page -> benchmarks.benchmark_workers
@@ -8641,11 +8790,12 @@ workspace.f_tests.test_stock_research -> backend.research.stock_research
 
 ## 6. 架構診斷
 
-- 循環依賴數量：2
+- 循環依賴數量：3
 - 掃描錯誤數量：0
 
 ### 循環依賴
 
+- ['backend.backtest.benchmark_analysis', 'backend.backtest.backtest_market_adapter', 'backend.settings.app_settings', 'backend.backtest.benchmark_analysis']
 - ['backend.backtest.numerical.numerical_backtest', 'backend.backtest.numerical.numerical_jit', 'backend.backtest.numerical.numerical_backtest']
 - ['backend.research.indicator_research', 'backend.research.xlsx_safe_update', 'backend.research.indicator_research']
 

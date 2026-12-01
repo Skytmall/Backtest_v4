@@ -357,7 +357,7 @@ class SettingsEditor(QWidget):
                 )
 
                 if isinstance(chosen, dict):
-                    group = QGroupBox({"application":"應用程式", "history":"歷史資料", "storage":"儲存位置", "paths":"資料夾", "market":"市場資料", "interface":"介面", "indicator_research":"通用公式研究"}.get(key, key))
+                    group = QGroupBox({"application":"應用程式", "history":"歷史資料", "storage":"儲存位置", "paths":"資料夾", "market":"市場資料", "interface":"介面", "indicator_research":"通用公式研究", "position_management":"全域交易部位覆寫", "benchmark":"大盤基準"}.get(key, key))
                     group_layout = QVBoxLayout(group)
                     build_group(
                         inherited if isinstance(inherited, dict) else {},
@@ -536,7 +536,7 @@ class SettingsEditor(QWidget):
                           "exports":"匯出", "backtests":"回測結果", "reports":"報告",
                           "logs":"紀錄", "environments":"環境檔", "default_interval":"預設週期",
                           "theme":"主題", "language":"語言",
-                          "excel_language":"Excel 輸出語言", "excel_decimal_places":"小數點顯示位數"}.get(key, key)
+                          "enabled":"啟用", "symbol":"基準代碼", "market":"基準市場", "calendar_exchange":"交易所日曆代碼", "buy_pct":"單次買進：可用現金百分比", "sell_pct":"單次賣出：持股百分比", "excel_language":"Excel 輸出語言", "excel_decimal_places":"小數點顯示位數"}.get(key, key)
                 )
 
                 form.addRow(display_name, wrapper)

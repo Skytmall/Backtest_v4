@@ -49,6 +49,7 @@ FIELDS = (
     "parameters",
     "coverage_ratio",
     "missing_dates",
+    "position_management",
     *METRICS,
 )
 
@@ -90,6 +91,10 @@ def result_row(record, run_id, audits):
         ),
     }
 
+    from backend.backtest.position_management import effective_ratios
+    from backend.strategies.strategy_registry import get_strategy_definition
+    ratios = effective_ratios(get_strategy_definition(record.strategy_key), settings.get("position_management"))
+    row["position_management"] = json.dumps({"buy_cash_ratio": ratios[0], "sell_position_ratio": ratios[1]})
     row.update({key: "" for key in METRICS})
 
     if not record.success:
@@ -215,6 +220,7 @@ def save_batch_result(
             "success_count": successful,
             "failed_count": total - successful,
             "metrics": list(METRICS),
+            "position_management": environment.get("position_management"),
         }
 
         with (staging / "metadata.json").open(

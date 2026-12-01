@@ -119,6 +119,8 @@ class NumericalStrategySignals:
     valid_signals: np.ndarray
 
     liquidate_at_final_open: bool = False
+    buy_cash_ratio: float = 0.0
+    sell_position_ratio: float = 0.0
 
     @property
     def bar_count(self) -> int:

@@ -22,6 +22,7 @@ from backend.backtest.numerical.numerical_portfolio import (
     ACTION_BUY,
     ACTION_SELL,
     STATUS_SUCCESS,
+    STATUS_INVALID_QUANTITY,
     calculate_transaction_costs,
     apply_position_fill,
     calculate_position_equity,
@@ -144,6 +145,8 @@ def numerical_backtest_kernel(
     event_year_slots=None,
     year_trade_counts=None,
     year_observed=None,
+    buy_cash_ratio=0.0,
+    sell_position_ratio=0.0,
 ):
     """Execute numerical events in chronological order.
 
@@ -322,6 +325,23 @@ def numerical_backtest_kernel(
                     rejection_count += 1
 
                     continue
+
+                overridden = False
+                if action == ACTION_BUY and buy_cash_ratio > 0.0:
+                    quantity = np.floor(cash * buy_cash_ratio / (price * (1.0 + commission_rate)))
+                    overridden = True
+                elif action == ACTION_SELL and sell_position_ratio > 0.0:
+                    quantity = np.floor(position * sell_position_ratio)
+                    overridden = True
+                if overridden and quantity <= 0.0:
+                    if record_details:
+                        rejection_meta[rejection_count, 0] = order_id
+                        rejection_meta[rejection_count, 1] = event_index
+                        rejection_meta[rejection_count, 2] = STATUS_INVALID_QUANTITY
+                    rejection_count += 1
+                    continue
+                if overridden and record_details:
+                    order_values[order_id - 1] = quantity
 
                 (
                     status,
@@ -920,6 +940,8 @@ def run_numerical_backtest(
                 event_year_slots,
                 year_trade_counts,
                 year_observed,
+                signals.buy_cash_ratio,
+                signals.sell_position_ratio,
             )
 
         if jit_cache_before is not None:

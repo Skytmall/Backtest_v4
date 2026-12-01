@@ -22,6 +22,8 @@ class EquityChart(QWidget):
         self._start = 0
         self._end = 0
         self._hover = None
+        self._drag = None
+        self._base_equity = None
         self.setMouseTracking(True)
         self.setMinimumHeight(340)
 
@@ -45,6 +47,7 @@ class EquityChart(QWidget):
             if not math.isfinite(peak) or peak <= 0:
                 raise ValueError("Initial equity must be finite and positive.")
         self._equity = values.tolist()
+        self._base_equity = float(initial_equity) if initial_equity is not None else (self._equity[0] if self._equity else None)
         drawdown = []
 
         for value in self._equity:
@@ -145,6 +148,16 @@ class EquityChart(QWidget):
 
         painter.setPen(QPen(color, 2))
         painter.drawPath(path)
+        if self._hover is not None and self._start <= self._hover < self._end:
+            i = self._hover - self._start
+            x = area.left() + (i / (len(values) - 1) if len(values) > 1 else .5) * area.width()
+            y = area.bottom() - (values[i] - minimum) / (maximum - minimum) * area.height()
+            painter.setPen(QPen(QColor("#888888"), 1, Qt.PenStyle.DashLine))
+            painter.drawLine(QPointF(x, area.top()), QPointF(x, area.bottom()))
+            painter.drawLine(QPointF(area.left(), y), QPointF(area.right(), y))
+        if self._drag is not None and self._drag[0] == Qt.MouseButton.RightButton:
+            left, right = sorted((self._drag[1], self._drag[2]))
+            painter.fillRect(QRectF(left, area.top(), right-left, area.height()).intersected(area), QColor(100, 140, 180, 50))
         if len(values) == 1:
             painter.setBrush(color)
             painter.drawEllipse(point, 4, 4)
@@ -227,15 +240,57 @@ class EquityChart(QWidget):
         event.accept()
 
     def mouseDoubleClickEvent(self, event):
+        self._drag = None
         self._start, self._end = 0, len(self._equity)
         self.update()
+
+    def _x_fraction(self, x):
+        return max(0., min(1., (x - 110) / max(1, self.width() - 170)))
+
+    def mousePressEvent(self, event):
+        if self._equity and event.button() in (Qt.MouseButton.LeftButton, Qt.MouseButton.RightButton):
+            x = event.position().x()
+            self._drag = (event.button(), x, x, self._start, self._end)
+            event.accept()
+        else:
+            super().mousePressEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        if self._drag is not None:
+            button, x, _, start, end = self._drag
+            if button == Qt.MouseButton.RightButton and abs(event.position().x() - x) > 6:
+                a, b = sorted((self._x_fraction(x), self._x_fraction(event.position().x())))
+                self._start = start + round(a * (end - start - 1))
+                self._end = min(end, max(self._start + 1, start + round(b * (end - start - 1)) + 1))
+            self._drag = None
+            self.update()
+            event.accept()
+        else:
+            super().mouseReleaseEvent(event)
 
     def mouseMoveEvent(self, event):
         if not self._equity:
             return
-        frac = max(0., min(1., (event.position().x() - 110) / max(1, self.width() - 170)))
-        index = self._start + round(frac * max(self._end - self._start - 1, 0))
-        self.setToolTip(f"{self._dates[index]}\n資產：{self._equity[index]:,.2f}\n回撤：{self._drawdown[index]:.2f}%\nCtrl+滾輪縮放，雙擊重設")
+        x = event.position().x()
+        if self._drag is not None:
+            button, origin, _, start, end = self._drag
+            self._drag = (button, origin, x, start, end)
+            if button == Qt.MouseButton.LeftButton:
+                count = end - start
+                shift = round((origin - x) / max(1, self.width()-170) * max(count-1, 1))
+                self._start = max(0, min(len(self._equity)-count, start+shift))
+                self._end = self._start + count
+        index = self._start + round(self._x_fraction(x) * max(self._end - self._start - 1, 0))
+        self._hover = index
+        ret = (self._equity[index] / self._base_equity - 1) * 100 if self._base_equity else None
+        change = f"\n累積報酬：{ret:.2f}%" if ret is not None else ""
+        self.setToolTip(f"{self._dates[index]}\n資產：{self._equity[index]:,.2f}{change}\n回撤：{self._drawdown[index]:.2f}%\nCtrl+滾輪縮放、左鍵平移、右鍵框選、雙擊重設")
+        self.update()
+
+    def leaveEvent(self, event):
+        self._hover = None
+        self.update()
+        super().leaveEvent(event)
 
     def paintEvent(self, event) -> None:
         painter = QPainter(self)

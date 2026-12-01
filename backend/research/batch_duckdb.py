@@ -193,3 +193,25 @@ def restore_result(path, task_id):
         raise ValueError(f'Unsupported result kind: {kind}')
     finally:
         con.close()
+
+
+def read_market(path, instrument):
+    """Read the shared saved market frame for a selected task only."""
+    con = _connect(path, read_only=True)
+    try:
+        row = con.execute('SELECT table_name FROM market_index WHERE instrument = ?', [str(instrument)]).fetchone()
+        if row is None:
+            return None
+        name = row[0]
+        if not name.startswith('market_') or not name[7:].isdigit():
+            raise ValueError('Invalid market table name')
+        frame = con.execute('SELECT * FROM "' + name + '"').fetchdf()
+        for col in ('open_at', 'timestamp', 'available_at'):
+            if col in frame:
+                frame[col] = pd.to_datetime(frame[col], utc=True)
+        for col in ('open', 'high', 'low', 'close', 'volume'):
+            if col in frame:
+                frame[col] = pd.to_numeric(frame[col], errors='coerce')
+        return frame
+    finally:
+        con.close()

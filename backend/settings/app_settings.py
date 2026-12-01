@@ -67,6 +67,8 @@ DEFAULTS: dict[str, Any] = {
         "commission_rate": "0",
         "sell_tax_rate": "0",
     },
+    "benchmark": {"enabled": True, "symbol": "^TWII", "market": "TWSE", "calendar_exchange": "XTAI"},
+    "position_management": {"enabled": False, "buy_pct": "100", "sell_pct": "100"},
     "task_queue": {
         "error_policy": "skip_annotated",
     },
@@ -211,6 +213,10 @@ class AppSettings:
         print(f"[DEBUG][Computing] merged computing={merged.get('computing', '<missing>')!r}", flush=True)
         self._validate_computing(merged)
         validate_research_excel_options(merged["indicator_research"])
+        from backend.backtest.position_management import normalize_position_management
+        normalize_position_management(merged["position_management"])
+        from backend.backtest.benchmark_analysis import normalize_benchmark
+        normalize_benchmark(merged["benchmark"])
         return merged
 
     def save_global(self, settings: Mapping[str, Any]) -> None:
@@ -454,6 +460,10 @@ class AppSettings:
     @staticmethod
     def _validate(settings: Mapping[str, Any]) -> None:
         AppSettings._validate_computing(settings)
+        from backend.backtest.position_management import normalize_position_management
+        normalize_position_management(settings.get("position_management"))
+        from backend.backtest.benchmark_analysis import normalize_benchmark
+        normalize_benchmark(settings.get("benchmark"))
 
         research = settings.get("indicator_research")
         if not isinstance(research, dict):

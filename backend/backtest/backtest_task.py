@@ -12,7 +12,9 @@ from backend.backtest.backtest_profiler import (
 )
 
 from backend.backtest.backtest_runner import BacktestRunner
-from backend.strategies.strategy_registry import create_strategy_with_parameters
+from backend.strategies.strategy_registry import create_strategy_with_parameters, get_strategy_definition
+from backend.backtest.position_management import effective_ratios
+from dataclasses import replace
 from backend.computing.backend_registry import BackendRegistry
 from backend.backtest.worker_market_manager import (
     WorkerMarketManager,
@@ -128,6 +130,8 @@ def _run_python(
         initial_cash=settings["initial_cash"],
         commission_rate=settings["commission_rate"],
         sell_tax_rate=settings["sell_tax_rate"],
+        buy_cash_ratio=settings.get("_buy_cash_ratio", 0.0),
+        sell_position_ratio=settings.get("_sell_position_ratio", 0.0),
     )
 
     return runner.run(
@@ -211,6 +215,14 @@ def _execute_backtest(
             parameters,
         )
 
+    definition = get_strategy_definition(strategy_key)
+    buy_ratio, sell_ratio = effective_ratios(definition, settings.get("position_management"))
+    if definition.position_override_sides is not None and (buy_ratio or sell_ratio):
+        configure = getattr(strategy, "configure_capital_override", None)
+        if not callable(configure):
+            raise ValueError("Declared override sides require configure_capital_override")
+        configure(buy_ratio, sell_ratio)
+    settings = dict(settings, _buy_cash_ratio=buy_ratio, _sell_position_ratio=sell_ratio)
     actual_backend = requested_backend
 
     fallback_reason = None
@@ -283,6 +295,9 @@ def _execute_backtest(
                     market_data,
                     verify=verify_signals,
                 )
+
+            if buy_ratio or sell_ratio:
+                signals = replace(signals, buy_cash_ratio=buy_ratio, sell_position_ratio=sell_ratio)
 
             with profile_stage("backend_backtest"):
 

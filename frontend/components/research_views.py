@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
     QFormLayout, QLabel, QPushButton,
     QComboBox, QSpinBox, QTableView,
     QFileDialog, QSlider, QDialog,
-    QDialogButtonBox,
+    QDialogButtonBox, QCheckBox, QListWidget, QListWidgetItem,
 )
 
 from matplotlib.figure import Figure
@@ -66,7 +66,9 @@ def read_results(paths, existing=None):
                                     keep_default_na=False)
                 meta_path = Path(path).with_name("metadata.json")
                 metadata = json.loads(meta_path.read_text(encoding="utf-8-sig")) if meta_path.is_file() else {}
-            frame["environment_name"] = Path(metadata.get("source_environment") or path).stem
+            frame["environment_name"] = Path(metadata.get("source_environment") or Path(path).parent.name).stem
+            environment = metadata.get("environment") or {}
+            frame["period"] = (str(environment.get("start_date", "?")) + " ~ " + str(environment.get("end_date", "?"))) if environment.get("filter_dates") else "全部行情／未知期間"
             for key in OPTIONAL_METRICS:
                 if key not in frame:
                     frame[key] = np.nan
@@ -88,6 +90,7 @@ def read_results(paths, existing=None):
             ):
                 raise ValueError("無效參數內容")
 
+            frame["parameters"] = [json.dumps(value, ensure_ascii=False, sort_keys=True, default=str) for value in parameters]
             expanded = pd.DataFrame(
                 parameters, index=frame.index
             ).add_prefix("param:")
@@ -262,11 +265,12 @@ class FrameModel(QAbstractTableModel):
 
 class HistoricalResultsPage(QWidget):
 
-    def __init__(self, settings, on_transfer, parent=None):
+    def __init__(self, settings, on_transfer, parent=None, on_open_result=None):
         super().__init__(parent)
 
         self.settings = settings
         self.on_transfer = on_transfer
+        self.on_open_result = on_open_result
         self.data = pd.DataFrame()
         self.filtered = pd.DataFrame()
         self.page = 0
@@ -337,6 +341,7 @@ class HistoricalResultsPage(QWidget):
         self.table = QTableView()
         self.table.setModel(self.model)
         self.table.setAlternatingRowColors(True)
+        self.table.doubleClicked.connect(self.open_detail)
         layout.addWidget(self.table, 1)
 
         controls = QHBoxLayout()
@@ -475,7 +480,7 @@ class HistoricalResultsPage(QWidget):
 
         columns = [
             key for key in (
-                "environment_name", *IDENTITY,
+                "environment_name", "period", *IDENTITY,
                 *parameter_columns(frame),
                 *METRICS,
                 "error",
@@ -489,6 +494,21 @@ class HistoricalResultsPage(QWidget):
             f"{self.page + 1}/{total} 頁 | "
             f"{len(self.filtered):,} 組"
         )
+
+    def open_detail(self, index):
+        if not index.isValid() or self.on_open_result is None:
+            return
+        row = self.filtered.iloc[self.page * self.page_size.value() + index.row()]
+        path = Path(row["_source_file"])
+        if path.suffix.lower() != ".duckdb":
+            path = path.with_name("results.duckdb")
+        if not path.is_file() or row["status"] != "completed":
+            self.info.setText("無可還原的完整結果；保留表格績效。")
+            return
+        try:
+            self.on_open_result(path, str(row["task_id"]), row)
+        except Exception as exc:
+            self.info.setText(str(exc))
 
     def compare_batches(self):
         if self.data.empty:
@@ -516,6 +536,7 @@ class BatchComparisonDialog(QDialog):
         layout = QVBoxLayout(self)
         self.rows, self.cols, self.metric, self.stat = (QComboBox() for _ in range(4))
         choices = [("ENV / 批次", "run_id"), ("股票", "instrument"), ("策略", "strategy"),
+                   ("回測期間", "period"), ("ENV 名稱", "environment_name"),
                    ("完整參數", "parameters"), ("運算後端", "backend")]
         choices += [(c.removeprefix("param:"), c) for c in parameter_columns(data)]
         self.cols.addItem("不分組", None)
@@ -534,6 +555,18 @@ class BatchComparisonDialog(QDialog):
                              ("績效指標", self.metric), ("統計方式", self.stat)):
             controls.addRow(title, combo)
             combo.currentIndexChanged.connect(self.refresh)
+        self.selected_runs = QListWidget()
+        self.selected_runs.setMaximumHeight(96)
+        for run, group in data.groupby("run_id", sort=False):
+            name = group["environment_name"].iloc[0] if "environment_name" in group else str(run)
+            item = QListWidgetItem(f"{name} | {run}")
+            item.setData(Qt.ItemDataRole.UserRole, run)
+            item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+            item.setCheckState(Qt.CheckState.Checked)
+            self.selected_runs.addItem(item)
+        controls.addRow("參與比較的批次", self.selected_runs)
+        self.common_only = QCheckBox("僅保留共同股票＋策略＋完整參數（預設關閉）")
+        controls.addRow(self.common_only)
         layout.addLayout(controls)
         self.info = QLabel("各批次及總計為樣本統計，非合併投資組合績效。")
         layout.addWidget(self.info)
@@ -544,6 +577,8 @@ class BatchComparisonDialog(QDialog):
             view.setModel(model)
             view.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
             layout.addWidget(view, weight)
+        self.selected_runs.itemChanged.connect(self.refresh)
+        self.common_only.toggled.connect(self.refresh)
         self.refresh()
 
     def refresh(self, *_):
@@ -552,16 +587,22 @@ class BatchComparisonDialog(QDialog):
             self.pivot.set_frame(pd.DataFrame())
             return
         metric, stat = self.metric.currentData(), self.stat.currentData()
-        frame = self.data
+        selected = [self.selected_runs.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.selected_runs.count()) if self.selected_runs.item(i).checkState() == Qt.CheckState.Checked]
+        frame = self.data.loc[self.data["run_id"].isin(selected)]
         valid = frame.loc[frame["status"].eq("completed")].copy()
+        if self.common_only.isChecked() and selected:
+            keys = ["instrument", "strategy", "parameters"]
+            counts = valid.groupby(keys, dropna=False)["run_id"].transform("nunique")
+            valid = valid.loc[counts.eq(len(selected))]
         totals = []
         for run, group in list(frame.groupby("run_id", sort=False)) + [("總計", frame)]:
             success = group.loc[group["status"].eq("completed")]
-            values = success[metric]
+            compared = valid if run == "總計" else valid.loc[valid["run_id"].eq(run)]
+            values = compared[metric]
             totals.append({"批次": run, "總組數": len(group), "成功": len(success),
-                           "非成功": len(group)-len(success), "有效指標數": int(values.count()),
+                           "非成功": len(group)-len(success), "比較樣本": len(compared), "有效指標數": int(values.count()),
                            "指標統計": values.agg(stat) if len(values) else np.nan,
-                           "交易次數合計": success["completed_trades"].sum(min_count=1)})
+                           "交易次數合計": compared["completed_trades"].sum(min_count=1)})
         self.totals.set_frame(pd.DataFrame(totals))
         row, col = self.rows.currentData(), self.cols.currentData()
         if valid.empty or col == row:
@@ -569,11 +610,28 @@ class BatchComparisonDialog(QDialog):
             self.info.setText("沒有成功樣本，或列欄分組相同。")
             return
         self.info.setText("各批次及總計為樣本統計，非合併投資組合績效。")
-        if col is None:
-            result = valid.groupby(row, dropna=False)[metric].agg(stat).reset_index()
-        else:
-            result = valid.groupby([row, col], dropna=False)[metric].agg(stat).unstack(col).reset_index()
-        self.pivot.set_frame(result)
+        try:
+            # Data are read from independent saved databases; only the selected
+            # metrics and group columns enter the in-memory DuckDB query.
+            import duckdb
+            function = {"mean":"avg", "median":"median", "std":"stddev_samp", "max":"max", "min":"min", "count":"count"}[stat]
+            query_data = pd.DataFrame({"row_key": valid[row].astype("string"), "metric_value": valid[metric]})
+            if col is not None:
+                query_data["col_key"] = valid[col].astype("string")
+            con = duckdb.connect(":memory:")
+            try:
+                con.register("selected_results", query_data)
+                if col is None:
+                    result = con.execute(f"SELECT row_key, {function}(metric_value) AS value FROM selected_results GROUP BY row_key ORDER BY row_key").fetchdf().rename(columns={"row_key": row, "value": metric})
+                else:
+                    grouped = con.execute(f"SELECT row_key, col_key, {function}(metric_value) AS value FROM selected_results GROUP BY row_key, col_key ORDER BY row_key, col_key").fetchdf()
+                    result = grouped.pivot(index="row_key", columns="col_key", values="value").reset_index().rename(columns={"row_key": row})
+            finally:
+                con.close()
+            self.pivot.set_frame(result)
+        except Exception as exc:
+            self.info.setText("樞紐查詢失敗：" + str(exc))
+            self.pivot.set_frame(pd.DataFrame())
 
 
 class CompositionView(QWidget):

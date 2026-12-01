@@ -231,10 +231,14 @@ def _validate_legacy_environment(data: dict) -> dict:
     ):
         raise ValueError("有效參數組合不得為空。")
 
-    return {
-        key: params[key]
-        for key in REQUIRED_FIELDS
-    }
+    result = {key: params[key] for key in REQUIRED_FIELDS}
+    if "position_management" in params:
+        from backend.backtest.position_management import normalize_position_management
+        result["position_management"] = normalize_position_management(params["position_management"])
+    if "benchmark" in params:
+        from backend.backtest.benchmark_analysis import normalize_benchmark
+        result["benchmark"] = normalize_benchmark(params["benchmark"])
+    return result
 
 
 

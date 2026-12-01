@@ -34,8 +34,6 @@ def clean(root):
     actual = Path(git(root, 'rev-parse', '--show-toplevel').decode('utf-8').strip()).resolve()
     if actual != Path(root).resolve():
         raise RuntimeError('Not the intended Git work tree.')
-    if git(root, 'status', '--porcelain=v1', '-z', '--untracked-files=no'):
-        raise RuntimeError('Work tree/index is not clean; commit reviewed changes or store them separately. No files modified.')
     for name in ('MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'rebase-merge', 'rebase-apply', 'sequencer'):
         value = Path(git(root, 'rev-parse', '--git-path', name).decode('utf-8').strip())
         if not value.is_absolute():
@@ -123,42 +121,80 @@ def sync_index(root):
                     '-File', str(root / SYNC_SCRIPT)], cwd=root, check=True)
 
 
-def rollback(root, base):
+def patch_paths(root, blob):
+    proc = subprocess.run(['git', '-C', str(root), 'apply', '--numstat', '-z', '-'],
+                          input=blob, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if proc.returncode:
+        raise RuntimeError('Cannot read patch paths: ' + proc.stderr.decode('utf-8', errors='replace'))
+    result = set()
+    for entry in proc.stdout.split(b'\0'):
+        if not entry:
+            continue
+        fields = entry.split(b'\t', 2)
+        if len(fields) != 3 or not fields[2]:
+            raise RuntimeError('Rename/copy patches are not supported by this updater.')
+        result.add(fields[2].decode('utf-8'))
+    if not result:
+        raise RuntimeError('Patch is empty.')
+    return result
+
+
+def check_conflicts(root, base, targets):
+    dirty = changed(root) | changed(root, '--cached', base)
+    others = untracked(root)
+    conflict = dirty & targets
+    for name in others:
+        if any(name == target or name.startswith(target + '/') or target.startswith(name + '/') for target in targets):
+            conflict.add(name)
+    if conflict:
+        raise RuntimeError('Update conflicts with existing files: ' + ', '.join(sorted(conflict)))
+    return dirty, others
+
+
+def unrelated_state(root, targets, base):
+    # Compare exact diffs and staged entries, not just the names of changed files.
+    exclude = [':(exclude,literal)' + p for p in sorted(targets)]
+    return (git(root, 'diff', '--binary', '--no-ext-diff', '--', '.', *exclude),
+            git(root, 'diff', '--cached', '--binary', '--no-ext-diff', base, '--', '.', *exclude),
+            untracked(root))
+
+
+def rollback(root, base, targets):
     if head(root) != base:
         raise RuntimeError('HEAD changed during update. Automatic rollback refused; inspect Git history.')
-    affected = changed(root, base) | changed(root, '--cached', base)
+    affected = (changed(root, base) | changed(root, '--cached', base)) & targets
     if affected:
         git(root, 'restore', '--source=' + base, '--staged', '--worktree', '--', *sorted(affected), echo=True)
-    leftovers = untracked(root)
-    if leftovers:
-        print('Untracked test outputs retained:', sorted(leftovers), flush=True)
-    print('Tracked files and Git index restored to', base, flush=True)
+    print('Only update paths restored to', base, flush=True)
 
 
 def execute(root, manifest, *, apply=False, sync=sync_index):
     root = Path(root).resolve()
     data, blob = read_package(manifest)
     base = clean(root)
-    original_untracked = untracked(root)
     if base != data['base_commit']:
         raise RuntimeError(f'Base commit mismatch: expected {data["base_commit"]}, actual {base}')
-    # Confirm required project integration paths before any changes.
     for name in (*DOCS, *INDEXES, SYNC_SCRIPT):
         if not (root / name).is_file():
             raise RuntimeError('Required project path missing: ' + name)
+    patched = patch_paths(root, blob)
+    permitted = set(DOCS[1:]) | set(INDEXES)
+    targets = patched | permitted
+    check_conflicts(root, base, targets)
+    original = unrelated_state(root, targets, base)
     apply_patch(root, blob, True)
     print('PATCH CHECK PASS', base, flush=True)
     if not apply:
         return base
     try:
         apply_patch(root, blob, False)
-        patched = changed(root, '--cached', base)
-        if not patched:
+        if not (changed(root, '--cached', base) & patched):
             raise RuntimeError('Patch has no changes.')
         staged_tree = git(root, 'write-tree')
         run_tests(root, data['tests'])
-        if head(root) != base or changed(root) or git(root, 'write-tree') != staged_tree or untracked(root) != original_untracked:
-            raise RuntimeError('Tests changed tracked files, index, HEAD or created unexpected untracked files.')
+        if (head(root) != base or changed(root) & targets or git(root, 'write-tree') != staged_tree
+                or unrelated_state(root, targets, base) != original):
+            raise RuntimeError('Tests changed files or index unexpectedly.')
         note = (f'## Git update: {data["message"]}\n\n'
                 f'- Date: {datetime.now().astimezone().isoformat(timespec="seconds")}\n'
                 f'- Base: `{base}`\n- Patch SHA-256: `{data["patch_sha256"]}`\n'
@@ -168,23 +204,22 @@ def execute(root, manifest, *, apply=False, sync=sync_index):
         for name in DOCS[1:]:
             append_note(root, name, note)
         sync(root)
-        permitted = set(DOCS[1:]) | set(INDEXES)
-        if head(root) != base or git(root, 'write-tree') != staged_tree or changed(root) - permitted or untracked(root) != original_untracked:
+        if (head(root) != base or git(root, 'write-tree') != staged_tree or (changed(root) & targets) - permitted
+                or unrelated_state(root, targets, base) != original):
             raise RuntimeError('Unexpected changes during documentation/index update.')
-        for name in sorted(permitted):
-            if not (root / name).is_file():
-                raise RuntimeError('Index/document missing after sync: ' + name)
         git(root, 'add', '--', *sorted(permitted))
-        if changed(root) or untracked(root) != original_untracked:
-            raise RuntimeError('Unexpected unstaged files before commit.')
-        git(root, 'commit', '-m', data['message'], echo=True)
+        if changed(root) & targets or unrelated_state(root, targets, base) != original:
+            raise RuntimeError('Unexpected changes before commit.')
+        # --only commits named paths, leaving unrelated staged files staged.
+        commit_paths = changed(root, '--cached', base) & targets
+        git(root, 'commit', '--only', '-m', data['message'], '--', *sorted(commit_paths), echo=True)
     except BaseException:
-        rollback(root, base)
+        rollback(root, base, targets)
         raise
     result = head(root)
     print('UPDATE PASS', result, flush=True)
-    if git(root, 'status', '--porcelain=v1', '-z', '--untracked-files=no'):
-        print('WARNING: post-commit working tree is not clean; inspect git status.', flush=True)
+    if unrelated_state(root, targets, result) != original:
+        print('WARNING: unrelated worktree/index changed; inspect git status.', flush=True)
     return result
 
 

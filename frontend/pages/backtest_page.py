@@ -57,6 +57,8 @@ from PySide6.QtWidgets import (
 
 from backend.settings.app_settings import AppSettings, validate_market_data_policy
 from backend.research.batch_research_result import save_batch_result
+from backend.backtest.benchmark_analysis import BENCHMARK_KEY, normalize_benchmark, benchmark_metrics, relative_metrics
+from frontend.charts.performance_charts import PerformanceCharts
 from backend.backtest.backtest_environment import (
     load_environment,
     save_environment,
@@ -371,6 +373,7 @@ class BacktestWorker(QThread):
         instruments=None,
         strategy_entries=None,
         policy_source="explicit", confirm_missing=None, error_policy="strict",
+        position_management=None, benchmark=None,
     ) -> None:
         super().__init__(parent)
         self.filename = filename
@@ -392,6 +395,8 @@ class BacktestWorker(QThread):
         self.policy_source = policy_source
         self.confirm_missing = confirm_missing
         self.error_policy = error_policy
+        self.position_management = position_management
+        self.benchmark = normalize_benchmark(benchmark)
         self.strategy_parameters = (
             dict(strategy_parameters)
             if strategy_parameters is not None
@@ -454,7 +459,7 @@ class BacktestWorker(QThread):
                     "行情存在缺漏，使用已取得的行情進行回測。",
                     "缺漏日可能出現未觀察到的交易訊號或價格變動，並影響成交與績效。",
                     "缺漏日不會填入虛構數值。",
-                    "Sharpe 因資料缺漏而不提供。",
+                    "Sharpe 依已觀察日報酬估計，缺漏可能影響年化。",
                 ]
             else:
                 audit["execution_safety"] = "complete"
@@ -631,6 +636,7 @@ class BacktestWorker(QThread):
                 "allow_backend_fallback": False,
                 "verify_signals": False,
                 "legacy_full_result": False,
+                "position_management": self.position_management,
             }
 
             plan = BacktestTaskGenerator().generate(
@@ -729,6 +735,20 @@ class BacktestWorker(QThread):
                     markets[instrument] = frame
                     audits[instrument] = audit
 
+            # Download the benchmark once for this environment, not once per task.
+            benchmark_frame = None
+            if self.benchmark["enabled"] and markets:
+                from backend.backtest.benchmark_analysis import download_benchmark
+                self.phase.emit("正在取得大盤基準……")
+                try:
+                    if self.filter_dates:
+                        first, last = self.start_date, self.end_date
+                    else:
+                        bounds = [pd.to_datetime(frame["timestamp"], utc=True).dt.tz_convert(TAIPEI).dt.date for frame in markets.values()]
+                        first, last = min(x.min() for x in bounds), max(x.max() for x in bounds)
+                    benchmark_frame, audits[BENCHMARK_KEY] = download_benchmark(self.benchmark, first, last, self.missing_data_policy, self.policy_source, self.confirm_missing)
+                except Exception as exc:
+                    audits[BENCHMARK_KEY] = {"symbol": self.benchmark["symbol"], "error": str(exc), "missing_data_policy": self.missing_data_policy}
             data_seconds = monotonic() - started
             execution_started = monotonic()
 
@@ -837,15 +857,18 @@ class BacktestWorker(QThread):
                 "by_instrument": audits
             })
 
-            if not getattr(self, "research_queue_mode", False):
-                self.market_data.emit({
-                    key: frame.copy(deep=True)
-                    for key, frame in markets.items()
-                })
+            # Keep shared market frames in queued DuckDB too; copy once per ENV.
+            saved_markets = {key: frame.copy(deep=True) for key, frame in markets.items()}
+            if benchmark_frame is not None:
+                saved_markets[BENCHMARK_KEY] = benchmark_frame
+            self.market_data.emit(saved_markets)
 
             if total == 1:
                 item = records[0]
                 if not item.success:
+                    if getattr(self, "research_queue_mode", False):
+                        self.batch_succeeded.emit(records)
+                        return
                     raise RuntimeError(item.error)
                 self.succeeded.emit(item)
             else:
@@ -875,6 +898,10 @@ class BacktestPage(QWidget):
         self._market_frame: pd.DataFrame | None = None
         self._batch_results = []
         self._environment_missing_data_policy = None
+        self._environment_position_management = None
+        self._environment_benchmark = None
+        self._benchmark_frame = None
+        self._benchmark_metrics = {}
         self._queue_owner = None
         self._queue_environment_path = None
         self._queue_error = None
@@ -1047,7 +1074,8 @@ class BacktestPage(QWidget):
             self._refresh_task_count
         )
 
-        self.strategy = QComboBox()
+        self.strategy = QComboBox(self)
+        self.strategy.hide()
 
         for definition in list_strategies():
             self.strategy.addItem(
@@ -1055,27 +1083,9 @@ class BacktestPage(QWidget):
                 definition.key,
             )
 
-        secondary_form.addRow(
-            "策略",
-            self.strategy,
-        )
-
-        self.strategy_parameters_panel = QWidget()
-        self.strategy_parameters_layout = QFormLayout(
-            self.strategy_parameters_panel
-        )
-        self.strategy_parameters_layout.setContentsMargins(
-            0, 0, 0, 0
-        )
-
-        self._strategy_parameter_inputs: dict[
-            str, QLineEdit
-        ] = {}
-
-        secondary_form.addRow(
-            "策略參數",
-            self.strategy_parameters_panel,
-        )
+        # Keep a hidden selection model for the existing ENV serializer.
+        self._strategy_editors = {}
+        self._strategy_parameter_inputs = {}
 
         self.combination_summary = QLabel()
         self.combination_summary.setWordWrap(True)
@@ -1119,43 +1129,42 @@ class BacktestPage(QWidget):
         choices_layout = QVBoxLayout(strategy_choices)
         choices_layout.setContentsMargins(0, 0, 0, 0)
 
+        self._strategy_groups = {}
         for definition in list_strategies():
+            key = definition.key
+            group = QWidget()
+            group_layout = QVBoxLayout(group)
+            group_layout.setContentsMargins(0, 0, 0, 0)
+            header = QHBoxLayout()
             check = QCheckBox(definition.label)
-            check.setChecked(
-                definition.key == self._strategy_editor_key
-            )
+            check.setChecked(key == self._strategy_editor_key)
+            check.toggled.connect(self._refresh_task_count)
+            header.addWidget(check)
+            header.addStretch(1)
+            toggle = QPushButton("參數")
+            toggle.setCheckable(True)
+            header.addWidget(toggle)
+            group_layout.addLayout(header)
+            panel = QWidget()
+            panel_form = QFormLayout(panel)
+            panel_form.setContentsMargins(8, 0, 0, 0)
+            panel_form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+            backend = QComboBox()
+            for label, value in (("沿用全域設定", "global"), ("Python", "python"),
+                                 ("NumPy", "numpy"), ("Numba", "numba")):
+                backend.addItem(label, value)
+            panel_form.addRow("運算後端", backend)
+            group_layout.addWidget(panel)
+            toggle.toggled.connect(panel.setVisible)
+            toggle.toggled.connect(lambda expanded, k=key: self.strategy.setCurrentIndex(self.strategy.findData(k)) if expanded else None)
+            toggle.setChecked(key == self._strategy_editor_key)
+            panel.setVisible(toggle.isChecked())
+            self._strategy_groups[key] = (panel, panel_form, backend, toggle)
+            choices_layout.addWidget(group)
+            self._strategy_checks[key] = check
 
-            check.toggled.connect(
-                self._refresh_task_count
-            )
-
-            choices_layout.addWidget(check)
-            self._strategy_checks[definition.key] = check
-
-        secondary_form.insertRow(
-            0, "啟用策略", strategy_choices
-        )
-
-        self.strategy_backend = QComboBox()
-        for label, value in (
-            ("沿用全域設定", "global"),
-            ("Python", "python"),
-            ("NumPy", "numpy"),
-            ("Numba", "numba"),
-        ):
-            self.strategy_backend.addItem(label, value)
-
-        secondary_form.insertRow(
-            2, "目前策略後端", self.strategy_backend
-        )
-
-        self.strategy.currentIndexChanged.connect(
-            self._switch_strategy_editor
-        )
-
-        self.strategy_backend.currentIndexChanged.connect(
-            self._refresh_task_count
-        )
+        secondary_form.insertRow(0, "啟用策略", strategy_choices)
+        self.strategy.currentIndexChanged.connect(self._switch_strategy_editor)
 
         self.task_count_label = QLabel()
         self.task_count_label.setWordWrap(True)
@@ -1181,6 +1190,10 @@ class BacktestPage(QWidget):
         middle_form.addRow("初始資金", self.initial_cash)
         middle_form.addRow("手續費率", self.commission)
         middle_form.addRow("賣出交易稅率", self.sell_tax)
+        self.position_management_label = QLabel()
+        self.position_management_label.setWordWrap(True)
+        middle_form.addRow("交易部位", self.position_management_label)
+        self._refresh_position_management_label()
 
         self.computing_mode_label = QLabel()
         self.computing_workers_label = QLabel()
@@ -1239,8 +1252,11 @@ class BacktestPage(QWidget):
         middle_form.addRow("回測期間", dates_row)
 
         root.addWidget(parameters)
-
-        controls = QHBoxLayout()
+        self._operation_layout = root
+        control_panel = QWidget()
+        controls = QHBoxLayout(control_panel)
+        controls.setContentsMargins(0, 0, 0, 0)
+        self._queue_lock_widgets = [parameters, control_panel]
 
         self.run_button = QPushButton("執行回測")
         self.run_button.clicked.connect(self._execute)
@@ -1251,6 +1267,12 @@ class BacktestPage(QWidget):
             self._import_environment
         )
         controls.addWidget(self.import_environment_button)
+        self.import_result_button = QPushButton("匯入結果")
+        self.import_result_button.clicked.connect(lambda: self.window()._open_imported_results())
+        controls.addWidget(self.import_result_button)
+        self.add_current_task_button = QPushButton("將當前環境加入任務")
+        self.add_current_task_button.clicked.connect(lambda: self.task_queue.add_current())
+        controls.addWidget(self.add_current_task_button)
 
         self.export_environment_button = QPushButton("匯出環境檔")
         self.export_environment_button.clicked.connect(
@@ -1286,7 +1308,7 @@ class BacktestPage(QWidget):
         )
         controls.addWidget(self.export_batch_button)
 
-        root.addLayout(controls)
+        root.addWidget(control_panel)
 
         self.status_label = QLabel("尚未執行回測")
         self.status_label.setWordWrap(True)
@@ -1353,6 +1375,16 @@ class BacktestPage(QWidget):
             metrics.addWidget(cell, index // 4, index % 4)
             self.metric_values[title] = value
 
+        self.benchmark_panel = QGroupBox("大盤與相對績效")
+        self.benchmark_panel.setCheckable(True)
+        self.benchmark_panel.setChecked(False)
+        benchmark_layout = QVBoxLayout(self.benchmark_panel)
+        self.benchmark_summary = QLabel("尚無大盤資料")
+        self.benchmark_summary.setWordWrap(True)
+        benchmark_layout.addWidget(self.benchmark_summary)
+        self.benchmark_summary.hide()
+        self.benchmark_panel.toggled.connect(self.benchmark_summary.setVisible)
+        root.addWidget(self.benchmark_panel)
         self.results_tabs = QTabWidget()
         results = self.results_tabs
         results.setMinimumHeight(380)
@@ -1364,6 +1396,7 @@ class BacktestPage(QWidget):
         self.batch_table.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
         self.batch_table.cellClicked.connect(self._select_batch_result)
         self.equity_chart = EquityChart()
+        self.performance_charts = PerformanceCharts()
         self.market_chart = MarketChart()
 
         details = QWidget()
@@ -1428,6 +1461,8 @@ class BacktestPage(QWidget):
         details_scroll.setWidget(details)
 
         results.addTab(self.equity_chart, "績效圖表")
+        results.addTab(self.performance_charts, "進階績效圖表")
+        results.currentChanged.connect(lambda _: self.performance_charts.draw_if_visible())
         results.addTab(self.batch_table, "參數回測結果")
         results.addTab(self.market_chart, "行情與成交")
         results.addTab(self.fills_table, "成交紀錄")
@@ -1494,6 +1529,29 @@ class BacktestPage(QWidget):
             field.textChanged.connect(
                 lambda text, widget=field: widget.setToolTip(text)
             )
+
+    def _benchmark_config(self):
+        return normalize_benchmark(self._environment_benchmark if self._environment_benchmark is not None else self.settings.effective().get("benchmark"))
+
+    def _position_management(self):
+        from backend.backtest.position_management import normalize_position_management
+        return normalize_position_management(self._environment_position_management
+            if self._environment_position_management is not None else self.settings.effective().get("position_management"))
+
+    def _refresh_position_management_label(self):
+        if not hasattr(self, "position_management_label"):
+            return
+        config = self._position_management()
+        self.position_management_label.setText(
+            f"全域覆寫：買進現金 {config['buy_pct']}%、賣出持股 {config['sell_pct']}%"
+            if config["enabled"] else "全域覆寫關閉；採用策略原始部位")
+
+    def attach_task_queue(self, queue):
+        self.task_queue = queue
+        group = QGroupBox("批次任務")
+        layout = QVBoxLayout(group)
+        layout.addWidget(queue)
+        self._operation_layout.addWidget(group)
 
     @staticmethod
     def _normalize_symbol(value):
@@ -1571,129 +1629,25 @@ class BacktestPage(QWidget):
         return symbols
 
     def _capture_strategy_editor(self):
-        key = self._strategy_editor_key
-
-        if key is None:
-            return
-
-        self._strategy_cache[key] = {
-            name: (
-                self._parameter_modes[name].currentData(),
-                field.text(),
-                [
-                    item.text()
-                    for item in self._parameter_ranges[name]
-                ],
-            )
-            for name, field
-            in self._strategy_parameter_inputs.items()
-        }
-
-        self._strategy_backend_cache[key] = (
-            self.strategy_backend.currentData()
-        )
+        for key, (fields, modes, ranges) in self._strategy_editors.items():
+            self._strategy_cache[key] = {
+                name: (modes[name].currentData(), field.text(),
+                       [item.text() for item in ranges[name]])
+                for name, field in fields.items()
+            }
+            self._strategy_backend_cache[key] = self._strategy_groups[key][2].currentData()
 
     def _switch_strategy_editor(self, *_args):
-        self._capture_strategy_editor()
-
-        key = self.strategy.currentData()
-        self._strategy_editor_key = key
-
         self._update_strategy_parameters()
-
-        saved = self._strategy_cache.get(key, {})
-
-        for name, (mode_value, value, range_values) in saved.items():
-            mode = self._parameter_modes[name]
-            field = self._strategy_parameter_inputs[name]
-            ranges = self._parameter_ranges[name]
-
-            widgets = [mode, field, *ranges]
-            blocked = [
-                widget.blockSignals(True)
-                for widget in widgets
-            ]
-
-            try:
-                mode.setCurrentIndex(
-                    mode.findData(mode_value)
-                )
-                field.setText(value)
-
-                for widget, content in zip(
-                    ranges, range_values
-                ):
-                    widget.setText(content)
-
-                is_range = mode_value == "range"
-                field.setVisible(not is_range)
-
-                for widget in ranges:
-                    widget.setVisible(is_range)
-
-                if mode_value == "list":
-                    field.setMaximumWidth(16777215)
-                    field.setSizePolicy(
-                        QSizePolicy.Policy.Expanding,
-                        QSizePolicy.Policy.Fixed,
-                    )
-                else:
-                    compact(field, 10)
-
-            finally:
-                for widget, previous in zip(
-                    widgets, blocked
-                ):
-                    widget.blockSignals(previous)
-
-        backend_value = self._strategy_backend_cache.get(
-            key, "global"
-        )
-
-        self.strategy_backend.setCurrentIndex(
-            self.strategy_backend.findData(backend_value)
-        )
-
         self._refresh_combination_preview()
-        self._refresh_task_count()
 
     def _strategy_specifications(self, key):
-        if key == self._strategy_editor_key:
-            return {
-                name: (
-                    self._parameter_modes[name].currentData(),
-                    (
-                        [
-                            item.text()
-                            for item in self._parameter_ranges[name]
-                        ]
-                        if self._parameter_modes[name].currentData()
-                        == "range"
-                        else [field.text()]
-                    ),
-                )
-                for name, field
-                in self._strategy_parameter_inputs.items()
-            }
-
-        if key in self._strategy_cache:
-            return {
-                name: (
-                    mode,
-                    list(ranges) if mode == "range"
-                    else [value]
-                )
-                for name, (mode, value, ranges)
-                in self._strategy_cache[key].items()
-            }
-
-        return {
-            parameter.key: (
-                "fixed", [parameter.default]
-            )
-            for parameter in
-            get_strategy_definition(key).parameters
-        }
+        if key not in self._strategy_editors:
+            return {p.key: ("fixed", [p.default]) for p in get_strategy_definition(key).parameters}
+        fields, modes, ranges = self._strategy_editors[key]
+        return {name: (modes[name].currentData(),
+                [item.text() for item in ranges[name]] if modes[name].currentData() == "range" else [field.text()])
+                for name, field in fields.items()}
 
     def _selected_strategy_entries(
         self, default_backend
@@ -1718,8 +1672,8 @@ class BacktestPage(QWidget):
                 )
 
             if any(
-                type(row.get("quantity")) is not int
-                or row["quantity"] <= 0
+                "quantity" in row and (type(row["quantity"]) is not int
+                or row["quantity"] <= 0)
                 for row in valid
             ):
                 raise ValueError(
@@ -1728,8 +1682,8 @@ class BacktestPage(QWidget):
                 )
 
             backend = (
-                self.strategy_backend.currentData()
-                if key == self._strategy_editor_key
+                self._strategy_groups[key][2].currentData()
+                if key in self._strategy_groups
                 else self._strategy_backend_cache.get(
                     key, "global"
                 )
@@ -1821,52 +1775,54 @@ class BacktestPage(QWidget):
         self.start_date.setDate(today.addYears(-years))
 
     def _update_strategy_parameters(self) -> None:
-        while self.strategy_parameters_layout.rowCount():
-            self.strategy_parameters_layout.removeRow(0)
-        self._strategy_parameter_inputs = {}
-        self._parameter_modes = {}
-        self._parameter_ranges = {}
-        strategy_key = self.strategy.currentData()
-        if strategy_key is None:
-            self.quantity = None
-            return
-
-        for parameter in get_strategy_definition(strategy_key).parameters:
-            row = QWidget()
-            layout = QHBoxLayout(row)
-            layout.setContentsMargins(0, 0, 0, 0)
-            mode = QComboBox()
-            mode.addItem("固定值", "fixed")
-            mode.addItem("範圍", "range")
-            mode.addItem("指定值", "list")
-            compact(mode, 9)
-            layout.addWidget(mode)
-            field = QLineEdit(parameter.default)
-            compact(field, 10)
-            field.setPlaceholderText("數值，或以逗號分隔")
-            layout.addWidget(field)
-            range_fields = []
-            for placeholder in ("起始", "結束", "間距"):
-                item = QLineEdit()
-                item.setPlaceholderText(placeholder)
-                compact(item, 7)
-                item.setVisible(False)
-                layout.addWidget(item)
-                range_fields.append(item)
-                item.textChanged.connect(self._refresh_combination_preview)
-            layout.addStretch(1)
-            mode.currentIndexChanged.connect(
-                lambda _index, choice=mode, single=field, ranges=range_fields:
-                self._parameter_mode_changed(choice, single, ranges)
-            )
-            field.textChanged.connect(self._refresh_combination_preview)
-            self.strategy_parameters_layout.addRow(parameter.label, row)
-            self._strategy_parameter_inputs[parameter.key] = field
-            self._parameter_modes[parameter.key] = mode
-            self._parameter_ranges[parameter.key] = range_fields
-
+        if not self._strategy_editors:
+            for key, (panel, form, backend, toggle) in self._strategy_groups.items():
+                fields, modes, ranges = {}, {}, {}
+                for parameter in get_strategy_definition(key).parameters:
+                    row = QWidget()
+                    layout = QHBoxLayout(row)
+                    layout.setContentsMargins(0, 0, 0, 0)
+                    mode = QComboBox()
+                    for label, value in (("固定值", "fixed"), ("範圍", "range"), ("指定值", "list")):
+                        mode.addItem(label, value)
+                    compact(mode, 9)
+                    layout.addWidget(mode)
+                    field = QLineEdit(parameter.default)
+                    compact(field, 10)
+                    layout.addWidget(field)
+                    range_fields = []
+                    for placeholder in ("起始", "結束", "間距"):
+                        item = QLineEdit()
+                        item.setPlaceholderText(placeholder)
+                        compact(item, 7)
+                        item.hide()
+                        layout.addWidget(item)
+                        range_fields.append(item)
+                    mode.currentIndexChanged.connect(lambda _, m=mode, f=field, rs=range_fields, k=key: self._edit_strategy_field(k, m, f, rs))
+                    for widget in (field, *range_fields):
+                        widget.textChanged.connect(lambda _, k=key: self._focus_strategy(k))
+                    form.addRow(parameter.label, row)
+                    fields[parameter.key], modes[parameter.key], ranges[parameter.key] = field, mode, range_fields
+                self._strategy_editors[key] = (fields, modes, ranges)
+                backend.currentIndexChanged.connect(self._refresh_task_count)
+        key = self.strategy.currentData()
+        self._strategy_editor_key = key
+        self._strategy_parameter_inputs, self._parameter_modes, self._parameter_ranges = self._strategy_editors[key]
+        self.strategy_parameters_panel, self.strategy_parameters_layout, self.strategy_backend, _ = self._strategy_groups[key]
         self.quantity = self._strategy_parameter_inputs.get("quantity")
         self._refresh_combination_preview()
+
+    def _focus_strategy(self, key):
+        if getattr(self, "_restoring_strategy_editors", False):
+            return
+        if self.strategy.currentData() != key:
+            self.strategy.setCurrentIndex(self.strategy.findData(key))
+        else:
+            self._refresh_combination_preview()
+
+    def _edit_strategy_field(self, key, mode, field, ranges):
+        self._focus_strategy(key)
+        self._parameter_mode_changed(mode, field, ranges)
 
     def _parameter_mode_changed(self, mode, field, range_fields):
         is_range = mode.currentData() == "range"
@@ -1893,7 +1849,7 @@ class BacktestPage(QWidget):
         try:
             valid, invalid = self._read_parameter_combinations()
             self.combination_summary.setText(
-                f"有效組合 {len(valid)} 組，排除 {len(invalid)} 組"
+                f"{get_strategy_definition(self.strategy.currentData()).label}：有效組合 {len(valid)} 組，排除 {len(invalid)} 組"
             )
             labels = {parameter.key: parameter.label for parameter in
                       get_strategy_definition(self.strategy.currentData()).parameters}
@@ -2071,6 +2027,8 @@ class BacktestPage(QWidget):
             "start_date": self.start_date.date().toString("yyyy-MM-dd"),
             "end_date": self.end_date.date().toString("yyyy-MM-dd"),
             "missing_data_policy": policy,
+            "position_management": self._position_management(),
+            "benchmark": self._benchmark_config(),
         }
 
 
@@ -2100,17 +2058,13 @@ class BacktestPage(QWidget):
                 raise ValueError(f"策略 {key} 無有效參數。")
 
             if any(
-                type(row.get("quantity")) is not int
-                or row["quantity"] <= 0
+                "quantity" in row and (type(row["quantity"]) is not int
+                or row["quantity"] <= 0)
                 for row in valid
             ):
                 raise ValueError("交易股數必須為正整數。")
 
-            backend = (
-                self.strategy_backend.currentData()
-                if key == self._strategy_editor_key
-                else self._strategy_backend_cache.get(key, "global")
-            )
+            backend = self._strategy_groups[key][2].currentData()
 
             entries.append({
                 "strategy_key": key,
@@ -2221,16 +2175,20 @@ class BacktestPage(QWidget):
                 "environments"
             )
 
-            filename, _ = QFileDialog.getOpenFileName(
+            filenames, _ = QFileDialog.getOpenFileNames(
                 self,
                 "匯入回測環境檔",
                 str(directory),
                 "JSON Files (*.json)",
             )
 
-            if not filename:
+            if not filenames:
                 return
-
+            if len(filenames) > 1:
+                self.task_queue.add_paths(filenames)
+                self.status_label.setText("已加入批次任務")
+                return
+            filename = filenames[0]
             self._load_environment_file(filename)
 
             self.status_label.setText(
@@ -2244,8 +2202,11 @@ class BacktestPage(QWidget):
         if self._worker is not None:
             raise RuntimeError("回測執行中。")
 
-        params = load_environment(filename)
+        self._load_environment_parameters(load_environment(filename))
 
+    def _load_environment_parameters(self, params):
+        if self._worker is not None:
+            raise RuntimeError("回測執行中。")
         instruments = params.get(
             "instruments", [params["instrument"]]
         )
@@ -2321,6 +2282,8 @@ class BacktestPage(QWidget):
                 deepcopy(self._strategy_backend_cache),
             "editor": self._strategy_editor_key,
             "policy": self._environment_missing_data_policy,
+            "position_management": self._environment_position_management,
+            "benchmark": self._environment_benchmark,
         }
 
     def _restore_environment_ui_snapshot(self, snapshot):
@@ -2350,6 +2313,9 @@ class BacktestPage(QWidget):
             self._strategy_checks[key].setChecked(checked)
 
         self._environment_missing_data_policy = snapshot["policy"]
+        self._environment_position_management = snapshot.get("position_management")
+        self._environment_benchmark = snapshot.get("benchmark")
+        self._refresh_position_management_label()
         self._refresh_combination_preview()
         self._refresh_task_count()
 
@@ -2379,20 +2345,31 @@ class BacktestPage(QWidget):
                 control.blockSignals(state)
 
     def _restore_cached_editor(self):
-        key = self._strategy_editor_key
-
-        if key is None:
-            return
-
-        # Prevent the existing editor from overwriting
-        # the newly restored strategy cache.
-        old_capture = self._capture_strategy_editor
-        self._capture_strategy_editor = lambda: None
-
+        self._restoring_strategy_editors = True
         try:
-            self._switch_strategy_editor()
+            for key, (fields, modes, ranges) in self._strategy_editors.items():
+                defaults = {p.key: p.default for p in get_strategy_definition(key).parameters}
+                saved = self._strategy_cache.get(key, {})
+                for name, field in fields.items():
+                    mode, value, values = saved.get(name, ("fixed", defaults[name], ["", "", ""]))
+                    widgets = [modes[name], field, *ranges[name]]
+                    blocked = [w.blockSignals(True) for w in widgets]
+                    try:
+                        modes[name].setCurrentIndex(modes[name].findData(mode))
+                        field.setText(str(value))
+                        for w, v in zip(ranges[name], values):
+                            w.setText(str(v))
+                        field.setVisible(mode != "range")
+                        for w in ranges[name]:
+                            w.setVisible(mode == "range")
+                    finally:
+                        for w, state in zip(widgets, blocked):
+                            w.blockSignals(state)
+                backend = self._strategy_groups[key][2]
+                backend.setCurrentIndex(backend.findData(self._strategy_backend_cache.get(key, "global")))
+            self._update_strategy_parameters()
         finally:
-            self._capture_strategy_editor = old_capture
+            self._restoring_strategy_editors = False
 
     def _restore_environment_v2(
         self, params, instruments, strategies
@@ -2448,6 +2425,11 @@ class BacktestPage(QWidget):
 
         for key, check in self._strategy_checks.items():
             check.setChecked(key in selected)
+            panel, _, _, toggle = self._strategy_groups[key]
+            previous = toggle.blockSignals(True)
+            toggle.setChecked(key in selected)
+            panel.setVisible(key in selected)
+            toggle.blockSignals(previous)
 
         old = self.stock_list.blockSignals(True)
 
@@ -2567,7 +2549,7 @@ class BacktestPage(QWidget):
         for row in valid:
             quantity = row.get("quantity")
 
-            if type(quantity) is not int or quantity <= 0:
+            if quantity is not None and (type(quantity) is not int or quantity <= 0):
                 raise ValueError("交易股數必須為正整數。")
 
         for field, key in (
@@ -2739,6 +2721,9 @@ class BacktestPage(QWidget):
         self._environment_missing_data_policy = (
             params["missing_data_policy"]
         )
+        self._environment_position_management = params.get("position_management")
+        self._environment_benchmark = params.get("benchmark")
+        self._refresh_position_management_label()
 
         self._update_source_controls()
         self.start_date.setEnabled(self.filter_dates.isChecked())
@@ -2865,7 +2850,7 @@ class BacktestPage(QWidget):
                 "quantity"
             )
 
-            if type(quantity) is not int or quantity <= 0:
+            if quantity is not None and (type(quantity) is not int or quantity <= 0):
                 raise ValueError(
                     "目前策略必須提供正整數交易股數。"
                 )
@@ -2911,6 +2896,8 @@ class BacktestPage(QWidget):
                 result_mode=computing["result_mode"],
                 instruments=instruments,
                 strategy_entries=entries,
+                position_management=self._position_management(),
+                benchmark=self._benchmark_config(),
             )
 
             self._report_parameters = {
@@ -2932,6 +2919,8 @@ class BacktestPage(QWidget):
                 "strategy_mode": strategy_key,
                 "total_tasks": total_tasks,
                 "quantity": quantity,
+                "position_management": self._position_management(),
+                "benchmark": self._benchmark_config(),
                 "strategy_parameters": {
                     key: str(value)
                     for key, value
@@ -2950,6 +2939,10 @@ class BacktestPage(QWidget):
             }
 
             self._market_frames = {}
+            self._benchmark_frame = None
+            self._benchmark_metrics = {}
+            self.benchmark_summary.setText("正在取得大盤資料……")
+            self.performance_charts.set_result(None, None, None, None)
             self._audits_by_instrument = {}
             self._batch_task_records = []
 
@@ -3134,6 +3127,8 @@ class BacktestPage(QWidget):
     def _record_market_data(self, frame):
         if isinstance(frame, dict):
             self._market_frames = frame
+            self._benchmark_frame = frame.get(BENCHMARK_KEY)
+            self._benchmark_metrics = benchmark_metrics(self._benchmark_frame)
             self._market_frame = None
         else:
             self._market_frame = (
@@ -3184,7 +3179,7 @@ class BacktestPage(QWidget):
             for key, value in record.parameters.items()
         }
 
-        report["quantity"] = record.parameters["quantity"]
+        report["quantity"] = record.parameters.get("quantity")
 
         self._audit_info = getattr(
             self, "_audits_by_instrument", {}
@@ -3367,7 +3362,7 @@ class BacktestPage(QWidget):
         self._report_parameters["strategy_parameters"] = {
             key: str(value) for key, value in parameters.items()
         }
-        self._report_parameters["quantity"] = parameters["quantity"]
+        self._report_parameters["quantity"] = parameters.get("quantity")
 
         records = getattr(self, "_batch_task_records", [])
         if index < len(records):
@@ -3423,10 +3418,32 @@ class BacktestPage(QWidget):
         except Exception:
             self._failed("回測結果展示失敗：\n" + traceback.format_exc())
 
+    def _update_benchmark_display(self, equity=None):
+        metrics = self._benchmark_metrics
+        audit = getattr(self, "_audits_by_instrument", {}).get(BENCHMARK_KEY, {})
+        symbol = audit.get("symbol") or self._report_parameters.get("benchmark", {}).get("symbol", "大盤")
+        if not metrics:
+            self.benchmark_summary.setText(f"{symbol}：不適用。{audit.get('error', '未保存大盤資料或已停用')}")
+            return
+        def fmt(value, percent=False):
+            return "不適用" if value is None else f"{value:,.2f}" + ("%" if percent else "")
+        lines = [f"{symbol} | {metrics['start']} 至 {metrics['end']} | {metrics['observations']} 筆",
+                 f"總報酬 {fmt(metrics['total_return_pct'], True)}　年化 {fmt(metrics['cagr_pct'], True)}　最大回撤 {fmt(metrics['max_drawdown_pct'], True)}　Sharpe {fmt(metrics['sharpe'])}"]
+        relative = relative_metrics(equity, self._benchmark_frame)
+        if relative:
+            lines.append(f"共同估值日 {relative['observations']} 筆（{relative['start']} 至 {relative['end']}）　超額報酬 {fmt(relative['excess_return_pct'], True)}　Beta {fmt(relative['beta'])}　Alpha {fmt(relative['alpha_pct'], True)}　IR {fmt(relative['information_ratio'])}")
+        else:
+            lines.append("相對績效需完整資產曲線及共同估值日。")
+        if audit.get("missing_dates"):
+            lines.append(f"大盤缺漏 {len(audit['missing_dates'])} 日；未補造價格。")
+        self.benchmark_summary.setText("\n".join(lines))
+
     def _display_summary_result(
         self, result, *, details_available=False
     ):
         self.result = None
+        self._update_benchmark_display()
+        self.performance_charts.set_result(None, None, None, None)
         performance = result.performance
         advanced = dict(performance)
 
@@ -3510,6 +3527,36 @@ class BacktestPage(QWidget):
         self.progress_bar.setValue(1000)
         self.progress_bar.setFormat("100.0%")
 
+    def open_saved_result(self, path, task_id, row):
+        from backend.research.batch_duckdb import read_database, restore_result, read_market
+        if self._worker is not None:
+            raise RuntimeError("回測執行中。")
+        _, meta = read_database(path)
+        result = restore_result(path, task_id)
+        env = meta["environment"]
+        strategy = str(row["strategy"])
+        instrument = str(row["instrument"])
+        params = json.loads(row["parameters"])
+        self._report_parameters = dict(env, **(meta.get("computing") or {}))
+        self._report_parameters.update(instrument_id=instrument, strategy_mode=strategy,
+            strategy=get_strategy_definition(strategy).label, strategy_parameters=params,
+            quantity=params.get("quantity"), download_symbol="", task_id=task_id,
+            backend=str(row["backend"]), total_tasks=meta.get("task_count", 1))
+        self._market_frame = read_market(path, instrument)
+        self._benchmark_frame = read_market(path, BENCHMARK_KEY)
+        self._benchmark_metrics = benchmark_metrics(self._benchmark_frame)
+        self._audits_by_instrument = meta.get("audits") or {}
+        self._audit_info = (meta.get("audits") or {}).get(instrument, {})
+        self._batch_results = []
+        self._batch_task_records = []
+        self.batch_table.setRowCount(0)
+        self.export_batch_button.setEnabled(False)
+        self._display_result(result)
+        self.selected_result_label.setText(f"已匯入：{instrument} | {strategy} | {task_id}")
+        # Details can be exported, but do not use a previous run's report records.
+        self.export_report.setEnabled(False)
+        self.results_tabs.setCurrentIndex(0)
+
     def _display_result(self, result: Any) -> None:
         if isinstance(result, BacktestSummary):
             self._display_summary_result(result)
@@ -3529,6 +3576,8 @@ class BacktestPage(QWidget):
         )
 
         advanced = analyze_advanced(equity, result.fills)
+        self._update_benchmark_display(equity)
+        self.performance_charts.set_result(equity, self._report_parameters["initial_cash"], advanced, self._benchmark_frame)
 
         audit = getattr(self, "_audit_info", {})
 
@@ -3557,6 +3606,7 @@ class BacktestPage(QWidget):
                              ("年化複合報酬率", advanced["cagr"]),
                              ("平均交易報酬", advanced["average_trade_return_pct"])):
             color_label(self.metric_values[title], value)
+        self.market_chart.clear_chart()
         if self._market_frame is not None:
             self.market_chart.set_market(
                 self._market_frame,
@@ -3682,7 +3732,7 @@ class BacktestPage(QWidget):
             if missing:
                 quality_lines.append(
                     "資料不完整：缺漏日不建立虛擬行情；"
-                    "夏普比率不提供，最大回撤僅依已觀察估值計算。"
+                    "夏普比率依已觀察日報酬估計，缺漏可能影響年化；最大回撤僅依已觀察估值計算。"
                 )
 
             quality_lines.append(

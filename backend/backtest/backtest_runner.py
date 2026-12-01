@@ -14,7 +14,7 @@ IOC scope:
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from typing import Any, Callable
@@ -189,6 +189,7 @@ class BacktestRunner:
         initial_cash: object,
         commission_rate: object = "0",
         sell_tax_rate: object = "0",
+        *, buy_cash_ratio=0, sell_position_ratio=0,
     ) -> None:
         self.initial_cash = _number(
             initial_cash,
@@ -202,6 +203,11 @@ class BacktestRunner:
             sell_tax_rate,
             "sell_tax_rate",
         )
+
+        self.buy_cash_ratio = _number(buy_cash_ratio, "buy_cash_ratio")
+        self.sell_position_ratio = _number(sell_position_ratio, "sell_position_ratio")
+        if not (0 <= self.buy_cash_ratio <= 1 and 0 <= self.sell_position_ratio <= 1):
+            raise ValueError("Position ratios must be in [0, 1]")
 
         if self.initial_cash < 0:
             raise ValueError("initial_cash cannot be negative.")
@@ -357,6 +363,17 @@ class BacktestRunner:
                         )
                         continue
 
+                    override_quantity = None
+                    if order.action is SignalAction.BUY and self.buy_cash_ratio:
+                        override_quantity = (portfolio.cash * self.buy_cash_ratio) // (price * (1 + self.commission_rate))
+                    elif order.action is SignalAction.SELL and self.sell_position_ratio:
+                        override_quantity = (portfolio.position(instrument_id) * self.sell_position_ratio) // Decimal(1)
+                    if override_quantity is not None:
+                        if override_quantity <= 0:
+                            rejected.append(RejectedOrder(order, "Position override: less than one share"))
+                            continue
+                        order = replace(order, quantity=override_quantity)
+                        orders[int(order.order_id[3:]) - 1] = order
                     gross = order.quantity * price
                     fee = gross * self.commission_rate
                     tax = (
