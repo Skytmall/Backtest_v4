@@ -90,7 +90,7 @@ class DesktopWindow(QMainWindow):
         self.nav.addItems([
             "總覽",
             "市場資料",
-            "策略研究",
+            "市場資料匯出",
             "股票研究",
             "股票回測",
             "結果分析",
@@ -125,7 +125,7 @@ class DesktopWindow(QMainWindow):
         )
 
         self.indicator_research_page = IndicatorResearchPage(self.settings, parent=self)
-        self.tabs.addTab(self.indicator_research_page, "策略研究")
+        self.tabs.addTab(self.indicator_research_page, "市場資料匯出")
 
         self.stock_research_page = StockResearchPage(
             settings=self.settings,
@@ -157,7 +157,7 @@ class DesktopWindow(QMainWindow):
         self._navigation_pages = (
             0,  # 總覽
             5,  # 市場資料
-            6,  # 策略研究
+            6,  # 市場資料匯出
             self.stock_research_index,  # 股票研究
             3,  # 股票回測
             4,  # 結果分析

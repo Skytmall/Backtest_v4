@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-12-01T09:06:49.743851+00:00
-- 模組數量：219
-- 函式數量：1968
+- 掃描時間：2026-12-01T11:28:27.763151+00:00
+- 模組數量：221
+- 函式數量：1971
 
 ## 2. 專案結構
 
@@ -123,6 +123,7 @@
 |   |   |-- batch_duckdb.py
 |   |   |-- batch_research_result.py
 |   |   |-- indicator_research.py
+|   |   |-- market_data_export.py
 |   |   |-- result_filter.py
 |   |   |-- result_labels.py
 |   |   |-- result_series.py
@@ -241,6 +242,7 @@
 |   |-- test_factor_cache.py
 |   |-- test_factor_engine_cache.py
 |   |-- test_git_tools.py
+|   |-- test_market_data_export.py
 |   |-- test_market_excel_export.py
 |   |-- test_multi_market.py
 |   |-- test_multithreading.py
@@ -4144,7 +4146,7 @@ Download a validated, calendar-adapted TWSE daily snapshot in memory.
 - 公開函式：`download_twse_snapshot`
 - 類別：`YFinanceDataError`、`_RetryableDownloadError`
 - 依賴模組：`backend.backtest.backtest_market_adapter`、`backend.market.calendar_providers.exchange_provider`、`backend.settings.app_settings`
-- 被依賴模組：`backend.research.indicator_research`、`backend.research.stock_research`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_r8_yfinance`
+- 被依賴模組：`backend.research.indicator_research`、`backend.research.market_data_export`、`backend.research.stock_research`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_r8_yfinance`
 - 外部套件：`pandas`、`yfinance`
 
 #### `download_twse_snapshot`
@@ -4376,6 +4378,33 @@ Export values only; split rows by worksheet and keep literal text safe.
 
 尚未提供函式說明
 
+### backend.research.market_data_export
+
+Export provider-reported daily market data, without formulas or Excel automation.
+
+- 路徑：`backend/research/market_data_export.py`
+- 公開函式：`header`、`selected_fields`、`market_rows`、`run_market_data_export`
+- 類別：無
+- 依賴模組：`backend.market.yfinance_backtest`、`backend.settings.app_settings`
+- 被依賴模組：`frontend.pages.indicator_research_page`、`tests.test_market_data_export`
+- 外部套件：`openpyxl`、`pandas`
+
+#### `header`
+
+尚未提供函式說明
+
+#### `selected_fields`
+
+尚未提供函式說明
+
+#### `market_rows`
+
+Return dated source rows plus explicitly annotated missing sessions.
+
+#### `run_market_data_export`
+
+Download through the existing audited provider and write values directly.
+
 ### backend.research.result_filter
 
 Independent parameter predicates for live and restored result rows.
@@ -4545,7 +4574,7 @@ Fail-closed update of existing research worksheet cells, without workbook resave
 - 公開函式：`inspect_sheets`、`update_existing`
 - 類別：無
 - 依賴模組：`backend.research.indicator_research`
-- 被依賴模組：`backend.research.indicator_research`、`frontend.pages.indicator_research_page`、`tests.test_xlsx_safe_update`
+- 被依賴模組：`backend.research.indicator_research`、`tests.test_xlsx_safe_update`
 - 外部套件：`openpyxl`
 
 #### `inspect_sheets`
@@ -4564,7 +4593,7 @@ Excel full recalculation and VBA-equivalent bulk Value2 conversion.
 - 公開函式：`convert_xlsx_values`
 - 類別：無
 - 依賴模組：無
-- 被依賴模組：`backend.research.indicator_research`、`frontend.pages.indicator_research_page`、`tests.test_ex14_value2`
+- 被依賴模組：`backend.research.indicator_research`、`tests.test_ex14_value2`
 - 外部套件：無
 
 #### `convert_xlsx_values`
@@ -4598,7 +4627,7 @@ All relative paths are resolved against the project root.
 - 公開函式：`validate_market_data_policy`、`validate_research_excel_options`
 - 類別：`AppSettings`
 - 依賴模組：`backend.backtest.benchmark_analysis`、`backend.backtest.position_management`
-- 被依賴模組：`backend.backtest.backtest_market_adapter`、`backend.market.yfinance_backtest`、`backend.research.indicator_research`、`backend.research.stock_research`、`frontend.app`、`frontend.pages.backtest_page`、`frontend.pages.indicator_research_page`、`frontend.pages.settings_editor`、`tests.test_excel_header_localization`、`tests.test_r8_yfinance`
+- 被依賴模組：`backend.backtest.backtest_market_adapter`、`backend.market.yfinance_backtest`、`backend.research.indicator_research`、`backend.research.market_data_export`、`backend.research.stock_research`、`frontend.app`、`frontend.pages.backtest_page`、`frontend.pages.settings_editor`、`tests.test_excel_header_localization`、`tests.test_market_data_export`、`tests.test_r8_yfinance`
 - 外部套件：無
 
 #### `validate_market_data_policy`
@@ -6874,7 +6903,7 @@ Independent benchmark GUI.
 - 路徑：`frontend/pages/indicator_research_page.py`
 - 公開函式：無
 - 類別：`IndicatorResearchWorker`、`IndicatorResearchPage`
-- 依賴模組：`backend.market.date_range_rules`、`backend.research.indicator_research`、`backend.research.xlsx_safe_update`、`backend.research.xlsx_values`、`backend.settings.app_settings`、`frontend.components.ui_common`、`frontend.pages.backtest_page`
+- 依賴模組：`backend.market.date_range_rules`、`backend.research.indicator_research`、`backend.research.market_data_export`、`frontend.components.ui_common`、`frontend.pages.backtest_page`
 - 被依賴模組：`frontend.app`
 - 外部套件：`PySide6`
 
@@ -7845,6 +7874,21 @@ Isolated Git integration tests; never modify the real project's work tree.
 尚未提供函式說明
 
 #### `test_bundle_grep_and_diff`
+
+尚未提供函式說明
+
+### tests.test_market_data_export
+
+Offline regression for raw market export, no Excel process or network.
+
+- 路徑：`tests/test_market_data_export.py`
+- 公開函式：`test_export`
+- 類別：無
+- 依賴模組：`backend.research.market_data_export`、`backend.settings.app_settings`
+- 被依賴模組：無
+- 外部套件：`openpyxl`、`pandas`
+
+#### `test_export`
 
 尚未提供函式說明
 
@@ -9111,6 +9155,8 @@ backend.research.indicator_research -> backend.market.yfinance_backtest
 backend.research.indicator_research -> backend.research.xlsx_safe_update
 backend.research.indicator_research -> backend.research.xlsx_values
 backend.research.indicator_research -> backend.settings.app_settings
+backend.research.market_data_export -> backend.market.yfinance_backtest
+backend.research.market_data_export -> backend.settings.app_settings
 backend.research.result_series -> backend.backtest.benchmark_analysis
 backend.research.result_xlsx -> backend.backtest.benchmark_analysis
 backend.research.result_xlsx -> backend.backtest.indicator_snapshot
@@ -9281,9 +9327,7 @@ frontend.pages.benchmark_page -> benchmarks.benchmark_workers
 frontend.pages.benchmark_page -> frontend.components.ui_common
 frontend.pages.indicator_research_page -> backend.market.date_range_rules
 frontend.pages.indicator_research_page -> backend.research.indicator_research
-frontend.pages.indicator_research_page -> backend.research.xlsx_safe_update
-frontend.pages.indicator_research_page -> backend.research.xlsx_values
-frontend.pages.indicator_research_page -> backend.settings.app_settings
+frontend.pages.indicator_research_page -> backend.research.market_data_export
 frontend.pages.indicator_research_page -> frontend.components.ui_common
 frontend.pages.indicator_research_page -> frontend.pages.backtest_page
 frontend.pages.market_data_page -> backend.storage.market_database
@@ -9366,6 +9410,8 @@ tests.test_factor_engine_cache -> backend.factors.factor_cache
 tests.test_factor_engine_cache -> backend.factors.factor_engine
 tests.test_factor_engine_cache -> backend.factors.factor_interface
 tests.test_factor_engine_cache -> backend.factors.factor_registry
+tests.test_market_data_export -> backend.research.market_data_export
+tests.test_market_data_export -> backend.settings.app_settings
 tests.test_market_excel_export -> backend.storage.market_excel_export
 tests.test_multi_market -> backend.backtest.backtest_environment
 tests.test_multi_market -> backend.backtest.backtest_task

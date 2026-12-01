@@ -349,6 +349,11 @@ class SettingsEditor(QWidget):
                 if path == ("market", "default_instrument"):
                     continue
 
+                # Legacy research keys remain in JSON for compatibility, but raw
+                # market export does not expose or use formula/indicator settings.
+                if path[0] == "indicator_research" and len(path) == 2 and key not in ("excel_language", "excel_decimal_places"):
+                    continue
+
                 inherited = base.get(key, _MISSING)
                 current = overrides.get(key, _MISSING)
 
@@ -357,7 +362,7 @@ class SettingsEditor(QWidget):
                 )
 
                 if isinstance(chosen, dict):
-                    group = QGroupBox({"application":"應用程式", "history":"歷史資料", "storage":"儲存位置", "paths":"資料夾", "market":"市場資料", "interface":"介面", "indicator_research":"通用公式研究", "position_management":"全域交易部位覆寫", "benchmark":"大盤基準"}.get(key, key))
+                    group = QGroupBox({"application":"應用程式", "history":"歷史資料", "storage":"儲存位置", "paths":"資料夾", "market":"市場資料", "interface":"介面", "indicator_research":"Excel 匯出設定", "position_management":"全域交易部位覆寫", "benchmark":"大盤基準"}.get(key, key))
                     group_layout = QVBoxLayout(group)
                     build_group(
                         inherited if isinstance(inherited, dict) else {},

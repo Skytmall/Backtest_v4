@@ -1,8 +1,8 @@
 {
     "version": "1.3.1",
-    "generated_at": "2026-12-01T09:06:49.743851+00:00",
-    "module_count": 219,
-    "function_count": 1968,
+    "generated_at": "2026-12-01T11:28:27.763151+00:00",
+    "module_count": 221,
+    "function_count": 1971,
     "circular_dependencies": [
         [
             "backend.backtest.benchmark_analysis",
@@ -40319,6 +40319,7 @@
                     ],
                     "called_by": [
                         "backend.research.indicator_research.run_indicator_research",
+                        "backend.research.market_data_export.run_market_data_export",
                         "backend.research.stock_research.load_research_prices",
                         "benchmarks.benchmark_workers.load_market_data",
                         "frontend.pages.backtest_page.BacktestWorker._load_market",
@@ -40590,6 +40591,7 @@
             "unresolved_imports": [],
             "required_by": [
                 "backend.research.indicator_research",
+                "backend.research.market_data_export",
                 "backend.research.stock_research",
                 "benchmarks.benchmark_workers",
                 "frontend.pages.backtest_page",
@@ -44062,9 +44064,7 @@
                         "str",
                         "tasks.append"
                     ],
-                    "called_by": [
-                        "frontend.pages.indicator_research_page.IndicatorResearchWorker.run"
-                    ]
+                    "called_by": []
                 },
                 "backend.research.indicator_research.save_export": {
                     "name": "save_export",
@@ -44678,7 +44678,6 @@
                         "backend.research.indicator_research.run_indicator_research",
                         "backend.research.indicator_research.save_formula_environment",
                         "backend.research.indicator_research.save_formula_export",
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._read_formulas",
                         "tests.test_excel_header_localization.ExcelHeaderTests.test_research_headers_and_windows",
                         "tests.test_r8_yfinance.FormulaEnvironmentTests.test_formula_environment_roundtrip_and_reject_external"
                     ]
@@ -45133,7 +45132,6 @@
                         "wb.create_sheet"
                     ],
                     "called_by": [
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._export_formula_environment",
                         "tests.test_ex12_fast_values.FastValuesTests.test_environment_versions_and_languages",
                         "tests.test_excel_header_localization.ExcelHeaderTests.test_environment_empty_and_legacy",
                         "tests.test_excel_header_localization.ExcelHeaderTests.test_three_languages_precision_and_fallback",
@@ -45250,7 +45248,6 @@
                         "wb.close"
                     ],
                     "called_by": [
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._import_formula_environment",
                         "tests.test_ex12_fast_values.FastValuesTests.test_environment_versions_and_languages",
                         "tests.test_excel_header_localization.ExcelHeaderTests.test_environment_empty_and_legacy",
                         "tests.test_excel_header_localization.ExcelHeaderTests.test_three_languages_precision_and_fallback",
@@ -45625,6 +45622,541 @@
                 "tests.test_excel_header_localization",
                 "tests.test_r8_yfinance",
                 "tests.test_xlsx_safe_update"
+            ]
+        },
+        "backend.research.market_data_export": {
+            "path": "backend/research/market_data_export.py",
+            "description": "Export provider-reported daily market data, without formulas or Excel automation.",
+            "public_functions": [
+                "header",
+                "selected_fields",
+                "market_rows",
+                "run_market_data_export"
+            ],
+            "private_functions": [
+                "_write_sheet"
+            ],
+            "classes": [],
+            "functions": {
+                "backend.research.market_data_export.header": {
+                    "name": "header",
+                    "qualified_name": "backend.research.market_data_export.header",
+                    "module": "backend.research.market_data_export",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "name",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "language",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 39,
+                    "line_end": 41,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "LABELS.get"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "LABELS.get"
+                    ],
+                    "called_by": [
+                        "backend.research.market_data_export._write_sheet"
+                    ]
+                },
+                "backend.research.market_data_export.selected_fields": {
+                    "name": "selected_fields",
+                    "qualified_name": "backend.research.market_data_export.selected_fields",
+                    "module": "backend.research.market_data_export",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "fields",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 44,
+                    "line_end": 48,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "ValueError",
+                        "len",
+                        "set",
+                        "tuple"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "ValueError",
+                        "len",
+                        "set",
+                        "tuple"
+                    ],
+                    "called_by": [
+                        "backend.research.market_data_export.market_rows",
+                        "backend.research.market_data_export.run_market_data_export"
+                    ]
+                },
+                "backend.research.market_data_export.market_rows": {
+                    "name": "market_rows",
+                    "qualified_name": "backend.research.market_data_export.market_rows",
+                    "module": "backend.research.market_data_export",
+                    "class": null,
+                    "description": "Return dated source rows plus explicitly annotated missing sessions.",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "snapshot",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "audit",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "symbol",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "fields",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 51,
+                    "line_end": 94,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "ValueError",
+                        "audit.get",
+                        "bool",
+                        "frame.reindex",
+                        "frame[col].notna",
+                        "frame[col].notna().any",
+                        "len",
+                        "mapped.items",
+                        "next",
+                        "pd.Index",
+                        "pd.to_datetime",
+                        "pd.to_datetime(frame['trading_date'], errors='raise').dt.strftime",
+                        "rows",
+                        "selected_fields",
+                        "set",
+                        "snapshot.copy",
+                        "sorted",
+                        "str",
+                        "str(c).casefold"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.market_data_export.selected_fields"
+                    ],
+                    "unresolved_calls": [
+                        "ValueError",
+                        "audit.get",
+                        "bool",
+                        "frame.reindex",
+                        "frame[col].notna",
+                        "frame[col].notna().any",
+                        "len",
+                        "mapped.items",
+                        "next",
+                        "pd.Index",
+                        "pd.to_datetime",
+                        "pd.to_datetime(frame['trading_date'], errors='raise').dt.strftime",
+                        "rows",
+                        "set",
+                        "snapshot.copy",
+                        "sorted",
+                        "str",
+                        "str(c).casefold"
+                    ],
+                    "called_by": [
+                        "backend.research.market_data_export.run_market_data_export"
+                    ]
+                },
+                "backend.research.market_data_export._write_sheet": {
+                    "name": "_write_sheet",
+                    "qualified_name": "backend.research.market_data_export._write_sheet",
+                    "module": "backend.research.market_data_export",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "book",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "name",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "rows",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "columns",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "language",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "digits",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 97,
+                    "line_end": 122,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "Font",
+                        "WriteOnlyCell",
+                        "book.create_sheet",
+                        "cells.append",
+                        "enumerate",
+                        "float",
+                        "float(value).is_integer",
+                        "get_column_letter",
+                        "header",
+                        "headers.append",
+                        "isinstance",
+                        "len",
+                        "max",
+                        "min",
+                        "sheet.append",
+                        "zip"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.market_data_export.header"
+                    ],
+                    "unresolved_calls": [
+                        "Font",
+                        "WriteOnlyCell",
+                        "book.create_sheet",
+                        "cells.append",
+                        "enumerate",
+                        "float",
+                        "float(value).is_integer",
+                        "get_column_letter",
+                        "headers.append",
+                        "isinstance",
+                        "len",
+                        "max",
+                        "min",
+                        "sheet.append",
+                        "zip"
+                    ],
+                    "called_by": [
+                        "backend.research.market_data_export.run_market_data_export"
+                    ]
+                },
+                "backend.research.market_data_export.run_market_data_export": {
+                    "name": "run_market_data_export",
+                    "qualified_name": "backend.research.market_data_export.run_market_data_export",
+                    "module": "backend.research.market_data_export",
+                    "class": null,
+                    "description": "Download through the existing audited provider and write values directly.",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "symbols",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "start",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "end",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "settings",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "directory",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "fields",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "DEFAULT_FIELDS",
+                            "required": false
+                        },
+                        {
+                            "name": "layout",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "'combined'",
+                            "required": false
+                        },
+                        {
+                            "name": "progress",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
+                        },
+                        {
+                            "name": "phase",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
+                        },
+                        {
+                            "name": "confirm_missing",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "None",
+                            "required": false
+                        },
+                        {
+                            "name": "policy_source",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "'explicit'",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 125,
+                    "line_end": 204,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "(stage / 'metadata.json').write_text",
+                        "Path",
+                        "ValueError",
+                        "Workbook",
+                        "_write_sheet",
+                        "audits.append",
+                        "book.close",
+                        "book.save",
+                        "datetime.now",
+                        "datetime.now(timezone.utc).strftime",
+                        "dest.close",
+                        "dest.save",
+                        "download_twse_snapshot",
+                        "end.isoformat",
+                        "enumerate",
+                        "failure_book.close",
+                        "failure_book.save",
+                        "failures.append",
+                        "files.append",
+                        "islice",
+                        "iter",
+                        "json.dumps",
+                        "len",
+                        "list",
+                        "market_rows",
+                        "phase",
+                        "progress",
+                        "range",
+                        "root.mkdir",
+                        "selected_fields",
+                        "sheet_names.append",
+                        "shutil.rmtree",
+                        "stage.rename",
+                        "start.isoformat",
+                        "str",
+                        "tempfile.mkdtemp",
+                        "tuple",
+                        "uuid.uuid4",
+                        "validate_market_data_policy",
+                        "validate_research_excel_options"
+                    ],
+                    "resolved_calls": [
+                        "backend.market.yfinance_backtest.download_twse_snapshot",
+                        "backend.research.market_data_export._write_sheet",
+                        "backend.research.market_data_export.market_rows",
+                        "backend.research.market_data_export.selected_fields",
+                        "backend.settings.app_settings.validate_market_data_policy",
+                        "backend.settings.app_settings.validate_research_excel_options"
+                    ],
+                    "unresolved_calls": [
+                        "(stage / 'metadata.json').write_text",
+                        "Path",
+                        "ValueError",
+                        "Workbook",
+                        "audits.append",
+                        "book.close",
+                        "book.save",
+                        "datetime.now",
+                        "datetime.now(timezone.utc).strftime",
+                        "dest.close",
+                        "dest.save",
+                        "end.isoformat",
+                        "enumerate",
+                        "failure_book.close",
+                        "failure_book.save",
+                        "failures.append",
+                        "files.append",
+                        "islice",
+                        "iter",
+                        "json.dumps",
+                        "len",
+                        "list",
+                        "phase",
+                        "progress",
+                        "range",
+                        "root.mkdir",
+                        "sheet_names.append",
+                        "shutil.rmtree",
+                        "stage.rename",
+                        "start.isoformat",
+                        "str",
+                        "tempfile.mkdtemp",
+                        "tuple",
+                        "uuid.uuid4"
+                    ],
+                    "called_by": [
+                        "frontend.pages.indicator_research_page.IndicatorResearchWorker.run",
+                        "tests.test_market_data_export.test_export"
+                    ]
+                }
+            },
+            "imports": [
+                "__future__.annotations",
+                "backend.market.yfinance_backtest.YFinanceDataError",
+                "backend.market.yfinance_backtest.download_twse_snapshot",
+                "backend.settings.app_settings.validate_market_data_policy",
+                "backend.settings.app_settings.validate_research_excel_options",
+                "datetime.date",
+                "datetime.datetime",
+                "datetime.timezone",
+                "decimal.Decimal",
+                "itertools.islice",
+                "json",
+                "math",
+                "openpyxl.Workbook",
+                "openpyxl.cell.WriteOnlyCell",
+                "openpyxl.styles.Font",
+                "openpyxl.utils.get_column_letter",
+                "pandas",
+                "pathlib.Path",
+                "shutil",
+                "tempfile",
+                "uuid"
+            ],
+            "import_aliases": {
+                "annotations": "__future__.annotations",
+                "json": "json",
+                "math": "math",
+                "shutil": "shutil",
+                "tempfile": "tempfile",
+                "uuid": "uuid",
+                "date": "datetime.date",
+                "datetime": "datetime.datetime",
+                "timezone": "datetime.timezone",
+                "Path": "pathlib.Path",
+                "Decimal": "decimal.Decimal",
+                "pd": "pandas",
+                "validate_market_data_policy": "backend.settings.app_settings.validate_market_data_policy",
+                "validate_research_excel_options": "backend.settings.app_settings.validate_research_excel_options",
+                "WriteOnlyCell": "openpyxl.cell.WriteOnlyCell",
+                "Font": "openpyxl.styles.Font",
+                "get_column_letter": "openpyxl.utils.get_column_letter",
+                "download_twse_snapshot": "backend.market.yfinance_backtest.download_twse_snapshot",
+                "YFinanceDataError": "backend.market.yfinance_backtest.YFinanceDataError",
+                "Workbook": "openpyxl.Workbook",
+                "islice": "itertools.islice"
+            },
+            "internal_dependencies": [
+                "backend.market.yfinance_backtest",
+                "backend.settings.app_settings"
+            ],
+            "external_dependencies": [
+                "openpyxl",
+                "pandas"
+            ],
+            "standard_dependencies": [
+                "__future__",
+                "datetime",
+                "decimal",
+                "itertools",
+                "json",
+                "math",
+                "pathlib",
+                "shutil",
+                "tempfile",
+                "uuid"
+            ],
+            "unresolved_imports": [],
+            "required_by": [
+                "frontend.pages.indicator_research_page",
+                "tests.test_market_data_export"
             ]
         },
         "backend.research.result_filter": {
@@ -47558,9 +48090,7 @@
                         "list",
                         "zipfile.ZipFile"
                     ],
-                    "called_by": [
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._execute"
-                    ]
+                    "called_by": []
                 },
                 "backend.research.xlsx_safe_update._digest": {
                     "name": "_digest",
@@ -48050,7 +48580,6 @@
             "unresolved_imports": [],
             "required_by": [
                 "backend.research.indicator_research",
-                "frontend.pages.indicator_research_page",
                 "tests.test_xlsx_safe_update"
             ]
         },
@@ -48253,7 +48782,6 @@
                     ],
                     "called_by": [
                         "backend.research.indicator_research.save_formula_export",
-                        "frontend.pages.indicator_research_page.IndicatorResearchWorker.run",
                         "tests.test_ex14_value2.Value2Tests.test_conversion_uses_private_copy_and_publishes_only_on_success"
                     ]
                 }
@@ -48296,7 +48824,6 @@
             "unresolved_imports": [],
             "required_by": [
                 "backend.research.indicator_research",
-                "frontend.pages.indicator_research_page",
                 "tests.test_ex14_value2"
             ]
         },
@@ -48366,6 +48893,7 @@
                         "backend.backtest.backtest_market_adapter.daily_coverage_audit",
                         "backend.market.yfinance_backtest.download_twse_snapshot",
                         "backend.research.indicator_research.run_indicator_research",
+                        "backend.research.market_data_export.run_market_data_export",
                         "backend.research.stock_research.load_research_prices",
                         "backend.research.stock_research.run_stock_research",
                         "backend.settings.app_settings.AppSettings._validate",
@@ -48408,9 +48936,9 @@
                     ],
                     "called_by": [
                         "backend.research.indicator_research._excel_options",
+                        "backend.research.market_data_export.run_market_data_export",
                         "backend.settings.app_settings.AppSettings._validate",
                         "backend.settings.app_settings.AppSettings.load_global",
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._export_formula_environment",
                         "tests.test_excel_header_localization.ExcelHeaderTests.test_excel_options_and_persistence"
                     ]
                 },
@@ -49407,12 +49935,13 @@
                 "backend.backtest.backtest_market_adapter",
                 "backend.market.yfinance_backtest",
                 "backend.research.indicator_research",
+                "backend.research.market_data_export",
                 "backend.research.stock_research",
                 "frontend.app",
                 "frontend.pages.backtest_page",
-                "frontend.pages.indicator_research_page",
                 "frontend.pages.settings_editor",
                 "tests.test_excel_header_localization",
+                "tests.test_market_data_export",
                 "tests.test_r8_yfinance"
             ]
         },
@@ -77408,9 +77937,7 @@
                         "frontend.pages.backtest_page.BacktestPage._error",
                         "frontend.pages.benchmark_page.BenchmarkWindow._failed",
                         "frontend.pages.indicator_research_page.IndicatorResearchPage._execute",
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._export_formula_environment",
                         "frontend.pages.indicator_research_page.IndicatorResearchPage._failed",
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._import_formula_environment",
                         "frontend.pages.indicator_research_page.IndicatorResearchPage._open",
                         "frontend.pages.settings_editor.SettingsEditor._error",
                         "frontend.pages.stock_research_page.StockResearchPage._execute",
@@ -89701,46 +90228,11 @@
                             "kind": "keyword_only",
                             "default": "None",
                             "required": false
-                        },
-                        {
-                            "name": "formula_specs",
-                            "type": null,
-                            "kind": "keyword_only",
-                            "default": "None",
-                            "required": false
-                        },
-                        {
-                            "name": "update_target",
-                            "type": null,
-                            "kind": "keyword_only",
-                            "default": "None",
-                            "required": false
-                        },
-                        {
-                            "name": "update_sheets",
-                            "type": null,
-                            "kind": "keyword_only",
-                            "default": "()",
-                            "required": false
-                        },
-                        {
-                            "name": "values_only",
-                            "type": null,
-                            "kind": "keyword_only",
-                            "default": "False",
-                            "required": false
-                        },
-                        {
-                            "name": "convert_source",
-                            "type": null,
-                            "kind": "keyword_only",
-                            "default": "None",
-                            "required": false
                         }
                     ],
                     "return_type": null,
-                    "line_start": 25,
-                    "line_end": 34,
+                    "line_start": 22,
+                    "line_end": 26,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -89771,32 +90263,22 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 36,
-                    "line_end": 51,
+                    "line_start": 28,
+                    "line_end": 35,
                     "debuggable": false,
                     "async": false,
                     "calls": [
-                        "Path",
-                        "convert_xlsx_values",
-                        "perf_counter",
-                        "run_indicator_research",
+                        "run_market_data_export",
                         "self.failed.emit",
                         "self.succeeded.emit",
-                        "source.with_name",
-                        "str",
                         "traceback.format_exc"
                     ],
                     "resolved_calls": [
-                        "backend.research.indicator_research.run_indicator_research",
-                        "backend.research.xlsx_values.convert_xlsx_values"
+                        "backend.research.market_data_export.run_market_data_export"
                     ],
                     "unresolved_calls": [
-                        "Path",
-                        "perf_counter",
                         "self.failed.emit",
                         "self.succeeded.emit",
-                        "source.with_name",
-                        "str",
                         "traceback.format_exc"
                     ],
                     "called_by": []
@@ -89832,17 +90314,19 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 55,
-                    "line_end": 130,
+                    "line_start": 39,
+                    "line_end": 96,
                     "debuggable": false,
                     "async": false,
                     "calls": [
+                        "QCheckBox",
                         "QComboBox",
                         "QDate",
                         "QDate.currentDate",
                         "QDate.currentDate().addDays",
                         "QDateEdit",
                         "QFormLayout",
+                        "QGridLayout",
                         "QHBoxLayout",
                         "QLabel",
                         "QPlainTextEdit",
@@ -89850,26 +90334,25 @@
                         "QPushButton",
                         "QTimer",
                         "QVBoxLayout",
+                        "check.setChecked",
                         "end.toPython",
-                        "env_buttons.addWidget",
+                        "enumerate",
+                        "explanation.setWordWrap",
                         "field.setCalendarPopup",
                         "field.setDisplayFormat",
+                        "field_grid.addWidget",
+                        "folder_row.addWidget",
                         "form.addRow",
-                        "help_label.setWordWrap",
+                        "info.setWordWrap",
                         "layout.addLayout",
                         "layout.addStretch",
                         "layout.addWidget",
                         "resolve_start_date",
                         "self._elapsed_timer.setInterval",
                         "self._elapsed_timer.timeout.connect",
-                        "self._set_formulas",
-                        "self.basis.addItem",
-                        "self.basis.findData",
-                        "self.basis.setCurrentIndex",
                         "self.end.setDate",
-                        "self.export_formula_env.clicked.connect",
-                        "self.formulas.setMinimumHeight",
-                        "self.import_formula_env.clicked.connect",
+                        "self.folder_button.clicked.connect",
+                        "self.folder_label.setWordWrap",
                         "self.open_button.clicked.connect",
                         "self.open_button.setEnabled",
                         "self.output_mode.addItem",
@@ -89883,16 +90366,17 @@
                         "title.setStyleSheet"
                     ],
                     "resolved_calls": [
-                        "backend.market.date_range_rules.resolve_start_date",
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._set_formulas"
+                        "backend.market.date_range_rules.resolve_start_date"
                     ],
                     "unresolved_calls": [
+                        "QCheckBox",
                         "QComboBox",
                         "QDate",
                         "QDate.currentDate",
                         "QDate.currentDate().addDays",
                         "QDateEdit",
                         "QFormLayout",
+                        "QGridLayout",
                         "QHBoxLayout",
                         "QLabel",
                         "QPlainTextEdit",
@@ -89900,24 +90384,24 @@
                         "QPushButton",
                         "QTimer",
                         "QVBoxLayout",
+                        "check.setChecked",
                         "end.toPython",
-                        "env_buttons.addWidget",
+                        "enumerate",
+                        "explanation.setWordWrap",
                         "field.setCalendarPopup",
                         "field.setDisplayFormat",
+                        "field_grid.addWidget",
+                        "folder_row.addWidget",
                         "form.addRow",
-                        "help_label.setWordWrap",
+                        "info.setWordWrap",
                         "layout.addLayout",
                         "layout.addStretch",
                         "layout.addWidget",
                         "self._elapsed_timer.setInterval",
                         "self._elapsed_timer.timeout.connect",
-                        "self.basis.addItem",
-                        "self.basis.findData",
-                        "self.basis.setCurrentIndex",
                         "self.end.setDate",
-                        "self.export_formula_env.clicked.connect",
-                        "self.formulas.setMinimumHeight",
-                        "self.import_formula_env.clicked.connect",
+                        "self.folder_button.clicked.connect",
+                        "self.folder_label.setWordWrap",
                         "self.open_button.clicked.connect",
                         "self.open_button.setEnabled",
                         "self.output_mode.addItem",
@@ -89932,9 +90416,9 @@
                     ],
                     "called_by": []
                 },
-                "frontend.pages.indicator_research_page.IndicatorResearchPage._set_formulas": {
-                    "name": "_set_formulas",
-                    "qualified_name": "frontend.pages.indicator_research_page.IndicatorResearchPage._set_formulas",
+                "frontend.pages.indicator_research_page.IndicatorResearchPage._choose_folder": {
+                    "name": "_choose_folder",
+                    "qualified_name": "frontend.pages.indicator_research_page.IndicatorResearchPage._choose_folder",
                     "module": "frontend.pages.indicator_research_page",
                     "class": "IndicatorResearchPage",
                     "description": "",
@@ -89946,210 +90430,26 @@
                             "kind": "positional_or_keyword",
                             "default": null,
                             "required": true
-                        },
-                        {
-                            "name": "specs",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
                         }
                     ],
                     "return_type": null,
-                    "line_start": 132,
-                    "line_end": 133,
+                    "line_start": 98,
+                    "line_end": 101,
                     "debuggable": false,
                     "async": false,
                     "calls": [
-                        "'\\n'.join",
-                        "self.formulas.setPlainText"
+                        "Path",
+                        "QFileDialog.getExistingDirectory",
+                        "self.folder_label.setText",
+                        "self.settings.output_directory",
+                        "str"
                     ],
                     "resolved_calls": [],
                     "unresolved_calls": [
-                        "'\\n'.join",
-                        "self.formulas.setPlainText"
-                    ],
-                    "called_by": [
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage.__init__",
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._import_formula_environment"
-                    ]
-                },
-                "frontend.pages.indicator_research_page.IndicatorResearchPage._read_formulas": {
-                    "name": "_read_formulas",
-                    "qualified_name": "frontend.pages.indicator_research_page.IndicatorResearchPage._read_formulas",
-                    "module": "frontend.pages.indicator_research_page",
-                    "class": "IndicatorResearchPage",
-                    "description": "",
-                    "visibility": "private",
-                    "parameters": [
-                        {
-                            "name": "self",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        }
-                    ],
-                    "return_type": null,
-                    "line_start": 135,
-                    "line_end": 143,
-                    "debuggable": false,
-                    "async": false,
-                    "calls": [
-                        "ValueError",
-                        "line.split",
-                        "line.strip",
-                        "self.formulas.toPlainText",
-                        "self.formulas.toPlainText().splitlines",
-                        "specs.append",
-                        "tuple",
-                        "validate_formula_specs"
-                    ],
-                    "resolved_calls": [
-                        "backend.research.indicator_research.validate_formula_specs"
-                    ],
-                    "unresolved_calls": [
-                        "ValueError",
-                        "line.split",
-                        "line.strip",
-                        "self.formulas.toPlainText",
-                        "self.formulas.toPlainText().splitlines",
-                        "specs.append",
-                        "tuple"
-                    ],
-                    "called_by": [
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._execute",
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._export_formula_environment"
-                    ]
-                },
-                "frontend.pages.indicator_research_page.IndicatorResearchPage._import_formula_environment": {
-                    "name": "_import_formula_environment",
-                    "qualified_name": "frontend.pages.indicator_research_page.IndicatorResearchPage._import_formula_environment",
-                    "module": "frontend.pages.indicator_research_page",
-                    "class": "IndicatorResearchPage",
-                    "description": "",
-                    "visibility": "private",
-                    "parameters": [
-                        {
-                            "name": "self",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        }
-                    ],
-                    "return_type": null,
-                    "line_start": 145,
-                    "line_end": 163,
-                    "debuggable": false,
-                    "async": false,
-                    "calls": [
-                        "QDate.fromString",
-                        "QFileDialog.getOpenFileName",
-                        "load_formula_environment",
-                        "self._set_formulas",
-                        "self.basis.findData",
-                        "self.basis.setCurrentIndex",
-                        "self.end.setDate",
-                        "self.output_mode.findData",
-                        "self.output_mode.setCurrentIndex",
-                        "self.settings.output_directory",
-                        "self.start.setDate",
-                        "self.status.setText",
-                        "self.symbols.setPlainText",
-                        "show_error",
-                        "str"
-                    ],
-                    "resolved_calls": [
-                        "backend.research.indicator_research.load_formula_environment",
-                        "frontend.components.ui_common.show_error",
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._set_formulas"
-                    ],
-                    "unresolved_calls": [
-                        "QDate.fromString",
-                        "QFileDialog.getOpenFileName",
-                        "self.basis.findData",
-                        "self.basis.setCurrentIndex",
-                        "self.end.setDate",
-                        "self.output_mode.findData",
-                        "self.output_mode.setCurrentIndex",
-                        "self.settings.output_directory",
-                        "self.start.setDate",
-                        "self.status.setText",
-                        "self.symbols.setPlainText",
-                        "str"
-                    ],
-                    "called_by": []
-                },
-                "frontend.pages.indicator_research_page.IndicatorResearchPage._export_formula_environment": {
-                    "name": "_export_formula_environment",
-                    "qualified_name": "frontend.pages.indicator_research_page.IndicatorResearchPage._export_formula_environment",
-                    "module": "frontend.pages.indicator_research_page",
-                    "class": "IndicatorResearchPage",
-                    "description": "",
-                    "visibility": "private",
-                    "parameters": [
-                        {
-                            "name": "self",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        }
-                    ],
-                    "return_type": null,
-                    "line_start": 165,
-                    "line_end": 185,
-                    "debuggable": false,
-                    "async": false,
-                    "calls": [
                         "Path",
-                        "Path(filename).with_suffix",
-                        "QFileDialog.getSaveFileName",
-                        "QMessageBox.question",
-                        "json.dumps",
-                        "path.exists",
-                        "save_formula_environment",
-                        "self._read_formulas",
-                        "self.basis.currentData",
-                        "self.end.date",
-                        "self.end.date().toString",
-                        "self.output_mode.currentData",
-                        "self.settings.effective",
-                        "self.settings.load_global",
+                        "QFileDialog.getExistingDirectory",
+                        "self.folder_label.setText",
                         "self.settings.output_directory",
-                        "self.start.date",
-                        "self.start.date().toString",
-                        "self.status.setText",
-                        "self.symbols.toPlainText",
-                        "show_error",
-                        "str",
-                        "validate_research_excel_options"
-                    ],
-                    "resolved_calls": [
-                        "backend.research.indicator_research.save_formula_environment",
-                        "backend.settings.app_settings.validate_research_excel_options",
-                        "frontend.components.ui_common.show_error",
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._read_formulas"
-                    ],
-                    "unresolved_calls": [
-                        "Path",
-                        "Path(filename).with_suffix",
-                        "QFileDialog.getSaveFileName",
-                        "QMessageBox.question",
-                        "json.dumps",
-                        "path.exists",
-                        "self.basis.currentData",
-                        "self.end.date",
-                        "self.end.date().toString",
-                        "self.output_mode.currentData",
-                        "self.settings.effective",
-                        "self.settings.load_global",
-                        "self.settings.output_directory",
-                        "self.start.date",
-                        "self.start.date().toString",
-                        "self.status.setText",
-                        "self.symbols.toPlainText",
                         "str"
                     ],
                     "called_by": []
@@ -90171,85 +90471,63 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 187,
-                    "line_end": 234,
+                    "line_start": 103,
+                    "line_end": 125,
                     "debuggable": false,
                     "async": false,
                     "calls": [
-                        "', '.join",
-                        "'\\n'.join",
                         "IndicatorResearchWorker",
                         "MarketMissingConfirmation",
-                        "QFileDialog.getOpenFileName",
-                        "QInputDialog.getText",
-                        "QMessageBox.question",
                         "RuntimeError",
                         "ValueError",
+                        "check.isChecked",
                         "getattr",
-                        "inspect_sheets",
-                        "len",
                         "parse_symbols",
                         "self._finished",
-                        "self._read_formulas",
                         "self._start_worker",
-                        "self.basis.currentData",
                         "self.end.date",
                         "self.end.date().toPython",
+                        "self.field_checks.items",
                         "self.output_mode.currentData",
                         "self.settings.effective",
-                        "self.settings.load_global",
                         "self.settings.market_policy_context",
                         "self.settings.output_directory",
                         "self.start.date",
                         "self.start.date().toPython",
                         "self.symbols.toPlainText",
                         "self.window",
-                        "set",
                         "show_error",
                         "str",
-                        "text.split",
                         "tuple",
-                        "worker.finished.connect",
-                        "x.strip"
+                        "worker.finished.connect"
                     ],
                     "resolved_calls": [
                         "backend.research.indicator_research.parse_symbols",
-                        "backend.research.xlsx_safe_update.inspect_sheets",
                         "frontend.components.ui_common.show_error",
                         "frontend.pages.indicator_research_page.IndicatorResearchPage._finished",
-                        "frontend.pages.indicator_research_page.IndicatorResearchPage._read_formulas",
                         "frontend.pages.indicator_research_page.IndicatorResearchPage._start_worker"
                     ],
                     "unresolved_calls": [
-                        "', '.join",
-                        "'\\n'.join",
                         "IndicatorResearchWorker",
                         "MarketMissingConfirmation",
-                        "QFileDialog.getOpenFileName",
-                        "QInputDialog.getText",
-                        "QMessageBox.question",
                         "RuntimeError",
                         "ValueError",
+                        "check.isChecked",
                         "getattr",
-                        "len",
-                        "self.basis.currentData",
                         "self.end.date",
                         "self.end.date().toPython",
+                        "self.field_checks.items",
                         "self.output_mode.currentData",
                         "self.settings.effective",
-                        "self.settings.load_global",
                         "self.settings.market_policy_context",
                         "self.settings.output_directory",
                         "self.start.date",
                         "self.start.date().toPython",
                         "self.symbols.toPlainText",
                         "self.window",
-                        "set",
                         "str",
-                        "text.split",
                         "tuple",
-                        "worker.finished.connect",
-                        "x.strip"
+                        "worker.finished.connect"
                     ],
                     "called_by": []
                 },
@@ -90277,8 +90555,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 236,
-                    "line_end": 258,
+                    "line_start": 127,
+                    "line_end": 149,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -90287,6 +90565,7 @@
                         "self._elapsed_timer.start",
                         "self._locks.append",
                         "self._update_elapsed",
+                        "self.field_checks.values",
                         "self.open_button.setEnabled",
                         "self.progress.setValue",
                         "self.window",
@@ -90307,6 +90586,7 @@
                         "perf_counter",
                         "self._elapsed_timer.start",
                         "self._locks.append",
+                        "self.field_checks.values",
                         "self.open_button.setEnabled",
                         "self.progress.setValue",
                         "self.window",
@@ -90340,8 +90620,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 260,
-                    "line_end": 262,
+                    "line_start": 151,
+                    "line_end": 153,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -90382,28 +90662,16 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 264,
-                    "line_end": 272,
+                    "line_start": 155,
+                    "line_end": 156,
                     "debuggable": false,
                     "async": false,
                     "calls": [
-                        "map",
-                        "match.groups",
-                        "re.match",
-                        "self.progress.setRange",
-                        "self.progress.setValue",
-                        "self.status.setText",
-                        "text.startswith"
+                        "self.status.setText"
                     ],
                     "resolved_calls": [],
                     "unresolved_calls": [
-                        "map",
-                        "match.groups",
-                        "re.match",
-                        "self.progress.setRange",
-                        "self.progress.setValue",
-                        "self.status.setText",
-                        "text.startswith"
+                        "self.status.setText"
                     ],
                     "called_by": []
                 },
@@ -90438,8 +90706,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 274,
-                    "line_end": 276,
+                    "line_start": 158,
+                    "line_end": 160,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -90479,28 +90747,32 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 278,
-                    "line_end": 297,
+                    "line_start": 162,
+                    "line_end": 180,
                     "debuggable": false,
                     "async": false,
                     "calls": [
+                        "'；'.join",
                         "a.get",
+                        "absent_fields.get",
+                        "absent_fields.items",
                         "record.get",
+                        "record.get('field_availability', {}).items",
                         "result.get",
                         "self.open_button.setEnabled",
-                        "self.progress.setRange",
-                        "self.progress.setValue",
                         "self.status.setText",
                         "sum"
                     ],
                     "resolved_calls": [],
                     "unresolved_calls": [
+                        "'；'.join",
                         "a.get",
+                        "absent_fields.get",
+                        "absent_fields.items",
                         "record.get",
+                        "record.get('field_availability', {}).items",
                         "result.get",
                         "self.open_button.setEnabled",
-                        "self.progress.setRange",
-                        "self.progress.setValue",
                         "self.status.setText",
                         "sum"
                     ],
@@ -90530,8 +90802,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 299,
-                    "line_end": 303,
+                    "line_start": 182,
+                    "line_end": 186,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -90567,8 +90839,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 305,
-                    "line_end": 314,
+                    "line_start": 188,
+                    "line_end": 197,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -90608,8 +90880,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 316,
-                    "line_end": 318,
+                    "line_start": 199,
+                    "line_end": 201,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -90639,11 +90911,9 @@
                 "PySide6.QtWidgets.QDateEdit",
                 "PySide6.QtWidgets.QFileDialog",
                 "PySide6.QtWidgets.QFormLayout",
+                "PySide6.QtWidgets.QGridLayout",
                 "PySide6.QtWidgets.QHBoxLayout",
-                "PySide6.QtWidgets.QInputDialog",
                 "PySide6.QtWidgets.QLabel",
-                "PySide6.QtWidgets.QLineEdit",
-                "PySide6.QtWidgets.QMessageBox",
                 "PySide6.QtWidgets.QPlainTextEdit",
                 "PySide6.QtWidgets.QProgressBar",
                 "PySide6.QtWidgets.QPushButton",
@@ -90651,19 +90921,13 @@
                 "PySide6.QtWidgets.QWidget",
                 "__future__.annotations",
                 "backend.market.date_range_rules.resolve_start_date",
-                "backend.research.indicator_research.load_formula_environment",
                 "backend.research.indicator_research.parse_symbols",
-                "backend.research.indicator_research.run_indicator_research",
-                "backend.research.indicator_research.save_formula_environment",
-                "backend.research.indicator_research.validate_formula_specs",
-                "backend.research.xlsx_safe_update.inspect_sheets",
-                "backend.research.xlsx_values.convert_xlsx_values",
-                "backend.settings.app_settings.validate_research_excel_options",
+                "backend.research.market_data_export.DEFAULT_FIELDS",
+                "backend.research.market_data_export.FIELDS",
+                "backend.research.market_data_export.run_market_data_export",
                 "frontend.components.ui_common.show_error",
                 "frontend.pages.backtest_page.MarketMissingConfirmation",
-                "json",
                 "pathlib.Path",
-                "re",
                 "time.perf_counter",
                 "traceback"
             ],
@@ -90675,15 +90939,12 @@
                 "QUrl": "PySide6.QtCore.QUrl",
                 "QTimer": "PySide6.QtCore.QTimer",
                 "Path": "pathlib.Path",
-                "json": "json",
-                "re": "re",
                 "perf_counter": "time.perf_counter",
                 "QDesktopServices": "PySide6.QtGui.QDesktopServices",
                 "QWidget": "PySide6.QtWidgets.QWidget",
                 "QVBoxLayout": "PySide6.QtWidgets.QVBoxLayout",
                 "QFormLayout": "PySide6.QtWidgets.QFormLayout",
                 "QPlainTextEdit": "PySide6.QtWidgets.QPlainTextEdit",
-                "QLineEdit": "PySide6.QtWidgets.QLineEdit",
                 "QDateEdit": "PySide6.QtWidgets.QDateEdit",
                 "QComboBox": "PySide6.QtWidgets.QComboBox",
                 "QCheckBox": "PySide6.QtWidgets.QCheckBox",
@@ -90691,28 +90952,21 @@
                 "QPushButton": "PySide6.QtWidgets.QPushButton",
                 "QProgressBar": "PySide6.QtWidgets.QProgressBar",
                 "QFileDialog": "PySide6.QtWidgets.QFileDialog",
-                "QMessageBox": "PySide6.QtWidgets.QMessageBox",
+                "QGridLayout": "PySide6.QtWidgets.QGridLayout",
                 "QHBoxLayout": "PySide6.QtWidgets.QHBoxLayout",
-                "QInputDialog": "PySide6.QtWidgets.QInputDialog",
                 "show_error": "frontend.components.ui_common.show_error",
                 "MarketMissingConfirmation": "frontend.pages.backtest_page.MarketMissingConfirmation",
                 "parse_symbols": "backend.research.indicator_research.parse_symbols",
-                "run_indicator_research": "backend.research.indicator_research.run_indicator_research",
-                "validate_formula_specs": "backend.research.indicator_research.validate_formula_specs",
-                "load_formula_environment": "backend.research.indicator_research.load_formula_environment",
-                "save_formula_environment": "backend.research.indicator_research.save_formula_environment",
+                "FIELDS": "backend.research.market_data_export.FIELDS",
+                "DEFAULT_FIELDS": "backend.research.market_data_export.DEFAULT_FIELDS",
+                "run_market_data_export": "backend.research.market_data_export.run_market_data_export",
                 "resolve_start_date": "backend.market.date_range_rules.resolve_start_date",
-                "validate_research_excel_options": "backend.settings.app_settings.validate_research_excel_options",
-                "convert_xlsx_values": "backend.research.xlsx_values.convert_xlsx_values",
-                "traceback": "traceback",
-                "inspect_sheets": "backend.research.xlsx_safe_update.inspect_sheets"
+                "traceback": "traceback"
             },
             "internal_dependencies": [
                 "backend.market.date_range_rules",
                 "backend.research.indicator_research",
-                "backend.research.xlsx_safe_update",
-                "backend.research.xlsx_values",
-                "backend.settings.app_settings",
+                "backend.research.market_data_export",
                 "frontend.components.ui_common",
                 "frontend.pages.backtest_page"
             ],
@@ -90721,9 +90975,7 @@
             ],
             "standard_dependencies": [
                 "__future__",
-                "json",
                 "pathlib",
-                "re",
                 "time",
                 "traceback"
             ],
@@ -91590,7 +91842,7 @@
                     ],
                     "return_type": "None",
                     "line_start": 231,
-                    "line_end": 555,
+                    "line_end": 560,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -91706,8 +91958,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 557,
-                    "line_end": 564,
+                    "line_start": 562,
+                    "line_end": 569,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -91749,8 +92001,8 @@
                         }
                     ],
                     "return_type": "Any",
-                    "line_start": 567,
-                    "line_end": 592,
+                    "line_start": 572,
+                    "line_end": 597,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -91801,8 +92053,8 @@
                         }
                     ],
                     "return_type": "dict[str, Any]",
-                    "line_start": 594,
-                    "line_end": 642,
+                    "line_start": 599,
+                    "line_end": 647,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -91860,8 +92112,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 644,
-                    "line_end": 664,
+                    "line_start": 649,
+                    "line_end": 669,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -91918,8 +92170,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 666,
-                    "line_end": 682,
+                    "line_start": 671,
+                    "line_end": 687,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -91957,8 +92209,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 684,
-                    "line_end": 689,
+                    "line_start": 689,
+                    "line_end": 694,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -91994,8 +92246,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 691,
-                    "line_end": 693,
+                    "line_start": 696,
+                    "line_end": 698,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -92029,8 +92281,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 695,
-                    "line_end": 710,
+                    "line_start": 700,
+                    "line_end": 715,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -92072,8 +92324,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 712,
-                    "line_end": 718,
+                    "line_start": 717,
+                    "line_end": 723,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -92106,8 +92358,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 720,
-                    "line_end": 740,
+                    "line_start": 725,
+                    "line_end": 745,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -92151,8 +92403,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 742,
-                    "line_end": 775,
+                    "line_start": 747,
+                    "line_end": 780,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -92210,8 +92462,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 777,
-                    "line_end": 788,
+                    "line_start": 782,
+                    "line_end": 793,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -92251,8 +92503,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 790,
-                    "line_end": 812,
+                    "line_start": 795,
+                    "line_end": 817,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -92300,8 +92552,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 814,
-                    "line_end": 856,
+                    "line_start": 819,
+                    "line_end": 861,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -101960,6 +102212,133 @@
                 "subprocess",
                 "sys",
                 "tempfile",
+                "unittest"
+            ],
+            "unresolved_imports": [],
+            "required_by": []
+        },
+        "tests.test_market_data_export": {
+            "path": "tests/test_market_data_export.py",
+            "description": "Offline regression for raw market export, no Excel process or network.",
+            "public_functions": [
+                "test_export"
+            ],
+            "private_functions": [],
+            "classes": [],
+            "functions": {
+                "tests.test_market_data_export.test_export": {
+                    "name": "test_export",
+                    "qualified_name": "tests.test_market_data_export.test_export",
+                    "module": "tests.test_market_data_export",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [],
+                    "return_type": null,
+                    "line_start": 16,
+                    "line_end": 79,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "AssertionError",
+                        "ModuleType",
+                        "Path",
+                        "Path(directory).iterdir",
+                        "TemporaryDirectory",
+                        "abs",
+                        "all",
+                        "book.close",
+                        "book['Failures'].iter_rows",
+                        "book[book.sheetnames[1]].iter_rows",
+                        "cell",
+                        "cell(1, 'Date').value.date",
+                        "date",
+                        "deepcopy",
+                        "header.index",
+                        "len",
+                        "list",
+                        "load_workbook",
+                        "next",
+                        "patch.dict",
+                        "print",
+                        "run_market_data_export",
+                        "set",
+                        "sheet.iter_rows"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.market_data_export.run_market_data_export"
+                    ],
+                    "unresolved_calls": [
+                        "AssertionError",
+                        "ModuleType",
+                        "Path",
+                        "Path(directory).iterdir",
+                        "TemporaryDirectory",
+                        "abs",
+                        "all",
+                        "book.close",
+                        "book['Failures'].iter_rows",
+                        "book[book.sheetnames[1]].iter_rows",
+                        "cell",
+                        "cell(1, 'Date').value.date",
+                        "date",
+                        "deepcopy",
+                        "header.index",
+                        "len",
+                        "list",
+                        "load_workbook",
+                        "next",
+                        "patch.dict",
+                        "print",
+                        "set",
+                        "sheet.iter_rows"
+                    ],
+                    "called_by": []
+                }
+            },
+            "imports": [
+                "backend.research.market_data_export.DEFAULT_FIELDS",
+                "backend.research.market_data_export.run_market_data_export",
+                "backend.settings.app_settings.DEFAULTS",
+                "copy.deepcopy",
+                "datetime.date",
+                "openpyxl.load_workbook",
+                "pandas",
+                "pathlib.Path",
+                "sys",
+                "tempfile.TemporaryDirectory",
+                "types.ModuleType",
+                "unittest.mock.patch"
+            ],
+            "import_aliases": {
+                "deepcopy": "copy.deepcopy",
+                "date": "datetime.date",
+                "Path": "pathlib.Path",
+                "TemporaryDirectory": "tempfile.TemporaryDirectory",
+                "ModuleType": "types.ModuleType",
+                "patch": "unittest.mock.patch",
+                "sys": "sys",
+                "pd": "pandas",
+                "load_workbook": "openpyxl.load_workbook",
+                "DEFAULTS": "backend.settings.app_settings.DEFAULTS",
+                "run_market_data_export": "backend.research.market_data_export.run_market_data_export",
+                "DEFAULT_FIELDS": "backend.research.market_data_export.DEFAULT_FIELDS"
+            },
+            "internal_dependencies": [
+                "backend.research.market_data_export",
+                "backend.settings.app_settings"
+            ],
+            "external_dependencies": [
+                "openpyxl",
+                "pandas"
+            ],
+            "standard_dependencies": [
+                "copy",
+                "datetime",
+                "pathlib",
+                "sys",
+                "tempfile",
+                "types",
                 "unittest"
             ],
             "unresolved_imports": [],
