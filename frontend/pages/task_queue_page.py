@@ -36,6 +36,10 @@ class TaskQueuePage(QWidget):
         self.stop_requested = False
         self._pending = []
         self._snapshots = {}
+        self._study_links = {}
+        self._study_results = {}
+        self._study_selected = {}
+        self._study_execution_ids = {}
         self._current = None
         self._completed_count = 0
         self._task_total = 0
@@ -155,6 +159,49 @@ class TaskQueuePage(QWidget):
         except Exception as exc:
             self.log.appendPlainText(str(exc))
 
+    def add_study(self, env, periods, selection):
+        """Append immutable snapshots; OOS is dependent on its IS result."""
+        from backend.research.advanced_statistics import environment_for_period
+        if self.active or self.backtest._worker is not None:
+            raise RuntimeError("已有回測執行中")
+        study = uuid.uuid4().hex[:12]
+        dependencies = {}
+        added = []
+        try:
+            for period in periods:
+                params = environment_for_period(env, period)
+                item = self._append(params, f"{study}_{period['name']}")
+                key = item.data(Qt.ItemDataRole.UserRole)
+                added.append(key)
+                link = {**period, 'study_id': study, 'selection': deepcopy(selection)}
+                if period['role'] == 'is':
+                    dependencies[period['fold']] = key
+                elif period['role'] == 'oos':
+                    link['depends_on'] = dependencies[period['fold']]
+                self._study_links[key] = link
+        except Exception:
+            for index in reversed(range(self.files.count())):
+                if self.files.item(index).data(Qt.ItemDataRole.UserRole) in added:
+                    self.files.takeItem(index)
+            for key in added:
+                self._snapshots.pop(key, None)
+                self._study_links.pop(key, None)
+            raise
+        return study
+
+    def study_entries(self, entries):
+        from backend.research.advanced_statistics import filter_entries
+        key = self._current[1] if self._current else None
+        locked = self._study_selected.get(key)
+        return filter_entries(entries, locked['selected']) if locked else entries
+
+    def study_metadata(self):
+        key = self._current[1] if self._current else None
+        link = self._study_links.get(key)
+        if link is None:
+            return None
+        return {**deepcopy(link), 'study_execution': self._study_execution_ids.get(link['study_id'], ''), **deepcopy(self._study_selected.get(key, {}))}
+
     def _params(self, key):
         return deepcopy(self._snapshots[key])
 
@@ -170,6 +217,8 @@ class TaskQueuePage(QWidget):
         item = self.files.currentItem()
         if item is not None:
             try:
+                if item.data(Qt.ItemDataRole.UserRole) in self._study_links:
+                    raise ValueError("研究任務固定；請移除後重新產生研究。")
                 params = self.backtest._collect_environment_v2()
                 self._snapshots[item.data(Qt.ItemDataRole.UserRole)] = deepcopy(params)
                 item.setData(Qt.ItemDataRole.UserRole + 1, None)
@@ -180,11 +229,17 @@ class TaskQueuePage(QWidget):
     def _clone_selected(self):
         item = self.files.currentItem()
         if item is not None:
+            if item.data(Qt.ItemDataRole.UserRole) in self._study_links:
+                self.log.appendPlainText("研究任務不可單獨複製，請重新產生研究。")
+                return
             self._append(self._params(item.data(Qt.ItemDataRole.UserRole)), item.toolTip() + " (副本)")
 
     def _export_selected(self):
         item = self.files.currentItem()
         if item is None:
+            return
+        if item.data(Qt.ItemDataRole.UserRole) in self._study_links:
+            self.log.appendPlainText("研究任務含依賴關係，不支援單獨匯出為一般 ENV。")
             return
         filename, _ = QFileDialog.getSaveFileName(self, "匯出 ENV", str(self.settings.output_directory("environments") / (item.toolTip() + ".json")), "JSON (*.json)")
         if filename:
@@ -217,12 +272,17 @@ class TaskQueuePage(QWidget):
     def _clear(self):
         self.files.clear()
         self._snapshots.clear()
+        self._study_links.clear()
+        self._study_results.clear()
+        self._study_selected.clear()
 
     def _remove(self):
         row = self.files.currentRow()
         if row >= 0:
             item = self.files.takeItem(row)
-            self._snapshots.pop(item.data(Qt.ItemDataRole.UserRole), None)
+            key = item.data(Qt.ItemDataRole.UserRole)
+            self._snapshots.pop(key, None)
+            self._study_links.pop(key, None)
 
     def _move(self, offset):
         row = self.files.currentRow()
@@ -277,6 +337,16 @@ class TaskQueuePage(QWidget):
             if not pending:
                 raise ValueError("請先加入 ENV 檔。")
 
+            positions = {key: i for i, key, _ in pending}
+            for key, i in positions.items():
+                dep = self._study_links.get(key, {}).get('depends_on')
+                if dep and (dep not in positions or positions[dep] >= i):
+                    raise ValueError("OOS 必須排在對應 IS 之後，且不可移除其 IS。")
+            self._study_results.clear()
+            self._study_selected.clear()
+            self._study_execution_ids = {link['study_id']: uuid.uuid4().hex[:12] for link in self._study_links.values()}
+            for i, _, _ in pending:
+                self.files.item(i).setData(Qt.ItemDataRole.UserRole + 1, None)
             self._error_policy = (
                 self.settings.effective()
                 ["task_queue"]["error_policy"]
@@ -393,6 +463,22 @@ class TaskQueuePage(QWidget):
             if self._count(self._params(path)) != count:
                 raise RuntimeError("ENV 任務數已變更。")
 
+            link = self._study_links.get(path, {})
+            if link.get('role') == 'oos':
+                import pandas as pd
+                from backend.research.advanced_statistics import select_parameters
+                source = self._study_results.get(link['depends_on'])
+                if source is None:
+                    raise ValueError("IS 無成功保存結果；跳過依賴的 OOS。")
+                frame = pd.read_csv(source, dtype={'instrument': str, 'strategy': str, 'parameters': str})
+                selected, scores = select_parameters(frame, self._params(path), **link['selection'])
+                self._study_selected[path] = {'selected': selected, 'is_scores': scores, 'is_result': str(source)}
+                actual = len(self._params(path).get('instruments') or [self._params(path)['instrument']]) * sum(map(len, selected.values()))
+                self._task_total -= count - actual
+                count = actual
+                self._current = (index, path, count)
+                self.log.appendPlainText(f"[OOS LOCKED] {count:,} tasks; IS only")
+                self._write_queue_event('oos_locked', selected=selected, is_scores=scores, tasks=count)
             self.backtest._queue_environment_path = path
             self.backtest._queue_error = None
             self.backtest._queue_saved_result = None
@@ -443,6 +529,8 @@ class TaskQueuePage(QWidget):
             return
 
         if self._current is not None:
+            if self._study_links.get(self._current[1], {}).get("role") == "is":
+                self._study_results[self._current[1]] = str(saved["csv"])
             item = self.files.item(self._current[0])
             if item is not None:
                 item.setData(Qt.ItemDataRole.UserRole + 1, str(saved.get("duckdb", saved["csv"])))
@@ -450,6 +538,10 @@ class TaskQueuePage(QWidget):
             history = getattr(self.window(), "historical_results_page", None)
             if history is not None:
                 history.load_paths([str(saved.get("duckdb", saved["csv"]))], append=True)
+            if self._current[1] in self._study_links:
+                analysis = getattr(self.window(), 'advanced_analysis_page', None)
+                if analysis is not None:
+                    analysis.load_paths([str(saved.get('duckdb', saved['csv']))], append=True)
         self._completed_count += saved["total"]
         self.current_progress.setValue(1000)
 

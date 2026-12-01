@@ -254,6 +254,44 @@ def restore_result(path, task_id):
         con.close()
 
 
+def read_holding_returns(path):
+    """Use stored individual holding NAV only; no downloads or benchmark rerun."""
+    con = _connect(path, read_only=True)
+    try:
+        mapping = con.execute("SELECT instrument, table_name FROM market_index WHERE starts_with(instrument, '__hold__:')").fetchall()
+        out = {}
+        for instrument, name in mapping:
+            if not name.startswith('market_') or not name[7:].isdigit():
+                raise ValueError('Invalid market table name')
+            row = con.execute(f'SELECT try_cast(close AS DOUBLE), try_cast(initial_cash AS DOUBLE) FROM "{name}" ORDER BY rowid DESC LIMIT 1').fetchone()
+            if row and row[0] is not None and row[1] is not None and np.isfinite(row).all() and row[1] > 0:
+                out[instrument.removeprefix('__hold__:')] = (row[0] / row[1] - 1) * 100
+        return out
+    finally:
+        con.close()
+
+
+def read_equity(path, task_id):
+    """Read one stored NAV series for exploratory analysis, no full result restoration."""
+    con = _connect(path, read_only=True)
+    try:
+        row = con.execute('SELECT kind FROM result_objects WHERE task_id = ?', [str(task_id)]).fetchone()
+        if not row or row[0] == 'summary':
+            raise ValueError('此任務沒有 FULL 資產資料')
+        if row[0] == 'numerical_full':
+            frame = con.execute('SELECT t.v0 AS timestamp_ns, v.v1 AS equity FROM detail_equity_times t JOIN detail_equity_values v ON t.task_id = v.task_id AND t.row_no = v.row_no WHERE t.task_id = ? ORDER BY t.row_no', [str(task_id)]).fetchdf()
+            return pd.DataFrame({'as_of': pd.to_datetime(frame['timestamp_ns'], unit='ns', utc=True), 'equity': frame['equity']})
+        if row[0] == 'legacy_full':
+            payload = con.execute('SELECT payload FROM result_objects WHERE task_id = ?', [str(task_id)]).fetchone()[0]
+            frame = pd.DataFrame(json.loads(payload)['equity_curve'])
+            if frame.empty:
+                return pd.DataFrame(columns=['as_of', 'equity'])
+            return frame[['as_of', 'equity']]
+        raise ValueError('不支援的結果類型')
+    finally:
+        con.close()
+
+
 def read_market(path, instrument):
     """Read the shared saved market frame for a selected task only."""
     con = _connect(path, read_only=True)

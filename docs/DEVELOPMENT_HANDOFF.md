@@ -287,3 +287,12 @@
 - Changed paths: frontend/components/result_format.py, frontend/pages/backtest_page.py
 - Passed tests: ['{python}', '-B', '-c', 'import ast,pathlib; [ast.parse(pathlib.Path(f).read_bytes(),filename=f) for f in [\'frontend/components/result_format.py\', \'frontend/pages/backtest_page.py\']]; print("Syntax PASS 2")']
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: BV17 P08 advanced grouped correlation and chronological studies
+
+- Date: 2026-12-01T13:53:40+08:00
+- Base: `37c05e781c119dabeb97443d4b9717bf54014327`
+- Patch SHA-256: `53bb96969b35ab721b29c9f8c742c829732c9b7bf7fbed328a41f937a2c88ae9`
+- Changed paths: backend/research/advanced_statistics.py, backend/research/batch_duckdb.py, frontend/components/research_views.py, frontend/pages/advanced_analysis_page.py, frontend/pages/backtest_page.py, frontend/pages/task_queue_page.py, tests/test_bv17_p08.py
+- Passed tests: ['{python}', '-B', '-c', 'import ast,pathlib; files=[\'backend/research/advanced_statistics.py\', \'backend/research/batch_duckdb.py\', \'frontend/components/research_views.py\', \'frontend/pages/advanced_analysis_page.py\', \'frontend/pages/backtest_page.py\', \'frontend/pages/task_queue_page.py\', \'tests/test_bv17_p08.py\']; [ast.parse(pathlib.Path(f).read_text(encoding="utf-8-sig"),filename=f) for f in files]; print("Syntax PASS",len(files))']; ['{python}', '-B', '-c', 'import runpy; ns=runpy.run_path("tests/test_bv17_p08.py"); ns["test_stats"](); ns["test_periods_selection"](); ns["test_segments"](); ns["test_database"]()']
+- Manual GUI and external-service acceptance: not implied by these tests.

@@ -2872,6 +2872,9 @@ class BacktestPage(QWidget):
                 computing["backend"]
             )
 
+            if self._queue_owner is not None:
+                entries = self._queue_owner.study_entries(entries)
+
             instruments = (
                 [
                     "TWSE:" + symbol[:-3]
@@ -3053,6 +3056,10 @@ class BacktestPage(QWidget):
             self._research_environment = (
                 self._collect_environment_v2()
             )
+            if self._queue_owner is not None:
+                study = self._queue_owner.study_metadata()
+                if study is not None:
+                    self._research_environment["research_study"] = study
             self._research_computing = dict(computing)
             self._research_records = []
             self.export_batch_button.setEnabled(False)

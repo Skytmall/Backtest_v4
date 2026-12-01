@@ -70,6 +70,13 @@ def read_results(paths, existing=None):
             frame["environment_name"] = Path(metadata.get("source_environment") or Path(path).parent.name).stem
             environment = metadata.get("environment") or {}
             frame["period"] = (str(environment.get("start_date", "?")) + " ~ " + str(environment.get("end_date", "?"))) if environment.get("filter_dates") else "全部行情／未知期間"
+            study = environment.get('research_study') or {}
+            frame['study_id'] = study.get('study_id', '')
+            frame['study_execution'] = study.get('study_execution', '')
+            frame['study_period'] = study.get('name', '')
+            frame['study_role'] = study.get('role', '')
+            frame['study_fold'] = study.get('fold', '')
+            frame['_initial_cash'] = environment.get('initial_cash')
             for key in OPTIONAL_METRICS:
                 if key not in frame:
                     frame[key] = np.nan
@@ -107,6 +114,14 @@ def read_results(paths, existing=None):
                     frame[key], errors="coerce"
                 ).replace([np.inf, -np.inf], np.nan)
 
+            if Path(path).suffix.lower() == '.duckdb' and metadata.get('benchmark_method') == 'per_instrument_buy_and_hold_first_open_mark_close':
+                try:
+                    from backend.research.batch_duckdb import read_holding_returns
+                    hold = read_holding_returns(path)
+                    frame['holding_return_pct'] = frame['instrument'].map(hold)
+                    frame['excess_return_pct'] = frame['total_return_pct'] - frame['holding_return_pct']
+                except Exception as exc:
+                    errors.append(f"{path}: 基準資料無法讀取：{exc}")
             frames.append(frame)
 
         except MemoryError:

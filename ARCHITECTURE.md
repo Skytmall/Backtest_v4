@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-12-01T04:23:42.935065+00:00
-- 模組數量：207
-- 函式數量：1835
+- 掃描時間：2026-12-01T05:53:42.825195+00:00
+- 模組數量：209
+- 函式數量：1901
 
 ## 2. 專案結構
 
@@ -118,6 +118,7 @@
 |   |   `-- yfinance_backtest.py
 |   |-- research
 |   |   |-- __init__.py
+|   |   |-- advanced_statistics.py
 |   |   |-- batch_duckdb.py
 |   |   |-- batch_research_result.py
 |   |   |-- indicator_research.py
@@ -223,6 +224,7 @@
 |   |-- test_builtin_factors.py
 |   |-- test_bv17_indicator_roundtrip.py
 |   |-- test_bv17_p06.py
+|   |-- test_bv17_p08.py
 |   |-- test_ex12_fast_values.py
 |   |-- test_ex14_value2.py
 |   |-- test_excel_header_localization.py
@@ -333,7 +335,7 @@ Version: 1.0.0
 - 公開函式：`validate_environment`、`create_environment`、`load_environment`、`save_environment`
 - 類別：無
 - 依賴模組：`backend.backtest.benchmark_analysis`、`backend.backtest.position_management`
-- 被依賴模組：`backend.backtest.backtest_environment_v2`、`benchmarks.benchmark_batching`、`benchmarks.benchmark_multi_market`、`benchmarks.benchmark_multithreading`、`benchmarks.benchmark_numerical_full_result`、`benchmarks.benchmark_persistent`、`benchmarks.benchmark_workers`、`benchmarks.benchmark_zero_copy`、`frontend.pages.backtest_page`、`frontend.pages.benchmark_page`、`frontend.pages.task_queue_page`、`tests.test_multi_market`、`tests.test_numerical_jit`、`tests.test_prepared_market`
+- 被依賴模組：`backend.backtest.backtest_environment_v2`、`benchmarks.benchmark_batching`、`benchmarks.benchmark_multi_market`、`benchmarks.benchmark_multithreading`、`benchmarks.benchmark_numerical_full_result`、`benchmarks.benchmark_persistent`、`benchmarks.benchmark_workers`、`benchmarks.benchmark_zero_copy`、`frontend.pages.advanced_analysis_page`、`frontend.pages.backtest_page`、`frontend.pages.benchmark_page`、`frontend.pages.task_queue_page`、`tests.test_multi_market`、`tests.test_numerical_jit`、`tests.test_prepared_market`
 - 外部套件：無
 
 #### `validate_environment`
@@ -4131,15 +4133,106 @@ Download validated data with explicit policy handling.
 - 被依賴模組：無
 - 外部套件：無
 
+### backend.research.advanced_statistics
+
+Exploratory group statistics, matched correlations, and chronological study plans.
+No strategy execution or GUI dependencies. Missing values are never filled with zero.
+
+- 路徑：`backend/research/advanced_statistics.py`
+- 公開函式：`canonical`、`numeric`、`common_runs`、`aggregate`、`group_matrix`、`paired_variables`、`group_series`、`correlation`、`correlation_matrix`、`periods`、`environment_for_period`、`select_parameters`、`filter_entries`、`daily_nav`、`daily_returns`、`segment_metrics`、`matched_daily_returns`、`study_summary`、`matched_study`
+- 類別：無
+- 依賴模組：無
+- 被依賴模組：`frontend.pages.advanced_analysis_page`、`frontend.pages.task_queue_page`、`tests.test_bv17_p08`
+- 外部套件：`numpy`、`pandas`、`scipy`
+
+#### `canonical`
+
+尚未提供函式說明
+
+#### `numeric`
+
+尚未提供函式說明
+
+#### `common_runs`
+
+Intersection of successful complete task identities, across selected runs.
+
+#### `aggregate`
+
+尚未提供函式說明
+
+#### `group_matrix`
+
+尚未提供函式說明
+
+#### `paired_variables`
+
+尚未提供函式說明
+
+#### `group_series`
+
+One value per explicit sample identity and group. No positional pairing.
+
+#### `correlation`
+
+尚未提供函式說明
+
+#### `correlation_matrix`
+
+尚未提供函式說明
+
+#### `periods`
+
+Inclusive calendar dates; adjacent periods never overlap within a fold.
+
+#### `environment_for_period`
+
+尚未提供函式說明
+
+#### `select_parameters`
+
+IS only: rank complete parameter sets per strategy on all requested stocks.
+By default compare parameter sets on the common valid IS stocks, not later OOS data.
+
+#### `filter_entries`
+
+尚未提供函式說明
+
+#### `daily_nav`
+
+尚未提供函式說明
+
+#### `daily_returns`
+
+尚未提供函式說明
+
+#### `segment_metrics`
+
+Mark-to-market segment: retain actual previous closing NAV/positions.
+No trades, missing prices, or returns fabricated; no independent rerun implied.
+
+#### `matched_daily_returns`
+
+Only pair returns with both the same start and end observed valuation dates.
+
+#### `study_summary`
+
+尚未提供函式說明
+
+#### `matched_study`
+
+Only compare selected OOS observations with their exact IS task identity.
+The rank correlation is conditional on selection, not all original candidates.
+
 ### backend.research.batch_duckdb
 
 Portable per-run DuckDB storage. No pickle and no rerun on read.
 
 - 路徑：`backend/research/batch_duckdb.py`
-- 公開函式：`write_database`、`read_database`、`read_indicators`、`restore_result`、`read_market`
+- 公開函式：`write_database`、`read_database`、`read_indicators`、`restore_result`、`read_holding_returns`、`read_equity`、`read_market`
 - 類別：無
 - 依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.execution_portfolio`、`backend.backtest.indicator_snapshot`、`backend.backtest.numerical.numerical_full_result`、`backend.strategies.strategy_contract`
-- 被依賴模組：`backend.research.batch_research_result`、`frontend.components.research_views`、`frontend.pages.backtest_page`、`tests.test_bv17_indicator_roundtrip`、`tests.test_bv17_p06`
+- 被依賴模組：`backend.research.batch_research_result`、`frontend.components.research_views`、`frontend.pages.advanced_analysis_page`、`frontend.pages.backtest_page`、`tests.test_bv17_indicator_roundtrip`、`tests.test_bv17_p06`、`tests.test_bv17_p08`
 - 外部套件：`duckdb`、`numpy`、`pandas`
 
 #### `write_database`
@@ -4159,6 +4252,14 @@ Load only the requested task, without market downloads or signal recalculation.
 #### `restore_result`
 
 Restore a single result lazily; missing/failed tasks are not fabricated.
+
+#### `read_holding_returns`
+
+Use stored individual holding NAV only; no downloads or benchmark rerun.
+
+#### `read_equity`
+
+Read one stored NAV series for exploratory analysis, no full result restoration.
 
 #### `read_market`
 
@@ -6274,7 +6375,7 @@ Presentation only: preserve underlying sortable numeric values.
 - 公開函式：`format_metric`
 - 類別：`WrappingLabel`
 - 依賴模組：無
-- 被依賴模組：`frontend.components.research_views`、`frontend.pages.backtest_page`
+- 被依賴模組：`frontend.components.research_views`、`frontend.pages.advanced_analysis_page`、`frontend.pages.backtest_page`
 - 外部套件：`PySide6`
 
 #### `format_metric`
@@ -6353,14 +6454,46 @@ Keep diagnostic detail available without dumping traceback in main dialog.
 
 ### frontend.pages.advanced_analysis_page
 
-Basic parameter and performance visualization.
+Unified exploratory analysis and chronological studies (P08).
 
 - 路徑：`frontend/pages/advanced_analysis_page.py`
-- 公開函式：無
-- 類別：`AdvancedAnalysisPage`
-- 依賴模組：`backend.research.batch_research_result`、`frontend.charts.interactive_canvas`、`frontend.components.research_views`
+- 公開函式：`label`、`combo`、`reset_combo`、`spin`、`date_field`、`text_date`、`multiselect`
+- 類別：`AnalysisModel`、`AdvancedAnalysisPage`
+- 依賴模組：`backend.backtest.backtest_environment`、`backend.research.advanced_statistics`、`backend.research.batch_duckdb`、`backend.research.batch_research_result`、`frontend.charts.interactive_canvas`、`frontend.components.research_views`、`frontend.components.result_format`
 - 被依賴模組：`frontend.app`
 - 外部套件：`PySide6`、`matplotlib`、`numpy`、`pandas`
+
+#### `label`
+
+尚未提供函式說明
+
+#### `combo`
+
+尚未提供函式說明
+
+#### `reset_combo`
+
+尚未提供函式說明
+
+#### `spin`
+
+尚未提供函式說明
+
+#### `date_field`
+
+尚未提供函式說明
+
+#### `text_date`
+
+尚未提供函式說明
+
+#### `multiselect`
+
+None means all; an empty checked selection means no matching data.
+
+#### `data`
+
+尚未提供函式說明
 
 #### `load_results`
 
@@ -6374,11 +6507,11 @@ Basic parameter and performance visualization.
 
 尚未提供函式說明
 
-#### `clear_results`
+#### `load_paths`
 
 尚未提供函式說明
 
-#### `load_paths`
+#### `clear_results`
 
 尚未提供函式說明
 
@@ -6387,6 +6520,14 @@ Basic parameter and performance visualization.
 尚未提供函式說明
 
 #### `draw`
+
+尚未提供函式說明
+
+#### `refresh_study_results`
+
+尚未提供函式說明
+
+#### `save_table`
 
 尚未提供函式說明
 
@@ -6569,15 +6710,27 @@ Sequential environment-file execution.
 - 路徑：`frontend/pages/task_queue_page.py`
 - 公開函式：無
 - 類別：`TaskQueuePage`
-- 依賴模組：`backend.backtest.backtest_environment`
+- 依賴模組：`backend.backtest.backtest_environment`、`backend.research.advanced_statistics`
 - 被依賴模組：`frontend.app`
-- 外部套件：`PySide6`
+- 外部套件：`PySide6`、`pandas`
 
 #### `add_paths`
 
 尚未提供函式說明
 
 #### `add_current`
+
+尚未提供函式說明
+
+#### `add_study`
+
+Append immutable snapshots; OOS is dependent on its IS result.
+
+#### `study_entries`
+
+尚未提供函式說明
+
+#### `study_metadata`
 
 尚未提供函式說明
 
@@ -7105,6 +7258,37 @@ P06 smoke tests. Database test exercises populated full-result details.
 #### `test_database`
 
 尚未提供函式說明
+
+### tests.test_bv17_p08
+
+P08 focused tests. GUI acceptance is separate.
+
+- 路徑：`tests/test_bv17_p08.py`
+- 公開函式：`sample`、`test_stats`、`test_periods_selection`、`test_segments`、`test_database`
+- 類別：無
+- 依賴模組：`backend.research.advanced_statistics`、`backend.research.batch_duckdb`
+- 被依賴模組：無
+- 外部套件：`duckdb`、`numpy`、`pandas`
+
+#### `sample`
+
+尚未提供函式說明
+
+#### `test_stats`
+
+尚未提供函式說明
+
+#### `test_periods_selection`
+
+尚未提供函式說明
+
+#### `test_segments`
+
+尚未提供函式說明
+
+#### `test_database`
+
+Run on the actual project environment (duckdb + full backend installed).
 
 ### tests.test_ex12_fast_values
 
@@ -8721,9 +8905,13 @@ frontend.components.research_views -> backend.research.batch_duckdb
 frontend.components.research_views -> backend.research.batch_research_result
 frontend.components.research_views -> frontend.charts.interactive_canvas
 frontend.components.research_views -> frontend.components.result_format
+frontend.pages.advanced_analysis_page -> backend.backtest.backtest_environment
+frontend.pages.advanced_analysis_page -> backend.research.advanced_statistics
+frontend.pages.advanced_analysis_page -> backend.research.batch_duckdb
 frontend.pages.advanced_analysis_page -> backend.research.batch_research_result
 frontend.pages.advanced_analysis_page -> frontend.charts.interactive_canvas
 frontend.pages.advanced_analysis_page -> frontend.components.research_views
+frontend.pages.advanced_analysis_page -> frontend.components.result_format
 frontend.pages.backtest_page -> backend.backtest.backtest_batch_executor
 frontend.pages.backtest_page -> backend.backtest.backtest_environment
 frontend.pages.backtest_page -> backend.backtest.backtest_market_adapter
@@ -8770,6 +8958,7 @@ frontend.pages.stock_research_page -> backend.research.stock_research
 frontend.pages.stock_research_page -> frontend.components.ui_common
 frontend.pages.stock_research_page -> frontend.pages.backtest_page
 frontend.pages.task_queue_page -> backend.backtest.backtest_environment
+frontend.pages.task_queue_page -> backend.research.advanced_statistics
 launchers.dev -> development.debug.console
 launchers.dev -> development.gui
 launchers.dev -> development.management.logger
@@ -8812,6 +9001,8 @@ tests.test_bv17_p06 -> backend.backtest.numerical.numerical_full_result
 tests.test_bv17_p06 -> backend.backtest.numerical.numerical_portfolio
 tests.test_bv17_p06 -> backend.backtest.position_management
 tests.test_bv17_p06 -> backend.research.batch_duckdb
+tests.test_bv17_p08 -> backend.research.advanced_statistics
+tests.test_bv17_p08 -> backend.research.batch_duckdb
 tests.test_ex12_fast_values -> backend.research.indicator_research
 tests.test_ex14_value2 -> backend.research.indicator_research
 tests.test_ex14_value2 -> backend.research.xlsx_values
