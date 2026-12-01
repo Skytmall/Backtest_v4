@@ -1,8 +1,8 @@
 {
     "version": "1.3.1",
-    "generated_at": "2026-12-01T03:57:11.602021+00:00",
+    "generated_at": "2026-12-01T04:23:42.935065+00:00",
     "module_count": 207,
-    "function_count": 1838,
+    "function_count": 1835,
     "circular_dependencies": [
         [
             "backend.backtest.benchmark_analysis",
@@ -71451,155 +71451,32 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 19,
-                    "line_end": 22,
+                    "line_start": 20,
+                    "line_end": 27,
                     "debuggable": false,
                     "async": false,
                     "calls": [
+                        "QSizePolicy",
+                        "policy.setHeightForWidth",
+                        "self.setAlignment",
                         "self.setSizePolicy",
+                        "self.setTextFormat",
                         "self.setWordWrap",
                         "super",
                         "super().__init__"
                     ],
                     "resolved_calls": [],
                     "unresolved_calls": [
+                        "QSizePolicy",
+                        "policy.setHeightForWidth",
+                        "self.setAlignment",
                         "self.setSizePolicy",
+                        "self.setTextFormat",
                         "self.setWordWrap",
                         "super",
                         "super().__init__"
                     ],
                     "called_by": []
-                },
-                "frontend.components.result_format.WrappingLabel.setText": {
-                    "name": "setText",
-                    "qualified_name": "frontend.components.result_format.WrappingLabel.setText",
-                    "module": "frontend.components.result_format",
-                    "class": "WrappingLabel",
-                    "description": "",
-                    "visibility": "public",
-                    "parameters": [
-                        {
-                            "name": "self",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        },
-                        {
-                            "name": "text",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        }
-                    ],
-                    "return_type": null,
-                    "line_start": 24,
-                    "line_end": 26,
-                    "debuggable": false,
-                    "async": false,
-                    "calls": [
-                        "self._fit",
-                        "super",
-                        "super().setText"
-                    ],
-                    "resolved_calls": [
-                        "frontend.components.result_format.WrappingLabel._fit"
-                    ],
-                    "unresolved_calls": [
-                        "super",
-                        "super().setText"
-                    ],
-                    "called_by": []
-                },
-                "frontend.components.result_format.WrappingLabel.resizeEvent": {
-                    "name": "resizeEvent",
-                    "qualified_name": "frontend.components.result_format.WrappingLabel.resizeEvent",
-                    "module": "frontend.components.result_format",
-                    "class": "WrappingLabel",
-                    "description": "",
-                    "visibility": "public",
-                    "parameters": [
-                        {
-                            "name": "self",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        },
-                        {
-                            "name": "event",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        }
-                    ],
-                    "return_type": null,
-                    "line_start": 28,
-                    "line_end": 29,
-                    "debuggable": false,
-                    "async": false,
-                    "calls": [
-                        "self._fit",
-                        "super",
-                        "super().resizeEvent"
-                    ],
-                    "resolved_calls": [
-                        "frontend.components.result_format.WrappingLabel._fit"
-                    ],
-                    "unresolved_calls": [
-                        "super",
-                        "super().resizeEvent"
-                    ],
-                    "called_by": []
-                },
-                "frontend.components.result_format.WrappingLabel._fit": {
-                    "name": "_fit",
-                    "qualified_name": "frontend.components.result_format.WrappingLabel._fit",
-                    "module": "frontend.components.result_format",
-                    "class": "WrappingLabel",
-                    "description": "",
-                    "visibility": "private",
-                    "parameters": [
-                        {
-                            "name": "self",
-                            "type": null,
-                            "kind": "positional_or_keyword",
-                            "default": null,
-                            "required": true
-                        }
-                    ],
-                    "return_type": null,
-                    "line_start": 31,
-                    "line_end": 34,
-                    "debuggable": false,
-                    "async": false,
-                    "calls": [
-                        "max",
-                        "self.fontMetrics",
-                        "self.fontMetrics().lineSpacing",
-                        "self.heightForWidth",
-                        "self.minimumHeight",
-                        "self.setMinimumHeight",
-                        "self.updateGeometry",
-                        "self.width"
-                    ],
-                    "resolved_calls": [],
-                    "unresolved_calls": [
-                        "max",
-                        "self.fontMetrics",
-                        "self.fontMetrics().lineSpacing",
-                        "self.heightForWidth",
-                        "self.minimumHeight",
-                        "self.setMinimumHeight",
-                        "self.updateGeometry",
-                        "self.width"
-                    ],
-                    "called_by": [
-                        "frontend.components.result_format.WrappingLabel.resizeEvent",
-                        "frontend.components.result_format.WrappingLabel.setText"
-                    ]
                 }
             },
             "imports": [
@@ -74742,7 +74619,7 @@
                     ],
                     "return_type": "None",
                     "line_start": 880,
-                    "line_end": 1554,
+                    "line_end": 1541,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -74897,11 +74774,6 @@
                         "self.combination_preview.setMaximumHeight",
                         "self.combination_preview.setReadOnly",
                         "self.combination_preview.setVisible",
-                        "self.combination_summary.fontMetrics",
-                        "self.combination_summary.fontMetrics().lineSpacing",
-                        "self.combination_summary.setMinimumHeight",
-                        "self.combination_summary.setSizePolicy",
-                        "self.combination_summary.setWordWrap",
                         "self.data_quality_summary.setTextFormat",
                         "self.data_quality_summary.setTextInteractionFlags",
                         "self.data_quality_summary.setWordWrap",
@@ -74942,8 +74814,6 @@
                         "self.position_basis.currentIndexChanged.connect",
                         "self.position_enabled.toggled.connect",
                         "self.position_fields.values",
-                        "self.position_management_label.setSizePolicy",
-                        "self.position_management_label.setWordWrap",
                         "self.position_mode.addItem",
                         "self.position_mode.currentIndexChanged.connect",
                         "self.preview_toggle.setCheckable",
@@ -74980,11 +74850,6 @@
                         "self.strategy.currentIndexChanged.connect",
                         "self.strategy.hide",
                         "self.summary.setWordWrap",
-                        "self.task_count_label.fontMetrics",
-                        "self.task_count_label.fontMetrics().lineSpacing",
-                        "self.task_count_label.setMinimumHeight",
-                        "self.task_count_label.setSizePolicy",
-                        "self.task_count_label.setWordWrap",
                         "source_row.addStretch",
                         "source_row.addWidget",
                         "status_row.addWidget",
@@ -75157,11 +75022,6 @@
                         "self.combination_preview.setMaximumHeight",
                         "self.combination_preview.setReadOnly",
                         "self.combination_preview.setVisible",
-                        "self.combination_summary.fontMetrics",
-                        "self.combination_summary.fontMetrics().lineSpacing",
-                        "self.combination_summary.setMinimumHeight",
-                        "self.combination_summary.setSizePolicy",
-                        "self.combination_summary.setWordWrap",
                         "self.data_quality_summary.setTextFormat",
                         "self.data_quality_summary.setTextInteractionFlags",
                         "self.data_quality_summary.setWordWrap",
@@ -75202,8 +75062,6 @@
                         "self.position_basis.currentIndexChanged.connect",
                         "self.position_enabled.toggled.connect",
                         "self.position_fields.values",
-                        "self.position_management_label.setSizePolicy",
-                        "self.position_management_label.setWordWrap",
                         "self.position_mode.addItem",
                         "self.position_mode.currentIndexChanged.connect",
                         "self.preview_toggle.setCheckable",
@@ -75240,11 +75098,6 @@
                         "self.strategy.currentIndexChanged.connect",
                         "self.strategy.hide",
                         "self.summary.setWordWrap",
-                        "self.task_count_label.fontMetrics",
-                        "self.task_count_label.fontMetrics().lineSpacing",
-                        "self.task_count_label.setMinimumHeight",
-                        "self.task_count_label.setSizePolicy",
-                        "self.task_count_label.setWordWrap",
                         "source_row.addStretch",
                         "source_row.addWidget",
                         "status_row.addWidget",
@@ -75282,8 +75135,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1556,
-                    "line_end": 1557,
+                    "line_start": 1543,
+                    "line_end": 1544,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75320,8 +75173,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1559,
-                    "line_end": 1560,
+                    "line_start": 1546,
+                    "line_end": 1547,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75358,8 +75211,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1562,
-                    "line_end": 1574,
+                    "line_start": 1549,
+                    "line_end": 1561,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75415,8 +75268,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1576,
-                    "line_end": 1592,
+                    "line_start": 1563,
+                    "line_end": 1579,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75485,8 +75338,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1594,
-                    "line_end": 1612,
+                    "line_start": 1581,
+                    "line_end": 1599,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75551,8 +75404,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1614,
-                    "line_end": 1619,
+                    "line_start": 1601,
+                    "line_end": 1606,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75587,8 +75440,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1622,
-                    "line_end": 1636,
+                    "line_start": 1609,
+                    "line_end": 1623,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75631,8 +75484,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1638,
-                    "line_end": 1666,
+                    "line_start": 1625,
+                    "line_end": 1653,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75690,8 +75543,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1668,
-                    "line_end": 1674,
+                    "line_start": 1655,
+                    "line_end": 1661,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75725,8 +75578,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1676,
-                    "line_end": 1694,
+                    "line_start": 1663,
+                    "line_end": 1681,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75774,8 +75627,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1696,
-                    "line_end": 1703,
+                    "line_start": 1683,
+                    "line_end": 1690,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75823,8 +75676,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1705,
-                    "line_end": 1707,
+                    "line_start": 1692,
+                    "line_end": 1694,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75862,8 +75715,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1709,
-                    "line_end": 1715,
+                    "line_start": 1696,
+                    "line_end": 1702,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75911,8 +75764,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1717,
-                    "line_end": 1771,
+                    "line_start": 1704,
+                    "line_end": 1758,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -75974,8 +75827,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1773,
-                    "line_end": 1814,
+                    "line_start": 1760,
+                    "line_end": 1801,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76029,8 +75882,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1816,
-                    "line_end": 1831,
+                    "line_start": 1803,
+                    "line_end": 1818,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76076,8 +75929,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1833,
-                    "line_end": 1840,
+                    "line_start": 1820,
+                    "line_end": 1827,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76116,8 +75969,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 1842,
-                    "line_end": 1878,
+                    "line_start": 1829,
+                    "line_end": 1865,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76197,8 +76050,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1880,
-                    "line_end": 1886,
+                    "line_start": 1867,
+                    "line_end": 1873,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76266,8 +76119,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1888,
-                    "line_end": 1890,
+                    "line_start": 1875,
+                    "line_end": 1877,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76319,8 +76172,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1892,
-                    "line_end": 1902,
+                    "line_start": 1879,
+                    "line_end": 1889,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76364,8 +76217,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1904,
-                    "line_end": 1911,
+                    "line_start": 1891,
+                    "line_end": 1898,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76416,8 +76269,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1913,
-                    "line_end": 1945,
+                    "line_start": 1900,
+                    "line_end": 1932,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76491,8 +76344,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 1947,
-                    "line_end": 1951,
+                    "line_start": 1934,
+                    "line_end": 1938,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76526,8 +76379,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 1953,
-                    "line_end": 1976,
+                    "line_start": 1940,
+                    "line_end": 1963,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76586,8 +76439,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 1978,
-                    "line_end": 1995,
+                    "line_start": 1965,
+                    "line_end": 1982,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76640,8 +76493,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 1997,
-                    "line_end": 2025,
+                    "line_start": 1984,
+                    "line_end": 2012,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76693,8 +76546,8 @@
                         }
                     ],
                     "return_type": "dict",
-                    "line_start": 2027,
-                    "line_end": 2097,
+                    "line_start": 2014,
+                    "line_end": 2084,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76789,8 +76642,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2100,
-                    "line_end": 2171,
+                    "line_start": 2087,
+                    "line_end": 2158,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76855,8 +76708,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 2174,
-                    "line_end": 2232,
+                    "line_start": 2161,
+                    "line_end": 2219,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76918,8 +76771,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 2234,
-                    "line_end": 2264,
+                    "line_start": 2221,
+                    "line_end": 2251,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -76970,8 +76823,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2266,
-                    "line_end": 2270,
+                    "line_start": 2253,
+                    "line_end": 2257,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77014,8 +76867,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2272,
-                    "line_end": 2324,
+                    "line_start": 2259,
+                    "line_end": 2311,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77073,8 +76926,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2326,
-                    "line_end": 2352,
+                    "line_start": 2313,
+                    "line_end": 2339,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77131,8 +76984,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2354,
-                    "line_end": 2385,
+                    "line_start": 2341,
+                    "line_end": 2372,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77204,8 +77057,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2387,
-                    "line_end": 2410,
+                    "line_start": 2374,
+                    "line_end": 2397,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77242,8 +77095,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2412,
-                    "line_end": 2437,
+                    "line_start": 2399,
+                    "line_end": 2424,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77331,8 +77184,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 2439,
-                    "line_end": 2517,
+                    "line_start": 2426,
+                    "line_end": 2504,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77417,8 +77270,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 2519,
-                    "line_end": 2672,
+                    "line_start": 2506,
+                    "line_end": 2659,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77528,8 +77381,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 2674,
-                    "line_end": 2796,
+                    "line_start": 2661,
+                    "line_end": 2783,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77647,8 +77500,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 2798,
-                    "line_end": 2810,
+                    "line_start": 2785,
+                    "line_end": 2797,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77693,8 +77546,8 @@
                         }
                     ],
                     "return_type": "tuple[ExecutionMode, int]",
-                    "line_start": 2812,
-                    "line_end": 2831,
+                    "line_start": 2799,
+                    "line_end": 2818,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77732,8 +77585,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 2833,
-                    "line_end": 3090,
+                    "line_start": 2820,
+                    "line_end": 3077,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77927,8 +77780,8 @@
                         }
                     ],
                     "return_type": "pd.DataFrame",
-                    "line_start": 3093,
-                    "line_end": 3109,
+                    "line_start": 3080,
+                    "line_end": 3096,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -77972,8 +77825,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3112,
-                    "line_end": 3132,
+                    "line_start": 3099,
+                    "line_end": 3119,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78049,8 +77902,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3134,
-                    "line_end": 3180,
+                    "line_start": 3121,
+                    "line_end": 3167,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78106,8 +77959,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3182,
-                    "line_end": 3191,
+                    "line_start": 3169,
+                    "line_end": 3178,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78145,8 +77998,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3193,
-                    "line_end": 3203,
+                    "line_start": 3180,
+                    "line_end": 3190,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78182,8 +78035,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3205,
-                    "line_end": 3256,
+                    "line_start": 3192,
+                    "line_end": 3243,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78241,8 +78094,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3258,
-                    "line_end": 3411,
+                    "line_start": 3245,
+                    "line_end": 3398,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78364,8 +78217,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3413,
-                    "line_end": 3419,
+                    "line_start": 3400,
+                    "line_end": 3406,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78417,8 +78270,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3421,
-                    "line_end": 3449,
+                    "line_start": 3408,
+                    "line_end": 3436,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78475,8 +78328,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3451,
-                    "line_end": 3460,
+                    "line_start": 3438,
+                    "line_end": 3447,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78535,8 +78388,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3462,
-                    "line_end": 3469,
+                    "line_start": 3449,
+                    "line_end": 3456,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78586,8 +78439,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3471,
-                    "line_end": 3487,
+                    "line_start": 3458,
+                    "line_end": 3474,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78638,8 +78491,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3489,
-                    "line_end": 3518,
+                    "line_start": 3476,
+                    "line_end": 3505,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78712,8 +78565,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3520,
-                    "line_end": 3608,
+                    "line_start": 3507,
+                    "line_end": 3595,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78805,8 +78658,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3610,
-                    "line_end": 3639,
+                    "line_start": 3597,
+                    "line_end": 3626,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78879,8 +78732,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3641,
-                    "line_end": 3746,
+                    "line_start": 3628,
+                    "line_end": 3733,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -78982,8 +78835,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3748,
-                    "line_end": 3877,
+                    "line_start": 3735,
+                    "line_end": 3864,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -79054,8 +78907,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3879,
-                    "line_end": 3914,
+                    "line_start": 3866,
+                    "line_end": 3901,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -79133,8 +78986,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 3916,
-                    "line_end": 3943,
+                    "line_start": 3903,
+                    "line_end": 3930,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -79183,8 +79036,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3946,
-                    "line_end": 3967,
+                    "line_start": 3933,
+                    "line_end": 3954,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -79230,8 +79083,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3969,
-                    "line_end": 3985,
+                    "line_start": 3956,
+                    "line_end": 3972,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -79266,8 +79119,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 3987,
-                    "line_end": 4010,
+                    "line_start": 3974,
+                    "line_end": 3997,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -79307,8 +79160,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 4012,
-                    "line_end": 4160,
+                    "line_start": 3999,
+                    "line_end": 4147,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -79419,8 +79272,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 4162,
-                    "line_end": 4209,
+                    "line_start": 4149,
+                    "line_end": 4196,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -79479,8 +79332,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 4211,
-                    "line_end": 4217,
+                    "line_start": 4198,
+                    "line_end": 4204,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -79532,8 +79385,8 @@
                         }
                     ],
                     "return_type": "None",
-                    "line_start": 4219,
-                    "line_end": 4228,
+                    "line_start": 4206,
+                    "line_end": 4215,
                     "debuggable": false,
                     "async": false,
                     "calls": [

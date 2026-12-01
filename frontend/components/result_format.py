@@ -16,19 +16,12 @@ def format_metric(value,key,digits=2):
     return f'{number:.{int(digits)}f}' + ('%' if key in PERCENT_KEYS else '')
 
 class WrappingLabel(QLabel):
-    def __init__(self,*args):
+    """Let Qt's height-for-width layout handle wrapping without resize feedback."""
+    def __init__(self, *args):
         super().__init__(*args)
         self.setWordWrap(True)
-        self.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.MinimumExpanding)
-
-    def setText(self,text):
-        super().setText(text)
-        self._fit()
-
-    def resizeEvent(self,event):
-        super().resizeEvent(event); self._fit()
-
-    def _fit(self):
-        needed=max(self.fontMetrics().lineSpacing()+4,self.heightForWidth(max(50,self.width()))+4)
-        if needed!=self.minimumHeight():
-            self.setMinimumHeight(needed); self.updateGeometry()
+        self.setTextFormat(Qt.TextFormat.PlainText)
+        self.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
+        policy = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
+        policy.setHeightForWidth(True)
+        self.setSizePolicy(policy)

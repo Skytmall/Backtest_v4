@@ -1080,15 +1080,8 @@ class BacktestPage(QWidget):
         self._strategy_editors = {}
         self._strategy_parameter_inputs = {}
 
-        self.combination_summary = QLabel()
-        self.combination_summary.setWordWrap(True)
-        self.combination_summary.setSizePolicy(
-            QSizePolicy.Policy.Expanding,
-            QSizePolicy.Policy.Minimum
-        )
-        self.combination_summary.setMinimumHeight(
-            self.combination_summary.fontMetrics().lineSpacing() * 2 + 8
-        )
+        from frontend.components.result_format import WrappingLabel
+        self.combination_summary = WrappingLabel()
         secondary_form.addRow(QLabel("參數組合"))
         secondary_form.addRow(self.combination_summary)
         self.combination_preview = QPlainTextEdit()
@@ -1159,11 +1152,7 @@ class BacktestPage(QWidget):
         secondary_form.insertRow(0, "啟用策略", strategy_choices)
         self.strategy.currentIndexChanged.connect(self._switch_strategy_editor)
 
-        from frontend.components.result_format import WrappingLabel
         self.task_count_label = WrappingLabel()
-        self.task_count_label.setWordWrap(True)
-        self.task_count_label.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.MinimumExpanding)
-        self.task_count_label.setMinimumHeight(self.task_count_label.fontMetrics().lineSpacing() * 5 + 8)
 
         middle_form.addRow(QLabel("總回測任務"))
         middle_form.addRow(self.task_count_label)
@@ -1205,8 +1194,6 @@ class BacktestPage(QWidget):
         position_form.addRow("資金計算基準", self.position_basis)
         self.position_basis_label = position_form.labelForField(self.position_basis)
         self.position_management_label = WrappingLabel()
-        self.position_management_label.setWordWrap(True)
-        self.position_management_label.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.MinimumExpanding)
         position_form.addRow(self.position_management_label)
         middle_form.addRow(self.position_box)
         self.position_enabled.toggled.connect(self._position_control_changed)
