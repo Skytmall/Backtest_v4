@@ -361,6 +361,14 @@ class DesktopWindow(QMainWindow):
         layout.setAlignment(Qt.AlignmentFlag.AlignTop)
         layout.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
 
+        action_row = QHBoxLayout()
+        export_values = QPushButton('批次匯出 XLSX 數值')
+        def export_selected():
+            if self.backtest_page._worker is not None or self.task_queue_page.active: return
+            from frontend.components.result_export_dialog import ResultExportDialog
+            ResultExportDialog(self.backtest_page,self).export()
+        export_values.clicked.connect(export_selected)
+        action_row.addWidget(export_values); action_row.addStretch(1); layout.addLayout(action_row)
         layout.addWidget(self.backtest_page.selected_result_label)
         layout.addWidget(self.backtest_page.performance_panel)
         layout.addWidget(self.backtest_page.benchmark_panel)
@@ -370,6 +378,7 @@ class DesktopWindow(QMainWindow):
             settings=self.settings,
             on_transfer=self._transfer_history_to_analysis,
             on_open_result=self.backtest_page.open_saved_result,
+            on_loaded=self.backtest_page.load_saved_rows,
             parent=self,
         )
 
@@ -388,7 +397,7 @@ class DesktopWindow(QMainWindow):
         paths = paths or choose_files(self.settings, self)
         if paths and self.historical_results_page.load_paths(paths, append=append):
             self.nav.setCurrentRow(self._navigation_pages.index(4))
-            self.results_tabs.setCurrentWidget(self.historical_results_page)
+            self.results_tabs.setCurrentWidget(self.backtest_page.batch_result_page)
 
     def _transfer_history_to_analysis(self, frame):
         self.advanced_analysis_page.set_results(frame)

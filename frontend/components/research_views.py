@@ -272,6 +272,8 @@ class FrameModel(QAbstractTableModel):
                 return str(value)
             return format_metric(value, key, self.digits)
 
+        if self.frame.columns[index.column()] == "status":
+            return {"completed":"完成","failed":"失敗","skipped":"跳過"}.get(str(value),str(value))
         return str(value)
 
     def headerData(self, section, orientation, role):
@@ -281,7 +283,7 @@ class FrameModel(QAbstractTableModel):
         if orientation == Qt.Orientation.Horizontal:
             key = self.frame.columns[section]
             return METRIC_LABELS.get(
-                key, str(key).removeprefix("param:")
+                key, {"environment_name":"批次","period":"期間","run_id":"執行編號","task_id":"組合編號","instrument":"股票代碼","strategy":"策略","backend":"運算後端","status":"狀態","error":"錯誤原因"}.get(key,str(key).removeprefix("param:"))
             )
 
         return str(self.frame.index[section] + 1)
@@ -289,12 +291,13 @@ class FrameModel(QAbstractTableModel):
 
 class HistoricalResultsPage(QWidget):
 
-    def __init__(self, settings, on_transfer, parent=None, on_open_result=None):
+    def __init__(self, settings, on_transfer, parent=None, on_open_result=None, on_loaded=None):
         super().__init__(parent)
 
         self.settings = settings
         self.on_transfer = on_transfer
         self.on_open_result = on_open_result
+        self.on_loaded = on_loaded
         self.data = pd.DataFrame()
         self.filtered = pd.DataFrame()
         self.page = 0
@@ -424,6 +427,7 @@ class HistoricalResultsPage(QWidget):
 
             self.info.setText(message)
             self.info.setToolTip("\n".join(errors))
+            if self.on_loaded is not None: self.on_loaded(self.data)
             return True
 
         except Exception as exc:
@@ -545,6 +549,7 @@ class HistoricalResultsPage(QWidget):
     def clear(self):
         self.set_data(pd.DataFrame())
         self.info.setText("已清除載入資料")
+        if self.on_loaded is not None: self.on_loaded(self.data)
 
     def transfer(self):
         if not self.filtered.empty:

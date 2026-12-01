@@ -3,7 +3,7 @@ import math
 from PySide6.QtWidgets import QLabel, QSizePolicy
 from PySide6.QtCore import Qt
 
-PERCENT_KEYS = {'total_return_pct','max_drawdown_pct','cagr_pct','win_rate','average_trade_return_pct','excess_return_pct','alpha_pct','總報酬率','最大回撤','年化複合報酬率','勝率','平均交易報酬','平均交易報酬率'}
+PERCENT_KEYS = {'holding_return_pct','volatility_pct','holding_volatility_pct','holding_cagr_pct','holding_max_drawdown_pct','annual_return_gap_pct','total_return_pct','max_drawdown_pct','cagr_pct','win_rate','average_trade_return_pct','excess_return_pct','alpha_pct','總報酬率','最大回撤','年化複合報酬率','勝率','平均交易報酬','平均交易報酬率'}
 INTEGER_KEYS = {'completed_trades','交易次數','總組數','成功','非成功','比較樣本','有效指標數','交易次數合計'}
 
 def format_metric(value,key,digits=2):

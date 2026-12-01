@@ -162,6 +162,16 @@ def write_database(path, csv_path, metadata, records, metrics, market_frames=Non
         con.close()
 
 
+def read_metadata(path):
+    """Read only metadata, without materializing the result table."""
+    con = _connect(path, read_only=True)
+    try:
+        version, payload = con.execute("SELECT schema_version, payload FROM run_metadata").fetchone()
+        if version not in (1, 2): raise ValueError("Unsupported DuckDB result schema")
+        return json.loads(payload)
+    finally: con.close()
+
+
 def read_database(path):
     con = _connect(path, read_only=True)
     try:

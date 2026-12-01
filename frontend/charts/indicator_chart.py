@@ -1,5 +1,5 @@
 """Display saved indicator series lazily, with no signal recalculation."""
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QComboBox, QLabel, QTabWidget, QTableWidget, QTableWidgetItem
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QComboBox, QLabel, QTabWidget, QTableWidget, QTableWidgetItem, QCheckBox
 from backend.backtest.indicator_snapshot import indicator_frame, TIME_KEYS
 from frontend.charts.interactive_canvas import InteractiveCanvas
 import pandas as pd
@@ -11,6 +11,8 @@ class IndicatorChart(QWidget):
         self._data = None
         self._dirty = True
         self._canvas = None
+        self._lw = None
+        self.digits=2
         layout = QVBoxLayout(self)
         self.info = QLabel("尚無已保存的指標資料")
         self.info.setWordWrap(True)
@@ -20,6 +22,8 @@ class IndicatorChart(QWidget):
         self.plot_layout = QVBoxLayout(self.plot_page)
         self.field = QComboBox()
         self.plot_layout.addWidget(self.field)
+        self.use_lightweight=QCheckBox("Lightweight"); self.use_lightweight.setChecked(True); self.plot_layout.addWidget(self.use_lightweight)
+        self.use_lightweight.toggled.connect(self._refresh)
         self.tabs.addTab(self.plot_page, "指標曲線")
         self.table = QTableWidget()
         self.tabs.addTab(self.table, "原始數值")
@@ -29,6 +33,7 @@ class IndicatorChart(QWidget):
 
     def set_data(self, data):
         self._data = data
+        if self._lw is not None: self._lw.hide()
         self._dirty = True
         self.table.clear()
         self.table.setRowCount(0)
@@ -67,16 +72,30 @@ class IndicatorChart(QWidget):
             self._dirty = False
             return
         try:
+            name=self.field.currentText()
+            if name not in self._data: return
+            if self.use_lightweight.isChecked():
+                try:
+                    from frontend.charts.result_lightweight import ResultLightweight
+                    if self._lw is None: self._lw=ResultLightweight(self); self.plot_layout.addWidget(self._lw,1)
+                    frame=pd.DataFrame({'date':pd.to_datetime(self._data['timestamp_ns'],unit='ns',utc=True),name:self._data[name]})
+                    self._lw.set_frames([frame],self.digits); self._lw.show()
+                    if self._canvas is not None: self._canvas.hide(); self._toolbar.hide()
+                    return
+                except Exception as exc:
+                    self.info.setText('Lightweight 無法使用，改用既有圖表：'+str(exc))
+            if self._lw is not None: self._lw.hide()
             if self._canvas is None:
                 from matplotlib.figure import Figure
                 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
                 self.figure = Figure(layout="constrained")
                 self._canvas = InteractiveCanvas(self.figure)
-                self.plot_layout.addWidget(NavigationToolbar2QT(self._canvas, self))
+                self._toolbar=NavigationToolbar2QT(self._canvas,self); self.plot_layout.addWidget(self._toolbar)
                 self.plot_layout.addWidget(self._canvas, 1)
             name = self.field.currentText()
             if name not in self._data:
                 return
+            self._canvas.show(); self._toolbar.show(); self._canvas.digits=self.digits; self._canvas.reset_interaction()
             self.figure.clear()
             ax = self.figure.add_subplot(111)
             dates = pd.to_datetime(self._data["timestamp_ns"], unit="ns", utc=True).tz_convert("Asia/Taipei")

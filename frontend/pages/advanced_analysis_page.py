@@ -397,7 +397,7 @@ class AdvancedAnalysisPage(QWidget):
     def _table(self,name,frame,metric=None,percent=False):
         self._table_frames[name]=frame.copy(); model=self.models[name]; model.digits=self._digits(); model.value_metric=metric; model.percent=percent; model.set_frame(frame)
     def _canvas(self):
-        self._clear_plot(); self.figure=Figure(constrained_layout=True); canvas=InteractiveCanvas(self.figure)
+        self._clear_plot(); self.figure=Figure(constrained_layout=True); canvas=InteractiveCanvas(self.figure); canvas.digits=self._digits()
         self.plot_layout.addWidget(NavigationToolbar2QT(canvas,self.plot_page)); self.plot_layout.addWidget(canvas,1)
         return self.figure.add_subplot(111),canvas
     @staticmethod
@@ -416,7 +416,7 @@ class AdvancedAnalysisPage(QWidget):
                 if np.isfinite(a[i,j]): ax.text(j,i,f'{a[i,j]:.{self._digits()}f}',ha='center',va='center',fontsize=8,color='white' if image.norm(a[i,j])<.35 else 'black')
         def coord(x,y):
             i,j=int(round(y)),int(round(x))
-            return f'{matrix.index[i]} / {matrix.columns[j]} : {a[i,j]:.6g}' if 0<=i<a.shape[0] and 0<=j<a.shape[1] else ''
+            return f'{matrix.index[i]} / {matrix.columns[j]} : {a[i,j]:.{self._digits()}f}' if 0<=i<a.shape[0] and 0<=j<a.shape[1] else ''
         ax.format_coord=coord
 
     def _group_key(self):

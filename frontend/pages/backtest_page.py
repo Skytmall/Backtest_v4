@@ -29,6 +29,7 @@ from PySide6.QtCore import QDate, QIODeviceBase, QSaveFile, QThread, Qt, Signal,
 from threading import Event
 from PySide6.QtWidgets import (
     QApplication,
+    QAbstractItemView,
     QCheckBox,
     QComboBox,
     QDateEdit,
@@ -51,6 +52,7 @@ from PySide6.QtWidgets import (
     QTableWidget,
     QTableWidgetItem,
     QTabWidget,
+    QTabBar,
     QVBoxLayout,
     QWidget,
 )
@@ -1403,6 +1405,30 @@ class BacktestPage(QWidget):
         self.batch_table = TriStateTable()
         self.batch_table.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
         self.batch_table.cellClicked.connect(self._select_batch_result)
+        self.batch_table.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        self.batch_table.horizontalHeader().sectionClicked.connect(lambda *_: self._filter_batch_rows())
+        self._saved_rows = []
+        self._selected_result_index = None
+        self.batch_result_page = QWidget()
+        batch_layout = QVBoxLayout(self.batch_result_page)
+        self.batch_class = QTabBar()
+        for name in ("不分類", "依股票分類", "依策略分類", "依參數分類"):
+            self.batch_class.addTab(name)
+        batch_layout.addWidget(self.batch_class)
+        filter_row = QHBoxLayout()
+        self.batch_run_filter = QComboBox()
+        self.batch_group_filter = QComboBox()
+        self.batch_group_filter.setEditable(True)
+        self.batch_group_filter.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+        self.batch_count_label = QLabel()
+        for title, widget in (("批次", self.batch_run_filter), ("分類", self.batch_group_filter)):
+            filter_row.addWidget(QLabel(title)); filter_row.addWidget(widget, 1)
+        filter_row.addWidget(self.batch_count_label)
+        batch_layout.addLayout(filter_row)
+        batch_layout.addWidget(self.batch_table, 1)
+        self.batch_class.currentChanged.connect(self._refresh_batch_groups)
+        self.batch_run_filter.currentIndexChanged.connect(self._refresh_batch_groups)
+        self.batch_group_filter.currentTextChanged.connect(self._filter_batch_rows)
         self.equity_chart = EquityChart()
         self.performance_charts = PerformanceCharts()
         self.indicator_chart = IndicatorChart()
@@ -1472,7 +1498,7 @@ class BacktestPage(QWidget):
         results.addTab(self.equity_chart, "績效圖表")
         results.addTab(self.performance_charts, "進階績效圖表")
         results.currentChanged.connect(lambda _: self.performance_charts.draw_if_visible())
-        results.addTab(self.batch_table, "參數回測結果")
+        results.addTab(self.batch_result_page, "參數回測結果")
         results.addTab(self.market_chart, "行情與成交")
         results.addTab(self.indicator_chart, "技術指標")
         results.addTab(self.fills_table, "成交紀錄")
@@ -3017,6 +3043,8 @@ class BacktestPage(QWidget):
 
             self.result = None
             self.indicator_chart.set_data(None)
+            self._saved_rows = []
+            self._export_run_id = uuid.uuid4().hex
             self.selected_result_label.setText("目前顯示：正在執行新回測")
             self._batch_results = []
             self._selected_result_index = None
@@ -3394,7 +3422,8 @@ class BacktestPage(QWidget):
             else:
                 self.selected_result_label.setText("目前顯示：沒有成功的回測組合")
                 self.status_label.setText("所有參數組合皆執行失敗")
-            self.results_tabs.setCurrentWidget(table)
+            self._reset_batch_filters()
+            self.results_tabs.setCurrentWidget(self.batch_result_page)
             print(
                 "[GUI timing] "
                 f"batch_presentation_seconds="
@@ -3408,9 +3437,13 @@ class BacktestPage(QWidget):
         item = self.batch_table.item(row, column)
         if item is not None:
             try:
-                self._show_batch_result(item.data(Qt.ItemDataRole.UserRole))
+                index = int(item.data(Qt.ItemDataRole.UserRole))
+                if self._saved_rows:
+                    self._open_saved_index(index)
+                else:
+                    self._show_batch_result(index)
             except Exception:
-                self._failed("回測結果展示失敗：\n" + traceback.format_exc())
+                self._error("回測結果展示失敗：\n" + traceback.format_exc())
 
     def _show_batch_result(
         self, index: int, *, preview=False
@@ -3440,7 +3473,7 @@ class BacktestPage(QWidget):
             self._display_result(result)
         self._selected_result_index = index
         self._update_result_identity(index, len(self._batch_results))
-        self._select_displayed_row()
+        if preview: self._select_displayed_row()
 
     def _select_displayed_row(self):
         index = getattr(self, "_selected_result_index", None)
@@ -3469,7 +3502,9 @@ class BacktestPage(QWidget):
                 return
 
             self._research_records = [result]
-            self.export_batch_button.setEnabled(True)
+            self._batch_completed([result])
+            if result.success: self._show_batch_result(0)
+            return
 
         try:
             if hasattr(result, "task_id"):
@@ -3601,11 +3636,136 @@ class BacktestPage(QWidget):
         self.progress_bar.setValue(1000)
         self.progress_bar.setFormat("100.0%")
 
+    def _row_groups(self, row):
+        item = self.batch_table.item(row, 0)
+        if item is None:
+            return ("", "", "", "")
+        idx = int(item.data(Qt.ItemDataRole.UserRole))
+        if self._saved_rows:
+            r = self._saved_rows[idx]
+            return (str(r.get('environment_name', '')) + ' | ' + str(r['run_id']), str(r['instrument']), str(r['strategy']), str(r['strategy']) + ' | ' + str(r['parameters']))
+        if idx < len(self._batch_task_records):
+            r = self._batch_task_records[idx]
+            return ("本次回測", str(r.instrument), str(r.strategy_key), str(r.strategy_key) + ' | ' + json.dumps(r.parameters, sort_keys=True, default=str, ensure_ascii=False))
+        if idx < len(self._batch_results):
+            return ("本次回測", str(self._report_parameters.get('instrument_id', '')), str(self._report_parameters.get('strategy_mode', '')), json.dumps(self._batch_results[idx][0], sort_keys=True, default=str, ensure_ascii=False))
+        return ("", "", "", "")
+
+    def _reset_batch_filters(self):
+        combo = self.batch_run_filter
+        combo.blockSignals(True)
+        combo.clear(); combo.addItem("全部批次", None)
+        for value in sorted({self._row_groups(i)[0] for i in range(self.batch_table.rowCount())} - {""}):
+            combo.addItem(value, value)
+        combo.blockSignals(False)
+        self._refresh_batch_groups()
+
+    def _refresh_batch_groups(self, *_):
+        mode = self.batch_class.currentIndex()
+        run = self.batch_run_filter.currentData()
+        combo = self.batch_group_filter
+        old = combo.currentText()
+        combo.blockSignals(True); combo.clear(); combo.addItem("全部")
+        if mode:
+            groups = [self._row_groups(i) for i in range(self.batch_table.rowCount())]
+            combo.addItems(sorted({g[mode] for g in groups if run is None or g[0] == run}))
+            index = combo.findText(old)
+            if index >= 0: combo.setCurrentIndex(index)
+        combo.setEnabled(bool(mode)); combo.blockSignals(False)
+        self._filter_batch_rows()
+
+    def _filter_batch_rows(self, *_):
+        mode = self.batch_class.currentIndex()
+        run = self.batch_run_filter.currentData()
+        group = self.batch_group_filter.currentText()
+        n = 0
+        for i in range(self.batch_table.rowCount()):
+            g = self._row_groups(i)
+            visible = (run is None or g[0] == run) and (not mode or group in ('', '全部') or g[mode] == group)
+            self.batch_table.setRowHidden(i, not visible)
+            n += int(visible)
+        self.batch_count_label.setText(f"{n:,} / {self.batch_table.rowCount():,} 組")
+
+    def load_saved_rows(self, frame, *, select_first=True):
+        if self._worker is not None or self._queue_owner is not None:
+            return
+        from frontend.components.research_views import METRIC_LABELS
+        from frontend.components.result_format import format_metric
+        if frame.empty and not self._saved_rows: return
+        self._saved_rows = frame.to_dict('records')
+        self._batch_results = []
+        self._batch_task_records = []
+        self._selected_result_index = None
+        self._research_records = []
+        self.export_batch_button.setEnabled(False)
+        keys = ['environment_name','instrument','strategy','backend','parameters', *METRIC_LABELS, 'holding_return_pct','excess_return_pct','status']
+        headers = ['批次','股票代碼','策略','運算後端','參數'] + list(METRIC_LABELS.values()) + ['持有報酬率','超額報酬率','狀態']
+        table = self.batch_table
+        table.setRowCount(0); table.setColumnCount(len(keys)); table.setHorizontalHeaderLabels(headers)
+        table.setRowCount(len(self._saved_rows))
+        first = None
+        for i, r in enumerate(self._saved_rows):
+            if first is None and r.get('status') == 'completed': first = i
+            for j, k in enumerate(keys):
+                v = r.get(k)
+                text = format_metric(v,k,self._display_digits()) if j >= 5 and j < len(keys)-1 else str(v if v is not None else '')
+                if k == 'status': text = {'completed':'完成','failed':'失敗','skipped':'跳過'}.get(v,text)
+                item = make_item(v,text); item.setData(Qt.ItemDataRole.UserRole,i)
+                if k.endswith('_pct'): color_item(item,v)
+                table.setItem(i,j,item)
+        table.capture_order(); table.resizeColumnsToContents()
+        table.setColumnWidth(4, min(360,table.columnWidth(4)))
+        self.batch_class.setCurrentIndex(0)
+        self._reset_batch_filters()
+        if select_first and first is not None:
+            try:
+                self._open_saved_index(first)
+                self._select_displayed_row()
+            except Exception as exc: self.selected_result_label.setText('已載入績效表；明細無法還原：'+str(exc))
+        elif first is None:
+            self.result = None
+            self.equity_chart.clear_chart(); self.market_chart.clear_chart()
+            self.indicator_chart.set_data(None); self.performance_charts.set_result(None,None,None,None)
+            for t in (self.fills_table,self.equity_table,self.rejections_table): t.setRowCount(0)
+            for label in self.metric_values.values(): label.setText("不適用")
+            self.selected_result_label.setText('目前顯示：沒有成功的回測組合')
+            self.benchmark_summary.setText('尚無個股基準資料')
+        self.results_tabs.setCurrentWidget(self.batch_result_page)
+
+    def _open_saved_index(self, index):
+        r = self._saved_rows[index]
+        if r.get('status') != 'completed':
+            self._error(str(r.get('error') or '此組未成功')); return
+        path = Path(r['_source_file'])
+        if path.suffix.lower() != '.duckdb': path = path.with_name('results.duckdb')
+        if not path.is_file():
+            self.selected_result_label.setText('僅有績效摘要；缺少 DuckDB 明細')
+            self.result = None
+            self.equity_chart.clear_chart(); self.market_chart.clear_chart()
+            self.indicator_chart.set_data(None); self.performance_charts.set_result(None,None,None,None)
+            self.benchmark_summary.setText('未保存基準明細')
+            for t in (self.fills_table,self.equity_table,self.rejections_table): t.setRowCount(0)
+            from frontend.components.result_format import format_metric
+            keys = ('total_return_pct','max_drawdown_pct','cagr_pct','sharpe','completed_trades','win_rate','average_trade_return_pct','profit_factor','annual_trade_count_mean','annual_trade_count_median')
+            for label,key in zip(self.metric_values.values(),keys):
+                label.setText(format_metric(r.get(key),key,self._display_digits())); color_label(label,r.get(key) if key.endswith('_pct') else None)
+            self._selected_result_index=index
+            self.summary.setText('僅保存績效摘要；沒有交易明細。')
+            self.performance_summary.setText('舊版 CSV 績效摘要')
+            self.data_quality_summary.setText('詳情請查看原始 Metadata。')
+            self.audit_raw.clear()
+            for b in (self.export_fills,self.export_equity,self.export_report): b.setEnabled(False)
+            self.status_label.setText('已載入摘要'); self.progress_bar.setValue(1000); self.progress_bar.setFormat('100.0%')
+            return
+        self.open_saved_result(path,str(r['task_id']),r)
+        self._selected_result_index = index
+        self._update_result_identity(index, len(self._saved_rows))
+
     def open_saved_result(self, path, task_id, row):
-        from backend.research.batch_duckdb import read_database, restore_result, read_market
+        from backend.research.batch_duckdb import read_metadata, restore_result, read_market
         if self._worker is not None:
             raise RuntimeError("回測執行中。")
-        _, meta = read_database(path)
+        meta = read_metadata(path)
         result = restore_result(path, task_id)
         env = meta["environment"]
         strategy = str(row["strategy"])
@@ -3622,15 +3782,15 @@ class BacktestPage(QWidget):
         self._benchmark_metrics = {}
         self._audits_by_instrument = meta.get("audits") or {}
         self._audit_info = (meta.get("audits") or {}).get(instrument, {})
-        self._batch_results = []
-        self._batch_task_records = []
-        self.batch_table.setRowCount(0)
-        self.export_batch_button.setEnabled(False)
         self._display_result(result)
+        for i, saved in enumerate(self._saved_rows):
+            if str(saved['run_id']) == str(row['run_id']) and str(saved['task_id']) == str(task_id):
+                self._selected_result_index = i
+                break
         self.selected_result_label.setText(f"已匯入：{instrument} | {strategy} | {task_id}")
         # Details can be exported, but do not use a previous run's report records.
         self.export_report.setEnabled(False)
-        self.results_tabs.setCurrentIndex(0)
+        # Keep current tab and full parameter table available.
 
     def _display_result(self, result: Any) -> None:
         if isinstance(result, BacktestSummary):
@@ -3638,6 +3798,7 @@ class BacktestPage(QWidget):
             return
 
         self.result = result
+        self.indicator_chart.digits=self._display_digits()
         self.indicator_chart.set_data(getattr(result, "indicator_data", None))
 
         fills = self._fills_frame(result)
@@ -3679,6 +3840,7 @@ class BacktestPage(QWidget):
                              ("平均交易報酬", advanced["average_trade_return_pct"])):
             color_label(self.metric_values[title], value)
         self._update_benchmark_display(equity)
+        self.equity_chart.digits = self.performance_charts.digits = self._display_digits()
         self.equity_chart.set_equity(equity, initial_equity=self._report_parameters["initial_cash"], benchmark=self._benchmark_frame)
         self.performance_charts.set_result(equity, self._report_parameters["initial_cash"], advanced, self._benchmark_frame)
         self.market_chart.clear_chart()

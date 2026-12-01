@@ -9,6 +9,7 @@ from matplotlib.lines import Line2D
 class InteractiveCanvas(FigureCanvasQTAgg):
     def __init__(self, figure):
         super().__init__(figure)
+        self.digits = 2
         self._drag = None
         self._home = {}
         self._hover = {}
@@ -110,9 +111,20 @@ class InteractiveCanvas(FigureCanvasQTAgg):
             xs=np.asarray(line.get_xdata(orig=False),dtype=float); ys=np.asarray(line.get_ydata(orig=False),dtype=float)
             valid=np.isfinite(xs)&np.isfinite(ys)
             if valid.any():
-                i=np.argmin(np.abs(xs[valid]-event.xdata)); values.append(f'{line.get_label()}: {ys[valid][i]:,.4f}')
+                i=np.argmin(np.abs(xs[valid]-event.xdata)); values.append(f'{line.get_label()}: {ys[valid][i]:,.{self.digits}f}')
         tip.set_text(text + ("\n"+"\n".join(values) if values else ""))
-        tip.set_visible(True); ax.draw_artist(tip); tip.set_visible(False)
+        # Place near pointer, flip at the available plot edges.
+        px, py = ax.transAxes.inverted().transform((event.x,event.y))
+        tip.set_position((min(.98,max(.02,px + (.025 if px < .5 else -.025))), min(.98,max(.02,py + (.035 if py < .5 else -.035)))))
+        tip.set_ha('left' if px < .5 else 'right'); tip.set_va('bottom' if py < .5 else 'top')
+        tip.set_visible(True)
+        bbox=tip.get_window_extent(self.get_renderer()); area=self.figure.bbox
+        dx=max(0,area.x0+3-bbox.x0)-max(0,bbox.x1-area.x1+3)
+        dy=max(0,area.y0+3-bbox.y0)-max(0,bbox.y1-area.y1+3)
+        if dx or dy:
+            pos=ax.transAxes.transform(tip.get_position())
+            tip.set_position(ax.transAxes.inverted().transform((pos[0]+dx,pos[1]+dy)))
+        ax.draw_artist(tip); tip.set_visible(False)
         self.blit(self.figure.bbox)
         if self.toolbar: self.toolbar.set_message(text)
 
@@ -130,4 +142,15 @@ class InteractiveCanvas(FigureCanvasQTAgg):
                 for line in ax.lines:
                     if line.get_label()==artist.get_text():
                         line.set_visible(not line.get_visible()); artist.set_alpha(1 if line.get_visible() else .35)
+                # Recompute only the visible line limits; preserve the X zoom.
+                limits=[]
+                x0,x1=sorted(ax.get_xlim())
+                for line in ax.lines:
+                    if not line.get_visible() or line.get_label().startswith('_'): continue
+                    xs=np.asarray(line.get_xdata(orig=False),dtype=float); ys=np.asarray(line.get_ydata(orig=False),dtype=float)
+                    mask=np.isfinite(xs)&np.isfinite(ys)&(xs>=x0)&(xs<=x1)
+                    if mask.any(): limits.extend([float(ys[mask].min()),float(ys[mask].max())])
+                if limits:
+                    lo,hi=min(limits),max(limits); pad=max((hi-lo)*.06,abs(lo)*1e-6,1e-8)
+                    ax.set_ylim(lo-pad,hi+pad)
                 self.draw_idle(); break

@@ -352,6 +352,8 @@ class TaskQueuePage(QWidget):
                 ["task_queue"]["error_policy"]
             )
 
+            self._saved_paths = []
+            self._partial_count = 0
             self._failed_count = 0
             self._failed_tasks = 0
             self._skipped_tasks = 0
@@ -438,7 +440,7 @@ class TaskQueuePage(QWidget):
 
         if not self._pending:
             self._finish(
-                f"佇列處理完成。失敗 ENV：{self._failed_count}；"
+                f"佇列處理完成。失敗 ENV：{self._failed_count}；部分完成 ENV：{self._partial_count}；"
                 f"失敗組合：{self._failed_tasks:,}；"
                 f"跳過任務：{self._skipped_tasks:,}。"
             )
@@ -534,10 +536,9 @@ class TaskQueuePage(QWidget):
             item = self.files.item(self._current[0])
             if item is not None:
                 item.setData(Qt.ItemDataRole.UserRole + 1, str(saved.get("duckdb", saved["csv"])))
-                item.setText(f"{item.toolTip()} | 成功 {saved['success']:,} / {saved['total']:,}")
-            history = getattr(self.window(), "historical_results_page", None)
-            if history is not None:
-                history.load_paths([str(saved.get("duckdb", saved["csv"]))], append=True)
+                state = "完成" if saved["success"] == saved["total"] else "部分完成" if saved["success"] else "失敗"
+                item.setText(f"{item.toolTip()} | {state} | 成功 {saved['success']:,} / {saved['total']:,}")
+            self._saved_paths.append(str(saved.get("duckdb", saved["csv"])))
             if self._current[1] in self._study_links:
                 analysis = getattr(self.window(), 'advanced_analysis_page', None)
                 if analysis is not None:
@@ -571,7 +572,8 @@ class TaskQueuePage(QWidget):
             return
 
         if saved["failed"]:
-            self._failed_count += 1
+            if saved["success"]: self._partial_count += 1
+            else: self._failed_count += 1
             self._failed_tasks += saved["failed"]
 
             if self._error_policy == "strict":
@@ -615,6 +617,9 @@ class TaskQueuePage(QWidget):
 
         self._failed_count += 1
         self._skipped_tasks += count
+        if self._current is not None:
+            item=self.files.item(self._current[0])
+            if item is not None: item.setText(f'{item.toolTip()} | 未完成（跳過 {count:,} 組）')
 
         try:
             self._write_queue_event(
@@ -682,6 +687,18 @@ class TaskQueuePage(QWidget):
 
         self.status.setText(message)
         self.log.appendPlainText("[END] " + message)
+        history = getattr(self.window(), 'historical_results_page', None)
+        if history is not None and getattr(self, '_saved_paths', []):
+            if not history.load_paths(self._saved_paths, append=False):
+                self.backtest.selected_result_label.setText('批次已結束；結果載入失敗：'+history.info.text())
+            else:
+                analysis=getattr(self.window(),'advanced_analysis_page',None)
+                if analysis is not None:
+                    try: analysis.set_results(history.data)
+                    except Exception as exc: self.log.appendPlainText('進階分析接入失敗：'+str(exc))
+        else:
+            self.backtest.selected_result_label.setText('批次已結束；無已儲存結果')
+            self.backtest.benchmark_summary.setText('尚無個股基準資料')
 
         if self._queue_log_path is not None:
             try:
