@@ -106,6 +106,8 @@ from frontend.components.ui_common import (TriStateTable, compact, make_item, co
                            show_error, install_wheel_guard)
 from frontend.charts.equity_chart import EquityChart
 from frontend.charts.lightweight_chart import MarketChart
+from frontend.components.result_format import display_name
+from backend.research.result_filter import parameter_dict, matches_parameters, parameter_sort
 
 
 __version__ = "1.1.0"
@@ -1289,6 +1291,12 @@ class BacktestPage(QWidget):
             self._export_environment
         )
         controls.addWidget(self.export_environment_button)
+        self.environment_manager_button=QPushButton("ENV 管理")
+        self.environment_manager_button.clicked.connect(self._open_environment_manager)
+        controls.addWidget(self.environment_manager_button)
+        self.time_split_button=QPushButton("時間分割")
+        self.time_split_button.clicked.connect(self._open_time_split)
+        controls.addWidget(self.time_split_button)
 
         self.export_fills = QPushButton("匯出成交紀錄")
         self.export_fills.clicked.connect(
@@ -1421,14 +1429,21 @@ class BacktestPage(QWidget):
         self.batch_group_filter.setEditable(True)
         self.batch_group_filter.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
         self.batch_count_label = QLabel()
-        for title, widget in (("批次", self.batch_run_filter), ("分類", self.batch_group_filter)):
-            filter_row.addWidget(QLabel(title)); filter_row.addWidget(widget, 1)
+        self.batch_parameter_fields = {}
+        self.batch_parameter_host = QWidget()
+        self.batch_parameter_form = QFormLayout(self.batch_parameter_host)
+        self.batch_parameter_form.setContentsMargins(0,0,0,0)
+        self.batch_parameter_host.hide()
+        self.batch_group_label=QLabel("分類")
+        for title, widget in ((QLabel("批次"), self.batch_run_filter), (self.batch_group_label, self.batch_group_filter)):
+            filter_row.addWidget(title); filter_row.addWidget(widget, 1)
         filter_row.addWidget(self.batch_count_label)
         batch_layout.addLayout(filter_row)
+        batch_layout.addWidget(self.batch_parameter_host)
         batch_layout.addWidget(self.batch_table, 1)
         self.batch_class.currentChanged.connect(self._refresh_batch_groups)
         self.batch_run_filter.currentIndexChanged.connect(self._refresh_batch_groups)
-        self.batch_group_filter.currentTextChanged.connect(self._filter_batch_rows)
+        self.batch_group_filter.currentTextChanged.connect(self._batch_group_changed)
         self.equity_chart = EquityChart()
         self.performance_charts = PerformanceCharts()
         self.indicator_chart = IndicatorChart()
@@ -1568,6 +1583,9 @@ class BacktestPage(QWidget):
 
     def _display_digits(self):
         return int(self.settings.effective().get("indicator_research", {}).get("excel_decimal_places", 2))
+
+    def _display_language(self):
+        return self.settings.effective().get("indicator_research", {}).get("excel_language", "zh")
 
     def _benchmark_config(self):
         return normalize_benchmark(self._environment_benchmark if self._environment_benchmark is not None else self.settings.effective().get("benchmark"))
@@ -2183,6 +2201,35 @@ class BacktestPage(QWidget):
 
         return params
 
+
+    def _open_environment_manager(self):
+        if self._worker is not None or self.task_queue.active: return
+        from frontend.components.environment_manager import EnvironmentManager
+        EnvironmentManager(self).exec()
+
+    def _open_time_split(self):
+        if self._worker is not None or self.task_queue.active: return
+        try:
+            win=self.window(); page=win.advanced_analysis_page
+            page._set_env(self._collect_environment_v2(),'目前回測設定')
+            page.chart_tabs.setCurrentIndex(1)
+            win.nav.setCurrentRow(win._navigation_pages.index(win.advanced_analysis_index))
+        except Exception as exc: self._error(str(exc))
+
+    def restore_result_environment(self):
+        if self._worker is not None or self.task_queue.active: return
+        try:
+            if not self._saved_rows or self._selected_result_index is None:
+                raise ValueError('請先選擇已匯入的回測組合。')
+            row=self._saved_rows[self._selected_result_index]; source=Path(row['_source_file']); db=source if source.suffix.lower()=='.duckdb' else source.with_name('results.duckdb')
+            if not db.is_file(): raise ValueError('缺少 DuckDB 環境資料。')
+            from backend.research.batch_duckdb import read_metadata
+            from backend.backtest.backtest_environment import create_environment
+            env=read_metadata(db)['environment']; env=create_environment(env)['parameters']
+            if QMessageBox.question(self,'還原回測環境','以歷史 ENV 取代目前回測設定？運算模式與 Workers 仍使用全域設定。',QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)!=QMessageBox.StandardButton.Yes:return
+            self._load_environment_parameters(env)
+            win=self.window(); win.nav.setCurrentRow(win._navigation_pages.index(3))
+        except Exception as exc: self._error(str(exc))
 
     def _export_environment(self) -> None:
 
@@ -3130,8 +3177,7 @@ class BacktestPage(QWidget):
             "quantity", "price", "fee", "tax", "filled_at",
         ])
 
-    @staticmethod
-    def _show_table(table: QTableWidget, frame: pd.DataFrame) -> None:
+    def _show_table(self, table: QTableWidget, frame: pd.DataFrame) -> None:
         names = {"order_id": "訂單編號", "instrument_id": "股票代碼",
                  "action": "買賣方向", "quantity": "交易股數", "price": "成交價格",
                  "fee": "手續費", "tax": "交易稅", "filled_at": "成交時間",
@@ -3140,12 +3186,15 @@ class BacktestPage(QWidget):
         numeric = {"quantity", "price", "fee", "tax", "cash", "equity"}
         table.clear()
         table.setColumnCount(len(frame.columns))
-        table.setHorizontalHeaderLabels([names.get(str(c), str(c)) for c in frame.columns])
+        table.setHorizontalHeaderLabels([display_name(c,self._display_language(),names) for c in frame.columns])
         table.setRowCount(len(frame))
         for row_number, row in enumerate(frame.itertuples(index=False, name=None)):
             for column_number, value in enumerate(row):
                 key = frame.columns[column_number]
                 text = {"buy": "買進", "sell": "賣出"}.get(str(value).lower(), str(value)) if key == "action" else str(value)
+                if key in numeric:
+                    try: text=str(int(value)) if key=="quantity" else f"{float(value):.{self._display_digits()}f}"
+                    except (ValueError,TypeError): pass
                 item = make_item(value, text, numeric=key in numeric)
                 if key == "action":
                     color_item(item, 1 if str(value).lower() == "buy" else -1 if str(value).lower() == "sell" else 0)
@@ -3305,13 +3354,13 @@ class BacktestPage(QWidget):
                 for record in self._batch_task_records
             )
 
-            keys = list(self._batch_results[0][0])
+            keys = list(dict.fromkeys(key for params, _, _ in self._batch_results for key in params))
 
             if identified:
                 identity_headers = [
                     "組合編號", "股票代碼",
-                    "策略", "運算後端", "參數",
-                ]
+                    "策略", "運算後端",
+                ] + [self._parameter_label(key, language="zh") for key in keys]
             else:
                 labels = {
                     p.key: p.label
@@ -3332,7 +3381,7 @@ class BacktestPage(QWidget):
             table = self.batch_table
             table.setSortingEnabled(False)
             table.setColumnCount(len(headers))
-            table.setHorizontalHeaderLabels(headers)
+            table.setHorizontalHeaderLabels([display_name(k,self._display_language(),{k:h}) for k,h in zip((["task_id","instrument","strategy","backend"]+keys if identified else ["task_id"]+keys)+["total_return_pct","max_drawdown_pct","cagr_pct","sharpe","completed_trades","win_rate","average_trade_return_pct","profit_factor","annual_trade_count_mean","annual_trade_count_median","status"],headers)])
             table.setRowCount(len(self._batch_results))
             first_success = None
             from frontend.components.result_format import format_metric
@@ -3352,18 +3401,12 @@ class BacktestPage(QWidget):
                         for p in definition.parameters
                     }
 
-                    parameter_text = "；".join(
-                        f"{labels.get(key, key)}：{value}"
-                        for key, value in parameters.items()
-                    )
-
                     values = [
                         row + 1,
                         record.instrument,
                         definition.label,
                         record.task.settings["backend"],
-                        parameter_text,
-                    ]
+                    ] + [parameters.get(key) for key in keys]
 
                     row_audit = getattr(
                         self, "_audits_by_instrument", {}
@@ -3371,7 +3414,7 @@ class BacktestPage(QWidget):
 
                 else:
                     values = [row + 1] + [
-                        parameters[key] for key in keys
+                        parameters.get(key) for key in keys
                     ]
 
                 if error is None:
@@ -3401,10 +3444,10 @@ class BacktestPage(QWidget):
                 for column, value in enumerate(values):
                     text = "不適用" if value is None else str(value)
                     if column >= len(identity_headers) and column < len(headers) - 1 and value is not None:
-                        text = format_metric(value, headers[column], digits)
+                        text = format_metric(value, ("total_return_pct","max_drawdown_pct","cagr_pct","sharpe","completed_trades","win_rate","average_trade_return_pct","profit_factor","annual_trade_count_mean","annual_trade_count_median")[column-len(identity_headers)], digits)
                     if column == len(headers) - 1 and error is not None:
                         text = "失敗（點擊查看原因）"
-                    item = make_item(value, text)
+                    item = make_item(value, text, numeric=(column >= (4 if identified else 1) and column < len(headers)-1))
                     if column in (
                         len(identity_headers),
                         len(identity_headers) + 1,
@@ -3541,7 +3584,7 @@ class BacktestPage(QWidget):
         lines = [f"策略 ／ Buy and Hold | {instrument} | {metrics['start']} 至 {metrics['end']} | {metrics['observations']} 筆"]
         relative = relative_metrics(equity, frame)
         if relative:
-            lines.append(f"共同估值日 {relative['observations']} 筆　超額報酬 {fmt(relative['excess_return_pct'], True)}　Beta {fmt(relative['beta'])}　Alpha {fmt(relative['alpha_pct'], True)}　IR {fmt(relative['information_ratio'])}")
+            lines.append(f"共同估值日 {relative['observations']} 筆　超額報酬 {fmt(relative['excess_return_pct'])} 百分點　Beta {fmt(relative['beta'])}　Alpha {fmt(relative['alpha_pct'], True)}　IR {fmt(relative['information_ratio'])}")
         else:
             lines.append("相對績效需完整資產曲線及共同估值日。")
         self.benchmark_summary.setText("\n".join(lines))
@@ -3636,20 +3679,31 @@ class BacktestPage(QWidget):
         self.progress_bar.setValue(1000)
         self.progress_bar.setFormat("100.0%")
 
+    def _parameter_label(self, key, strategy=None, language=None):
+        labels = {}
+        if strategy:
+            try: labels = {p.key:p.label for p in get_strategy_definition(strategy).parameters}
+            except ValueError: pass
+            if strategy=='kd': labels['window']='RSV 回看期數'
+        else:
+            for definition in list_strategies():
+                for p in definition.parameters: labels.setdefault(p.key,p.label)
+            if "window" in labels: labels["window"]="RSV 回看期數"
+        return display_name("param:"+key,language or self._display_language(),labels)
+
     def _row_groups(self, row):
         item = self.batch_table.item(row, 0)
-        if item is None:
-            return ("", "", "", "")
+        if item is None: return ("", "", "", {})
         idx = int(item.data(Qt.ItemDataRole.UserRole))
         if self._saved_rows:
             r = self._saved_rows[idx]
-            return (str(r.get('environment_name', '')) + ' | ' + str(r['run_id']), str(r['instrument']), str(r['strategy']), str(r['strategy']) + ' | ' + str(r['parameters']))
+            return (str(r.get('environment_name', '')) + ' | ' + str(r['run_id']), str(r['instrument']), str(r['strategy']), parameter_dict(r['parameters']))
         if idx < len(self._batch_task_records):
             r = self._batch_task_records[idx]
-            return ("本次回測", str(r.instrument), str(r.strategy_key), str(r.strategy_key) + ' | ' + json.dumps(r.parameters, sort_keys=True, default=str, ensure_ascii=False))
+            if hasattr(r,'task_id'): return ("本次回測", str(r.instrument), str(r.strategy_key), dict(r.parameters))
         if idx < len(self._batch_results):
-            return ("本次回測", str(self._report_parameters.get('instrument_id', '')), str(self._report_parameters.get('strategy_mode', '')), json.dumps(self._batch_results[idx][0], sort_keys=True, default=str, ensure_ascii=False))
-        return ("", "", "", "")
+            return ("本次回測", str(self._report_parameters.get('instrument_id', '')), str(self._report_parameters.get('strategy_mode', '')), dict(self._batch_results[idx][0]))
+        return ("", "", "", {})
 
     def _reset_batch_filters(self):
         combo = self.batch_run_filter
@@ -3662,26 +3716,56 @@ class BacktestPage(QWidget):
 
     def _refresh_batch_groups(self, *_):
         mode = self.batch_class.currentIndex()
+        self.batch_group_label.setText(("分類","股票","策略","策略")[mode])
         run = self.batch_run_filter.currentData()
         combo = self.batch_group_filter
         old = combo.currentText()
-        combo.blockSignals(True); combo.clear(); combo.addItem("全部")
+        combo.blockSignals(True); combo.clear()
+        groups = [self._row_groups(i) for i in range(self.batch_table.rowCount())]
+        if mode != 3: combo.addItem("全部")
         if mode:
-            groups = [self._row_groups(i) for i in range(self.batch_table.rowCount())]
-            combo.addItems(sorted({g[mode] for g in groups if run is None or g[0] == run}))
+            combo.addItems(sorted({g[2 if mode==3 else mode] for g in groups if (run is None or g[0]==run) and g[2 if mode==3 else mode]}))
             index = combo.findText(old)
             if index >= 0: combo.setCurrentIndex(index)
+        combo.setEditable(mode != 3)
         combo.setEnabled(bool(mode)); combo.blockSignals(False)
+        self._batch_group_changed()
+
+    def _batch_group_changed(self,*_):
+        active=self.batch_class.currentIndex()==3
+        old={k:w.currentText() for k,w in self.batch_parameter_fields.items()}
+        previous=getattr(self,'_batch_parameter_strategy',None)
+        strategy=self.batch_group_filter.currentText()
+        self._batch_parameter_strategy=strategy if active else None
+        while self.batch_parameter_form.rowCount(): self.batch_parameter_form.removeRow(0)
+        self.batch_parameter_fields={}
+        self.batch_parameter_host.setVisible(active)
+        if active:
+            run=self.batch_run_filter.currentData()
+            rows=[g[3] for g in (self._row_groups(i) for i in range(self.batch_table.rowCount())) if g[2]==strategy and (run is None or g[0]==run)]
+            keys=list(dict.fromkeys(k for params in rows for k in params))
+            for key in keys:
+                w=QComboBox(); w.setEditable(True); w.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+                w.addItem(''); w.lineEdit().setPlaceholderText('不限')
+                w.addItems(sorted({str(r[key]) for r in rows if key in r and r[key] is not None},key=parameter_sort))
+                if previous==strategy: w.setEditText(old.get(key,''))
+                w.currentTextChanged.connect(self._filter_batch_rows)
+                self.batch_parameter_fields[key]=w
+                self.batch_parameter_form.addRow(self._parameter_label(key,strategy),w)
+            clear=QPushButton('清除參數條件'); clear.clicked.connect(lambda: [w.setEditText('') for w in self.batch_parameter_fields.values()]); self.batch_parameter_form.addRow(clear)
         self._filter_batch_rows()
 
     def _filter_batch_rows(self, *_):
         mode = self.batch_class.currentIndex()
         run = self.batch_run_filter.currentData()
         group = self.batch_group_filter.currentText()
+        conditions={k:w.currentText() for k,w in self.batch_parameter_fields.items()}
         n = 0
         for i in range(self.batch_table.rowCount()):
             g = self._row_groups(i)
-            visible = (run is None or g[0] == run) and (not mode or group in ('', '全部') or g[mode] == group)
+            visible = (run is None or g[0] == run)
+            if mode==3: visible=visible and g[2]==group and matches_parameters(g[3],conditions)
+            elif mode: visible=visible and (group in ('','全部') or g[mode]==group)
             self.batch_table.setRowHidden(i, not visible)
             n += int(visible)
         self.batch_count_label.setText(f"{n:,} / {self.batch_table.rowCount():,} 組")
@@ -3693,13 +3777,15 @@ class BacktestPage(QWidget):
         from frontend.components.result_format import format_metric
         if frame.empty and not self._saved_rows: return
         self._saved_rows = frame.to_dict('records')
+        parsed_params=[parameter_dict(r["parameters"]) for r in self._saved_rows]
         self._batch_results = []
         self._batch_task_records = []
         self._selected_result_index = None
         self._research_records = []
         self.export_batch_button.setEnabled(False)
-        keys = ['environment_name','instrument','strategy','backend','parameters', *METRIC_LABELS, 'holding_return_pct','excess_return_pct','status']
-        headers = ['批次','股票代碼','策略','運算後端','參數'] + list(METRIC_LABELS.values()) + ['持有報酬率','超額報酬率','狀態']
+        param_keys=list(dict.fromkeys(k for params in parsed_params for k in params))
+        keys = ['environment_name','instrument','strategy','backend', *['param:'+k for k in param_keys], *METRIC_LABELS, 'holding_return_pct','excess_return_pct','status']
+        headers = [self._parameter_label(k[6:]) if k.startswith('param:') else display_name(k,self._display_language()) for k in keys]
         table = self.batch_table
         table.setRowCount(0); table.setColumnCount(len(keys)); table.setHorizontalHeaderLabels(headers)
         table.setRowCount(len(self._saved_rows))
@@ -3707,14 +3793,14 @@ class BacktestPage(QWidget):
         for i, r in enumerate(self._saved_rows):
             if first is None and r.get('status') == 'completed': first = i
             for j, k in enumerate(keys):
-                v = r.get(k)
-                text = format_metric(v,k,self._display_digits()) if j >= 5 and j < len(keys)-1 else str(v if v is not None else '')
+                v = parsed_params[i].get(k[6:]) if k.startswith('param:') else r.get(k)
+                text = format_metric(v,k,self._display_digits()) if k in METRIC_LABELS or k in ('holding_return_pct','excess_return_pct') else str(v if v is not None else '')
                 if k == 'status': text = {'completed':'完成','failed':'失敗','skipped':'跳過'}.get(v,text)
-                item = make_item(v,text); item.setData(Qt.ItemDataRole.UserRole,i)
+                item = make_item(v,text,numeric=k.startswith("param:") or k in METRIC_LABELS or k.endswith("_pct")); item.setData(Qt.ItemDataRole.UserRole,i)
                 if k.endswith('_pct'): color_item(item,v)
                 table.setItem(i,j,item)
         table.capture_order(); table.resizeColumnsToContents()
-        table.setColumnWidth(4, min(360,table.columnWidth(4)))
+
         self.batch_class.setCurrentIndex(0)
         self._reset_batch_filters()
         if select_first and first is not None:
@@ -3799,6 +3885,7 @@ class BacktestPage(QWidget):
 
         self.result = result
         self.indicator_chart.digits=self._display_digits()
+        self.indicator_chart.language=self.equity_chart.language=self.performance_charts.language=self._display_language()
         self.indicator_chart.set_data(getattr(result, "indicator_data", None))
 
         fills = self._fills_frame(result)

@@ -63,6 +63,8 @@ class TaskQueuePage(QWidget):
 
         for label, callback in (
             ("加入 ENV", self._add),
+            ("ENV 管理", self.backtest._open_environment_manager),
+            ("加入目前設定", self.add_current),
             ("載入所選設定", self._load_selected),
             ("以目前設定更新", self._update_selected),
             ("複製任務", self._clone_selected),

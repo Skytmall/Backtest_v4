@@ -6,16 +6,18 @@ import json, math, os, tempfile
 import numpy as np
 import pandas as pd
 from backend.research.result_series import result_series
+from backend.research.result_labels import display_name, LABELS
 
 TABLES={
  'metrics':'績效指標','parameters':'參數回測結果','equity':'資產淨值','cumulative':'累積報酬率','excess':'累積超額報酬率','daily':'每日報酬率','monthly':'月報酬率','annual':'年度報酬率','drawdown':'回撤','volatility':'滾動波動率','sharpe':'滾動夏普比率','invested':'資金使用率','trades':'逐筆交易報酬率','profit':'逐筆交易損益','daily_hist':'日報酬率分箱統計','trade_hist':'交易報酬率分箱統計','market':'原始行情','indicators':'技術指標','holding':'Buy and Hold','fills':'成交紀錄','assets':'資產資料','rejections':'拒絕訂單','orders':'訂單紀錄','quality':'行情品質','environment':'回測環境與參數'}
-LABELS={'run_id':'執行編號','task_id':'組合編號','environment_name':'批次','instrument':'股票代碼','strategy':'策略','backend':'運算後端','status':'狀態','error':'錯誤原因','parameters':'參數','date':'日期','as_of':'估值時間','year':'年度','month':'月份','return_pct':'報酬率','total_return_pct':'總報酬率','max_drawdown_pct':'最大回撤','cagr_pct':'年化複合報酬率','sharpe':'夏普比率','completed_trades':'交易次數','win_rate':'勝率','average_trade_return_pct':'平均交易報酬率','profit_factor':'獲利因子','annual_trade_count_mean':'年均交易次數','annual_trade_count_median':'年度交易次數中位數','final_equity':'期末資產','open':'開盤價','high':'最高價','low':'最低價','close':'收盤價','volume':'成交量','timestamp':'行情時間','available_at':'可用時間','cash':'現金','equity':'淨值','period':'期間','holding_return_pct':'持有報酬率','holding_cagr_pct':'持有年化報酬率','holding_max_drawdown_pct':'持有最大回撤','holding_sharpe':'持有夏普比率','holding_volatility_pct':'持有年化波動率','volatility_pct':'年化波動率','annual_return_gap_pct':'年化報酬差額','excess_return_pct':'超額報酬率','alpha_pct':'Alpha','beta':'Beta','information_ratio':'資訊比率','strategy_equity':'策略淨值','holding_equity':'持有淨值','strategy_return_pct':'策略報酬率','strategy_drawdown_pct':'策略回撤','holding_drawdown_pct':'持有回撤','excess_pct':'超額報酬率','trade_no':'交易編號','profit':'損益','count':'次數','bin_left_pct':'分箱下界','bin_right_pct':'分箱上界','window':'觀察日數','invested_pct':'資金使用率','quantity':'股數','price':'價格','fee':'費用','tax':'交易稅','action':'方向','order_id':'訂單編號','filled_at':'成交時間','placed_at':'下單時間','reason':'原因','trading_date':'交易日期','key':'項目','value':'內容','table':'表格','note':'註記','market_id':'行情識別碼','coverage_ratio':'覆蓋率','missing_dates':'缺漏日期','position_management':'部位管理','quantity':'股數','lookback':'回看期數','rsv_period':'RSV期間','k_period':'K平滑期數','d_period':'D平滑期數','overbought':'超買值','oversold':'超賣值','daily_join':'日序列合併','notes':'缺漏註記','timestamp_ns':'行情時間','available_at_ns':'可用時間'}
 IDENTITY=('run_id','task_id','environment_name','instrument','strategy','backend','period')
 PCT={'win_rate'}
 
 METRIC_FIELDS = ('run_id','task_id','environment_name','instrument','strategy','backend','period','status','error','total_return_pct','max_drawdown_pct','cagr_pct','sharpe','volatility_pct','completed_trades','win_rate','average_trade_return_pct','profit_factor','annual_trade_count_mean','annual_trade_count_median','final_equity','holding_return_pct','holding_cagr_pct','holding_max_drawdown_pct','holding_sharpe','holding_volatility_pct','excess_return_pct','annual_return_gap_pct','alpha_pct','beta','information_ratio','coverage_ratio','missing_dates','position_management')
 
-def is_percent(key): return key.endswith('_pct') or key in PCT
+def is_percentage_point(key): return key in {"excess_pct","excess_return_pct","annual_return_gap_pct","excess_excess_pct"}
+
+def is_percent(key): return (key.endswith('_pct') or key in PCT) and not is_percentage_point(key)
 
 def _value(v):
     if v is None: return None
@@ -38,13 +40,12 @@ class WorkbookStream:
         state=self.sheets.get((key,signature))
         for row in frame.itertuples(index=False,name=None):
             if state is None or state[1]>=self.max_rows:
-                base=TABLES.get(key,LABELS.get(key,key)) if self.language!='en' else key
+                base=display_name(key,self.language,{**TABLES,'holding':'買進持有'})
                 n=1; title=base[:27]
                 while title in self.book.sheetnames: n+=1; title=base[:27]+'_'+str(n)
                 ws=self.book.create_sheet(title); header=[]
                 for col in columns:
-                    zh=LABELS.get(col,col.removeprefix('param:'))
-                    text=col if self.language=='en' else zh if self.language=='zh' else f'{zh} ({col})'
+                    text=display_name(col,self.language)
                     c=WriteOnlyCell(ws,value=text); c.data_type='s'; header.append(c)
                 ws.append(header); state=[ws,1]; self.sheets[key,signature]=state
             ws=state[0]; cells=[]
@@ -54,6 +55,7 @@ class WorkbookStream:
                     if is_percent(col): v/=100
                     cell=WriteOnlyCell(ws,value=v)
                     if is_percent(col): cell.number_format='0'+('.'+'0'*self.digits if self.digits else '')+'%'
+                    elif is_percentage_point(col): cell.number_format='0'+('.'+'0'*self.digits if self.digits else '')+(' "pp"' if self.language=='en' else ' "百分點"')
                     elif isinstance(v,float): cell.number_format='0'+('.'+'0'*self.digits if self.digits else '')
                 else:
                     cell=WriteOnlyCell(ws,value=v)

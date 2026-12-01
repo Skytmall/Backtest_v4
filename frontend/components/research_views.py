@@ -5,6 +5,7 @@ from pathlib import Path
 import json
 
 from frontend.charts.interactive_canvas import InteractiveCanvas
+from backend.research.result_labels import display_name
 import numpy as np
 import pandas as pd
 
@@ -233,6 +234,7 @@ class FrameModel(QAbstractTableModel):
         super().__init__(parent)
         self.frame = pd.DataFrame()
         self.digits = 2
+        self.language = "zh"
         self.metric_key = None
 
     def set_frame(self, frame):
@@ -282,9 +284,7 @@ class FrameModel(QAbstractTableModel):
 
         if orientation == Qt.Orientation.Horizontal:
             key = self.frame.columns[section]
-            return METRIC_LABELS.get(
-                key, {"environment_name":"批次","period":"期間","run_id":"執行編號","task_id":"組合編號","instrument":"股票代碼","strategy":"策略","backend":"運算後端","status":"狀態","error":"錯誤原因"}.get(key,str(key).removeprefix("param:"))
-            )
+            return display_name(key,self.language)
 
         return str(self.frame.index[section] + 1)
 
@@ -365,6 +365,7 @@ class HistoricalResultsPage(QWidget):
         layout.addWidget(self.info)
 
         self.model = FrameModel(self)
+        self.model.language=self.settings.effective().get("indicator_research",{}).get("excel_language","zh")
         self.model.digits = int(self.settings.effective().get("indicator_research", {}).get("excel_decimal_places", 2))
         self.table = QTableView()
         self.table.setModel(self.model)
@@ -495,6 +496,8 @@ class HistoricalResultsPage(QWidget):
         self.render_page()
 
     def render_page(self):
+        opts=self.settings.effective().get("indicator_research",{})
+        self.model.language=opts.get("excel_language","zh"); self.model.digits=opts.get("excel_decimal_places",2)
         size = self.page_size.value()
 
         total = max(
@@ -603,6 +606,7 @@ class BatchComparisonDialog(QDialog):
         self.totals, self.pivot = FrameModel(self), FrameModel(self)
         digits = int(parent.settings.effective().get("indicator_research", {}).get("excel_decimal_places", 2)) if parent is not None and hasattr(parent, "settings") else 2
         self.totals.digits = self.pivot.digits = digits
+        self.totals.language=self.pivot.language=parent.settings.effective().get("indicator_research",{}).get("excel_language","zh") if parent is not None and hasattr(parent,"settings") else "zh"
         self.pivot.pivot_values = True
         for title, model, weight in (("批次總計", self.totals, 1), ("樞紐比較", self.pivot, 3)):
             layout.addWidget(QLabel(title))
@@ -672,10 +676,11 @@ class CompositionView(QWidget):
 
     def __init__(
         self, frame, reference, metric,
-        ascending, color_mode, parent=None
+        ascending, color_mode, parent=None, *, language="zh", digits=2
     ):
         super().__init__(parent)
 
+        self.language=language; self.digits=digits
         self.performance_metric = metric
         self.params = parameter_columns(frame)
 
@@ -783,9 +788,9 @@ class CompositionView(QWidget):
         self.mini = self.figure.add_subplot(grid[1])
 
         self.labels = [
-            key.removeprefix("param:")
+            display_name(key,self.language)
             for key in self.params
-        ] + [metric]
+        ] + [display_name(metric,self.language)]
 
         # Median reduction for minimap display only.
         # Full-resolution values remain in the main view.
@@ -817,7 +822,7 @@ class CompositionView(QWidget):
         )
 
         self.mini.set_xticks([])
-        self.mini.set_title("Overview")
+        self.mini.set_title(display_name("Overview",self.language))
 
         self.selection = Rectangle(
             (-0.5, -0.5),
@@ -882,7 +887,7 @@ class CompositionView(QWidget):
             ha="right",
         )
 
-        self.main.set_ylabel("Performance rank (0-based)")
+        self.main.set_ylabel(display_name("Performance rank (0-based)",self.language))
 
         self.selection.set_y(
             self.offset - 0.5
@@ -930,7 +935,7 @@ class CompositionView(QWidget):
         entry = self.frame.iloc[row]
 
         values = " | ".join(
-            f"{key.removeprefix('param:')}="
+            f"{display_name(key,self.language)}="
             f"{entry[key]}"
             for key in self.params
         )
@@ -939,7 +944,7 @@ class CompositionView(QWidget):
             f"排名 {row + 1:,} | "
             f"{entry['instrument']} | "
             f"{values} | "
-            f"{self.performance_metric}={entry[self.performance_metric]:.6g}"
+            f"{display_name(self.performance_metric,self.language)}={entry[self.performance_metric]:.{self.digits}f}"
         )
 
 
@@ -947,7 +952,7 @@ class LayerHeatmapView(QWidget):
 
     def __init__(
         self, frame, x, y, layer,
-        metric, aggregation, parent=None
+        metric, aggregation, parent=None, *, language="zh", digits=2
     ):
         super().__init__(parent)
 
@@ -959,6 +964,7 @@ class LayerHeatmapView(QWidget):
         self.x = x
         self.y = y
         self.layer = layer
+        self.language=language; self.digits=digits
         self.performance_metric = metric
         self.frame = frame
 
@@ -1037,7 +1043,7 @@ class LayerHeatmapView(QWidget):
         value = self.layers[index]
 
         self.label.setText(
-            f"{self.layer.removeprefix('param:')} = {value}"
+            f"{display_name(self.layer,self.language)} = {value}"
             f" ({index + 1}/{len(self.layers)})"
         )
 
@@ -1090,15 +1096,15 @@ class LayerHeatmapView(QWidget):
         )
 
         ax.set_xlabel(
-            self.x.removeprefix("param:")
+            display_name(self.x,self.language)
         )
 
         ax.set_ylabel(
-            self.y.removeprefix("param:")
+            display_name(self.y,self.language)
         )
 
         self.figure.colorbar(
-            image, ax=ax, label=self.performance_metric
+            image, ax=ax, label=display_name(self.performance_metric,self.language)
         )
 
         def coordinate(x, y):

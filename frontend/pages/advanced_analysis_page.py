@@ -20,7 +20,7 @@ from frontend.components.research_views import (
     read_results, choose_files, choose_directory, CompositionView, LayerHeatmapView,
     choose_fixed_parameters, FrameModel, METRIC_LABELS,
 )
-from frontend.components.result_format import format_metric, WrappingLabel, PERCENT_KEYS
+from frontend.components.result_format import format_metric, WrappingLabel, PERCENT_KEYS, display_name
 from backend.research import advanced_statistics as stats
 from backend.research.batch_research_result import METRICS
 
@@ -134,6 +134,12 @@ class AdvancedAnalysisPage(QWidget):
         self._build_analysis(); self._build_time()
         self._update_controls()
 
+    def _language(self):
+        return self.settings.effective().get("indicator_research",{}).get("excel_language","zh")
+
+    def _label(self,key):
+        return display_name(key,self._language())
+
     def _digits(self):
         return int(self.settings.effective().get('indicator_research',{}).get('excel_decimal_places',2))
 
@@ -154,7 +160,7 @@ class AdvancedAnalysisPage(QWidget):
         left.addWidget(QLabel('資料篩選（可多選）'))
         form=QFormLayout(); left.addLayout(form)
         for field in ('run_id','strategy','instrument','backend','study_id','study_execution','study_role'):
-            b=QPushButton('全部'); b.clicked.connect(lambda _=False,f=field:self._choose_filter(f)); form.addRow(label(field),b); self.filter_buttons[field]=b
+            b=QPushButton('全部'); b.clicked.connect(lambda _=False,f=field:self._choose_filter(f)); form.addRow(self._label(field),b); self.filter_buttons[field]=b
         self.fixed_button=QPushButton('選擇固定參數'); self.fixed_button.clicked.connect(self._choose_fixed); form.addRow('固定參數',self.fixed_button)
         self.common=QCheckBox('僅保留所有選定批次共同樣本'); left.addWidget(self.common); self.common.toggled.connect(lambda _: self._refresh_daily())
         self.mode=combo([('分組統計','group'),('相關性分析','corr')]); form.addRow('分析模式',self.mode)
@@ -178,7 +184,7 @@ class AdvancedAnalysisPage(QWidget):
         self.plot_page=QWidget(); self.plot_layout=QVBoxLayout(self.plot_page); self.output_tabs.addTab(self.plot_page,'圖表')
         self.models={}; self.tables={}
         for name,title in [('values','統計表'),('counts','有效樣本'),('pvalues','P 值'),('pairs','配對明細')]:
-            table=QTableView(); model=AnalysisModel(table); table.setModel(model); self.output_tabs.addTab(table,title); self.tables[name]=table; self.models[name]=model
+            table=QTableView(); model=AnalysisModel(table); model.language=self._language(); model.digits=self._digits(); table.setModel(model); self.output_tabs.addTab(table,title); self.tables[name]=table; self.models[name]=model
         self._clear_outputs()
 
     def _build_time(self):
@@ -194,20 +200,20 @@ class AdvancedAnalysisPage(QWidget):
         self.time_count=spin(2,100,3); self.cuts=QLineEdit(); self.cuts.setPlaceholderText('逗號分隔子期首日 YYYY-MM-DD（留空等分）')
         self.include_full=QCheckBox('包含 Full'); self.include_full.setChecked(True)
         self.ratio=spin(1,99,70); self.is_months=spin(1,600,36); self.oos_months=spin(1,600,12); self.step_months=spin(1,600,12)
-        self.rank_metric=combo([(label(m),m) for m in METRICS]); self.rank_metric.setCurrentIndex(self.rank_metric.findData('sharpe'))
+        self.rank_metric=combo([(self._label(m),m) for m in METRICS]); self.rank_metric.setCurrentIndex(self.rank_metric.findData('sharpe'))
         self.rank_mode=combo([('前 N 組','top_n'),('前 N%','top_pct'),('績效門檻','threshold')]); self.rank_value=QDoubleSpinBox(); self.rank_value.setRange(-1e12,1e12); self.rank_value.setDecimals(4); self.rank_value.setValue(10)
         self.rank_order=combo([('較大較佳',False),('較小較佳',True)])
         self.rank_sample=combo([('IS 共同有效股票','common_available'),('各參數可用股票','available'),('全部指定股票','all_requested')])
         for title,w in [('測試模式',self.time_mode),('執行方式',self.time_execution),('開始日期',self.start),('結束日期',self.end),('分割數量',self.time_count),('自訂分割點',self.cuts),('完整期間',self.include_full),('IS 比例（%）',self.ratio),('IS 長度（月）',self.is_months),('OOS 長度（月）',self.oos_months),('移動步距（月）',self.step_months),('IS 排名指標',self.rank_metric),('IS 篩選方式',self.rank_mode),('N／百分比／門檻',self.rank_value),('排名方向',self.rank_order),('IS 樣本規則',self.rank_sample)]: self.time_form.addRow(title,w)
         self.time_notice=WrappingLabel(''); left.addWidget(self.time_notice)
-        for title,callback in [('預覽期間',self._preview),('加入研究任務佇列／切割既有結果',self._submit_time),('將切割結果加入自訂分析',self._use_segments),('彙整已載入研究結果',self.refresh_study_results)]:
+        for title,callback in [('預覽期間',self._preview),('加入研究任務佇列／切割既有結果',self._submit_time),('加入並開始序列',lambda:self._submit_time(start=True)),('將切割結果加入自訂分析',self._use_segments),('彙整已載入研究結果',self.refresh_study_results)]:
             b=QPushButton(title); b.clicked.connect(callback); left.addWidget(b)
         left.addStretch(1)
         self.time_info=WrappingLabel('尚未產生測試期間'); right.addWidget(self.time_info)
         self.time_tabs=QTabWidget(); right.addWidget(self.time_tabs,1)
         self.time_models={}
         for name,title in [('plan','期間與角色'),('result','子期間統計'),('summary','跨期彙整'),('paired','IS／OOS 配對'),('decay','IS／OOS 差異')]:
-            table=QTableView(); model=AnalysisModel(table); table.setModel(model); self.time_models[name]=model; self.time_tabs.addTab(table,title)
+            table=QTableView(); model=AnalysisModel(table); model.language=self._language(); model.digits=self._digits(); table.setModel(model); self.time_models[name]=model; self.time_tabs.addTab(table,title)
         self.time_mode.currentIndexChanged.connect(self._update_time_controls); self.time_execution.currentIndexChanged.connect(self._update_time_controls)
         self._update_time_controls()
 
@@ -241,7 +247,7 @@ class AdvancedAnalysisPage(QWidget):
             axis_fields=self._numerics() if group and kind=='scatter' else self._dimensions()
             current=[self.x.itemData(i) for i in range(self.x.count())]
             if current!=axis_fields:
-                reset_combo(self.x,[(label(k),k) for k in axis_fields])
+                reset_combo(self.x,[(self._label(k),k) for k in axis_fields])
         self.range.setMaximum(100 if self.scope.currentData()=='percent' else 1000000)
         self._show_rows(self.form,gw+cw,show)
         if not group and corr=='daily': self._refresh_daily()
@@ -265,7 +271,7 @@ class AdvancedAnalysisPage(QWidget):
         names={}
         if field=='run_id' and 'environment_name' in self.data:
             names=self.data.drop_duplicates('run_id').set_index('run_id')['environment_name'].to_dict()
-        ok,selected=multiselect(self,label(field),[(f'{names[v]} | {v}' if v in names else str(v),v) for v in vals],self.filters.get(field))
+        ok,selected=multiselect(self,self._label(field),[(f'{names[v]} | {v}' if v in names else str(v),v) for v in vals],self.filters.get(field))
         if ok:
             self.filters[field]=None if len(selected)==len(vals) else selected
             self.filter_buttons[field].setText('全部' if self.filters[field] is None else f'{len(selected)} 項')
@@ -280,12 +286,12 @@ class AdvancedAnalysisPage(QWidget):
         except Exception as exc: self.info.setText(str(exc))
 
     def _choose_keys(self):
-        options=[(label(k),k) for k in self._dimensions() if k not in ('run_id','environment_name','study_id',self.dim.currentData())]
+        options=[(self._label(k),k) for k in self._dimensions() if k not in ('run_id','environment_name','study_id',self.dim.currentData())]
         ok,result=multiselect(self,'配對識別欄位（同一組內可彙整多筆）',options,self._pair_keys)
         if ok: self._pair_keys=result; self.key_button.setText(f'{len(result)} 個配對欄位')
 
     def _choose_matrix(self):
-        ok,result=multiselect(self,'相關矩陣數值變數',[(label(k),k) for k in self._numerics()],self._matrix_fields)
+        ok,result=multiselect(self,'相關矩陣數值變數',[(self._label(k),k) for k in self._numerics()],self._matrix_fields)
         if ok: self._matrix_fields=result; self.matrix_button.setText(f'{len(result)} 個數值欄位')
 
     def _dimensions(self):
@@ -372,7 +378,7 @@ class AdvancedAnalysisPage(QWidget):
         self.filters.clear(); self.fixed={}; self.fixed_button.setText('選擇固定參數')
         for w in self.filter_buttons.values(): w.setText('全部')
         self._revision+=1; self._group_cache=None; self._matrix_fields=None; self._clear_outputs()
-        dims=self._dimensions(); nums=self._numerics(); dimension_items=[(label(k),k) for k in dims]; num_items=[(label(k),k) for k in nums]
+        dims=self._dimensions(); nums=self._numerics(); dimension_items=[(self._label(k),k) for k in dims]; num_items=[(self._label(k),k) for k in nums]
         for w in (self.x,self.layer,self.dim): reset_combo(w,dimension_items)
         reset_combo(self.y,[('不分組',None),*dimension_items])
         for w in (self.metric,self.cx,self.cy): reset_combo(w,num_items)
@@ -395,7 +401,7 @@ class AdvancedAnalysisPage(QWidget):
         self._clear_plot(); self._table_frames={}
         for model in self.models.values(): model.set_frame(pd.DataFrame())
     def _table(self,name,frame,metric=None,percent=False):
-        self._table_frames[name]=frame.copy(); model=self.models[name]; model.digits=self._digits(); model.value_metric=metric; model.percent=percent; model.set_frame(frame)
+        self._table_frames[name]=frame.copy(); model=self.models[name]; model.digits=self._digits(); model.language=self._language(); model.value_metric=metric; model.percent=percent; model.set_frame(frame)
     def _canvas(self):
         self._clear_plot(); self.figure=Figure(constrained_layout=True); canvas=InteractiveCanvas(self.figure); canvas.digits=self._digits()
         self.plot_layout.addWidget(NavigationToolbar2QT(canvas,self.plot_page)); self.plot_layout.addWidget(canvas,1)
@@ -410,7 +416,7 @@ class AdvancedAnalysisPage(QWidget):
         else: ax.set_yticks(ids,names)
     def _heat(self,ax,matrix,corr=False):
         a=matrix.to_numpy(float); image=ax.imshow(np.ma.masked_invalid(a),aspect='auto',origin='lower',interpolation='nearest',cmap='RdBu_r' if corr else 'viridis',vmin=-1 if corr else None,vmax=1 if corr else None)
-        self._ticks(ax,'x',list(matrix.columns)); self._ticks(ax,'y',list(matrix.index)); self.figure.colorbar(image,ax=ax)
+        self._ticks(ax,'x',[self._label(c) for c in matrix.columns] if corr else list(matrix.columns)); self._ticks(ax,'y',[self._label(c) for c in matrix.index] if corr else list(matrix.index)); self.figure.colorbar(image,ax=ax)
         if a.size<=120:
             for i,j in np.ndindex(a.shape):
                 if np.isfinite(a[i,j]): ax.text(j,i,f'{a[i,j]:.{self._digits()}f}',ha='center',va='center',fontsize=8,color='white' if image.norm(a[i,j])<.35 else 'black')
@@ -434,12 +440,12 @@ class AdvancedAnalysisPage(QWidget):
                 f=frame.loc[stats.numeric(frame[metric]).notna()].sort_values(metric,ascending=self.sort.currentData(),kind='stable')
                 if self.scope.currentData()=='count': f=f.head(self.range.value())
                 if self.scope.currentData()=='percent': f=f.head(max(1,int(np.ceil(len(f)*self.range.value()/100))))
-                self._chart_host=CompositionView(f,frame,metric,self.sort.currentData(),self.color_mode.currentData()); self.plot_layout.addWidget(self._chart_host); self._table('values',f.drop(columns=['_source_file'],errors='ignore')); self.output_tabs.setCurrentIndex(0); self.result_info.setText(f'成分圖 | {len(f)} 筆'); return
+                self._chart_host=CompositionView(f,frame,metric,self.sort.currentData(),self.color_mode.currentData(),language=self._language(),digits=self._digits()); self.plot_layout.addWidget(self._chart_host); self._table('values',f.drop(columns=['_source_file'],errors='ignore')); self.output_tabs.setCurrentIndex(0); self.result_info.setText(f'成分圖 | {len(f)} 筆'); return
             if kind=='layer_heatmap':
                 layer=self.layer.currentData()
                 if len({x,y,layer})!=3 or None in (x,y,layer): raise ValueError('分層熱力圖需要三個不同維度')
                 if method not in ('mean','median','min','max','std','count','var'): raise ValueError('分層熱力圖不支援此彙整方式')
-                self._chart_host=LayerHeatmapView(frame,x,y,layer,metric,method); self.plot_layout.addWidget(self._chart_host); self.output_tabs.setCurrentIndex(0); self.result_info.setText(f'分層熱力圖 | {len(frame)} 筆'); return
+                self._chart_host=LayerHeatmapView(frame,x,y,layer,metric,method,language=self._language(),digits=self._digits()); self.plot_layout.addWidget(self._chart_host); self.output_tabs.setCurrentIndex(0); self.result_info.setText(f'分層熱力圖 | {len(frame)} 筆'); return
             if kind in ('histogram','scatter','box'):
                 self._draw_raw(frame,kind,x,y,metric); return
             if self._group_cache and self._group_cache[0]==self._group_key(): _,matrix,counts,valid_frame=self._group_cache
@@ -453,11 +459,11 @@ class AdvancedAnalysisPage(QWidget):
             totals_count[col]=[stats.numeric(valid_frame.loc[valid_frame[group_y].eq(i),metric]).count() for i in counts.index]
             total.loc['整體（原始樣本）']=[stats.aggregate(valid_frame.loc[valid_frame[x].eq(c),metric],method,self.quantile.value()/100) for c in matrix.columns]+[stats.aggregate(valid_frame[metric],method,self.quantile.value()/100)]
             totals_count.loc['整體（原始樣本）']=[stats.numeric(valid_frame.loc[valid_frame[x].eq(c),metric]).count() for c in counts.columns]+[stats.numeric(valid_frame[metric]).count()]
-            self._table('values',self._matrix_table(total,label(y) if y else '分組'),'count' if method=='count' else metric,percent)
-            self._table('counts',self._matrix_table(totals_count,label(y) if y else '分組'),'count')
+            self._table('values',self._matrix_table(total,self._label(y) if y else '分組'),'count' if method=='count' else metric,percent)
+            self._table('counts',self._matrix_table(totals_count,self._label(y) if y else '分組'),'count')
             overall=stats.aggregate(valid_frame[metric],method,self.quantile.value()/100)
             overall_text='不適用' if pd.isna(overall) else f'{overall:.{self._digits()}f}'+('%' if percent else '')
-            self.result_info.setText(f'{label(metric)}｜{self.agg.currentText()}｜有效值 {stats.numeric(valid_frame[metric]).count():,}／{len(frame):,}｜整體 {overall_text}；總計由原始樣本重算。')
+            self.result_info.setText(f'{self._label(metric)}｜{self.agg.currentText()}｜有效值 {stats.numeric(valid_frame[metric]).count():,}／{len(frame):,}｜整體 {overall_text}；總計由原始樣本重算。')
             if kind=='table': self.output_tabs.setCurrentIndex(1); return
             ax,canvas=self._canvas()
             if kind=='heatmap': self._heat(ax,matrix)
@@ -468,21 +474,21 @@ class AdvancedAnalysisPage(QWidget):
                     else:
                         width=.8/max(1,len(matrix)); ax.bar(pos+(i-(len(matrix)-1)/2)*width,row.to_numpy(float),width,label=str(name))
                 self._ticks(ax,'x',list(matrix.columns)); ax.legend(loc='best')
-            ax.set_xlabel(label(x)); ax.set_ylabel(label(y) if kind=='heatmap' and y else label(metric)); canvas.draw_idle(); self.output_tabs.setCurrentIndex(0)
+            ax.set_xlabel(self._label(x)); ax.set_ylabel(self._label(y) if kind=='heatmap' and y else self._label(metric)); canvas.draw_idle(); self.output_tabs.setCurrentIndex(0)
         except Exception as exc: self.result_info.setText(str(exc))
 
     def _draw_raw(self,frame,kind,x,y,metric):
         ax,canvas=self._canvas()
         if kind=='histogram':
-            values=stats.numeric(frame[metric]).dropna(); ax.hist(values,bins='auto'); ax.set_xlabel(label(metric)); ax.set_ylabel('樣本數'); self._table('values',pd.DataFrame({metric:values}))
+            values=stats.numeric(frame[metric]).dropna(); ax.hist(values,bins='auto'); ax.set_xlabel(self._label(metric)); ax.set_ylabel(display_name("count",self._language())); self._table('values',pd.DataFrame({metric:values}))
         elif kind=='scatter':
             paired=stats.paired_variables(frame,x,metric)
             if paired.empty: raise ValueError('散布圖需要兩個有效數值欄位；請選擇數值 X 軸。')
-            ax.scatter(paired.X,paired.Y,s=8,alpha=.6); ax.set_xlabel(label(x)); ax.set_ylabel(label(metric)); self._table('pairs',paired.join(frame[['run_id','task_id','instrument','strategy']]))
+            ax.scatter(paired.X,paired.Y,s=8,alpha=.6); ax.set_xlabel(self._label(x)); ax.set_ylabel(self._label(metric)); self._table('pairs',paired.join(frame[['run_id','task_id','instrument','strategy']]))
         else:
             cols=list(dict.fromkeys([x,metric]+([y] if y else []))); f=frame[cols].copy(); f[metric]=stats.numeric(f[metric]); f=f.dropna()
             if f.empty: raise ValueError('沒有有效數值')
-            groups=list(f.groupby([x,y] if y else x,observed=True,sort=True)[metric]); ax.boxplot([v.to_numpy() for _,v in groups],positions=np.arange(len(groups))); self._ticks(ax,'x',[k for k,_ in groups]); ax.set_ylabel(label(metric)); self._table('values',f)
+            groups=list(f.groupby([x,y] if y else x,observed=True,sort=True)[metric]); ax.boxplot([v.to_numpy() for _,v in groups],positions=np.arange(len(groups))); self._ticks(ax,'x',[k for k,_ in groups]); ax.set_ylabel(self._label(metric)); self._table('values',f)
         canvas.draw_idle(); self.output_tabs.setCurrentIndex(0); self.result_info.setText(f'{self.view.currentText()}｜篩選後 {len(frame):,} 組')
 
     def _draw_correlation(self,frame):
@@ -495,7 +501,7 @@ class AdvancedAnalysisPage(QWidget):
             # Align NAV dates first, then calculate returns over identical intervals.
             pairs=stats.matched_daily_returns(stats.daily_nav(read_equity(a['_source_file'],a['task_id'])),stats.daily_nav(read_equity(b['_source_file'],b['task_id']))); names=('任務 A 觀測期間報酬率','任務 B 觀測期間報酬率')
         elif kind=='pair':
-            x,y=self.cx.currentData(),self.cy.currentData(); pairs=stats.paired_variables(frame,x,y); names=(label(x),label(y))
+            x,y=self.cx.currentData(),self.cy.currentData(); pairs=stats.paired_variables(frame,x,y); names=(self._label(x),self._label(y))
         elif kind=='matrix':
             fields=[c for c in self._numerics() if self._matrix_fields is None or c in self._matrix_fields]
             if len(fields)<2: raise ValueError('至少選擇兩個數值變數')
@@ -544,7 +550,7 @@ class AdvancedAnalysisPage(QWidget):
             self.time_info.setText(f'{len(self._time_plan)} 個期間；相鄰分割使用不重疊的日期。OOS 任務數待 IS 結果鎖定後確定。')
             return self._time_plan
         except Exception as exc: self.time_info.setText(str(exc)); return None
-    def _submit_time(self):
+    def _submit_time(self, checked=False, *, start=False):
         try:
             plan=self._preview()
             if not plan: return
@@ -554,8 +560,11 @@ class AdvancedAnalysisPage(QWidget):
             queue=self.window().task_queue_page
             if selection['mode']=='top_n' and (selection['value']<1 or int(selection['value'])!=selection['value']): raise ValueError('前 N 組必須為正整數')
             if selection['mode']=='top_pct' and not 0<selection['value']<=100: raise ValueError('前 N% 須介於 0 至 100%')
+            if start and queue.files.count() and QMessageBox.question(self,'開始序列','佇列已有任務；加入後會從佇列開頭依序執行。是否繼續？',QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,QMessageBox.StandardButton.No)!=QMessageBox.StandardButton.Yes: return
             study=queue.add_study(self._study_env,plan,selection)
             self._active_study=study
+            if start:
+                win=self.window(); win.nav.setCurrentRow(win._navigation_pages.index(3)); queue.start()
             self.time_info.setText(f'研究 {study} 已加入 {len(plan)} 個 ENV。到股票回測頁開始序列任務；結果將自動接入自訂分析。')
         except Exception as exc: self.time_info.setText(str(exc))
     def _cut_existing(self,plan):
@@ -617,7 +626,7 @@ class AdvancedAnalysisPage(QWidget):
                 key={1:'values',2:'counts',3:'pvalues',4:'pairs'}.get(self.output_tabs.currentIndex(),'values'); frame=self._table_frames.get(key,pd.DataFrame())
             if frame.empty: raise ValueError('沒有可匯出的表格')
             path,_=QFileDialog.getSaveFileName(self,'匯出表格',str(self.settings.output_directory('exports')/'analysis.csv'),'CSV (*.csv)')
-            if path: frame.to_csv(path,index=False,encoding='utf-8-sig'); self.info.setText('已匯出 '+path)
+            if path: frame.rename(columns=lambda k:self._label(k)).to_csv(path,index=False,encoding='utf-8-sig'); self.info.setText('已匯出 '+path)
         except Exception as exc: self.info.setText(str(exc))
     def save_figure(self):
         try:

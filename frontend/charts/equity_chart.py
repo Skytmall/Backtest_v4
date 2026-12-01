@@ -1,4 +1,5 @@
 """Lazy interactive strategy / holding equity and drawdown chart."""
+from frontend.components.result_format import display_name, unit_for
 import pandas as pd
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QComboBox, QLabel, QCheckBox
 from backend.backtest.benchmark_analysis import daily_equity, daily_benchmark
@@ -18,7 +19,7 @@ class EquityChart(QWidget):
         self.layout_box.addLayout(row)
         self.info=QLabel('尚無回測績效資料'); self.info.setWordWrap(True)
         self.layout_box.addWidget(self.info)
-        self.digits=2
+        self.digits=2; self.language="zh"
         self.canvas=None; self._data=None; self._dirty=True
         self.mode.currentIndexChanged.connect(self.invalidate)
 
@@ -56,11 +57,13 @@ class EquityChart(QWidget):
         from backend.research.result_series import result_series
         mode=self.mode.currentIndex()
         upper=result_series(frame,initial,None,benchmark,('equity','cumulative','excess')[mode]); lower=result_series(frame,initial,None,benchmark,'drawdown')
+        if mode==1 and 'holding_return_pct' in upper:
+            upper['excess_pct']=upper['strategy_return_pct']-upper['holding_return_pct']
         if self.use_lightweight.isChecked() and not upper.empty:
             try:
                 from frontend.charts.result_lightweight import ResultLightweight
                 if self._lw is None: self._lw=ResultLightweight(self,dual=True); self.layout_box.addWidget(self._lw,1)
-                self._lw.set_frames([upper,lower],self.digits); self._lw.show(); self.canvas.hide(); self._toolbar.hide()
+                self._lw.set_frames([upper,lower],self.digits,self.language); self._lw.show(); self.canvas.hide(); self._toolbar.hide()
                 self.info.setText('策略與個股持有績效；缺漏不補值。'); return
             except Exception as exc:
                 if self._lw is not None: self._lw.hide()
@@ -69,12 +72,13 @@ class EquityChart(QWidget):
         for axes,data in ((ax,upper),(dd,lower)):
             if data.empty: continue
             for col in data.columns[1:]:
-                label='Buy and Hold' if col.startswith('holding') else 'Strategy' if col.startswith('strategy') else 'Excess return'
-                axes.plot(data.iloc[:,0],data[col],label=label,color='#3978c6' if col.startswith('holding') else '#cf3838')
+                label=display_name(col,self.language)
+                line,=axes.plot(data.iloc[:,0],data[col],label=label,color='#3978c6' if col.startswith('holding') else '#ba8b36' if col=='excess_pct' else '#cf3838')
+                if mode==1 and col=='excess_pct': line.set_visible(False)
         hold=benchmark is not None and not benchmark.empty
         for a in (ax,dd):
-            if a.lines: a.legend(loc='best')
+            if a.lines: a.legend(loc='best'); a.relim(visible_only=True); a.autoscale_view()
             a.grid(alpha=.2)
-        ax.set_ylabel('Equity' if mode==0 else 'Return (%)'); dd.set_ylabel('Drawdown (%)')
+        ax.set_ylabel(display_name('Equity' if mode==0 else 'Return / excess' if mode==1 else 'Excess (pp)',self.language)); dd.set_ylabel(display_name('Drawdown (%)',self.language)); dd.set_xlabel(display_name('date',self.language))
         self.info.setText('策略與個股買進持有使用相同初始資金；缺漏不補值。' if hold else '未保存個股基準，只顯示策略。')
         self.canvas.draw_idle()

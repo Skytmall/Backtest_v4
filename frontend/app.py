@@ -368,7 +368,9 @@ class DesktopWindow(QMainWindow):
             from frontend.components.result_export_dialog import ResultExportDialog
             ResultExportDialog(self.backtest_page,self).export()
         export_values.clicked.connect(export_selected)
-        action_row.addWidget(export_values); action_row.addStretch(1); layout.addLayout(action_row)
+        action_row.addWidget(export_values)
+        restore_env=QPushButton("還原所選結果 ENV"); restore_env.clicked.connect(self.backtest_page.restore_result_environment); action_row.addWidget(restore_env)
+        action_row.addStretch(1); layout.addLayout(action_row)
         layout.addWidget(self.backtest_page.selected_result_label)
         layout.addWidget(self.backtest_page.performance_panel)
         layout.addWidget(self.backtest_page.benchmark_panel)

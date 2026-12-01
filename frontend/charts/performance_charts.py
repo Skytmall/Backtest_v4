@@ -1,4 +1,5 @@
 """Lazy single-result performance charts; no calculation until shown."""
+from frontend.components.result_format import display_name, unit_for
 from frontend.charts.interactive_canvas import InteractiveCanvas
 from backend.research.result_series import result_series
 import numpy as np
@@ -12,7 +13,7 @@ class PerformanceCharts(QWidget):
         self._data = None
         self._canvas = None
         self._dirty = True
-        self.digits = 2
+        self.digits = 2; self.language="zh"
         self._layout = QVBoxLayout(self)
         row = QHBoxLayout()
         self.kind = QComboBox()
@@ -82,6 +83,8 @@ class PerformanceCharts(QWidget):
         keys = ('cumulative','excess','monthly','annual','daily_hist','volatility','sharpe','drawdown','trade_hist','profit','invested')
         key = keys[self.kind.currentIndex()]
         data = result_series(equity,initial,advanced,benchmark,key,self.window_size.value())
+        if key=="cumulative" and "holding_return_pct" in data:
+            data["excess_pct"]=data["strategy_return_pct"]-data["holding_return_pct"]
         self.info.setText("依實際觀察日計算；缺漏不補值。")
         self._canvas.show(); self._toolbar.show()
         if self._lw is not None: self._lw.hide()
@@ -90,7 +93,7 @@ class PerformanceCharts(QWidget):
                 from frontend.charts.result_lightweight import ResultLightweight
                 if self._lw is None:
                     self._lw=ResultLightweight(self); self._layout.addWidget(self._lw,1)
-                self._lw.set_frames([data],self.digits); self._lw.show()
+                self._lw.set_frames([data],self.digits,self.language); self._lw.show()
                 self._canvas.hide(); self._toolbar.hide(); return
             except Exception as exc:
                 if self._lw is not None: self._lw.hide()
@@ -101,8 +104,8 @@ class PerformanceCharts(QWidget):
             table = data.pivot(index='year',columns='month',values='return_pct').reindex(columns=range(1,13))
             image=ax.imshow(table.to_numpy(),aspect='auto',cmap='RdYlGn_r')
             ax.set_xticks(range(12), list(range(1,13)))
-            ax.set_yticks(range(len(table)),table.index)
-            self.figure.colorbar(image,ax=ax,label='Return (%)')
+            ax.set_yticks(range(len(table)),table.index); ax.set_xlabel(display_name('month',self.language)); ax.set_ylabel(display_name('year',self.language))
+            self.figure.colorbar(image,ax=ax,label=display_name('Return (%)',self.language))
             def cell_text(x,y):
                 col,row=int(np.floor(x+.5)),int(np.floor(y+.5))
                 if 0 <= row < len(table) and 0 <= col < 12:
@@ -113,16 +116,17 @@ class PerformanceCharts(QWidget):
             self.info.setText('月末淨值相較前月末；首期以初始資金計，缺月不補值。')
         elif key.endswith('_hist'):
             ax.bar(data.bin_left_pct,data['count'],width=data.bin_right_pct-data.bin_left_pct,align='edge')
-            ax.set_xlabel('Return (%)'); ax.set_ylabel('Count')
+            ax.set_xlabel(display_name('Return (%)',self.language)); ax.set_ylabel(display_name('Count',self.language))
         elif key in ('annual','profit'):
             ax.bar(data.iloc[:,0].astype(str) if key=='annual' else data.iloc[:,0],data.iloc[:,1])
-            ax.set_ylabel('Return (%)' if key=='annual' else 'Profit')
+            ax.set_xlabel(display_name('year' if key=='annual' else 'trade_no',self.language)); ax.set_ylabel(display_name('Return (%)' if key=='annual' else 'Profit',self.language))
         else:
             for name in data.columns[1:]:
                 if name=='window': continue
-                label='Strategy' if name.startswith('strategy_') else 'Buy and Hold' if name.startswith('holding_') else name
-                ax.plot(data.iloc[:,0],data[name],label=label)
-            if len(ax.lines)>1: ax.legend()
-            ax.set_ylabel('Sharpe' if key=='sharpe' else 'Percent (%)')
+                label=display_name(name,self.language)
+                line,=ax.plot(data.iloc[:,0],data[name],label=label,color='#3978c6' if name.startswith('holding') else '#ba8b36' if name=='excess_pct' else '#cf3838')
+                if key=='cumulative' and name=='excess_pct': line.set_visible(False)
+            if ax.lines: ax.legend(); ax.relim(visible_only=True); ax.autoscale_view()
+            ax.set_xlabel(display_name('date',self.language)); ax.set_ylabel(display_name('Sharpe' if key=='sharpe' else 'Excess (pp)' if key=='excess' else 'Return / excess' if key=='cumulative' else 'Percent (%)',self.language))
         ax.grid(alpha=.2)
         self._canvas.draw_idle()

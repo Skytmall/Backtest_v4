@@ -1,4 +1,5 @@
 """Display saved indicator series lazily, with no signal recalculation."""
+from frontend.components.result_format import display_name, unit_for
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QComboBox, QLabel, QTabWidget, QTableWidget, QTableWidgetItem, QCheckBox
 from backend.backtest.indicator_snapshot import indicator_frame, TIME_KEYS
 from frontend.charts.interactive_canvas import InteractiveCanvas
@@ -12,7 +13,7 @@ class IndicatorChart(QWidget):
         self._dirty = True
         self._canvas = None
         self._lw = None
-        self.digits=2
+        self.digits=2; self.language="zh"
         layout = QVBoxLayout(self)
         self.info = QLabel("尚無已保存的指標資料")
         self.info.setWordWrap(True)
@@ -40,7 +41,8 @@ class IndicatorChart(QWidget):
         self.field.blockSignals(True)
         self.field.clear()
         if data:
-            self.field.addItems([name for name in data if name not in TIME_KEYS])
+            for name in data:
+                if name not in TIME_KEYS: self.field.addItem(display_name(name,self.language),name)
         self.field.blockSignals(False)
         if self._canvas is not None:
             self.figure.clear()
@@ -63,23 +65,23 @@ class IndicatorChart(QWidget):
                 return
             frame = indicator_frame(self._data)
             self.table.setColumnCount(len(frame.columns))
-            self.table.setHorizontalHeaderLabels(["行情時間" if k == TIME_KEYS[0] else "可用時間" if k == TIME_KEYS[1] else k for k in frame])
+            self.table.setHorizontalHeaderLabels([display_name(k,self.language) for k in frame])
             self.table.setRowCount(len(frame))
             for i, row in enumerate(frame.itertuples(index=False, name=None)):
                 for j, value in enumerate(row):
-                    text = "" if pd.isna(value) else (value.tz_convert("Asia/Taipei").isoformat() if j < 2 else repr(float(value)))
+                    text = "" if pd.isna(value) else (value.tz_convert("Asia/Taipei").isoformat() if j < 2 else f"{float(value):.{self.digits}f}")
                     self.table.setItem(i, j, QTableWidgetItem(text))
             self._dirty = False
             return
         try:
-            name=self.field.currentText()
+            name=self.field.currentData()
             if name not in self._data: return
             if self.use_lightweight.isChecked():
                 try:
                     from frontend.charts.result_lightweight import ResultLightweight
                     if self._lw is None: self._lw=ResultLightweight(self); self.plot_layout.addWidget(self._lw,1)
                     frame=pd.DataFrame({'date':pd.to_datetime(self._data['timestamp_ns'],unit='ns',utc=True),name:self._data[name]})
-                    self._lw.set_frames([frame],self.digits); self._lw.show()
+                    self._lw.set_frames([frame],self.digits,self.language); self._lw.show()
                     if self._canvas is not None: self._canvas.hide(); self._toolbar.hide()
                     return
                 except Exception as exc:
@@ -92,14 +94,14 @@ class IndicatorChart(QWidget):
                 self._canvas = InteractiveCanvas(self.figure)
                 self._toolbar=NavigationToolbar2QT(self._canvas,self); self.plot_layout.addWidget(self._toolbar)
                 self.plot_layout.addWidget(self._canvas, 1)
-            name = self.field.currentText()
+            name = self.field.currentData()
             if name not in self._data:
                 return
             self._canvas.show(); self._toolbar.show(); self._canvas.digits=self.digits; self._canvas.reset_interaction()
             self.figure.clear()
             ax = self.figure.add_subplot(111)
             dates = pd.to_datetime(self._data["timestamp_ns"], unit="ns", utc=True).tz_convert("Asia/Taipei")
-            ax.plot(dates, self._data[name], label=name)
+            ax.plot(dates, self._data[name], label=display_name(name,self.language)); ax.set_xlabel(display_name("date",self.language)); ax.set_ylabel(display_name(name,self.language))
             ax.legend()
             ax.grid(alpha=.25)
             self.figure.autofmt_xdate()

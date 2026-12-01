@@ -9,6 +9,10 @@ from matplotlib.lines import Line2D
 class InteractiveCanvas(FigureCanvasQTAgg):
     def __init__(self, figure):
         super().__init__(figure)
+        from matplotlib import rcParams, font_manager
+        available={f.name for f in font_manager.fontManager.ttflist}
+        preferred=[n for n in ("Microsoft JhengHei","Microsoft YaHei","Noto Sans CJK TC","Noto Sans CJK SC","SimHei") if n in available]
+        if preferred: rcParams["font.sans-serif"] = list(dict.fromkeys(preferred+list(rcParams["font.sans-serif"])))
         self.digits = 2
         self._drag = None
         self._home = {}
@@ -23,7 +27,7 @@ class InteractiveCanvas(FigureCanvasQTAgg):
     def _on_draw(self, event):
         axes = [ax for ax in self.figure.axes if ax.get_navigate() and ax.get_label() != '<colorbar>']
         self._home = {ax: self._home.get(ax, (ax.get_xlim(), ax.get_ylim())) for ax in axes}
-        self._hover = {ax: v for ax, v in self._hover.items() if ax in axes and v[0] in ax.lines}
+        self._hover = {ax: v for ax, v in self._hover.items() if ax in axes and v[0].axes is ax and v[0] in ax.get_children()}
         for ax in axes:
             for legend in [ax.get_legend()]:
                 if legend:
@@ -31,6 +35,7 @@ class InteractiveCanvas(FigureCanvasQTAgg):
                     for text in legend.get_texts():
                         if text.get_text() in labels:
                             text.set_picker(True)
+                            text.set_alpha(1 if labels[text.get_text()].get_visible() else .35)
             if ax not in self._hover:
                 v = Line2D([0,0], [0,1], transform=ax.get_xaxis_transform(), color='gray', linewidth=.7, linestyle=':', visible=False, animated=True)
                 h = Line2D([0,1], [0,0], transform=ax.get_yaxis_transform(), color='gray', linewidth=.7, linestyle=':', visible=False, animated=True)

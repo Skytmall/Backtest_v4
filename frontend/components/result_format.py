@@ -1,5 +1,6 @@
 """Presentation only: preserve underlying sortable numeric values."""
 import math
+from backend.research.result_labels import display_name, unit_for
 from PySide6.QtWidgets import QLabel, QSizePolicy
 from PySide6.QtCore import Qt
 
@@ -13,7 +14,7 @@ def format_metric(value,key,digits=2):
     except (TypeError,ValueError): return str(value)
     if not math.isfinite(number): return '不適用'
     if key in INTEGER_KEYS: return str(int(number))
-    return f'{number:.{int(digits)}f}' + ('%' if key in PERCENT_KEYS else '')
+    return f'{number:.{int(digits)}f}' + (unit_for(key) or ('%' if key in PERCENT_KEYS else ''))
 
 class WrappingLabel(QLabel):
     """Let Qt's height-for-width layout handle wrapping without resize feedback."""
