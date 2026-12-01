@@ -1,8 +1,8 @@
 {
     "version": "1.3.1",
-    "generated_at": "2026-12-01T02:42:55.652433+00:00",
-    "module_count": 197,
-    "function_count": 1750,
+    "generated_at": "2026-12-01T02:43:03.586518+00:00",
+    "module_count": 198,
+    "function_count": 1758,
     "circular_dependencies": [
         [
             "backend.backtest.numerical.numerical_backtest",
@@ -3209,6 +3209,7 @@
                 "backend.backtest.numerical.numerical_market_data",
                 "backend.backtest.numerical.numerical_result_adapter",
                 "backend.computing.backends.numpy_backend",
+                "backend.research.batch_duckdb",
                 "backend.research.batch_research_result",
                 "benchmarks.benchmark_numerical_full_result",
                 "benchmarks.benchmark_workers",
@@ -5554,7 +5555,8 @@
             "required_by": [
                 "backend.backtest.backtest_runner",
                 "backend.backtest.numerical.numerical_full_result",
-                "backend.backtest.numerical.numerical_result_adapter"
+                "backend.backtest.numerical.numerical_result_adapter",
+                "backend.research.batch_duckdb"
             ]
         },
         "backend.backtest.numerical": {
@@ -8899,6 +8901,7 @@
             "unresolved_imports": [],
             "required_by": [
                 "backend.backtest.numerical.numerical_result_adapter",
+                "backend.research.batch_duckdb",
                 "backend.research.batch_research_result",
                 "benchmarks.benchmark_numerical_full_result",
                 "benchmarks.benchmark_workers",
@@ -39122,6 +39125,554 @@
             "unresolved_imports": [],
             "required_by": []
         },
+        "backend.research.batch_duckdb": {
+            "path": "backend/research/batch_duckdb.py",
+            "description": "Portable per-run DuckDB storage. No pickle and no rerun on read.",
+            "public_functions": [
+                "write_database",
+                "read_database",
+                "restore_result"
+            ],
+            "private_functions": [
+                "_json",
+                "_connect",
+                "_insert",
+                "_summary_payload",
+                "_read_summary"
+            ],
+            "classes": [],
+            "functions": {
+                "backend.research.batch_duckdb._json": {
+                    "name": "_json",
+                    "qualified_name": "backend.research.batch_duckdb._json",
+                    "module": "backend.research.batch_duckdb",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "value",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 23,
+                    "line_end": 24,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "json.dumps"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "json.dumps"
+                    ],
+                    "called_by": [
+                        "backend.research.batch_duckdb.write_database"
+                    ]
+                },
+                "backend.research.batch_duckdb._connect": {
+                    "name": "_connect",
+                    "qualified_name": "backend.research.batch_duckdb._connect",
+                    "module": "backend.research.batch_duckdb",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "path",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "read_only",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "False",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 27,
+                    "line_end": 32,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "RuntimeError",
+                        "duckdb.connect",
+                        "str"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "RuntimeError",
+                        "duckdb.connect",
+                        "str"
+                    ],
+                    "called_by": [
+                        "backend.research.batch_duckdb.read_database",
+                        "backend.research.batch_duckdb.restore_result",
+                        "backend.research.batch_duckdb.write_database"
+                    ]
+                },
+                "backend.research.batch_duckdb._insert": {
+                    "name": "_insert",
+                    "qualified_name": "backend.research.batch_duckdb._insert",
+                    "module": "backend.research.batch_duckdb",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "con",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "name",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "frame",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 35,
+                    "line_end": 42,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "con.execute",
+                        "con.register",
+                        "con.unregister"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "con.execute",
+                        "con.register",
+                        "con.unregister"
+                    ],
+                    "called_by": []
+                },
+                "backend.research.batch_duckdb._summary_payload": {
+                    "name": "_summary_payload",
+                    "qualified_name": "backend.research.batch_duckdb._summary_payload",
+                    "module": "backend.research.batch_duckdb",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "summary",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 45,
+                    "line_end": 47,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "asdict",
+                        "str",
+                        "summary.final_positions.items"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "asdict",
+                        "str",
+                        "summary.final_positions.items"
+                    ],
+                    "called_by": [
+                        "backend.research.batch_duckdb.write_database"
+                    ]
+                },
+                "backend.research.batch_duckdb._read_summary": {
+                    "name": "_read_summary",
+                    "qualified_name": "backend.research.batch_duckdb._read_summary",
+                    "module": "backend.research.batch_duckdb",
+                    "class": null,
+                    "description": "",
+                    "visibility": "private",
+                    "parameters": [
+                        {
+                            "name": "payload",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 50,
+                    "line_end": 60,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "BacktestSummary",
+                        "Decimal",
+                        "isinstance",
+                        "payload['final_positions'].items",
+                        "payload['performance'].items"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "BacktestSummary",
+                        "Decimal",
+                        "isinstance",
+                        "payload['final_positions'].items",
+                        "payload['performance'].items"
+                    ],
+                    "called_by": [
+                        "backend.research.batch_duckdb.restore_result"
+                    ]
+                },
+                "backend.research.batch_duckdb.write_database": {
+                    "name": "write_database",
+                    "qualified_name": "backend.research.batch_duckdb.write_database",
+                    "module": "backend.research.batch_duckdb",
+                    "class": null,
+                    "description": "Write within the caller's staging directory, one database per run.\n\nNative arrays are inserted in vectorized chunks, not materialized into orders/fills.",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "path",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "csv_path",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "metadata",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "records",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "metrics",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "market_frames",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 63,
+                    "line_end": 141,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "', '.join",
+                        "(market_frames or {}).items",
+                        "ARRAYS.items",
+                        "Path",
+                        "TypeError",
+                        "_connect",
+                        "_json",
+                        "_summary_payload",
+                        "asdict",
+                        "buffers[name].append",
+                        "con.close",
+                        "con.execute",
+                        "con.register",
+                        "con.unregister",
+                        "dict",
+                        "enumerate",
+                        "flush",
+                        "getattr",
+                        "int",
+                        "isinstance",
+                        "len",
+                        "market.copy",
+                        "market.reset_index",
+                        "market.select_dtypes",
+                        "market[col].map",
+                        "np.arange",
+                        "objects.append",
+                        "part.insert",
+                        "payload.update",
+                        "pd.DataFrame",
+                        "pd.read_csv",
+                        "pd.to_numeric",
+                        "range",
+                        "result.equity_curve.to_dict",
+                        "result.get_detail",
+                        "result.get_detail(name).reshape",
+                        "result.to_summary",
+                        "str",
+                        "type"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.batch_duckdb._connect",
+                        "backend.research.batch_duckdb._json",
+                        "backend.research.batch_duckdb._summary_payload"
+                    ],
+                    "unresolved_calls": [
+                        "', '.join",
+                        "(market_frames or {}).items",
+                        "ARRAYS.items",
+                        "Path",
+                        "TypeError",
+                        "asdict",
+                        "buffers[name].append",
+                        "con.close",
+                        "con.execute",
+                        "con.register",
+                        "con.unregister",
+                        "dict",
+                        "enumerate",
+                        "flush",
+                        "getattr",
+                        "int",
+                        "isinstance",
+                        "len",
+                        "market.copy",
+                        "market.reset_index",
+                        "market.select_dtypes",
+                        "market[col].map",
+                        "np.arange",
+                        "objects.append",
+                        "part.insert",
+                        "payload.update",
+                        "pd.DataFrame",
+                        "pd.read_csv",
+                        "pd.to_numeric",
+                        "range",
+                        "result.equity_curve.to_dict",
+                        "result.get_detail",
+                        "result.get_detail(name).reshape",
+                        "result.to_summary",
+                        "str",
+                        "type"
+                    ],
+                    "called_by": [
+                        "backend.research.batch_research_result.save_batch_result"
+                    ]
+                },
+                "backend.research.batch_duckdb.read_database": {
+                    "name": "read_database",
+                    "qualified_name": "backend.research.batch_duckdb.read_database",
+                    "module": "backend.research.batch_duckdb",
+                    "class": null,
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "path",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 144,
+                    "line_end": 152,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "ValueError",
+                        "_connect",
+                        "con.close",
+                        "con.execute",
+                        "con.execute('SELECT * FROM results').fetchdf",
+                        "con.execute('SELECT schema_version, payload FROM run_metadata').fetchone",
+                        "json.loads"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.batch_duckdb._connect"
+                    ],
+                    "unresolved_calls": [
+                        "ValueError",
+                        "con.close",
+                        "con.execute",
+                        "con.execute('SELECT * FROM results').fetchdf",
+                        "con.execute('SELECT schema_version, payload FROM run_metadata').fetchone",
+                        "json.loads"
+                    ],
+                    "called_by": []
+                },
+                "backend.research.batch_duckdb.restore_result": {
+                    "name": "restore_result",
+                    "qualified_name": "backend.research.batch_duckdb.restore_result",
+                    "module": "backend.research.batch_duckdb",
+                    "class": null,
+                    "description": "Restore a single result lazily; missing/failed tasks are not fabricated.",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "path",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "task_id",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 155,
+                    "line_end": 195,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "', '.join",
+                        "ARRAYS.items",
+                        "BacktestResult",
+                        "Decimal",
+                        "KeyError",
+                        "NumericalFullResult",
+                        "RejectedOrder",
+                        "ValueError",
+                        "_connect",
+                        "_read_summary",
+                        "con.close",
+                        "con.execute",
+                        "con.execute('SELECT kind, payload FROM result_objects WHERE task_id = ?', [str(task_id)]).fetchone",
+                        "con.execute(f'SELECT {cols} FROM detail_{name} WHERE task_id = ? ORDER BY row_no', [str(task_id)]).fetchnumpy",
+                        "equity[key].map",
+                        "json.loads",
+                        "map",
+                        "np.column_stack",
+                        "np.column_stack([values[f'v{i}'] for i in range(width)]).astype",
+                        "order",
+                        "payload['final_positions'].items",
+                        "pd.DataFrame",
+                        "pd.to_datetime",
+                        "range",
+                        "str",
+                        "tuple"
+                    ],
+                    "resolved_calls": [
+                        "backend.research.batch_duckdb._connect",
+                        "backend.research.batch_duckdb._read_summary"
+                    ],
+                    "unresolved_calls": [
+                        "', '.join",
+                        "ARRAYS.items",
+                        "BacktestResult",
+                        "Decimal",
+                        "KeyError",
+                        "NumericalFullResult",
+                        "RejectedOrder",
+                        "ValueError",
+                        "con.close",
+                        "con.execute",
+                        "con.execute('SELECT kind, payload FROM result_objects WHERE task_id = ?', [str(task_id)]).fetchone",
+                        "con.execute(f'SELECT {cols} FROM detail_{name} WHERE task_id = ? ORDER BY row_no', [str(task_id)]).fetchnumpy",
+                        "equity[key].map",
+                        "json.loads",
+                        "map",
+                        "np.column_stack",
+                        "np.column_stack([values[f'v{i}'] for i in range(width)]).astype",
+                        "order",
+                        "payload['final_positions'].items",
+                        "pd.DataFrame",
+                        "pd.to_datetime",
+                        "range",
+                        "str",
+                        "tuple"
+                    ],
+                    "called_by": []
+                }
+            },
+            "imports": [
+                "backend.backtest.backtest_runner.BacktestResult",
+                "backend.backtest.backtest_runner.BacktestSummary",
+                "backend.backtest.backtest_runner.RejectedOrder",
+                "backend.backtest.execution_portfolio.MarketOrder",
+                "backend.backtest.execution_portfolio.TradeFill",
+                "backend.backtest.numerical.numerical_full_result.NumericalFullResult",
+                "backend.strategies.strategy_contract.SignalAction",
+                "dataclasses.asdict",
+                "decimal.Decimal",
+                "duckdb",
+                "json",
+                "numpy",
+                "pandas",
+                "pathlib.Path"
+            ],
+            "import_aliases": {
+                "asdict": "dataclasses.asdict",
+                "Decimal": "decimal.Decimal",
+                "json": "json",
+                "Path": "pathlib.Path",
+                "np": "numpy",
+                "pd": "pandas",
+                "BacktestSummary": "backend.backtest.backtest_runner.BacktestSummary",
+                "BacktestResult": "backend.backtest.backtest_runner.BacktestResult",
+                "RejectedOrder": "backend.backtest.backtest_runner.RejectedOrder",
+                "MarketOrder": "backend.backtest.execution_portfolio.MarketOrder",
+                "TradeFill": "backend.backtest.execution_portfolio.TradeFill",
+                "NumericalFullResult": "backend.backtest.numerical.numerical_full_result.NumericalFullResult",
+                "SignalAction": "backend.strategies.strategy_contract.SignalAction",
+                "duckdb": "duckdb"
+            },
+            "internal_dependencies": [
+                "backend.backtest.backtest_runner",
+                "backend.backtest.execution_portfolio",
+                "backend.backtest.numerical.numerical_full_result",
+                "backend.strategies.strategy_contract"
+            ],
+            "external_dependencies": [
+                "duckdb",
+                "numpy",
+                "pandas"
+            ],
+            "standard_dependencies": [
+                "dataclasses",
+                "decimal",
+                "json",
+                "pathlib"
+            ],
+            "unresolved_imports": [],
+            "required_by": [
+                "backend.research.batch_research_result"
+            ]
+        },
         "backend.research.batch_research_result": {
             "path": "backend/research/batch_research_result.py",
             "description": "Persistent batch performance data for research.",
@@ -39151,8 +39702,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 54,
-                    "line_end": 60,
+                    "line_start": 56,
+                    "line_end": 62,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39199,8 +39750,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 63,
-                    "line_end": 142,
+                    "line_start": 65,
+                    "line_end": 144,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39288,11 +39839,18 @@
                             "kind": "keyword_only",
                             "default": "None",
                             "required": false
+                        },
+                        {
+                            "name": "market_frames",
+                            "type": null,
+                            "kind": "keyword_only",
+                            "default": "None",
+                            "required": false
                         }
                     ],
                     "return_type": null,
-                    "line_start": 145,
-                    "line_end": 241,
+                    "line_start": 147,
+                    "line_end": 249,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -39318,10 +39876,12 @@
                         "stream.flush",
                         "tempfile.mkdtemp",
                         "uuid.uuid4",
+                        "write_database",
                         "writer.writeheader",
                         "writer.writerow"
                     ],
                     "resolved_calls": [
+                        "backend.research.batch_duckdb.write_database",
                         "backend.research.batch_research_result.result_row"
                     ],
                     "unresolved_calls": [
@@ -39360,6 +39920,7 @@
                 "backend.backtest.numerical.numerical_full_result.NumericalFullResult",
                 "backend.backtest.performance_analysis.analyze_advanced",
                 "backend.backtest.performance_analysis.analyze_equity",
+                "backend.research.batch_duckdb.write_database",
                 "csv",
                 "datetime.datetime",
                 "json",
@@ -39384,12 +39945,14 @@
                 "BacktestSummary": "backend.backtest.backtest_runner.BacktestSummary",
                 "NumericalFullResult": "backend.backtest.numerical.numerical_full_result.NumericalFullResult",
                 "analyze_equity": "backend.backtest.performance_analysis.analyze_equity",
-                "analyze_advanced": "backend.backtest.performance_analysis.analyze_advanced"
+                "analyze_advanced": "backend.backtest.performance_analysis.analyze_advanced",
+                "write_database": "backend.research.batch_duckdb.write_database"
             },
             "internal_dependencies": [
                 "backend.backtest.backtest_runner",
                 "backend.backtest.numerical.numerical_full_result",
-                "backend.backtest.performance_analysis"
+                "backend.backtest.performance_analysis",
+                "backend.research.batch_duckdb"
             ],
             "external_dependencies": [],
             "standard_dependencies": [
@@ -48393,6 +48956,7 @@
                 "backend.backtest.execution_portfolio",
                 "backend.backtest.numerical.numerical_full_result",
                 "backend.backtest.numerical.numerical_result_adapter",
+                "backend.research.batch_duckdb",
                 "backend.strategies.basic_strategies",
                 "backend.strategies.buy_and_hold",
                 "backend.strategies.indicator_strategy",

@@ -22,7 +22,7 @@ from backend.backtest.performance_analysis import (
 )
 
 
-FORMAT_VERSION = "1.0.0"
+FORMAT_VERSION = "1.1.0"
 
 METRICS = (
     "total_return_pct",
@@ -34,6 +34,8 @@ METRICS = (
     "average_trade_return_pct",
     "profit_factor",
     "final_equity",
+    "annual_trade_count_mean",
+    "annual_trade_count_median",
 )
 
 FIELDS = (
@@ -119,9 +121,7 @@ def result_row(record, run_id, audits):
             performance.get("max_drawdown_pct"),
         "cagr_pct":
             None if cagr is None else float(cagr) * 100,
-        "sharpe":
-            None if audit.get("missing_dates")
-            else advanced.get("sharpe"),
+        "sharpe": advanced.get("sharpe"),
         "completed_trades":
             advanced.get("completed_trades"),
         "win_rate":
@@ -132,6 +132,8 @@ def result_row(record, run_id, audits):
             advanced.get("profit_factor"),
         "final_equity":
             performance.get("final_equity"),
+        "annual_trade_count_mean": advanced.get("annual_trade_count_mean"),
+        "annual_trade_count_median": advanced.get("annual_trade_count_median"),
     }
 
     row.update({
@@ -150,7 +152,10 @@ def save_batch_result(
     computing,
     audits,
     source_environment=None,
+    market_frames=None,
 ):
+    from backend.research.batch_duckdb import write_database
+    records = list(records)
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
 
@@ -226,6 +231,8 @@ def save_batch_result(
             stream.flush()
             os.fsync(stream.fileno())
 
+        write_database(staging / "results.duckdb", staging / "results.csv",
+                       metadata, records, METRICS, market_frames)
         os.replace(staging, destination)
 
     except BaseException:
@@ -235,6 +242,7 @@ def save_batch_result(
     return {
         "directory": destination,
         "csv": destination / "results.csv",
+        "duckdb": destination / "results.duckdb",
         "total": total,
         "success": successful,
         "failed": total - successful,

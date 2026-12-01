@@ -233,3 +233,12 @@
 - Changed paths: backend/backtest/numerical/numerical_backtest.py, backend/backtest/performance_analysis.py, development/management/git_tools/update_manager.py, tests/test_update17_metrics.py
 - Passed tests: ['{python}', '-B', '-c', 'import ast; from pathlib import Path; [ast.parse(Path(p).read_text(encoding="utf-8-sig")) for p in [\'backend/backtest/numerical/numerical_backtest.py\', \'backend/backtest/performance_analysis.py\', \'development/management/git_tools/update_manager.py\', \'tests/test_update17_metrics.py\']]; print("Syntax PASS")']; ['{python}', '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_update17_metrics.py', '-v']
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: BV17 P02 partial per-run DuckDB persistence and restore
+
+- Date: 2026-12-01T10:43:01+08:00
+- Base: `61ff23717e11c23dfb34c0c2ba0938303f676744`
+- Patch SHA-256: `b45c23757153265d671cc953acad3affb73f83acda57880a876b5a9f72b71fd0`
+- Changed paths: backend/research/batch_duckdb.py, backend/research/batch_research_result.py, requirements.txt
+- Passed tests: ['{python}', '-B', '-c', 'import ast; from pathlib import Path; [ast.parse(Path(p).read_text(encoding="utf-8-sig")) for p in [\'backend/research/batch_duckdb.py\', \'backend/research/batch_research_result.py\']]; print("Syntax PASS")']; ['{python}', '-B', '-c', 'import duckdb; import backend.research.batch_duckdb; c=duckdb.connect(":memory:"); assert c.execute("SELECT 1").fetchone()==(1,); c.close()']
+- Manual GUI and external-service acceptance: not implied by these tests.

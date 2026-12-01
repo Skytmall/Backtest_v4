@@ -1,9 +1,9 @@
 {
     "scanner_version": "1.0.1",
-    "files_scanned": 163,
-    "package_count": 13,
-    "import_count": 354,
-    "call_count": 1874,
+    "files_scanned": 164,
+    "package_count": 14,
+    "import_count": 357,
+    "call_count": 1892,
     "packages": {
         "PySide6": {
             "category": "external",
@@ -10306,6 +10306,36 @@
                 }
             ]
         },
+        "duckdb": {
+            "category": "external",
+            "distributions": {
+                "duckdb": "2.0.1"
+            },
+            "files": [
+                "backend/research/batch_duckdb.py"
+            ],
+            "imports": [
+                {
+                    "package": "duckdb",
+                    "import_path": "duckdb",
+                    "alias": "duckdb",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 29,
+                    "category": "external"
+                }
+            ],
+            "calls": [
+                {
+                    "package": "duckdb",
+                    "api": "duckdb.connect",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 32,
+                    "column": 11,
+                    "category": "external",
+                    "confidence": "direct"
+                }
+            ]
+        },
         "exchange_calendars": {
             "category": "external",
             "distributions": {
@@ -10836,6 +10866,7 @@
                 "backend/market/session_alignment.py",
                 "backend/market/timeframe_data_store.py",
                 "backend/market/validator.py",
+                "backend/research/batch_duckdb.py",
                 "backend/research/indicator_research.py",
                 "backend/research/stock_classification.py",
                 "backend/research/stock_features.py",
@@ -11028,6 +11059,14 @@
                     "alias": "np",
                     "file": "backend/market/validator.py",
                     "line": 18,
+                    "category": "external"
+                },
+                {
+                    "package": "numpy",
+                    "import_path": "numpy",
+                    "alias": "np",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 7,
                     "category": "external"
                 },
                 {
@@ -13096,6 +13135,33 @@
                 },
                 {
                     "package": "numpy",
+                    "api": "numpy.arange",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 108,
+                    "column": 49,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "numpy",
+                    "api": "numpy.column_stack().astype",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 172,
+                    "column": 24,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "numpy",
+                    "api": "numpy.column_stack",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 172,
+                    "column": 24,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "numpy",
                     "api": "numpy.full",
                     "file": "backend/research/indicator_research.py",
                     "line": 64,
@@ -14224,6 +14290,7 @@
                 "backend/market/timeframe_synchronizer.py",
                 "backend/market/validator.py",
                 "backend/market/yfinance_backtest.py",
+                "backend/research/batch_duckdb.py",
                 "backend/research/indicator_research.py",
                 "backend/research/stock_research.py",
                 "backend/storage/market_database.py",
@@ -14541,6 +14608,14 @@
                     "import_path": "pandas",
                     "alias": "pd",
                     "file": "backend/market/yfinance_backtest.py",
+                    "line": 8,
+                    "category": "external"
+                },
+                {
+                    "package": "pandas",
+                    "import_path": "pandas",
+                    "alias": "pd",
+                    "file": "backend/research/batch_duckdb.py",
                     "line": 8,
                     "category": "external"
                 },
@@ -18018,6 +18093,132 @@
                 },
                 {
                     "package": "pandas",
+                    "api": "pandas.read_csv",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 73,
+                    "column": 16,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.to_numeric",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 75,
+                    "column": 25,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DataFrame",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 88,
+                    "column": 47,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.concat",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 92,
+                    "column": 51,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DataFrame",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 107,
+                    "column": 31,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DataFrame().insert",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 108,
+                    "column": 24,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DataFrame().insert",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 109,
+                    "column": 24,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.isna",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 134,
+                    "column": 64,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Timestamp().to_pydatetime",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 179,
+                    "column": 51,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Timestamp",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 179,
+                    "column": 51,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Timestamp().to_pydatetime",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 182,
+                    "column": 50,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Timestamp",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 182,
+                    "column": 50,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.DataFrame",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 183,
+                    "column": 21,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.to_datetime",
+                    "file": "backend/research/batch_duckdb.py",
+                    "line": 184,
+                    "column": 30,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
                     "api": "pandas.Series().rolling().max().to_numpy",
                     "file": "backend/research/indicator_research.py",
                     "line": 114,
@@ -20043,5 +20244,5 @@
         }
     ],
     "errors": [],
-    "generated_at": "2026-12-01T02:42:57.294258+00:00"
+    "generated_at": "2026-12-01T02:43:04.551880+00:00"
 }

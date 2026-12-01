@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-12-01T02:42:55.652433+00:00
-- 模組數量：197
-- 函式數量：1750
+- 掃描時間：2026-12-01T02:43:03.586518+00:00
+- 模組數量：198
+- 函式數量：1758
 
 ## 2. 專案結構
 
@@ -115,6 +115,7 @@
 |   |   `-- yfinance_backtest.py
 |   |-- research
 |   |   |-- __init__.py
+|   |   |-- batch_duckdb.py
 |   |   |-- batch_research_result.py
 |   |   |-- indicator_research.py
 |   |   |-- stock_classification.py
@@ -515,7 +516,7 @@ IOC scope:
 - 公開函式：無
 - 類別：`RejectedOrder`、`BacktestResult`、`BacktestSummary`、`BacktestRunner`
 - 依賴模組：`backend.backtest.execution_portfolio`、`backend.backtest.performance_analysis`、`backend.strategies.strategy_contract`
-- 被依賴模組：`backend.backtest.backtest_task`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_market_data`、`backend.backtest.numerical.numerical_result_adapter`、`backend.computing.backends.numpy_backend`、`backend.research.batch_research_result`、`benchmarks.benchmark_numerical_full_result`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_normal_market_regression`、`tests.test_numerical_full_result`、`tests.test_r7_runner_regression`
+- 被依賴模組：`backend.backtest.backtest_task`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_market_data`、`backend.backtest.numerical.numerical_result_adapter`、`backend.computing.backends.numpy_backend`、`backend.research.batch_duckdb`、`backend.research.batch_research_result`、`benchmarks.benchmark_numerical_full_result`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_normal_market_regression`、`tests.test_numerical_full_result`、`tests.test_r7_runner_regression`
 - 外部套件：`pandas`
 
 #### `run`
@@ -679,7 +680,7 @@ execution are responsibilities of other modules.
 - 公開函式：無
 - 類別：`MarketOrder`、`TradeFill`、`PortfolioSnapshot`、`Portfolio`
 - 依賴模組：`backend.backtest.numerical.numerical_precision`、`backend.strategies.strategy_contract`
-- 被依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_result_adapter`
+- 被依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_result_adapter`、`backend.research.batch_duckdb`
 - 外部套件：無
 
 #### `initial_cash`
@@ -824,7 +825,7 @@ in subsequent development stages.
 - 公開函式：`get_numerical_full_result_info`
 - 類別：`_ImmutableArray`、`NumericalFullResult`
 - 依賴模組：`backend.backtest.backtest_profiler`、`backend.backtest.backtest_runner`、`backend.backtest.execution_portfolio`、`backend.backtest.numerical.numerical_backtest`、`backend.backtest.numerical.numerical_portfolio`、`backend.strategies.strategy_contract`
-- 被依賴模組：`backend.backtest.numerical.numerical_result_adapter`、`backend.research.batch_research_result`、`benchmarks.benchmark_numerical_full_result`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_numerical_full_result`
+- 被依賴模組：`backend.backtest.numerical.numerical_result_adapter`、`backend.research.batch_duckdb`、`backend.research.batch_research_result`、`benchmarks.benchmark_numerical_full_result`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_numerical_full_result`
 - 外部套件：`numpy`、`pandas`
 
 #### `from_array`
@@ -4017,6 +4018,31 @@ Download validated data with explicit policy handling.
 - 被依賴模組：無
 - 外部套件：無
 
+### backend.research.batch_duckdb
+
+Portable per-run DuckDB storage. No pickle and no rerun on read.
+
+- 路徑：`backend/research/batch_duckdb.py`
+- 公開函式：`write_database`、`read_database`、`restore_result`
+- 類別：無
+- 依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.execution_portfolio`、`backend.backtest.numerical.numerical_full_result`、`backend.strategies.strategy_contract`
+- 被依賴模組：`backend.research.batch_research_result`
+- 外部套件：`duckdb`、`numpy`、`pandas`
+
+#### `write_database`
+
+Write within the caller's staging directory, one database per run.
+
+Native arrays are inserted in vectorized chunks, not materialized into orders/fills.
+
+#### `read_database`
+
+尚未提供函式說明
+
+#### `restore_result`
+
+Restore a single result lazily; missing/failed tasks are not fabricated.
+
 ### backend.research.batch_research_result
 
 Persistent batch performance data for research.
@@ -4024,7 +4050,7 @@ Persistent batch performance data for research.
 - 路徑：`backend/research/batch_research_result.py`
 - 公開函式：`result_row`、`save_batch_result`
 - 類別：無
-- 依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.performance_analysis`
+- 依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.performance_analysis`、`backend.research.batch_duckdb`
 - 被依賴模組：`frontend.components.research_views`、`frontend.pages.advanced_analysis_page`、`frontend.pages.backtest_page`
 - 外部套件：無
 
@@ -4680,7 +4706,7 @@ Responsibilities:
 - 公開函式：`validate_strategy_signal`
 - 類別：`SignalAction`、`StrategyContext`、`StrategySignal`、`Strategy`
 - 依賴模組：無
-- 被依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.execution_portfolio`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_result_adapter`、`backend.strategies.basic_strategies`、`backend.strategies.buy_and_hold`、`backend.strategies.indicator_strategy`、`backend.strategies.strategy_registry`、`tests.test_r7_performance`、`tests.test_r7_runner_regression`、`tests.test_strategy_registry`
+- 被依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.execution_portfolio`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_result_adapter`、`backend.research.batch_duckdb`、`backend.strategies.basic_strategies`、`backend.strategies.buy_and_hold`、`backend.strategies.indicator_strategy`、`backend.strategies.strategy_registry`、`tests.test_r7_performance`、`tests.test_r7_runner_regression`、`tests.test_strategy_registry`
 - 外部套件：`pandas`
 
 #### `on_bar`
@@ -8281,9 +8307,14 @@ backend.market.validator -> backend.market.schema
 backend.market.yfinance_backtest -> backend.backtest.backtest_market_adapter
 backend.market.yfinance_backtest -> backend.market.calendar_providers.exchange_provider
 backend.market.yfinance_backtest -> backend.settings.app_settings
+backend.research.batch_duckdb -> backend.backtest.backtest_runner
+backend.research.batch_duckdb -> backend.backtest.execution_portfolio
+backend.research.batch_duckdb -> backend.backtest.numerical.numerical_full_result
+backend.research.batch_duckdb -> backend.strategies.strategy_contract
 backend.research.batch_research_result -> backend.backtest.backtest_runner
 backend.research.batch_research_result -> backend.backtest.numerical.numerical_full_result
 backend.research.batch_research_result -> backend.backtest.performance_analysis
+backend.research.batch_research_result -> backend.research.batch_duckdb
 backend.research.indicator_research -> backend.computing.backend_registry
 backend.research.indicator_research -> backend.computing.computing_engine
 backend.research.indicator_research -> backend.computing.computing_profile
@@ -8571,6 +8602,7 @@ workspace.f_tests.test_stock_research -> backend.research.stock_research
 ## 5. 外部套件
 
 - `PySide6`
+- `duckdb`
 - `exchange_calendars`
 - `lightweight_charts`
 - `llvmlite`
