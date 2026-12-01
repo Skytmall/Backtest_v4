@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-12-01T03:56:36.517797+00:00
-- 模組數量：204
-- 函式數量：1821
+- 掃描時間：2026-12-01T03:57:11.602021+00:00
+- 模組數量：207
+- 函式數量：1838
 
 ## 2. 專案結構
 
@@ -188,11 +188,13 @@
 |   |   |-- __init__.py
 |   |   |-- equity_chart.py
 |   |   |-- indicator_chart.py
+|   |   |-- interactive_canvas.py
 |   |   |-- lightweight_chart.py
 |   |   `-- performance_charts.py
 |   |-- components
 |   |   |-- __init__.py
 |   |   |-- research_views.py
+|   |   |-- result_format.py
 |   |   `-- ui_common.py
 |   `-- pages
 |       |-- __init__.py
@@ -220,6 +222,7 @@
 |   |-- test_backtest_task_plan.py
 |   |-- test_builtin_factors.py
 |   |-- test_bv17_indicator_roundtrip.py
+|   |-- test_bv17_p06.py
 |   |-- test_ex12_fast_values.py
 |   |-- test_ex14_value2.py
 |   |-- test_excel_header_localization.py
@@ -522,7 +525,7 @@ IOC scope:
 - 公開函式：無
 - 類別：`RejectedOrder`、`BacktestResult`、`BacktestSummary`、`BacktestRunner`
 - 依賴模組：`backend.backtest.execution_portfolio`、`backend.backtest.indicator_snapshot`、`backend.backtest.performance_analysis`、`backend.strategies.strategy_contract`
-- 被依賴模組：`backend.backtest.backtest_task`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_market_data`、`backend.backtest.numerical.numerical_result_adapter`、`backend.computing.backends.numpy_backend`、`backend.research.batch_duckdb`、`backend.research.batch_research_result`、`benchmarks.benchmark_numerical_full_result`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_bv17_indicator_roundtrip`、`tests.test_normal_market_regression`、`tests.test_numerical_full_result`、`tests.test_r7_runner_regression`
+- 被依賴模組：`backend.backtest.backtest_task`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_market_data`、`backend.backtest.numerical.numerical_result_adapter`、`backend.computing.backends.numpy_backend`、`backend.research.batch_duckdb`、`backend.research.batch_research_result`、`benchmarks.benchmark_numerical_full_result`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_bv17_indicator_roundtrip`、`tests.test_bv17_p06`、`tests.test_normal_market_regression`、`tests.test_numerical_full_result`、`tests.test_r7_runner_regression`
 - 外部套件：`pandas`
 
 #### `run`
@@ -668,13 +671,13 @@ Describe task planning capabilities.
 
 ### backend.backtest.benchmark_analysis
 
-One benchmark per ENV; no fabricated prices or re-download during result restore.
+Buy-and-hold benchmark per instrument; historical index API retained for old callers.
 
 - 路徑：`backend/backtest/benchmark_analysis.py`
-- 公開函式：`normalize_benchmark`、`download_benchmark`、`daily_equity`、`daily_benchmark`、`benchmark_metrics`、`relative_metrics`
+- 公開函式：`normalize_benchmark`、`download_benchmark`、`daily_equity`、`daily_benchmark`、`benchmark_metrics`、`relative_metrics`、`hold_key`、`buy_and_hold`
 - 類別：無
 - 依賴模組：`backend.backtest.backtest_market_adapter`、`backend.market.calendar_providers.exchange_provider`
-- 被依賴模組：`backend.backtest.backtest_environment`、`backend.settings.app_settings`、`frontend.charts.performance_charts`、`frontend.pages.backtest_page`
+- 被依賴模組：`backend.backtest.backtest_environment`、`backend.settings.app_settings`、`frontend.charts.equity_chart`、`frontend.charts.performance_charts`、`frontend.pages.backtest_page`、`tests.test_bv17_p06`
 - 外部套件：`numpy`、`pandas`、`yfinance`
 
 #### `normalize_benchmark`
@@ -700,6 +703,17 @@ One benchmark per ENV; no fabricated prices or re-download during result restore
 #### `relative_metrics`
 
 尚未提供函式說明
+
+#### `hold_key`
+
+尚未提供函式說明
+
+#### `buy_and_hold`
+
+Buy maximum whole shares at first valid open, retain cash, mark at close.
+
+No final liquidation: this is a holding benchmark, not a closed trade.
+Uses the exact price basis of the strategy's prepared market frame.
 
 ### backend.backtest.execution_portfolio
 
@@ -760,7 +774,7 @@ Capture actual calculated indicator values, not reconstructed signals.
 - 公開函式：`timestamp_ns`、`calculated_columns`、`snapshot`、`freeze_snapshot`、`indicator_frame`
 - 類別：無
 - 依賴模組：無
-- 被依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.numerical.numerical_backtest`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_strategy_adapter`、`backend.research.batch_duckdb`、`frontend.charts.indicator_chart`、`tests.test_bv17_indicator_roundtrip`
+- 被依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.numerical.numerical_backtest`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_strategy_adapter`、`backend.research.batch_duckdb`、`frontend.charts.indicator_chart`、`tests.test_bv17_indicator_roundtrip`、`tests.test_bv17_p06`
 - 外部套件：`numpy`、`pandas`
 
 #### `timestamp_ns`
@@ -897,7 +911,7 @@ in subsequent development stages.
 - 公開函式：`get_numerical_full_result_info`
 - 類別：`_ImmutableArray`、`NumericalFullResult`
 - 依賴模組：`backend.backtest.backtest_profiler`、`backend.backtest.backtest_runner`、`backend.backtest.execution_portfolio`、`backend.backtest.indicator_snapshot`、`backend.backtest.numerical.numerical_backtest`、`backend.backtest.numerical.numerical_portfolio`、`backend.strategies.strategy_contract`
-- 被依賴模組：`backend.backtest.numerical.numerical_result_adapter`、`backend.research.batch_duckdb`、`backend.research.batch_research_result`、`benchmarks.benchmark_numerical_full_result`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_bv17_indicator_roundtrip`、`tests.test_numerical_full_result`
+- 被依賴模組：`backend.backtest.numerical.numerical_result_adapter`、`backend.research.batch_duckdb`、`backend.research.batch_research_result`、`benchmarks.benchmark_numerical_full_result`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_bv17_indicator_roundtrip`、`tests.test_bv17_p06`、`tests.test_numerical_full_result`
 - 外部套件：`numpy`、`pandas`
 
 #### `from_array`
@@ -1205,7 +1219,7 @@ Pure numerical functions designed for future JIT compilation.
 - 公開函式：`initialize_portfolio`、`calculate_transaction_costs`、`apply_position_fill`、`apply_portfolio_fill`、`calculate_position_equity`、`calculate_portfolio_equity`、`get_execution_status_message`、`get_numerical_portfolio_info`
 - 類別：無
 - 依賴模組：`backend.backtest.numerical.numerical_precision`
-- 被依賴模組：`backend.backtest.numerical.numerical_backtest`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_jit`、`backend.backtest.numerical.numerical_performance`、`backend.backtest.numerical.numerical_result_adapter`、`backend.backtest.numerical.numerical_strategy`、`tests.test_numerical_full_result`、`tests.test_numerical_precision`
+- 被依賴模組：`backend.backtest.numerical.numerical_backtest`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_jit`、`backend.backtest.numerical.numerical_performance`、`backend.backtest.numerical.numerical_result_adapter`、`backend.backtest.numerical.numerical_strategy`、`tests.test_bv17_p06`、`tests.test_numerical_full_result`、`tests.test_numerical_precision`
 - 外部套件：`numpy`
 
 #### `initialize_portfolio`
@@ -1498,18 +1512,24 @@ Completed sell fills by Taipei calendar year; zero-trade observed years included
 
 ### backend.backtest.position_management
 
-Optional global position sizing. Undeclared fixed-share strategies are external.
-Future autonomous strategies declare their allowed override sides in the registry.
-Ratios are percentages of cash (buy, including fees) or held shares (sell).
+Global position controls; only declared or conventional quantity strategies participate.
 
 - 路徑：`backend/backtest/position_management.py`
-- 公開函式：`normalize_position_management`、`effective_ratios`
+- 公開函式：`normalize_position_management`、`override_sides`、`effective_controls`、`effective_ratios`
 - 類別：無
 - 依賴模組：無
-- 被依賴模組：`backend.backtest.backtest_environment`、`backend.backtest.backtest_task`、`backend.backtest.backtest_task_plan`、`backend.research.batch_research_result`、`backend.settings.app_settings`、`frontend.pages.backtest_page`
+- 被依賴模組：`backend.backtest.backtest_environment`、`backend.backtest.backtest_task`、`backend.backtest.backtest_task_plan`、`backend.research.batch_research_result`、`backend.settings.app_settings`、`frontend.pages.backtest_page`、`tests.test_bv17_p06`
 - 外部套件：無
 
 #### `normalize_position_management`
+
+尚未提供函式說明
+
+#### `override_sides`
+
+尚未提供函式說明
+
+#### `effective_controls`
 
 尚未提供函式說明
 
@@ -4119,7 +4139,7 @@ Portable per-run DuckDB storage. No pickle and no rerun on read.
 - 公開函式：`write_database`、`read_database`、`read_indicators`、`restore_result`、`read_market`
 - 類別：無
 - 依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.execution_portfolio`、`backend.backtest.indicator_snapshot`、`backend.backtest.numerical.numerical_full_result`、`backend.strategies.strategy_contract`
-- 被依賴模組：`backend.research.batch_research_result`、`frontend.components.research_views`、`frontend.pages.backtest_page`、`tests.test_bv17_indicator_roundtrip`
+- 被依賴模組：`backend.research.batch_research_result`、`frontend.components.research_views`、`frontend.pages.backtest_page`、`tests.test_bv17_indicator_roundtrip`、`tests.test_bv17_p06`
 - 外部套件：`duckdb`、`numpy`、`pandas`
 
 #### `write_database`
@@ -5999,14 +6019,14 @@ Initial functional pages:
 
 ### frontend.charts.equity_chart
 
-Native PySide6 equity and drawdown chart.
+Lazy interactive strategy / holding equity and drawdown chart.
 
 - 路徑：`frontend/charts/equity_chart.py`
 - 公開函式：無
 - 類別：`EquityChart`
-- 依賴模組：`frontend.components.ui_common`
+- 依賴模組：`backend.backtest.benchmark_analysis`、`frontend.charts.interactive_canvas`
 - 被依賴模組：`frontend.pages.backtest_page`
-- 外部套件：`PySide6`、`pandas`
+- 外部套件：`PySide6`、`matplotlib`、`pandas`
 
 #### `set_equity`
 
@@ -6016,31 +6036,11 @@ Native PySide6 equity and drawdown chart.
 
 尚未提供函式說明
 
-#### `wheelEvent`
+#### `invalidate`
 
 尚未提供函式說明
 
-#### `mouseDoubleClickEvent`
-
-尚未提供函式說明
-
-#### `mousePressEvent`
-
-尚未提供函式說明
-
-#### `mouseReleaseEvent`
-
-尚未提供函式說明
-
-#### `mouseMoveEvent`
-
-尚未提供函式說明
-
-#### `leaveEvent`
-
-尚未提供函式說明
-
-#### `paintEvent`
+#### `showEvent`
 
 尚未提供函式說明
 
@@ -6051,7 +6051,7 @@ Display saved indicator series lazily, with no signal recalculation.
 - 路徑：`frontend/charts/indicator_chart.py`
 - 公開函式：無
 - 類別：`IndicatorChart`
-- 依賴模組：`backend.backtest.indicator_snapshot`
+- 依賴模組：`backend.backtest.indicator_snapshot`、`frontend.charts.interactive_canvas`
 - 被依賴模組：`frontend.pages.backtest_page`
 - 外部套件：`PySide6`、`matplotlib`、`pandas`
 
@@ -6060,6 +6060,21 @@ Display saved indicator series lazily, with no signal recalculation.
 尚未提供函式說明
 
 #### `showEvent`
+
+尚未提供函式說明
+
+### frontend.charts.interactive_canvas
+
+Shared Matplotlib canvas with cursor zoom, drag pan, box zoom and blitted hover.
+
+- 路徑：`frontend/charts/interactive_canvas.py`
+- 公開函式：無
+- 類別：`InteractiveCanvas`
+- 依賴模組：無
+- 被依賴模組：`frontend.charts.equity_chart`、`frontend.charts.indicator_chart`、`frontend.charts.performance_charts`、`frontend.components.research_views`、`frontend.pages.advanced_analysis_page`
+- 外部套件：`matplotlib`、`numpy`
+
+#### `reset_interaction`
 
 尚未提供函式說明
 
@@ -6097,7 +6112,7 @@ Lazy single-result performance charts; no calculation until shown.
 - 路徑：`frontend/charts/performance_charts.py`
 - 公開函式：無
 - 類別：`PerformanceCharts`
-- 依賴模組：`backend.backtest.benchmark_analysis`
+- 依賴模組：`backend.backtest.benchmark_analysis`、`frontend.charts.interactive_canvas`
 - 被依賴模組：`frontend.pages.backtest_page`
 - 外部套件：`PySide6`、`matplotlib`、`numpy`、`pandas`
 
@@ -6135,7 +6150,7 @@ Historical results and parameter composition views.
 - 路徑：`frontend/components/research_views.py`
 - 公開函式：`read_results`、`choose_files`、`choose_directory`、`parameter_columns`、`parameter_colors`、`choose_fixed_parameters`
 - 類別：`FrameModel`、`HistoricalResultsPage`、`BatchComparisonDialog`、`CompositionView`、`LayerHeatmapView`
-- 依賴模組：`backend.research.batch_duckdb`、`backend.research.batch_research_result`
+- 依賴模組：`backend.research.batch_duckdb`、`backend.research.batch_research_result`、`frontend.charts.interactive_canvas`、`frontend.components.result_format`
 - 被依賴模組：`frontend.app`、`frontend.pages.advanced_analysis_page`
 - 外部套件：`PySide6`、`duckdb`、`matplotlib`、`numpy`、`pandas`
 
@@ -6251,6 +6266,29 @@ Historical results and parameter composition views.
 
 尚未提供函式說明
 
+### frontend.components.result_format
+
+Presentation only: preserve underlying sortable numeric values.
+
+- 路徑：`frontend/components/result_format.py`
+- 公開函式：`format_metric`
+- 類別：`WrappingLabel`
+- 依賴模組：無
+- 被依賴模組：`frontend.components.research_views`、`frontend.pages.backtest_page`
+- 外部套件：`PySide6`
+
+#### `format_metric`
+
+尚未提供函式說明
+
+#### `setText`
+
+尚未提供函式說明
+
+#### `resizeEvent`
+
+尚未提供函式說明
+
 ### frontend.components.ui_common
 
 Shared presentation-only helpers; no backtest or settings logic.
@@ -6259,7 +6297,7 @@ Shared presentation-only helpers; no backtest or settings logic.
 - 公開函式：`compact`、`install_wheel_guard`、`sort_key`、`ordered_rows`、`make_item`、`signed_color`、`color_item`、`color_label`、`show_error`
 - 類別：`WheelGuard`、`TriStateTable`
 - 依賴模組：無
-- 被依賴模組：`frontend.app`、`frontend.charts.equity_chart`、`frontend.charts.lightweight_chart`、`frontend.pages.backtest_page`、`frontend.pages.benchmark_page`、`frontend.pages.indicator_research_page`、`frontend.pages.settings_editor`、`frontend.pages.stock_research_page`、`workspace.d0_tests.test_d0_gui`
+- 被依賴模組：`frontend.app`、`frontend.charts.lightweight_chart`、`frontend.pages.backtest_page`、`frontend.pages.benchmark_page`、`frontend.pages.indicator_research_page`、`frontend.pages.settings_editor`、`frontend.pages.stock_research_page`、`workspace.d0_tests.test_d0_gui`
 - 外部套件：`PySide6`
 
 #### `compact`
@@ -6328,7 +6366,7 @@ Basic parameter and performance visualization.
 - 路徑：`frontend/pages/advanced_analysis_page.py`
 - 公開函式：無
 - 類別：`AdvancedAnalysisPage`
-- 依賴模組：`backend.research.batch_research_result`、`frontend.components.research_views`
+- 依賴模組：`backend.research.batch_research_result`、`frontend.charts.interactive_canvas`、`frontend.components.research_views`
 - 被依賴模組：`frontend.app`
 - 外部套件：`PySide6`、`matplotlib`、`numpy`、`pandas`
 
@@ -6375,7 +6413,7 @@ No web services or market-data assumptions.
 - 路徑：`frontend/pages/backtest_page.py`
 - 公開函式：`parameter_combinations`、`load_ioc_sqlite_bars`、`audit_csv_daily_bars`
 - 類別：`MarketMissingConfirmation`、`BacktestWorker`、`BacktestPage`
-- 依賴模組：`backend.backtest.backtest_batch_executor`、`backend.backtest.backtest_environment`、`backend.backtest.backtest_market_adapter`、`backend.backtest.backtest_runner`、`backend.backtest.backtest_task`、`backend.backtest.backtest_task_plan`、`backend.backtest.benchmark_analysis`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.performance_analysis`、`backend.backtest.position_management`、`backend.computing.backend_registry`、`backend.computing.computing_engine`、`backend.computing.computing_profile`、`backend.market.calendar_providers.exchange_provider`、`backend.market.yfinance_backtest`、`backend.research.batch_duckdb`、`backend.research.batch_research_result`、`backend.research.indicator_research`、`backend.settings.app_settings`、`backend.storage.market_database`、`backend.strategies.strategy_registry`、`frontend.charts.equity_chart`、`frontend.charts.indicator_chart`、`frontend.charts.lightweight_chart`、`frontend.charts.performance_charts`、`frontend.components.ui_common`
+- 依賴模組：`backend.backtest.backtest_batch_executor`、`backend.backtest.backtest_environment`、`backend.backtest.backtest_market_adapter`、`backend.backtest.backtest_runner`、`backend.backtest.backtest_task`、`backend.backtest.backtest_task_plan`、`backend.backtest.benchmark_analysis`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.performance_analysis`、`backend.backtest.position_management`、`backend.computing.backend_registry`、`backend.computing.computing_engine`、`backend.computing.computing_profile`、`backend.market.calendar_providers.exchange_provider`、`backend.market.yfinance_backtest`、`backend.research.batch_duckdb`、`backend.research.batch_research_result`、`backend.research.indicator_research`、`backend.settings.app_settings`、`backend.storage.market_database`、`backend.strategies.strategy_registry`、`frontend.charts.equity_chart`、`frontend.charts.indicator_chart`、`frontend.charts.lightweight_chart`、`frontend.charts.performance_charts`、`frontend.components.result_format`、`frontend.components.ui_common`
 - 被依賴模組：`benchmarks.benchmark_workers`、`frontend.app`、`frontend.pages.indicator_research_page`、`frontend.pages.stock_research_page`、`tests.test_r8_yfinance`
 - 外部套件：`PySide6`、`pandas`
 
@@ -7054,6 +7092,25 @@ Verify task planning and identified batch execution.
 尚未提供函式說明
 
 #### `test_duckdb`
+
+尚未提供函式說明
+
+### tests.test_bv17_p06
+
+P06 smoke tests. Database test exercises populated full-result details.
+
+- 路徑：`tests/test_bv17_p06.py`
+- 公開函式：`test_basic`、`test_database`
+- 類別：無
+- 依賴模組：`backend.backtest.backtest_runner`、`backend.backtest.benchmark_analysis`、`backend.backtest.indicator_snapshot`、`backend.backtest.numerical.numerical_full_result`、`backend.backtest.numerical.numerical_portfolio`、`backend.backtest.position_management`、`backend.research.batch_duckdb`
+- 被依賴模組：無
+- 外部套件：`numpy`、`pandas`
+
+#### `test_basic`
+
+尚未提供函式說明
+
+#### `test_database`
 
 尚未提供函式說明
 
@@ -8661,13 +8718,19 @@ frontend.app -> frontend.pages.market_data_page
 frontend.app -> frontend.pages.settings_editor
 frontend.app -> frontend.pages.stock_research_page
 frontend.app -> frontend.pages.task_queue_page
-frontend.charts.equity_chart -> frontend.components.ui_common
+frontend.charts.equity_chart -> backend.backtest.benchmark_analysis
+frontend.charts.equity_chart -> frontend.charts.interactive_canvas
 frontend.charts.indicator_chart -> backend.backtest.indicator_snapshot
+frontend.charts.indicator_chart -> frontend.charts.interactive_canvas
 frontend.charts.lightweight_chart -> frontend.components.ui_common
 frontend.charts.performance_charts -> backend.backtest.benchmark_analysis
+frontend.charts.performance_charts -> frontend.charts.interactive_canvas
 frontend.components.research_views -> backend.research.batch_duckdb
 frontend.components.research_views -> backend.research.batch_research_result
+frontend.components.research_views -> frontend.charts.interactive_canvas
+frontend.components.research_views -> frontend.components.result_format
 frontend.pages.advanced_analysis_page -> backend.research.batch_research_result
+frontend.pages.advanced_analysis_page -> frontend.charts.interactive_canvas
 frontend.pages.advanced_analysis_page -> frontend.components.research_views
 frontend.pages.backtest_page -> backend.backtest.backtest_batch_executor
 frontend.pages.backtest_page -> backend.backtest.backtest_environment
@@ -8694,6 +8757,7 @@ frontend.pages.backtest_page -> frontend.charts.equity_chart
 frontend.pages.backtest_page -> frontend.charts.indicator_chart
 frontend.pages.backtest_page -> frontend.charts.lightweight_chart
 frontend.pages.backtest_page -> frontend.charts.performance_charts
+frontend.pages.backtest_page -> frontend.components.result_format
 frontend.pages.backtest_page -> frontend.components.ui_common
 frontend.pages.benchmark_page -> backend.backtest.backtest_environment
 frontend.pages.benchmark_page -> benchmarks.benchmark_workers
@@ -8749,6 +8813,13 @@ tests.test_bv17_indicator_roundtrip -> backend.strategies.kd_strategy
 tests.test_bv17_indicator_roundtrip -> backend.strategies.ma_strategy
 tests.test_bv17_indicator_roundtrip -> backend.strategies.macd_strategy
 tests.test_bv17_indicator_roundtrip -> backend.strategies.rsi_strategy
+tests.test_bv17_p06 -> backend.backtest.backtest_runner
+tests.test_bv17_p06 -> backend.backtest.benchmark_analysis
+tests.test_bv17_p06 -> backend.backtest.indicator_snapshot
+tests.test_bv17_p06 -> backend.backtest.numerical.numerical_full_result
+tests.test_bv17_p06 -> backend.backtest.numerical.numerical_portfolio
+tests.test_bv17_p06 -> backend.backtest.position_management
+tests.test_bv17_p06 -> backend.research.batch_duckdb
 tests.test_ex12_fast_values -> backend.research.indicator_research
 tests.test_ex14_value2 -> backend.research.indicator_research
 tests.test_ex14_value2 -> backend.research.xlsx_values

@@ -1,4 +1,4 @@
-"""One benchmark per ENV; no fabricated prices or re-download during result restore."""
+"""Buy-and-hold benchmark per instrument; historical index API retained for old callers."""
 import math
 import numpy as np
 import pandas as pd
@@ -63,12 +63,19 @@ def benchmark_metrics(frame):
     prices = daily_benchmark(frame)
     if len(prices) < 2 or prices.iloc[0] <= 0:
         return {}
+    initial = float(frame["initial_cash"].iloc[0]) if "initial_cash" in frame else float(prices.iloc[0])
     returns = prices.pct_change(fill_method=None).dropna()
     elapsed = (prices.index[-1] - prices.index[0]).days
     sd = returns.std(ddof=1)
-    return {"total_return_pct": float((prices.iloc[-1] / prices.iloc[0] - 1) * 100),
-            "max_drawdown_pct": float((prices / prices.cummax() - 1).min() * 100),
-            "cagr_pct": float(((prices.iloc[-1] / prices.iloc[0]) ** (365.25 / elapsed) - 1) * 100) if elapsed else None,
+    try:
+        cagr = float(((prices.iloc[-1] / initial) ** (365.25 / elapsed) - 1) * 100) if elapsed else None
+        if cagr is not None and not math.isfinite(cagr):
+            cagr = None
+    except (OverflowError, ZeroDivisionError):
+        cagr = None
+    return {"total_return_pct": float((prices.iloc[-1] / initial - 1) * 100),
+            "max_drawdown_pct": float((prices / prices.cummax().clip(lower=initial) - 1).min() * 100),
+            "cagr_pct": cagr,
             "sharpe": float(returns.mean() / sd * math.sqrt(252)) if pd.notna(sd) and sd > 0 else None,
             "start": str(prices.index[0].date()), "end": str(prices.index[-1].date()), "observations": len(prices)}
 
@@ -78,7 +85,11 @@ def relative_metrics(equity, benchmark):
     aligned = pd.concat([daily_equity(equity).rename("strategy"), daily_benchmark(benchmark).rename("benchmark")], axis=1, join="inner").dropna()
     if len(aligned) < 2 or (aligned.iloc[0] <= 0).any():
         return {}
-    change = aligned.iloc[-1] / aligned.iloc[0] - 1
+    if "initial_cash" in benchmark:
+        initial = float(benchmark["initial_cash"].iloc[0])
+        change = aligned.iloc[-1] / initial - 1
+    else:
+        change = aligned.iloc[-1] / aligned.iloc[0] - 1
     returns = aligned.pct_change(fill_method=None).dropna()
     returns = returns.replace([np.inf, -np.inf], np.nan).dropna()
     active = returns["strategy"] - returns["benchmark"]
@@ -88,3 +99,35 @@ def relative_metrics(equity, benchmark):
             "beta": beta, "alpha_pct": float((returns["strategy"].mean() - beta * returns["benchmark"].mean()) * 252 * 100) if beta is not None else None,
             "information_ratio": float(active.mean() / sd * math.sqrt(252)) if pd.notna(sd) and sd > 0 else None,
             "observations": len(aligned), "start": str(aligned.index[0].date()), "end": str(aligned.index[-1].date())}
+
+
+def hold_key(instrument):
+    return "__hold__:" + str(instrument)
+
+
+def buy_and_hold(frame, initial_cash, commission_rate=0):
+    """Buy maximum whole shares at first valid open, retain cash, mark at close.
+
+    No final liquidation: this is a holding benchmark, not a closed trade.
+    Uses the exact price basis of the strategy's prepared market frame.
+    """
+    from decimal import Decimal
+    if frame is None or frame.empty:
+        return None
+    initial, fee = Decimal(str(initial_cash)), Decimal(str(commission_rate))
+    if initial <= 0 or not 0 <= fee < 1:
+        raise ValueError("Invalid benchmark account settings")
+    bars = frame.sort_values("timestamp", kind="stable")
+    opens = pd.to_numeric(bars["open"], errors="coerce")
+    closes = pd.to_numeric(bars["close"], errors="coerce")
+    valid = np.isfinite(opens) & np.isfinite(closes) & (opens > 0) & (closes > 0)
+    bars = bars.loc[valid]
+    if bars.empty:
+        return None
+    price = Decimal(str(bars.iloc[0]["open"]))
+    shares = initial // (price * (1 + fee))
+    cash = initial - shares * price * (1 + fee)
+    dates = pd.to_datetime(bars["timestamp"], utc=True).dt.tz_convert("Asia/Taipei").dt.strftime("%Y-%m-%d")
+    nav = float(cash) + float(shares) * pd.to_numeric(bars["close"]).to_numpy(dtype=float)
+    return pd.DataFrame({"trading_date": dates.to_numpy(), "close": nav,
+                         "initial_cash": float(initial), "shares": float(shares), "cash": float(cash)})

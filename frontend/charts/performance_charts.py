@@ -1,4 +1,5 @@
 """Lazy single-result performance charts; no calculation until shown."""
+from frontend.charts.interactive_canvas import InteractiveCanvas
 import numpy as np
 import pandas as pd
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QComboBox, QLabel, QSpinBox
@@ -13,7 +14,7 @@ class PerformanceCharts(QWidget):
         self._layout = QVBoxLayout(self)
         row = QHBoxLayout()
         self.kind = QComboBox()
-        for name in ("累積報酬與大盤", "超額報酬", "月報酬熱圖", "年度報酬", "日報酬分布", "滾動年化波動率", "滾動夏普", "回撤", "交易報酬分布", "逐筆交易損益", "資金使用率"):
+        for name in ("累積報酬與 Buy and Hold", "超額報酬", "月報酬熱圖", "年度報酬", "日報酬分布", "滾動年化波動率", "滾動夏普", "回撤", "交易報酬分布", "逐筆交易損益", "資金使用率"):
             self.kind.addItem(name)
         row.addWidget(self.kind, 1)
         row.addWidget(QLabel("滾動觀察日數"))
@@ -63,7 +64,7 @@ class PerformanceCharts(QWidget):
             from matplotlib.figure import Figure
             from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
             self.figure = Figure(layout="constrained")
-            self._canvas = FigureCanvasQTAgg(self.figure)
+            self._canvas = InteractiveCanvas(self.figure)
             self._layout.addWidget(NavigationToolbar2QT(self._canvas, self))
             self._layout.addWidget(self._canvas, 1)
         self.figure.clear()
@@ -78,23 +79,23 @@ class PerformanceCharts(QWidget):
             if benchmark is not None and not benchmark.empty:
                 aligned = pd.concat([daily.rename("Strategy"), daily_benchmark(benchmark).rename("Benchmark")], axis=1, join="inner").dropna()
                 if len(aligned) and (aligned.iloc[0] > 0).all():
-                    cumulative = (aligned / aligned.iloc[0] - 1) * 100
+                    cumulative = (aligned / initial - 1) * 100
                     if kind == 0:
                         ax.plot(cumulative.index, cumulative["Strategy"], label="Strategy")
-                        ax.plot(cumulative.index, cumulative["Benchmark"], label="Benchmark")
+                        ax.plot(cumulative.index, cumulative["Benchmark"], label="Buy and Hold")
                         ax.legend()
                     else:
                         ax.plot(cumulative.index, cumulative["Strategy"] - cumulative["Benchmark"])
-                    self.info.setText("使用共同估值日；兩條曲線在首個共同日歸零。")
+                    self.info.setText("使用共同估值日；兩條曲線以初始資金為基準。")
                 elif kind == 1:
                     self.info.setText("無共同估值日")
                 else:
                     ax.plot(daily.index, (daily / initial - 1) * 100)
             elif kind == 0:
                 ax.plot(daily.index, (daily / initial - 1) * 100)
-                self.info.setText("大盤資料未保存，僅顯示策略。")
+                self.info.setText("個股基準資料未保存，僅顯示策略。")
             else:
-                self.info.setText("大盤資料未保存")
+                self.info.setText("個股基準資料未保存")
             ax.set_ylabel("Return (%)")
         elif kind in (2, 3):
             period = daily.index.to_period("M" if kind == 2 else "Y")
@@ -125,6 +126,11 @@ class PerformanceCharts(QWidget):
         elif kind == 7:
             peak = daily.cummax().clip(lower=initial)
             ax.plot(daily.index, (daily / peak - 1) * 100)
+            if benchmark is not None and not benchmark.empty:
+                hold = daily_benchmark(benchmark)
+                ax.plot(hold.index, (hold / hold.cummax().clip(lower=initial)-1)*100, label="Buy and Hold")
+                ax.lines[0].set_label("Strategy")
+                ax.legend()
             ax.set_ylabel("Drawdown (%)")
         elif kind in (8, 9):
             trades = advanced.get("closed_trades", [])

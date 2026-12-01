@@ -1,6 +1,7 @@
 """Display saved indicator series lazily, with no signal recalculation."""
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QComboBox, QLabel, QTabWidget, QTableWidget, QTableWidgetItem
 from backend.backtest.indicator_snapshot import indicator_frame, TIME_KEYS
+from frontend.charts.interactive_canvas import InteractiveCanvas
 import pandas as pd
 
 
@@ -70,7 +71,7 @@ class IndicatorChart(QWidget):
                 from matplotlib.figure import Figure
                 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
                 self.figure = Figure(layout="constrained")
-                self._canvas = FigureCanvasQTAgg(self.figure)
+                self._canvas = InteractiveCanvas(self.figure)
                 self.plot_layout.addWidget(NavigationToolbar2QT(self._canvas, self))
                 self.plot_layout.addWidget(self._canvas, 1)
             name = self.field.currentText()

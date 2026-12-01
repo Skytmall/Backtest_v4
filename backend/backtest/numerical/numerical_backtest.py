@@ -149,6 +149,7 @@ def numerical_backtest_kernel(
     year_observed=None,
     buy_cash_ratio=0.0,
     sell_position_ratio=0.0,
+    sizing_mode=0, sizing_buy=False, sizing_sell=False, sizing_value=0.0, sizing_basis=0,
 ):
     """Execute numerical events in chronological order.
 
@@ -329,12 +330,28 @@ def numerical_backtest_kernel(
                     continue
 
                 overridden = False
-                if action == ACTION_BUY and buy_cash_ratio > 0.0:
-                    quantity = np.floor(cash * buy_cash_ratio / (price * (1.0 + commission_rate)))
-                    overridden = True
-                elif action == ACTION_SELL and sell_position_ratio > 0.0:
-                    quantity = np.floor(position * sell_position_ratio)
-                    overridden = True
+                if action == ACTION_BUY:
+                    unit = price * (1.0 + commission_rate)
+                    if buy_cash_ratio > 0.0:
+                        basis = initial_cash if sizing_basis == 1 else (cash + position * price if sizing_basis == 2 else cash)
+                        quantity = np.floor(min(cash, basis * buy_cash_ratio) / unit)
+                        overridden = True
+                    elif sizing_buy and sizing_mode == 2:
+                        quantity = sizing_value
+                        overridden = True
+                    elif sizing_buy and sizing_mode == 3:
+                        quantity = np.floor(min(cash, sizing_value) / unit)
+                        overridden = True
+                elif action == ACTION_SELL:
+                    if sell_position_ratio > 0.0:
+                        quantity = np.floor(position * sell_position_ratio)
+                        overridden = True
+                    elif sizing_sell and sizing_mode == 2:
+                        quantity = min(position, sizing_value)
+                        overridden = True
+                    elif sizing_sell and sizing_mode == 3:
+                        quantity = min(position, np.floor(sizing_value / price))
+                        overridden = True
                 if overridden and quantity <= 0.0:
                     if record_details:
                         rejection_meta[rejection_count, 0] = order_id
@@ -945,6 +962,7 @@ def run_numerical_backtest(
                 year_observed,
                 signals.buy_cash_ratio,
                 signals.sell_position_ratio,
+                signals.sizing_mode, signals.sizing_buy, signals.sizing_sell, signals.sizing_value, signals.sizing_basis,
             )
 
         if jit_cache_before is not None:

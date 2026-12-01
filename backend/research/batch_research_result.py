@@ -91,10 +91,13 @@ def result_row(record, run_id, audits):
         ),
     }
 
-    from backend.backtest.position_management import effective_ratios
+    from backend.backtest.position_management import effective_controls, normalize_position_management
     from backend.strategies.strategy_registry import get_strategy_definition
-    ratios = effective_ratios(get_strategy_definition(record.strategy_key), settings.get("position_management"))
-    row["position_management"] = json.dumps({"buy_cash_ratio": ratios[0], "sell_position_ratio": ratios[1]})
+    definition = get_strategy_definition(record.strategy_key)
+    config = normalize_position_management(settings.get("position_management"))
+    controls = effective_controls(definition, config)
+    row["position_management"] = json.dumps({"requested": config, "declared_controls": controls,
+        "autonomous_hook_required": definition.position_override_sides is not None})
     row.update({key: "" for key in METRICS})
 
     if not record.success:
@@ -221,6 +224,7 @@ def save_batch_result(
             "failed_count": total - successful,
             "metrics": list(METRICS),
             "position_management": environment.get("position_management"),
+            "benchmark_method": "per_instrument_buy_and_hold_first_open_mark_close",
             "indicator_series_schema": 1,
             "indicator_task_count": sum(bool(getattr(r.result, "indicator_data", None))
                                         for r in records if r.success),

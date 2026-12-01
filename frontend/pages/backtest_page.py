@@ -57,7 +57,7 @@ from PySide6.QtWidgets import (
 
 from backend.settings.app_settings import AppSettings, validate_market_data_policy
 from backend.research.batch_research_result import save_batch_result
-from backend.backtest.benchmark_analysis import BENCHMARK_KEY, normalize_benchmark, benchmark_metrics, relative_metrics
+from backend.backtest.benchmark_analysis import BENCHMARK_KEY, normalize_benchmark, benchmark_metrics, relative_metrics, hold_key, buy_and_hold
 from frontend.charts.performance_charts import PerformanceCharts
 from frontend.charts.indicator_chart import IndicatorChart
 from backend.backtest.backtest_environment import (
@@ -736,20 +736,13 @@ class BacktestWorker(QThread):
                     markets[instrument] = frame
                     audits[instrument] = audit
 
-            # Download the benchmark once for this environment, not once per task.
-            benchmark_frame = None
-            if self.benchmark["enabled"] and markets:
-                from backend.backtest.benchmark_analysis import download_benchmark
-                self.phase.emit("正在取得大盤基準……")
+            # Reuse prepared stock bars; cache one holding curve per instrument.
+            holding_frames = {}
+            for instrument, frame in markets.items():
                 try:
-                    if self.filter_dates:
-                        first, last = self.start_date, self.end_date
-                    else:
-                        bounds = [pd.to_datetime(frame["timestamp"], utc=True).dt.tz_convert(TAIPEI).dt.date for frame in markets.values()]
-                        first, last = min(x.min() for x in bounds), max(x.max() for x in bounds)
-                    benchmark_frame, audits[BENCHMARK_KEY] = download_benchmark(self.benchmark, first, last, self.missing_data_policy, self.policy_source, self.confirm_missing)
+                    holding_frames[hold_key(instrument)] = buy_and_hold(frame, self.initial_cash, self.commission)
                 except Exception as exc:
-                    audits[BENCHMARK_KEY] = {"symbol": self.benchmark["symbol"], "error": str(exc), "missing_data_policy": self.missing_data_policy}
+                    audits[hold_key(instrument)] = {"error": str(exc)}
             data_seconds = monotonic() - started
             execution_started = monotonic()
 
@@ -860,8 +853,7 @@ class BacktestWorker(QThread):
 
             # Keep shared market frames in queued DuckDB too; copy once per ENV.
             saved_markets = {key: frame.copy(deep=True) for key, frame in markets.items()}
-            if benchmark_frame is not None:
-                saved_markets[BENCHMARK_KEY] = benchmark_frame
+            saved_markets.update({k: v for k, v in holding_frames.items() if v is not None})
             self.market_data.emit(saved_markets)
 
             if total == 1:
@@ -1167,12 +1159,14 @@ class BacktestPage(QWidget):
         secondary_form.insertRow(0, "啟用策略", strategy_choices)
         self.strategy.currentIndexChanged.connect(self._switch_strategy_editor)
 
-        self.task_count_label = QLabel()
+        from frontend.components.result_format import WrappingLabel
+        self.task_count_label = WrappingLabel()
         self.task_count_label.setWordWrap(True)
+        self.task_count_label.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.MinimumExpanding)
+        self.task_count_label.setMinimumHeight(self.task_count_label.fontMetrics().lineSpacing() * 5 + 8)
 
-        middle_form.addRow(
-            "總回測任務", self.task_count_label
-        )
+        middle_form.addRow(QLabel("總回測任務"))
+        middle_form.addRow(self.task_count_label)
 
         self._update_strategy_parameters()
 
@@ -1191,9 +1185,35 @@ class BacktestPage(QWidget):
         middle_form.addRow("初始資金", self.initial_cash)
         middle_form.addRow("手續費率", self.commission)
         middle_form.addRow("賣出交易稅率", self.sell_tax)
-        self.position_management_label = QLabel()
+        self.position_box = QGroupBox("全域資金控制")
+        position_form = QFormLayout(self.position_box)
+        position_form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+        self.position_enabled = QCheckBox("啟用全域資金控制")
+        position_form.addRow(self.position_enabled)
+        self.position_mode = QComboBox()
+        for label, key in (("指定股數", "quantity"), ("指定資金比例", "ratio"), ("指定金額", "amount")):
+            self.position_mode.addItem(label, key)
+        position_form.addRow("控制方式", self.position_mode)
+        self.position_fields = {}
+        for key, label in (("quantity", "單次交易股數"), ("buy_pct", "買進比例 (%)"), ("sell_pct", "賣出持股 (%)"), ("amount", "單次交易金額")):
+            field = QLineEdit()
+            position_form.addRow(label, field)
+            self.position_fields[key] = (position_form.labelForField(field), field)
+        self.position_basis = QComboBox()
+        for label, key in (("當前可用資金", "available"), ("初始資金", "initial"), ("當前資產淨值", "equity")):
+            self.position_basis.addItem(label, key)
+        position_form.addRow("資金計算基準", self.position_basis)
+        self.position_basis_label = position_form.labelForField(self.position_basis)
+        self.position_management_label = WrappingLabel()
         self.position_management_label.setWordWrap(True)
-        middle_form.addRow("交易部位", self.position_management_label)
+        self.position_management_label.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.MinimumExpanding)
+        position_form.addRow(self.position_management_label)
+        middle_form.addRow(self.position_box)
+        self.position_enabled.toggled.connect(self._position_control_changed)
+        self.position_mode.currentIndexChanged.connect(self._position_control_changed)
+        self.position_basis.currentIndexChanged.connect(self._position_control_changed)
+        for _, field in self.position_fields.values():
+            field.textChanged.connect(self._position_control_changed)
         self._refresh_position_management_label()
 
         self.computing_mode_label = QLabel()
@@ -1376,14 +1396,14 @@ class BacktestPage(QWidget):
             metrics.addWidget(cell, index // 4, index % 4)
             self.metric_values[title] = value
 
-        self.benchmark_panel = QGroupBox("大盤與相對績效")
+        self.benchmark_panel = QGroupBox("個股 Buy and Hold 相對績效")
         self.benchmark_panel.setCheckable(True)
-        self.benchmark_panel.setChecked(False)
+        self.benchmark_panel.setChecked(True)
         benchmark_layout = QVBoxLayout(self.benchmark_panel)
-        self.benchmark_summary = QLabel("尚無大盤資料")
+        self.benchmark_summary = QLabel("尚無個股基準資料")
         self.benchmark_summary.setWordWrap(True)
         benchmark_layout.addWidget(self.benchmark_summary)
-        self.benchmark_summary.hide()
+        self.benchmark_summary.show()
         self.benchmark_panel.toggled.connect(self.benchmark_summary.setVisible)
         root.addWidget(self.benchmark_panel)
         self.results_tabs = QTabWidget()
@@ -1533,21 +1553,63 @@ class BacktestPage(QWidget):
                 lambda text, widget=field: widget.setToolTip(text)
             )
 
+    def _display_digits(self):
+        return int(self.settings.effective().get("indicator_research", {}).get("excel_decimal_places", 2))
+
     def _benchmark_config(self):
         return normalize_benchmark(self._environment_benchmark if self._environment_benchmark is not None else self.settings.effective().get("benchmark"))
 
     def _position_management(self):
         from backend.backtest.position_management import normalize_position_management
-        return normalize_position_management(self._environment_position_management
-            if self._environment_position_management is not None else self.settings.effective().get("position_management"))
+        if hasattr(self, "position_enabled"):
+            from backend.backtest.position_management import DEFAULT_POSITION_MANAGEMENT
+            mode = self.position_mode.currentData()
+            enabled = self.position_enabled.isChecked()
+            config = dict(DEFAULT_POSITION_MANAGEMENT)
+            for key, (_, field) in self.position_fields.items():
+                if enabled and (key == mode or (mode == "ratio" and key in ("buy_pct", "sell_pct"))):
+                    config[key] = field.text().strip()
+            config.update(enabled=enabled, mode=mode, basis=self.position_basis.currentData())
+            return normalize_position_management(config)
+        return normalize_position_management(self._environment_position_management or self.settings.effective().get("position_management"))
 
     def _refresh_position_management_label(self):
-        if not hasattr(self, "position_management_label"):
+        if not hasattr(self, "position_enabled"):
             return
-        config = self._position_management()
-        self.position_management_label.setText(
-            f"全域覆寫：買進現金 {config['buy_pct']}%、賣出持股 {config['sell_pct']}%"
-            if config["enabled"] else "全域覆寫關閉；採用策略原始部位")
+        from backend.backtest.position_management import normalize_position_management
+        config = normalize_position_management(self._environment_position_management if self._environment_position_management is not None else self.settings.effective().get("position_management"))
+        widgets = [self.position_enabled, self.position_mode, self.position_basis] + [field for _, field in self.position_fields.values()]
+        previous = [w.blockSignals(True) for w in widgets]
+        try:
+            self.position_enabled.setChecked(config["enabled"])
+            self.position_mode.setCurrentIndex(self.position_mode.findData(config["mode"]))
+            self.position_basis.setCurrentIndex(self.position_basis.findData(config["basis"]))
+            for key, (_, field) in self.position_fields.items():
+                field.setText(config[key])
+        finally:
+            for w, state in zip(widgets, previous):
+                w.blockSignals(state)
+        self._position_control_changed()
+
+    def _position_control_changed(self, *_):
+        enabled, mode = self.position_enabled.isChecked(), self.position_mode.currentData()
+        self.position_mode.setEnabled(enabled)
+        for key, (label, field) in self.position_fields.items():
+            visible = key == mode or (mode == "ratio" and key in ("buy_pct", "sell_pct"))
+            label.setVisible(visible)
+            field.setVisible(visible)
+            field.setEnabled(enabled)
+        for widget in (self.position_basis, self.position_basis_label):
+            widget.setVisible(mode == "ratio")
+            widget.setEnabled(enabled)
+        try:
+            self._environment_position_management = self._position_management()
+            message = "適用策略使用全域控制；自主且未開放覆寫的策略保留原規則。" if enabled else "全域控制關閉；採用策略原始部位。"
+        except ValueError as exc:
+            message = "資金控制設定錯誤：" + str(exc)
+        self.position_management_label.setText(message)
+        self.position_management_label.updateGeometry()
+        self.position_box.updateGeometry()
 
     def attach_task_queue(self, queue):
         self.task_queue = queue
@@ -2944,7 +3006,7 @@ class BacktestPage(QWidget):
             self._market_frames = {}
             self._benchmark_frame = None
             self._benchmark_metrics = {}
-            self.benchmark_summary.setText("正在取得大盤資料……")
+            self.benchmark_summary.setText("正在計算個股買進持有基準……")
             self.performance_charts.set_result(None, None, None, None)
             self._audits_by_instrument = {}
             self._batch_task_records = []
@@ -3131,8 +3193,8 @@ class BacktestPage(QWidget):
     def _record_market_data(self, frame):
         if isinstance(frame, dict):
             self._market_frames = frame
-            self._benchmark_frame = frame.get(BENCHMARK_KEY)
-            self._benchmark_metrics = benchmark_metrics(self._benchmark_frame)
+            self._benchmark_frame = None
+            self._benchmark_metrics = {}
             self._market_frame = None
         else:
             self._market_frame = (
@@ -3242,7 +3304,7 @@ class BacktestPage(QWidget):
                 )
 
             headers = identity_headers + [
-                "總報酬率 (%)", "最大回撤 (%)", "年化複合報酬率 (%)", "夏普比率", "交易次數", "勝率 (%)", "平均交易報酬 (%)", "獲利因子",
+                "總報酬率", "最大回撤", "年化複合報酬率", "夏普比率", "交易次數", "勝率", "平均交易報酬", "獲利因子",
                 "年度平均交易次數", "年度交易次數中位數", "狀態"
             ]
             table = self.batch_table
@@ -3251,6 +3313,8 @@ class BacktestPage(QWidget):
             table.setHorizontalHeaderLabels(headers)
             table.setRowCount(len(self._batch_results))
             first_success = None
+            from frontend.components.result_format import format_metric
+            digits = self._display_digits()
             for row, (parameters, result, error) in enumerate(self._batch_results):
                 row_audit = self._audit_info
 
@@ -3314,8 +3378,8 @@ class BacktestPage(QWidget):
                     values += [None] * (len(headers) - len(values) - 1) + [error]
                 for column, value in enumerate(values):
                     text = "不適用" if value is None else str(value)
-                    if isinstance(value, (float, Decimal)):
-                        text = f"{value:.4f}".rstrip("0").rstrip(".")
+                    if column >= len(identity_headers) and column < len(headers) - 1 and value is not None:
+                        text = format_metric(value, headers[column], digits)
                     if column == len(headers) - 1 and error is not None:
                         text = "失敗（點擊查看原因）"
                     item = make_item(value, text)
@@ -3423,23 +3487,34 @@ class BacktestPage(QWidget):
             self._failed("回測結果展示失敗：\n" + traceback.format_exc())
 
     def _update_benchmark_display(self, equity=None):
-        metrics = self._benchmark_metrics
-        audit = getattr(self, "_audits_by_instrument", {}).get(BENCHMARK_KEY, {})
-        symbol = audit.get("symbol") or self._report_parameters.get("benchmark", {}).get("symbol", "大盤")
+        instrument = self._report_parameters.get("instrument_id", "")
+        frames = getattr(self, "_market_frames", {})
+        key = hold_key(instrument)
+        frame = frames.get(key)
+        if frame is None:
+            # Older DuckDB: derive only from the saved stock bars, never download.
+            try:
+                frame = buy_and_hold(self._market_frame, self._report_parameters["initial_cash"], self._report_parameters.get("commission_rate", 0))
+                if frame is not None:
+                    frames[key] = frame
+            except (ValueError, KeyError, TypeError):
+                frame = None
+        self._benchmark_frame = frame
+        self._benchmark_metrics = metrics = benchmark_metrics(frame)
         if not metrics:
-            self.benchmark_summary.setText(f"{symbol}：不適用。{audit.get('error', '未保存大盤資料或已停用')}")
+            self.benchmark_summary.setText(f"{instrument}：無可用買進持有基準資料。")
             return
         def fmt(value, percent=False):
-            return "不適用" if value is None else f"{value:,.2f}" + ("%" if percent else "")
-        lines = [f"{symbol} | {metrics['start']} 至 {metrics['end']} | {metrics['observations']} 筆",
-                 f"總報酬 {fmt(metrics['total_return_pct'], True)}　年化 {fmt(metrics['cagr_pct'], True)}　最大回撤 {fmt(metrics['max_drawdown_pct'], True)}　Sharpe {fmt(metrics['sharpe'])}"]
-        relative = relative_metrics(equity, self._benchmark_frame)
+            return "不適用" if value is None else f"{value:,.{self._display_digits()}f}" + ("%" if percent else "")
+        for title, key, pct in (("總報酬率", "total_return_pct", True), ("最大回撤", "max_drawdown_pct", True), ("年化複合報酬率", "cagr_pct", True), ("夏普比率", "sharpe", False)):
+            label = self.metric_values[title]
+            label.setText(label.text().split(" ／ ")[0] + " ／ " + fmt(metrics[key], pct))
+        lines = [f"策略 ／ Buy and Hold | {instrument} | {metrics['start']} 至 {metrics['end']} | {metrics['observations']} 筆"]
+        relative = relative_metrics(equity, frame)
         if relative:
-            lines.append(f"共同估值日 {relative['observations']} 筆（{relative['start']} 至 {relative['end']}）　超額報酬 {fmt(relative['excess_return_pct'], True)}　Beta {fmt(relative['beta'])}　Alpha {fmt(relative['alpha_pct'], True)}　IR {fmt(relative['information_ratio'])}")
+            lines.append(f"共同估值日 {relative['observations']} 筆　超額報酬 {fmt(relative['excess_return_pct'], True)}　Beta {fmt(relative['beta'])}　Alpha {fmt(relative['alpha_pct'], True)}　IR {fmt(relative['information_ratio'])}")
         else:
             lines.append("相對績效需完整資產曲線及共同估值日。")
-        if audit.get("missing_dates"):
-            lines.append(f"大盤缺漏 {len(audit['missing_dates'])} 日；未補造價格。")
         self.benchmark_summary.setText("\n".join(lines))
 
     def _display_summary_result(
@@ -3447,7 +3522,6 @@ class BacktestPage(QWidget):
     ):
         self.result = None
         self.indicator_chart.set_data(None)
-        self._update_benchmark_display()
         self.performance_charts.set_result(None, None, None, None)
         performance = result.performance
         advanced = dict(performance)
@@ -3458,7 +3532,7 @@ class BacktestPage(QWidget):
         def metric(value, suffix="", scale=1):
             if value is None:
                 return "不適用"
-            return f"{value * scale:,.2f}{suffix}"
+            return f"{value * scale:,.{self._display_digits()}f}{suffix}"
 
         values = {
             "總報酬率": metric(performance["total_return_pct"], "%"),
@@ -3487,6 +3561,7 @@ class BacktestPage(QWidget):
         ):
             color_label(self.metric_values[title], value)
 
+        self._update_benchmark_display()
         self.summary.setText(
             f"訂單：{result.order_count}　"
             f"成交：{result.fill_count}　"
@@ -3548,8 +3623,9 @@ class BacktestPage(QWidget):
             quantity=params.get("quantity"), download_symbol="", task_id=task_id,
             backend=str(row["backend"]), total_tasks=meta.get("task_count", 1))
         self._market_frame = read_market(path, instrument)
-        self._benchmark_frame = read_market(path, BENCHMARK_KEY)
-        self._benchmark_metrics = benchmark_metrics(self._benchmark_frame)
+        self._market_frames = {instrument: self._market_frame, hold_key(instrument): read_market(path, hold_key(instrument))}
+        self._benchmark_frame = None
+        self._benchmark_metrics = {}
         self._audits_by_instrument = meta.get("audits") or {}
         self._audit_info = (meta.get("audits") or {}).get(instrument, {})
         self._batch_results = []
@@ -3572,9 +3648,7 @@ class BacktestPage(QWidget):
 
         fills = self._fills_frame(result)
         equity = result.equity_curve.copy()
-        self.equity_chart.set_equity(
-            equity, initial_equity=self._report_parameters["initial_cash"]
-        )
+        # Draw after selecting the per-stock benchmark below.
 
         performance = analyze_equity(
             equity_curve=equity,
@@ -3582,8 +3656,6 @@ class BacktestPage(QWidget):
         )
 
         advanced = analyze_advanced(equity, result.fills)
-        self._update_benchmark_display(equity)
-        self.performance_charts.set_result(equity, self._report_parameters["initial_cash"], advanced, self._benchmark_frame)
 
         audit = getattr(self, "_audit_info", {})
 
@@ -3592,7 +3664,7 @@ class BacktestPage(QWidget):
 
         self._advanced_performance = advanced
         def metric(value, suffix="", scale=1):
-            return "不適用" if value is None else f"{value * scale:,.2f}{suffix}"
+            return "不適用" if value is None else f"{value * scale:,.{self._display_digits()}f}{suffix}"
         for title, value in {
             "年化複合報酬率": metric(advanced["cagr"], "%", 100),
             "夏普比率": metric(advanced["sharpe"]),
@@ -3605,13 +3677,16 @@ class BacktestPage(QWidget):
         }.items():
             self.metric_values[title].setText(value)
 
-        self.metric_values["總報酬率"].setText(f"{performance['total_return_pct']:.2f}%")
-        self.metric_values["最大回撤"].setText(f"{performance['max_drawdown_pct']:.2f}%")
+        self.metric_values["總報酬率"].setText(metric(performance["total_return_pct"], "%"))
+        self.metric_values["最大回撤"].setText(metric(performance["max_drawdown_pct"], "%"))
         for title, value in (("總報酬率", performance["total_return_pct"]),
                              ("最大回撤", performance["max_drawdown_pct"]),
                              ("年化複合報酬率", advanced["cagr"]),
                              ("平均交易報酬", advanced["average_trade_return_pct"])):
             color_label(self.metric_values[title], value)
+        self._update_benchmark_display(equity)
+        self.equity_chart.set_equity(equity, initial_equity=self._report_parameters["initial_cash"], benchmark=self._benchmark_frame)
+        self.performance_charts.set_result(equity, self._report_parameters["initial_cash"], advanced, self._benchmark_frame)
         self.market_chart.clear_chart()
         if self._market_frame is not None:
             self.market_chart.set_market(
@@ -3811,6 +3886,8 @@ class BacktestPage(QWidget):
         self.indicator_chart.set_data(None)
         self._selected_result_index = None
         self.selected_result_label.setText("目前顯示：回測失敗，無可用結果")
+        self.benchmark_summary.setText("本次回測失敗，無基準比較。")
+        self.performance_charts.set_result(None, None, None, None)
         self.batch_table.clearSelection()
         self._market_frame = None
         for label in self.metric_values.values():

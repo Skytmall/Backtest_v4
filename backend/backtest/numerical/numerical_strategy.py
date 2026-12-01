@@ -122,6 +122,11 @@ class NumericalStrategySignals:
     buy_cash_ratio: float = 0.0
     sell_position_ratio: float = 0.0
     indicator_columns: dict | None = field(default=None, compare=False, repr=False)
+    sizing_mode: int = 0
+    sizing_buy: bool = False
+    sizing_sell: bool = False
+    sizing_value: float = 0.0
+    sizing_basis: int = 0
 
     @property
     def bar_count(self) -> int:

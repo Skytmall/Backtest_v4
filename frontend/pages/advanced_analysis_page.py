@@ -4,6 +4,7 @@
 import json
 from pathlib import Path
 
+from frontend.charts.interactive_canvas import InteractiveCanvas
 import numpy as np
 import pandas as pd
 
@@ -463,7 +464,7 @@ class AdvancedAnalysisPage(QWidget):
             constrained_layout=True
         )
 
-        host.canvas = FigureCanvasQTAgg(host.figure)
+        host.canvas = InteractiveCanvas(host.figure)
         host.toolbar = NavigationToolbar2QT(
             host.canvas, host
         )

@@ -192,6 +192,7 @@ class BacktestRunner:
         commission_rate: object = "0",
         sell_tax_rate: object = "0",
         *, buy_cash_ratio=0, sell_position_ratio=0,
+        sizing_mode=0, sizing_buy=False, sizing_sell=False, sizing_value=0, sizing_basis=0,
     ) -> None:
         self.initial_cash = _number(
             initial_cash,
@@ -206,6 +207,10 @@ class BacktestRunner:
             "sell_tax_rate",
         )
 
+        self.sizing_mode = sizing_mode
+        self.sizing_buy, self.sizing_sell = sizing_buy, sizing_sell
+        self.sizing_value = _number(sizing_value, "sizing_value")
+        self.sizing_basis = sizing_basis
         self.buy_cash_ratio = _number(buy_cash_ratio, "buy_cash_ratio")
         self.sell_position_ratio = _number(sell_position_ratio, "sell_position_ratio")
         if not (0 <= self.buy_cash_ratio <= 1 and 0 <= self.sell_position_ratio <= 1):
@@ -366,10 +371,23 @@ class BacktestRunner:
                         continue
 
                     override_quantity = None
-                    if order.action is SignalAction.BUY and self.buy_cash_ratio:
-                        override_quantity = (portfolio.cash * self.buy_cash_ratio) // (price * (1 + self.commission_rate))
-                    elif order.action is SignalAction.SELL and self.sell_position_ratio:
-                        override_quantity = (portfolio.position(instrument_id) * self.sell_position_ratio) // Decimal(1)
+                    if order.action is SignalAction.BUY:
+                        unit = price * (1 + self.commission_rate)
+                        if self.buy_cash_ratio:
+                            basis = self.initial_cash if self.sizing_basis == 1 else (portfolio.cash + portfolio.position(instrument_id) * price if self.sizing_basis == 2 else portfolio.cash)
+                            override_quantity = min(portfolio.cash, basis * self.buy_cash_ratio) // unit
+                        elif self.sizing_buy and self.sizing_mode == 2:
+                            override_quantity = self.sizing_value
+                        elif self.sizing_buy and self.sizing_mode == 3:
+                            override_quantity = min(portfolio.cash, self.sizing_value) // unit
+                    elif order.action is SignalAction.SELL:
+                        held = portfolio.position(instrument_id)
+                        if self.sell_position_ratio:
+                            override_quantity = (held * self.sell_position_ratio) // Decimal(1)
+                        elif self.sizing_sell and self.sizing_mode == 2:
+                            override_quantity = min(held, self.sizing_value)
+                        elif self.sizing_sell and self.sizing_mode == 3:
+                            override_quantity = min(held, self.sizing_value // price)
                     if override_quantity is not None:
                         if override_quantity <= 0:
                             rejected.append(RejectedOrder(order, "Position override: less than one share"))

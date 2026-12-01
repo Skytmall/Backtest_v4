@@ -68,7 +68,7 @@ DEFAULTS: dict[str, Any] = {
         "sell_tax_rate": "0",
     },
     "benchmark": {"enabled": True, "symbol": "^TWII", "market": "TWSE", "calendar_exchange": "XTAI"},
-    "position_management": {"enabled": False, "buy_pct": "100", "sell_pct": "100"},
+    "position_management": {"enabled": False, "mode": "ratio", "buy_pct": "100", "sell_pct": "100", "quantity": "1000", "amount": "100000", "basis": "available"},
     "task_queue": {
         "error_policy": "skip_annotated",
     },

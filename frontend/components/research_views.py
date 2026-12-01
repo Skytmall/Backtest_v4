@@ -4,6 +4,7 @@
 from pathlib import Path
 import json
 
+from frontend.charts.interactive_canvas import InteractiveCanvas
 import numpy as np
 import pandas as pd
 
@@ -38,13 +39,13 @@ OPTIONAL_METRICS = {"annual_trade_count_mean", "annual_trade_count_median"}
 REQUIRED = set(IDENTITY + ["parameters"] + list(METRICS)) - OPTIONAL_METRICS
 
 METRIC_LABELS = {
-    "total_return_pct": "總報酬率 (%)",
-    "max_drawdown_pct": "最大回撤 (%)",
-    "cagr_pct": "年化複合報酬率 (%)",
+    "total_return_pct": "總報酬率",
+    "max_drawdown_pct": "最大回撤",
+    "cagr_pct": "年化複合報酬率",
     "sharpe": "夏普比率",
     "completed_trades": "交易次數",
     "win_rate": "勝率",
-    "average_trade_return_pct": "平均交易報酬 (%)",
+    "average_trade_return_pct": "平均交易報酬",
     "profit_factor": "獲利因子",
     "final_equity": "期末總資產",
     "annual_trade_count_mean": "年度平均交易次數",
@@ -216,6 +217,8 @@ class FrameModel(QAbstractTableModel):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.frame = pd.DataFrame()
+        self.digits = 2
+        self.metric_key = None
 
     def set_frame(self, frame):
         self.beginResetModel()
@@ -245,8 +248,14 @@ class FrameModel(QAbstractTableModel):
         if pd.isna(value):
             return "不適用"
 
-        if isinstance(value, (float, np.floating)):
-            return f"{value:.6g}"
+        if isinstance(value, (float, np.floating, int, np.integer)):
+            from frontend.components.result_format import format_metric
+            key = self.frame.columns[index.column()]
+            if self.metric_key is not None and (key == "指標統計" or (getattr(self, "pivot_values", False) and index.column() > 0)):
+                key = self.metric_key
+            if str(key).startswith("param:"):
+                return str(value)
+            return format_metric(value, key, self.digits)
 
         return str(value)
 
@@ -338,6 +347,7 @@ class HistoricalResultsPage(QWidget):
         layout.addWidget(self.info)
 
         self.model = FrameModel(self)
+        self.model.digits = int(self.settings.effective().get("indicator_research", {}).get("excel_decimal_places", 2))
         self.table = QTableView()
         self.table.setModel(self.model)
         self.table.setAlternatingRowColors(True)
@@ -571,6 +581,9 @@ class BatchComparisonDialog(QDialog):
         self.info = QLabel("各批次及總計為樣本統計，非合併投資組合績效。")
         layout.addWidget(self.info)
         self.totals, self.pivot = FrameModel(self), FrameModel(self)
+        digits = int(parent.settings.effective().get("indicator_research", {}).get("excel_decimal_places", 2)) if parent is not None and hasattr(parent, "settings") else 2
+        self.totals.digits = self.pivot.digits = digits
+        self.pivot.pivot_values = True
         for title, model, weight in (("批次總計", self.totals, 1), ("樞紐比較", self.pivot, 3)):
             layout.addWidget(QLabel(title))
             view = QTableView()
@@ -587,6 +600,7 @@ class BatchComparisonDialog(QDialog):
             self.pivot.set_frame(pd.DataFrame())
             return
         metric, stat = self.metric.currentData(), self.stat.currentData()
+        self.totals.metric_key = self.pivot.metric_key = "completed_trades" if stat == "count" else metric
         selected = [self.selected_runs.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.selected_runs.count()) if self.selected_runs.item(i).checkState() == Qt.CheckState.Checked]
         frame = self.data.loc[self.data["run_id"].isin(selected)]
         valid = frame.loc[frame["status"].eq("completed")].copy()
@@ -730,7 +744,7 @@ class CompositionView(QWidget):
             constrained_layout=True
         )
 
-        self.canvas = FigureCanvasQTAgg(
+        self.canvas = InteractiveCanvas(
             self.figure
         )
 
@@ -982,7 +996,7 @@ class LayerHeatmapView(QWidget):
             constrained_layout=True
         )
 
-        self.canvas = FigureCanvasQTAgg(
+        self.canvas = InteractiveCanvas(
             self.figure
         )
 

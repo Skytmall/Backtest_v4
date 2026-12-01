@@ -340,7 +340,7 @@ class SettingsEditor(QWidget):
             for key in keys:
                 path = prefix + (key,)
 
-                if path[0] == "backtest":
+                if path[0] in ("backtest", "position_management", "benchmark"):
                     continue
 
                 if path[0] == "computing":

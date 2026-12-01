@@ -264,7 +264,7 @@ def read_market(path, instrument):
         name = row[0]
         if not name.startswith('market_') or not name[7:].isdigit():
             raise ValueError('Invalid market table name')
-        frame = con.execute('SELECT * FROM "' + name + '"').fetchdf()
+        frame = con.execute('SELECT * FROM "' + name + '" ORDER BY rowid').fetchdf()
         for col in ('open_at', 'timestamp', 'available_at'):
             if col in frame:
                 frame[col] = pd.to_datetime(frame[col], utc=True)

@@ -13,7 +13,7 @@ from backend.backtest.backtest_profiler import (
 
 from backend.backtest.backtest_runner import BacktestRunner
 from backend.strategies.strategy_registry import create_strategy_with_parameters, get_strategy_definition
-from backend.backtest.position_management import effective_ratios
+from backend.backtest.position_management import effective_controls, normalize_position_management
 from dataclasses import replace
 from backend.computing.backend_registry import BackendRegistry
 from backend.backtest.worker_market_manager import (
@@ -130,8 +130,7 @@ def _run_python(
         initial_cash=settings["initial_cash"],
         commission_rate=settings["commission_rate"],
         sell_tax_rate=settings["sell_tax_rate"],
-        buy_cash_ratio=settings.get("_buy_cash_ratio", 0.0),
-        sell_position_ratio=settings.get("_sell_position_ratio", 0.0),
+        **settings.get("_position_controls", {}),
     )
 
     return runner.run(
@@ -216,13 +215,19 @@ def _execute_backtest(
         )
 
     definition = get_strategy_definition(strategy_key)
-    buy_ratio, sell_ratio = effective_ratios(definition, settings.get("position_management"))
-    if definition.position_override_sides is not None and (buy_ratio or sell_ratio):
-        configure = getattr(strategy, "configure_capital_override", None)
-        if not callable(configure):
-            raise ValueError("Declared override sides require configure_capital_override")
-        configure(buy_ratio, sell_ratio)
-    settings = dict(settings, _buy_cash_ratio=buy_ratio, _sell_position_ratio=sell_ratio)
+    config = normalize_position_management(settings.get("position_management"))
+    controls = effective_controls(definition, config)
+    if definition.position_override_sides is not None and controls["sizing_mode"]:
+        configure = getattr(strategy, "configure_position_override", None)
+        legacy = getattr(strategy, "configure_capital_override", None)
+        if callable(configure):
+            configure(config, definition.position_override_sides)
+        elif callable(legacy) and config["mode"] == "ratio" and config["basis"] == "available":
+            legacy(controls["buy_cash_ratio"], controls["sell_position_ratio"])
+        else:
+            # A strategy without the appropriate entry point stays autonomous.
+            controls = effective_controls(definition, None)
+    settings = dict(settings, _position_controls=controls)
     actual_backend = requested_backend
 
     fallback_reason = None
@@ -296,8 +301,8 @@ def _execute_backtest(
                     verify=verify_signals,
                 )
 
-            if buy_ratio or sell_ratio:
-                signals = replace(signals, buy_cash_ratio=buy_ratio, sell_position_ratio=sell_ratio)
+            if controls["sizing_mode"]:
+                signals = replace(signals, **controls)
 
             with profile_stage("backend_backtest"):
 
