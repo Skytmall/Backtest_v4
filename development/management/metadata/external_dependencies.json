@@ -3,7 +3,7 @@
     "files_scanned": 163,
     "package_count": 13,
     "import_count": 354,
-    "call_count": 1866,
+    "call_count": 1874,
     "packages": {
         "PySide6": {
             "category": "external",
@@ -11100,7 +11100,7 @@
                     "package": "numpy",
                     "api": "numpy.empty",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 169,
+                    "line": 172,
                     "column": 18,
                     "category": "external",
                     "confidence": "direct"
@@ -11109,7 +11109,7 @@
                     "package": "numpy",
                     "api": "numpy.empty",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 174,
+                    "line": 177,
                     "column": 22,
                     "category": "external",
                     "confidence": "direct"
@@ -11118,7 +11118,7 @@
                     "package": "numpy",
                     "api": "numpy.empty",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 179,
+                    "line": 182,
                     "column": 25,
                     "category": "external",
                     "confidence": "direct"
@@ -11127,7 +11127,7 @@
                     "package": "numpy",
                     "api": "numpy.empty",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 184,
+                    "line": 187,
                     "column": 20,
                     "category": "external",
                     "confidence": "direct"
@@ -11136,7 +11136,7 @@
                     "package": "numpy",
                     "api": "numpy.empty",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 205,
+                    "line": 208,
                     "column": 17,
                     "category": "external",
                     "confidence": "direct"
@@ -11145,7 +11145,7 @@
                     "package": "numpy",
                     "api": "numpy.empty",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 210,
+                    "line": 213,
                     "column": 19,
                     "category": "external",
                     "confidence": "direct"
@@ -11154,7 +11154,7 @@
                     "package": "numpy",
                     "api": "numpy.empty",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 218,
+                    "line": 221,
                     "column": 16,
                     "category": "external",
                     "confidence": "direct"
@@ -11163,7 +11163,7 @@
                     "package": "numpy",
                     "api": "numpy.empty",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 226,
+                    "line": 229,
                     "column": 18,
                     "category": "external",
                     "confidence": "direct"
@@ -11172,7 +11172,7 @@
                     "package": "numpy",
                     "api": "numpy.empty",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 234,
+                    "line": 237,
                     "column": 21,
                     "category": "external",
                     "confidence": "direct"
@@ -11181,7 +11181,7 @@
                     "package": "numpy",
                     "api": "numpy.empty",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 239,
+                    "line": 242,
                     "column": 20,
                     "category": "external",
                     "confidence": "direct"
@@ -11190,7 +11190,7 @@
                     "package": "numpy",
                     "api": "numpy.empty",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 247,
+                    "line": 250,
                     "column": 20,
                     "category": "external",
                     "confidence": "direct"
@@ -11199,7 +11199,7 @@
                     "package": "numpy",
                     "api": "numpy.empty",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 654,
+                    "line": 664,
                     "column": 24,
                     "category": "external",
                     "confidence": "direct"
@@ -11208,7 +11208,7 @@
                     "package": "numpy",
                     "api": "numpy.isfinite",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 766,
+                    "line": 776,
                     "column": 12,
                     "category": "external",
                     "confidence": "direct"
@@ -11217,7 +11217,7 @@
                     "package": "numpy",
                     "api": "numpy.isfinite",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 774,
+                    "line": 784,
                     "column": 12,
                     "category": "external",
                     "confidence": "direct"
@@ -11226,8 +11226,53 @@
                     "package": "numpy",
                     "api": "numpy.isfinite",
                     "file": "backend/backtest/numerical/numerical_backtest.py",
-                    "line": 782,
+                    "line": 792,
                     "column": 12,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "numpy",
+                    "api": "numpy.int64",
+                    "file": "backend/backtest/numerical/numerical_backtest.py",
+                    "line": 820,
+                    "column": 45,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "numpy",
+                    "api": "numpy.unique",
+                    "file": "backend/backtest/numerical/numerical_backtest.py",
+                    "line": 821,
+                    "column": 26,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "numpy",
+                    "api": "numpy.zeros",
+                    "file": "backend/backtest/numerical/numerical_backtest.py",
+                    "line": 823,
+                    "column": 24,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "numpy",
+                    "api": "numpy.zeros",
+                    "file": "backend/backtest/numerical/numerical_backtest.py",
+                    "line": 824,
+                    "column": 20,
+                    "category": "external",
+                    "confidence": "direct"
+                },
+                {
+                    "package": "numpy",
+                    "api": "numpy.median",
+                    "file": "backend/backtest/numerical/numerical_backtest.py",
+                    "line": 967,
+                    "column": 53,
                     "category": "external",
                     "confidence": "direct"
                 },
@@ -14256,7 +14301,7 @@
                     "import_path": "pandas",
                     "alias": "pd",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 15,
+                    "line": 16,
                     "category": "external"
                 },
                 {
@@ -15203,7 +15248,7 @@
                     "package": "pandas",
                     "api": "pandas.Timestamp",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 125,
+                    "line": 128,
                     "column": 20,
                     "category": "external",
                     "confidence": "direct"
@@ -15212,7 +15257,7 @@
                     "package": "pandas",
                     "api": "pandas.isna",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 126,
+                    "line": 129,
                     "column": 11,
                     "category": "external",
                     "confidence": "direct"
@@ -15221,8 +15266,17 @@
                     "package": "pandas",
                     "api": "pandas.Timestamp().utcoffset",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 126,
+                    "line": 129,
                     "column": 61,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Timestamp().tz_convert",
+                    "file": "backend/backtest/performance_analysis.py",
+                    "line": 171,
+                    "column": 26,
                     "category": "external",
                     "confidence": "inferred"
                 },
@@ -15230,7 +15284,7 @@
                     "package": "pandas",
                     "api": "pandas.Timestamp",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 185,
+                    "line": 189,
                     "column": 17,
                     "category": "external",
                     "confidence": "direct"
@@ -15239,7 +15293,7 @@
                     "package": "pandas",
                     "api": "pandas.isna",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 186,
+                    "line": 190,
                     "column": 15,
                     "category": "external",
                     "confidence": "direct"
@@ -15248,7 +15302,7 @@
                     "package": "pandas",
                     "api": "pandas.Timestamp().utcoffset",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 186,
+                    "line": 190,
                     "column": 51,
                     "category": "external",
                     "confidence": "inferred"
@@ -15257,7 +15311,16 @@
                     "package": "pandas",
                     "api": "pandas.Timestamp().tz_convert",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 188,
+                    "line": 192,
+                    "column": 31,
+                    "category": "external",
+                    "confidence": "inferred"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Timestamp().tz_convert",
+                    "file": "backend/backtest/performance_analysis.py",
+                    "line": 193,
                     "column": 30,
                     "category": "external",
                     "confidence": "inferred"
@@ -15266,7 +15329,7 @@
                     "package": "pandas",
                     "api": "pandas.Series().groupby().last",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 203,
+                    "line": 208,
                     "column": 16,
                     "category": "external",
                     "confidence": "inferred"
@@ -15275,7 +15338,7 @@
                     "package": "pandas",
                     "api": "pandas.Series().groupby",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 203,
+                    "line": 208,
                     "column": 16,
                     "category": "external",
                     "confidence": "inferred"
@@ -15284,7 +15347,7 @@
                     "package": "pandas",
                     "api": "pandas.Series",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 203,
+                    "line": 208,
                     "column": 16,
                     "category": "external",
                     "confidence": "direct"
@@ -15293,7 +15356,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 203,
+                    "line": 208,
                     "column": 40,
                     "category": "external",
                     "confidence": "direct"
@@ -15302,7 +15365,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex().tz_convert",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 204,
+                    "line": 209,
                     "column": 12,
                     "category": "external",
                     "confidence": "inferred"
@@ -15311,7 +15374,7 @@
                     "package": "pandas",
                     "api": "pandas.DatetimeIndex",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 204,
+                    "line": 209,
                     "column": 12,
                     "category": "external",
                     "confidence": "direct"
@@ -15320,7 +15383,7 @@
                     "package": "pandas",
                     "api": "pandas.Series().groupby().last().pct_change().dropna",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 207,
+                    "line": 212,
                     "column": 22,
                     "category": "external",
                     "confidence": "inferred"
@@ -15329,7 +15392,7 @@
                     "package": "pandas",
                     "api": "pandas.Series().groupby().last().pct_change",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 207,
+                    "line": 212,
                     "column": 22,
                     "category": "external",
                     "confidence": "inferred"
@@ -15338,7 +15401,7 @@
                     "package": "pandas",
                     "api": "pandas.Series().groupby().last().pct_change().dropna().std",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 208,
+                    "line": 213,
                     "column": 30,
                     "category": "external",
                     "confidence": "inferred"
@@ -15347,7 +15410,7 @@
                     "package": "pandas",
                     "api": "pandas.Series().groupby().last().pct_change().dropna().mean",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 211,
+                    "line": 216,
                     "column": 32,
                     "category": "external",
                     "confidence": "inferred"
@@ -15356,7 +15419,7 @@
                     "package": "pandas",
                     "api": "pandas.Timestamp",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 332,
+                    "line": 349,
                     "column": 20,
                     "category": "external",
                     "confidence": "direct"
@@ -15365,7 +15428,7 @@
                     "package": "pandas",
                     "api": "pandas.isna",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 334,
+                    "line": 351,
                     "column": 11,
                     "category": "external",
                     "confidence": "direct"
@@ -15374,7 +15437,7 @@
                     "package": "pandas",
                     "api": "pandas.Timestamp().tz_convert",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 337,
+                    "line": 354,
                     "column": 20,
                     "category": "external",
                     "confidence": "inferred"
@@ -15383,7 +15446,7 @@
                     "package": "pandas",
                     "api": "pandas.Timestamp().tz_convert().tz_convert().date",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 367,
+                    "line": 384,
                     "column": 14,
                     "category": "external",
                     "confidence": "inferred"
@@ -15392,7 +15455,7 @@
                     "package": "pandas",
                     "api": "pandas.Timestamp().tz_convert().tz_convert",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 367,
+                    "line": 384,
                     "column": 14,
                     "category": "external",
                     "confidence": "inferred"
@@ -15401,7 +15464,7 @@
                     "package": "pandas",
                     "api": "pandas.Timestamp",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 381,
+                    "line": 399,
                     "column": 20,
                     "category": "external",
                     "confidence": "direct"
@@ -15410,10 +15473,19 @@
                     "package": "pandas",
                     "api": "pandas.isna",
                     "file": "backend/backtest/performance_analysis.py",
-                    "line": 383,
+                    "line": 401,
                     "column": 11,
                     "category": "external",
                     "confidence": "direct"
+                },
+                {
+                    "package": "pandas",
+                    "api": "pandas.Timestamp().tz_convert",
+                    "file": "backend/backtest/performance_analysis.py",
+                    "line": 467,
+                    "column": 31,
+                    "category": "external",
+                    "confidence": "inferred"
                 },
                 {
                     "package": "pandas",
@@ -19971,5 +20043,5 @@
         }
     ],
     "errors": [],
-    "generated_at": "2026-11-30T20:32:00.332997+00:00"
+    "generated_at": "2026-12-01T02:42:57.294258+00:00"
 }

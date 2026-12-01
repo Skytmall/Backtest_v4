@@ -7,9 +7,9 @@
 
 - 架構管理器版本：1.0.0
 - 依賴分析版本：1.3.1
-- 掃描時間：2026-11-30T20:31:59.359308+00:00
-- 模組數量：196
-- 函式數量：1747
+- 掃描時間：2026-12-01T02:42:55.652433+00:00
+- 模組數量：197
+- 函式數量：1750
 
 ## 2. 專案結構
 
@@ -234,6 +234,7 @@
 |   |-- test_strategy_registry.py
 |   |-- test_task_batching.py
 |   |-- test_technical_indicators.py
+|   |-- test_update17_metrics.py
 |   |-- test_xlsx_safe_update.py
 |   `-- test_zero_copy.py
 |-- workspace
@@ -1383,10 +1384,10 @@ Describe strategy adapter capabilities.
 Performance summary for Backtest_v4 research results.
 
 - 路徑：`backend/backtest/performance_analysis.py`
-- 公開函式：`analyze_equity`、`analyze_advanced`
+- 公開函式：`analyze_equity`、`analyze_advanced`、`annual_trade_metrics`
 - 類別：`StreamingPerformance`
 - 依賴模組：`backend.backtest.numerical.numerical_precision`
-- 被依賴模組：`backend.backtest.backtest_runner`、`backend.research.batch_research_result`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_normal_market_regression`、`tests.test_numerical_full_result`、`tests.test_r7_performance`
+- 被依賴模組：`backend.backtest.backtest_runner`、`backend.research.batch_research_result`、`benchmarks.benchmark_workers`、`frontend.pages.backtest_page`、`tests.test_normal_market_regression`、`tests.test_numerical_full_result`、`tests.test_r7_performance`、`tests.test_update17_metrics`
 - 外部套件：`pandas`
 
 #### `analyze_equity`
@@ -1405,6 +1406,10 @@ FIFO lots. Buy fees and sell fees/taxes are apportioned by quantity;
 remaining buy lots stay open. Daily Sharpe uses the last valuation per
 Asia/Taipei date, sample standard deviation, and an annual effective
 risk-free rate converted to a per-observation rate.
+
+#### `annual_trade_metrics`
+
+Completed sell fills by Taipei calendar year; zero-trade observed years included.
 
 #### `update_equity`
 
@@ -7887,6 +7892,25 @@ Generic task batching verification.
 
 尚未提供函式說明
 
+### tests.test_update17_metrics
+
+尚未提供模組說明
+
+- 路徑：`tests/test_update17_metrics.py`
+- 公開函式：無
+- 類別：`AnnualTradesTests`
+- 依賴模組：`backend.backtest.performance_analysis`
+- 被依賴模組：無
+- 外部套件：無
+
+#### `test_observed_zero_year_and_partial_year`
+
+尚未提供函式說明
+
+#### `test_empty`
+
+尚未提供函式說明
+
 ### tests.test_xlsx_safe_update
 
 尚未提供模組說明
@@ -8521,6 +8545,7 @@ tests.test_strategy_registry -> backend.strategies.strategy_registry
 tests.test_task_batching -> backend.computing.computing_engine
 tests.test_task_batching -> backend.computing.computing_profile
 tests.test_technical_indicators -> backend.factors.technical_indicators
+tests.test_update17_metrics -> backend.backtest.performance_analysis
 tests.test_xlsx_safe_update -> backend.research.indicator_research
 tests.test_xlsx_safe_update -> backend.research.xlsx_safe_update
 tests.test_zero_copy -> backend.backtest.backtest_batch_executor

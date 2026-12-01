@@ -224,3 +224,12 @@
 - Changed paths: backend/research/indicator_research.py
 - Passed tests: ['{python}', '-m', 'py_compile', 'backend/research/indicator_research.py']; ['{python}', '-c', "from backend.research.indicator_research import validate_formula_specs as v, _formula_windows as w; assert w('=MAX($E$2:E10001)')==(0,0,2,2,False); assert v([('RSV_5','=LET(lo,MIN($E$2:E10001),lo)')]); assert v([('x','=SUM(E:E)')]); print('EX14.2 PASS')"]
 - Manual GUI and external-service acceptance: not implied by these tests.
+
+## Git update: BV17 P01 partial annual trade metrics and untracked data preservation
+
+- Date: 2026-12-01T10:42:52+08:00
+- Base: `3bc66b31ce62505d0c478a926fc317221a713005`
+- Patch SHA-256: `93cda7230734b15f27b3cba1d46f35aba9844973ae2f1cf2a381f71b6748c26c`
+- Changed paths: backend/backtest/numerical/numerical_backtest.py, backend/backtest/performance_analysis.py, development/management/git_tools/update_manager.py, tests/test_update17_metrics.py
+- Passed tests: ['{python}', '-B', '-c', 'import ast; from pathlib import Path; [ast.parse(Path(p).read_text(encoding="utf-8-sig")) for p in [\'backend/backtest/numerical/numerical_backtest.py\', \'backend/backtest/performance_analysis.py\', \'development/management/git_tools/update_manager.py\', \'tests/test_update17_metrics.py\']]; print("Syntax PASS")']; ['{python}', '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_update17_metrics.py', '-v']
+- Manual GUI and external-service acceptance: not implied by these tests.

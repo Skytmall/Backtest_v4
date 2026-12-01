@@ -141,6 +141,9 @@ def numerical_backtest_kernel(
     lot_quantities,
     lot_costs,
     record_details,
+    event_year_slots=None,
+    year_trade_counts=None,
+    year_observed=None,
 ):
     """Execute numerical events in chronological order.
 
@@ -342,6 +345,8 @@ def numerical_backtest_kernel(
 
                 if status == STATUS_SUCCESS:
 
+                    if event_year_slots is not None and action == ACTION_SELL:
+                        year_trade_counts[event_year_slots[event_index]] += 1
                     if record_details:
 
                         fill_meta[
@@ -443,6 +448,8 @@ def numerical_backtest_kernel(
 
                 if status == STATUS_SUCCESS:
 
+                    if event_year_slots is not None:
+                        year_trade_counts[event_year_slots[event_index]] += 1
                     if record_details:
 
                         fill_meta[
@@ -582,6 +589,9 @@ def numerical_backtest_kernel(
         )
 
         # Low-cost performance metrics are always calculated.
+
+        if event_year_slots is not None:
+            year_observed[event_year_slots[event_index]] = True
 
         update_equity(
             float_state,
@@ -806,6 +816,12 @@ def run_numerical_backtest(
     record_details = (
         result_mode == "full"
     )
+    # UTC timestamps, Taipei calendar years (no daylight saving in supported period).
+    local_times = (market_data.event_times + np.int64(8 * 3600 * 10**9)).astype("datetime64[ns]")
+    _, event_year_slots = np.unique(local_times.astype("datetime64[Y]"), return_inverse=True)
+    year_count = int(event_year_slots.max()) + 1 if len(event_year_slots) else 0
+    year_trade_counts = np.zeros(year_count, dtype=np.int64)
+    year_observed = np.zeros(year_count, dtype=np.bool_)
 
     if kernel_backend == "numpy":
 
@@ -901,6 +917,9 @@ def run_numerical_backtest(
                 lot_quantities,
                 lot_costs,
                 record_details,
+                event_year_slots,
+                year_trade_counts,
+                year_observed,
             )
 
         if jit_cache_before is not None:
@@ -942,6 +961,10 @@ def run_numerical_backtest(
             int_state,
             market_data.instrument_id,
         )
+
+    annual_counts = year_trade_counts[year_observed | (year_trade_counts > 0)]
+    performance["annual_trade_count_mean"] = float(annual_counts.mean()) if len(annual_counts) else None
+    performance["annual_trade_count_median"] = float(np.median(annual_counts)) if len(annual_counts) else None
 
     details = None
 

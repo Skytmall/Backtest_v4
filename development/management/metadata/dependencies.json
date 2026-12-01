@@ -1,8 +1,8 @@
 {
     "version": "1.3.1",
-    "generated_at": "2026-11-30T20:31:59.359308+00:00",
-    "module_count": 196,
-    "function_count": 1747,
+    "generated_at": "2026-12-01T02:42:55.652433+00:00",
+    "module_count": 197,
+    "function_count": 1750,
     "circular_dependencies": [
         [
             "backend.backtest.numerical.numerical_backtest",
@@ -5853,11 +5853,32 @@
                             "kind": "positional_or_keyword",
                             "default": null,
                             "required": true
+                        },
+                        {
+                            "name": "event_year_slots",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
+                        },
+                        {
+                            "name": "year_trade_counts",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
+                        },
+                        {
+                            "name": "year_observed",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": "None",
+                            "required": false
                         }
                     ],
                     "return_type": null,
                     "line_start": 121,
-                    "line_end": 674,
+                    "line_end": 684,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -5917,8 +5938,8 @@
                         }
                     ],
                     "return_type": "bool",
-                    "line_start": 703,
-                    "line_end": 705,
+                    "line_start": 713,
+                    "line_end": 715,
                     "debuggable": false,
                     "async": false,
                     "calls": [],
@@ -5999,16 +6020,19 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 712,
-                    "line_end": 980,
+                    "line_start": 722,
+                    "line_end": 1003,
                     "debuggable": false,
                     "async": false,
                     "calls": [
+                        "(market_data.event_times + np.int64(8 * 3600 * 10 ** 9)).astype",
                         "NotImplementedError",
                         "NumericalBacktestResult",
                         "TypeError",
                         "ValueError",
+                        "annual_counts.mean",
                         "build_performance_summary",
+                        "event_year_slots.max",
                         "float",
                         "get_jit_cache_counters",
                         "get_numba_backtest_kernel",
@@ -6017,7 +6041,13 @@
                         "isinstance",
                         "jit_initialization_guard",
                         "kernel",
+                        "len",
+                        "local_times.astype",
+                        "np.int64",
                         "np.isfinite",
+                        "np.median",
+                        "np.unique",
+                        "np.zeros",
                         "nullcontext",
                         "profile_count",
                         "profile_stage"
@@ -6032,15 +6062,24 @@
                         "backend.backtest.numerical.numerical_performance.initialize_performance"
                     ],
                     "unresolved_calls": [
+                        "(market_data.event_times + np.int64(8 * 3600 * 10 ** 9)).astype",
                         "NotImplementedError",
                         "NumericalBacktestResult",
                         "TypeError",
                         "ValueError",
+                        "annual_counts.mean",
+                        "event_year_slots.max",
                         "float",
                         "int",
                         "isinstance",
                         "kernel",
+                        "len",
+                        "local_times.astype",
+                        "np.int64",
                         "np.isfinite",
+                        "np.median",
+                        "np.unique",
+                        "np.zeros",
                         "nullcontext"
                     ],
                     "called_by": [
@@ -6057,8 +6096,8 @@
                     "visibility": "public",
                     "parameters": [],
                     "return_type": null,
-                    "line_start": 987,
-                    "line_end": 1026,
+                    "line_start": 1010,
+                    "line_end": 1049,
                     "debuggable": true,
                     "async": false,
                     "calls": [],
@@ -14256,7 +14295,8 @@
             "description": "Performance summary for Backtest_v4 research results.",
             "public_functions": [
                 "analyze_equity",
-                "analyze_advanced"
+                "analyze_advanced",
+                "annual_trade_metrics"
             ],
             "private_functions": [
                 "_decimal"
@@ -14289,8 +14329,8 @@
                         }
                     ],
                     "return_type": "Decimal",
-                    "line_start": 24,
-                    "line_end": 33,
+                    "line_start": 25,
+                    "line_end": 34,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14338,8 +14378,8 @@
                         }
                     ],
                     "return_type": "dict[str, Decimal | int]",
-                    "line_start": 35,
-                    "line_end": 100,
+                    "line_start": 36,
+                    "line_end": 101,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14416,8 +14456,8 @@
                         }
                     ],
                     "return_type": "dict",
-                    "line_start": 103,
-                    "line_end": 225,
+                    "line_start": 104,
+                    "line_end": 231,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14429,6 +14469,7 @@
                         "TypeError",
                         "ValueError",
                         "_decimal",
+                        "annual_trade_metrics",
                         "any",
                         "closed.append",
                         "daily.pct_change",
@@ -14443,6 +14484,7 @@
                         "math.isfinite",
                         "math.sqrt",
                         "min",
+                        "observed_years.add",
                         "pd.DatetimeIndex",
                         "pd.DatetimeIndex(timestamps).tz_convert",
                         "pd.Series",
@@ -14452,9 +14494,11 @@
                         "pd.isna",
                         "returns.mean",
                         "returns.std",
+                        "set",
                         "str",
                         "str(fill.action.value).lower",
                         "sum",
+                        "timestamp.tz_convert",
                         "timestamp.utcoffset",
                         "timestamps.append",
                         "ts.tz_convert",
@@ -14464,7 +14508,8 @@
                         "zip"
                     ],
                     "resolved_calls": [
-                        "backend.backtest.performance_analysis._decimal"
+                        "backend.backtest.performance_analysis._decimal",
+                        "backend.backtest.performance_analysis.annual_trade_metrics"
                     ],
                     "unresolved_calls": [
                         "(daily.iloc[:-1] > 0).all",
@@ -14488,6 +14533,7 @@
                         "math.isfinite",
                         "math.sqrt",
                         "min",
+                        "observed_years.add",
                         "pd.DatetimeIndex",
                         "pd.DatetimeIndex(timestamps).tz_convert",
                         "pd.Series",
@@ -14497,9 +14543,11 @@
                         "pd.isna",
                         "returns.mean",
                         "returns.std",
+                        "set",
                         "str",
                         "str(fill.action.value).lower",
                         "sum",
+                        "timestamp.tz_convert",
                         "timestamp.utcoffset",
                         "timestamps.append",
                         "ts.tz_convert",
@@ -14520,6 +14568,62 @@
                         "tests.test_r7_performance.PerformanceTests.test_fifo_partial_multiple_lots_and_costs",
                         "tests.test_r7_performance.PerformanceTests.test_insufficient_and_invalid",
                         "tests.test_r7_performance.PerformanceTests.test_loss_profit_factor_and_no_fills"
+                    ]
+                },
+                "backend.backtest.performance_analysis.annual_trade_metrics": {
+                    "name": "annual_trade_metrics",
+                    "qualified_name": "backend.backtest.performance_analysis.annual_trade_metrics",
+                    "module": "backend.backtest.performance_analysis",
+                    "class": null,
+                    "description": "Completed sell fills by Taipei calendar year; zero-trade observed years included.",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "counts",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        },
+                        {
+                            "name": "years",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 234,
+                    "line_end": 240,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "counts.get",
+                        "float",
+                        "int",
+                        "len",
+                        "median",
+                        "set",
+                        "sorted",
+                        "sum"
+                    ],
+                    "resolved_calls": [],
+                    "unresolved_calls": [
+                        "counts.get",
+                        "float",
+                        "int",
+                        "len",
+                        "median",
+                        "set",
+                        "sorted",
+                        "sum"
+                    ],
+                    "called_by": [
+                        "backend.backtest.performance_analysis.StreamingPerformance.finalize",
+                        "backend.backtest.performance_analysis.analyze_advanced",
+                        "tests.test_update17_metrics.AnnualTradesTests.test_empty",
+                        "tests.test_update17_metrics.AnnualTradesTests.test_observed_zero_year_and_partial_year"
                     ]
                 },
                 "backend.backtest.performance_analysis.StreamingPerformance.__init__": {
@@ -14560,8 +14664,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 231,
-                    "line_end": 294,
+                    "line_start": 246,
+                    "line_end": 311,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14571,6 +14675,7 @@
                         "defaultdict",
                         "float",
                         "math.isfinite",
+                        "set",
                         "type"
                     ],
                     "resolved_calls": [
@@ -14582,6 +14687,7 @@
                         "defaultdict",
                         "float",
                         "math.isfinite",
+                        "set",
                         "type"
                     ],
                     "called_by": []
@@ -14610,8 +14716,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 296,
-                    "line_end": 326,
+                    "line_start": 313,
+                    "line_end": 343,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14659,8 +14765,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 328,
-                    "line_end": 375,
+                    "line_start": 345,
+                    "line_end": 393,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14674,6 +14780,7 @@
                         "pd.Timestamp",
                         "pd.isna",
                         "self._commit_daily_equity",
+                        "self.observed_years.add",
                         "timestamp.tz_convert",
                         "timestamp.tz_convert('Asia/Taipei').date"
                     ],
@@ -14690,6 +14797,7 @@
                         "min",
                         "pd.Timestamp",
                         "pd.isna",
+                        "self.observed_years.add",
                         "timestamp.tz_convert",
                         "timestamp.tz_convert('Asia/Taipei').date"
                     ],
@@ -14719,8 +14827,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 377,
-                    "line_end": 468,
+                    "line_start": 395,
+                    "line_end": 487,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14735,7 +14843,8 @@
                         "pd.Timestamp",
                         "pd.isna",
                         "self.lots[instrument].append",
-                        "self.lots[instrument].popleft"
+                        "self.lots[instrument].popleft",
+                        "timestamp.tz_convert"
                     ],
                     "resolved_calls": [
                         "backend.backtest.performance_analysis._decimal"
@@ -14751,7 +14860,8 @@
                         "pd.Timestamp",
                         "pd.isna",
                         "self.lots[instrument].append",
-                        "self.lots[instrument].popleft"
+                        "self.lots[instrument].popleft",
+                        "timestamp.tz_convert"
                     ],
                     "called_by": []
                 },
@@ -14772,8 +14882,8 @@
                         }
                     ],
                     "return_type": "dict",
-                    "line_start": 470,
-                    "line_end": 597,
+                    "line_start": 489,
+                    "line_end": 617,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -14781,6 +14891,7 @@
                         "Decimal",
                         "ValueError",
                         "abs",
+                        "annual_trade_metrics",
                         "float",
                         "math.isfinite",
                         "math.sqrt",
@@ -14789,7 +14900,8 @@
                         "self.positions.items"
                     ],
                     "resolved_calls": [
-                        "backend.backtest.performance_analysis.StreamingPerformance._commit_daily_equity"
+                        "backend.backtest.performance_analysis.StreamingPerformance._commit_daily_equity",
+                        "backend.backtest.performance_analysis.annual_trade_metrics"
                     ],
                     "unresolved_calls": [
                         "(self.last_time - self.first_time).total_seconds",
@@ -14815,7 +14927,8 @@
                 "decimal.InvalidOperation",
                 "decimal.ROUND_HALF_EVEN",
                 "math",
-                "pandas"
+                "pandas",
+                "statistics.median"
             ],
             "import_aliases": {
                 "annotations": "__future__.annotations",
@@ -14827,6 +14940,7 @@
                 "defaultdict": "collections.defaultdict",
                 "deque": "collections.deque",
                 "math": "math",
+                "median": "statistics.median",
                 "pd": "pandas"
             },
             "internal_dependencies": [
@@ -14839,7 +14953,8 @@
                 "__future__",
                 "collections",
                 "decimal",
-                "math"
+                "math",
+                "statistics"
             ],
             "unresolved_imports": [],
             "required_by": [
@@ -14849,7 +14964,8 @@
                 "frontend.pages.backtest_page",
                 "tests.test_normal_market_regression",
                 "tests.test_numerical_full_result",
-                "tests.test_r7_performance"
+                "tests.test_r7_performance",
+                "tests.test_update17_metrics"
             ]
         },
         "backend.backtest.worker_market_manager": {
@@ -60111,7 +60227,8 @@
                     ],
                     "unresolved_calls": [],
                     "called_by": [
-                        "development.management.git_tools.update_manager.execute"
+                        "development.management.git_tools.update_manager.execute",
+                        "development.management.git_tools.update_manager.rollback"
                     ]
                 },
                 "development.management.git_tools.update_manager.untracked": {
@@ -60431,11 +60548,12 @@
                     ],
                     "return_type": null,
                     "line_start": 126,
-                    "line_end": 133,
+                    "line_end": 135,
                     "debuggable": false,
                     "async": false,
                     "calls": [
                         "RuntimeError",
+                        "changed",
                         "git",
                         "head",
                         "print",
@@ -60443,6 +60561,7 @@
                         "untracked"
                     ],
                     "resolved_calls": [
+                        "development.management.git_tools.update_manager.changed",
                         "development.management.git_tools.update_manager.git",
                         "development.management.git_tools.update_manager.head",
                         "development.management.git_tools.update_manager.untracked"
@@ -60494,8 +60613,8 @@
                         }
                     ],
                     "return_type": null,
-                    "line_start": 136,
-                    "line_end": 185,
+                    "line_start": 138,
+                    "line_end": 188,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -60565,8 +60684,8 @@
                     "visibility": "public",
                     "parameters": [],
                     "return_type": null,
-                    "line_start": 188,
-                    "line_end": 198,
+                    "line_start": 191,
+                    "line_end": 201,
                     "debuggable": false,
                     "async": false,
                     "calls": [
@@ -95677,6 +95796,102 @@
                 "numpy",
                 "pandas"
             ],
+            "standard_dependencies": [
+                "unittest"
+            ],
+            "unresolved_imports": [],
+            "required_by": []
+        },
+        "tests.test_update17_metrics": {
+            "path": "tests/test_update17_metrics.py",
+            "description": "",
+            "public_functions": [],
+            "private_functions": [],
+            "classes": [
+                "AnnualTradesTests"
+            ],
+            "functions": {
+                "tests.test_update17_metrics.AnnualTradesTests.test_observed_zero_year_and_partial_year": {
+                    "name": "test_observed_zero_year_and_partial_year",
+                    "qualified_name": "tests.test_update17_metrics.AnnualTradesTests.test_observed_zero_year_and_partial_year",
+                    "module": "tests.test_update17_metrics",
+                    "class": "AnnualTradesTests",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 5,
+                    "line_end": 7,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "annual_trade_metrics",
+                        "self.assertEqual"
+                    ],
+                    "resolved_calls": [
+                        "backend.backtest.performance_analysis.annual_trade_metrics"
+                    ],
+                    "unresolved_calls": [
+                        "self.assertEqual"
+                    ],
+                    "called_by": []
+                },
+                "tests.test_update17_metrics.AnnualTradesTests.test_empty": {
+                    "name": "test_empty",
+                    "qualified_name": "tests.test_update17_metrics.AnnualTradesTests.test_empty",
+                    "module": "tests.test_update17_metrics",
+                    "class": "AnnualTradesTests",
+                    "description": "",
+                    "visibility": "public",
+                    "parameters": [
+                        {
+                            "name": "self",
+                            "type": null,
+                            "kind": "positional_or_keyword",
+                            "default": null,
+                            "required": true
+                        }
+                    ],
+                    "return_type": null,
+                    "line_start": 8,
+                    "line_end": 10,
+                    "debuggable": false,
+                    "async": false,
+                    "calls": [
+                        "annual_trade_metrics",
+                        "self.assertEqual",
+                        "set"
+                    ],
+                    "resolved_calls": [
+                        "backend.backtest.performance_analysis.annual_trade_metrics"
+                    ],
+                    "unresolved_calls": [
+                        "self.assertEqual",
+                        "set"
+                    ],
+                    "called_by": []
+                }
+            },
+            "imports": [
+                "backend.backtest.performance_analysis.annual_trade_metrics",
+                "unittest"
+            ],
+            "import_aliases": {
+                "unittest": "unittest",
+                "annual_trade_metrics": "backend.backtest.performance_analysis.annual_trade_metrics"
+            },
+            "internal_dependencies": [
+                "backend.backtest.performance_analysis"
+            ],
+            "external_dependencies": [],
             "standard_dependencies": [
                 "unittest"
             ],

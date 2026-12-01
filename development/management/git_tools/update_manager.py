@@ -34,7 +34,7 @@ def clean(root):
     actual = Path(git(root, 'rev-parse', '--show-toplevel').decode('utf-8').strip()).resolve()
     if actual != Path(root).resolve():
         raise RuntimeError('Not the intended Git work tree.')
-    if git(root, 'status', '--porcelain=v1', '-z', '--untracked-files=all'):
+    if git(root, 'status', '--porcelain=v1', '-z', '--untracked-files=no'):
         raise RuntimeError('Work tree/index is not clean; commit reviewed changes or store them separately. No files modified.')
     for name in ('MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'rebase-merge', 'rebase-apply', 'sequencer'):
         value = Path(git(root, 'rev-parse', '--git-path', name).decode('utf-8').strip())
@@ -126,7 +126,9 @@ def sync_index(root):
 def rollback(root, base):
     if head(root) != base:
         raise RuntimeError('HEAD changed during update. Automatic rollback refused; inspect Git history.')
-    git(root, 'reset', '--hard', base, echo=True)
+    affected = changed(root, base) | changed(root, '--cached', base)
+    if affected:
+        git(root, 'restore', '--source=' + base, '--staged', '--worktree', '--', *sorted(affected), echo=True)
     leftovers = untracked(root)
     if leftovers:
         print('Untracked test outputs retained:', sorted(leftovers), flush=True)
@@ -137,6 +139,7 @@ def execute(root, manifest, *, apply=False, sync=sync_index):
     root = Path(root).resolve()
     data, blob = read_package(manifest)
     base = clean(root)
+    original_untracked = untracked(root)
     if base != data['base_commit']:
         raise RuntimeError(f'Base commit mismatch: expected {data["base_commit"]}, actual {base}')
     # Confirm required project integration paths before any changes.
@@ -154,7 +157,7 @@ def execute(root, manifest, *, apply=False, sync=sync_index):
             raise RuntimeError('Patch has no changes.')
         staged_tree = git(root, 'write-tree')
         run_tests(root, data['tests'])
-        if head(root) != base or changed(root) or git(root, 'write-tree') != staged_tree or untracked(root):
+        if head(root) != base or changed(root) or git(root, 'write-tree') != staged_tree or untracked(root) != original_untracked:
             raise RuntimeError('Tests changed tracked files, index, HEAD or created unexpected untracked files.')
         note = (f'## Git update: {data["message"]}\n\n'
                 f'- Date: {datetime.now().astimezone().isoformat(timespec="seconds")}\n'
@@ -166,13 +169,13 @@ def execute(root, manifest, *, apply=False, sync=sync_index):
             append_note(root, name, note)
         sync(root)
         permitted = set(DOCS[1:]) | set(INDEXES)
-        if head(root) != base or git(root, 'write-tree') != staged_tree or changed(root) - permitted or untracked(root):
+        if head(root) != base or git(root, 'write-tree') != staged_tree or changed(root) - permitted or untracked(root) != original_untracked:
             raise RuntimeError('Unexpected changes during documentation/index update.')
         for name in sorted(permitted):
             if not (root / name).is_file():
                 raise RuntimeError('Index/document missing after sync: ' + name)
         git(root, 'add', '--', *sorted(permitted))
-        if changed(root) or untracked(root):
+        if changed(root) or untracked(root) != original_untracked:
             raise RuntimeError('Unexpected unstaged files before commit.')
         git(root, 'commit', '-m', data['message'], echo=True)
     except BaseException:
@@ -180,7 +183,7 @@ def execute(root, manifest, *, apply=False, sync=sync_index):
         raise
     result = head(root)
     print('UPDATE PASS', result, flush=True)
-    if git(root, 'status', '--porcelain=v1', '-z', '--untracked-files=all'):
+    if git(root, 'status', '--porcelain=v1', '-z', '--untracked-files=no'):
         print('WARNING: post-commit working tree is not clean; inspect git status.', flush=True)
     return result
 

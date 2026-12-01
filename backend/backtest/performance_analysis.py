@@ -11,6 +11,7 @@ from backend.backtest.numerical.numerical_precision import (
 
 from collections import defaultdict, deque
 import math
+from statistics import median
 
 import pandas as pd
 
@@ -120,6 +121,8 @@ def analyze_advanced(equity_curve: pd.DataFrame, fills, *,
 
     lots = defaultdict(deque)
     closed = []
+    annual_counts = defaultdict(int)
+    observed_years = set()
     previous_time = None
     for fill in fills:
         timestamp = pd.Timestamp(fill.filled_at)
@@ -165,6 +168,7 @@ def analyze_advanced(equity_curve: pd.DataFrame, fills, *,
                 _MONEY_UNIT,
                 rounding=ROUND_HALF_EVEN,
             )
+            annual_counts[timestamp.tz_convert("Asia/Taipei").year] += 1
             closed.append({"instrument_id": instrument, "quantity": quantity,
                            "cost": cost, "profit": profit,
                            "return_pct": profit / cost * 100})
@@ -185,6 +189,7 @@ def analyze_advanced(equity_curve: pd.DataFrame, fills, *,
             ts = pd.Timestamp(timestamp)
             if pd.isna(ts) or ts.tzinfo is None or ts.utcoffset() is None:
                 raise ValueError("Equity timestamps must be timezone-aware.")
+            observed_years.add(ts.tz_convert("Asia/Taipei").year)
             timestamps.append(ts.tz_convert("UTC"))
             amount = _decimal(value, "equity")
             if amount < 0:
@@ -213,6 +218,7 @@ def analyze_advanced(equity_curve: pd.DataFrame, fills, *,
     return {
         "cagr": cagr, "sharpe": sharpe,
         "completed_trades": len(closed),
+        **annual_trade_metrics(annual_counts, observed_years),
         "win_rate": Decimal(wins) / len(closed) * 100 if closed else None,
         "average_trade_return_pct": sum((t["return_pct"] for t in closed), Decimal(0)) / len(closed) if closed else None,
         "profit_factor": gains / losses if losses else None,
@@ -222,6 +228,15 @@ def analyze_advanced(equity_curve: pd.DataFrame, fills, *,
                   "cagr": "first to last observed equity, actual elapsed seconds, 365.25 days/year",
                   "sharpe": "last equity per Asia/Taipei date; successive observed daily returns; sample standard deviation",
                   "annual_sessions": annual_sessions, "risk_free_rate": risk_free_rate},
+    }
+
+
+def annual_trade_metrics(counts, years):
+    """Completed sell fills by Taipei calendar year; zero-trade observed years included."""
+    values = [int(counts.get(year, 0)) for year in sorted(set(years) | set(counts))]
+    return {
+        "annual_trade_count_mean": sum(values) / len(values) if values else None,
+        "annual_trade_count_median": float(median(values)) if values else None,
     }
 
 
@@ -281,6 +296,8 @@ class StreamingPerformance:
 
         self.fill_count = 0
         self.completed_trades = 0
+        self.annual_counts = defaultdict(int)
+        self.observed_years = set()
         self.wins = 0
         self.loss_count = 0
 
@@ -365,6 +382,7 @@ class StreamingPerformance:
         self.equity_points += 1
 
         day = timestamp.tz_convert("Asia/Taipei").date()
+        self.observed_years.add(day.year)
 
         if self.current_day is not None and day != self.current_day:
             self._commit_daily_equity(
@@ -446,6 +464,7 @@ class StreamingPerformance:
 
             self.positions[instrument] -= quantity
             self.completed_trades += 1
+            self.annual_counts[timestamp.tz_convert("Asia/Taipei").year] += 1
 
             self.trade_return_sum += (
                 profit / cost * Decimal(100)
@@ -558,6 +577,7 @@ class StreamingPerformance:
 
             "fill_count": self.fill_count,
             "completed_trades": self.completed_trades,
+            **annual_trade_metrics(self.annual_counts, self.observed_years),
 
             "win_rate": (
                 Decimal(self.wins)
