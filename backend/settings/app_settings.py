@@ -11,6 +11,7 @@ All relative paths are resolved against the project root.
 """
 
 from __future__ import annotations
+import sys
 
 import copy
 import json
@@ -83,6 +84,9 @@ DEFAULTS: dict[str, Any] = {
         "default_instrument": "2330.TW",
         "default_interval": "1d",
         "missing_data_policy": "strict",
+        "cache_enabled": True,
+        "cache_file": "workspace/cache/market/provider.sqlite3",
+        "cache_max_age_hours": 0,
     },
     "indicator_research": {
         "rsv_periods": "5,9,10,20",
@@ -97,6 +101,19 @@ DEFAULTS: dict[str, Any] = {
         "language": "zh-TW",
     },
 }
+
+
+def validate_market_cache_options(market):
+    enabled = market.get("cache_enabled", DEFAULTS["market"]["cache_enabled"])
+    path = market.get("cache_file", DEFAULTS["market"]["cache_file"])
+    hours = market.get("cache_max_age_hours", DEFAULTS["market"]["cache_max_age_hours"])
+    if type(enabled) is not bool:
+        raise ValueError("market.cache_enabled must be boolean.")
+    if not isinstance(path, str) or not path.strip():
+        raise ValueError("market.cache_file must be a nonempty path.")
+    if type(hours) is not int or hours < 0:
+        raise ValueError("market.cache_max_age_hours must be a non-negative integer.")
+    return enabled, path, hours
 
 
 def validate_research_excel_options(research):
@@ -189,7 +206,11 @@ class AppSettings:
         global_file: str | Path = "config/settings.json",
     ) -> None:
         if project_root is None:
-            project_root = Path(__file__).resolve().parents[2]
+            project_root = (
+                Path(sys.executable).resolve().parent
+                if getattr(sys, "frozen", False)
+                else Path(__file__).resolve().parents[2]
+            )
 
         self.project_root = Path(project_root).resolve()
         self.global_path = self.resolve_path(global_file)
@@ -543,6 +564,8 @@ class AppSettings:
         market = settings.get("market", {})
         if not isinstance(market, dict):
             raise ValueError("market must be an object.")
+
+        validate_market_cache_options(market)
 
         missing_data_policy = market.get(
             "missing_data_policy",

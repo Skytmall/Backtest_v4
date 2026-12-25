@@ -7,6 +7,7 @@
 """
 
 from __future__ import annotations
+import sys
 
 import hashlib
 import json
@@ -29,7 +30,11 @@ DATABASE_VERSION = "2.0.0"
 DEFAULT_FILENAME = "Market_v2.db"
 
 DATA_DIRECTORY = (
-    Path(__file__).resolve().parents[2] / "data"
+    (
+        Path(sys.executable).resolve().parent
+        if getattr(sys, "frozen", False)
+        else Path(__file__).resolve().parents[2]
+    ) / "data" 
 )
 
 

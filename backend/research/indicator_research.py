@@ -180,6 +180,8 @@ def run_indicator_research(symbols, start, end, periods, horizons, basis, includ
     from backend.computing.computing_profile import create_computing_profile
     from backend.computing.backend_registry import BackendRegistry
     from backend.market.yfinance_backtest import download_twse_snapshot, YFinanceDataError
+    from backend.market.provider_cache import cache_options
+    options = cache_options(settings)
 
     excel_options = _excel_options(settings.get('indicator_research'))
     if values_only and (formula_specs is None or update_target is not None):
@@ -219,7 +221,7 @@ def run_indicator_research(symbols, start, end, periods, horizons, basis, includ
             try:
                 snapshot, audit = download_twse_snapshot(symbol, start, end,
                     missing_data_policy=missing_policy, include_adjusted_close=(basis == 'adjusted'),
-                    confirm_missing=confirm_missing, policy_source=policy_source)
+                    confirm_missing=confirm_missing, policy_source=policy_source, **options)
                 tasks.append((symbol, snapshot, audit, periods, horizons, basis, include_ohlcv, backend, error_policy))
             except YFinanceDataError as exc:
                 if error_policy == 'strict':

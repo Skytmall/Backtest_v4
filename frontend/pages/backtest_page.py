@@ -378,7 +378,7 @@ class BacktestWorker(QThread):
         instruments=None,
         strategy_entries=None,
         policy_source="explicit", confirm_missing=None, error_policy="strict",
-        position_management=None, benchmark=None,
+        position_management=None, benchmark=None, cache_settings=None,
     ) -> None:
         super().__init__(parent)
         self.filename = filename
@@ -401,6 +401,7 @@ class BacktestWorker(QThread):
         self.confirm_missing = confirm_missing
         self.error_policy = error_policy
         self.position_management = position_management
+        self.cache_settings = cache_settings
         self.benchmark = normalize_benchmark(benchmark)
         self.strategy_parameters = (
             dict(strategy_parameters)
@@ -436,7 +437,9 @@ class BacktestWorker(QThread):
 
         if self.source_mode == "yfinance":
             from backend.market.yfinance_backtest import download_twse_snapshot, YFinanceDataError
-            self.phase.emit("正在下載並驗證 yfinance 日線……")
+            from backend.market.provider_cache import cache_options
+            options = cache_options(self.cache_settings if self.cache_settings is not None else AppSettings().effective())
+            self.phase.emit("正在讀取／下載並驗證 yfinance 日線……")
             try:
                 frame, audit = download_twse_snapshot(
                     download_symbol,
@@ -444,6 +447,7 @@ class BacktestWorker(QThread):
                     self.end_date,
                     missing_data_policy=self.missing_data_policy,
                     policy_source=self.policy_source, confirm_missing=self.confirm_missing,
+                    **options,
                 )
             except YFinanceDataError as exc:
                 logging.getLogger(__name__).exception(
@@ -3026,6 +3030,7 @@ class BacktestPage(QWidget):
                 strategy_entries=entries,
                 position_management=self._position_management(),
                 benchmark=self._benchmark_config(),
+                cache_settings=effective,
             )
 
             self._report_parameters = {

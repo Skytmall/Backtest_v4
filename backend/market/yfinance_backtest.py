@@ -45,6 +45,7 @@ def download_twse_snapshot(
     include_adjusted_close: bool = False,
     confirm_missing=None,
     policy_source="explicit",
+    cache_path=None, cache_max_age_hours=0,
 ):
     """Download validated data with explicit policy handling."""
 
@@ -63,7 +64,7 @@ def download_twse_snapshot(
         # Freeze the effective date across retry attempts.
         current_date = (today or _taipei_today)()
 
-        def fetch(effective_policy):
+        def fetch(effective_policy, force_refresh=False):
             return _download_twse_snapshot(
                 symbol,
                 start,
@@ -72,6 +73,8 @@ def download_twse_snapshot(
                 today=lambda: current_date,
                 missing_data_policy=effective_policy,
                 include_adjusted_close=include_adjusted_close,
+                cache_path=cache_path, cache_max_age_hours=cache_max_age_hours,
+                force_refresh=force_refresh,
             )
 
         retry_count = 0
@@ -92,7 +95,7 @@ def download_twse_snapshot(
                 retry_count = 1
 
                 try:
-                    second = fetch("skip_annotated")
+                    second = fetch("skip_annotated", force_refresh=True)
 
                 except _RetryableDownloadError as exc:
                     retry_errors.append(str(exc))
@@ -166,6 +169,7 @@ def _download_twse_snapshot(
     today,
     missing_data_policy="strict",
     include_adjusted_close=False,
+    cache_path=None, cache_max_age_hours=0, force_refresh=False,
 ):
     taipei_today = (today or _taipei_today)()
     if not re.fullmatch(r"[0-9]{4,6}\.TW", symbol, flags=re.IGNORECASE):
@@ -197,13 +201,40 @@ def _download_twse_snapshot(
     except ImportError as exc:
         raise ImportError("缺少 yfinance；請安裝相容版本後重試。") from exc
     symbol = symbol.upper()
-    try:
-        raw = yf.download(symbol, start=start.isoformat(), end=end_exclusive.isoformat(),
-                          interval="1d", auto_adjust=False, progress=False,
-                          threads=False, timeout=timeout, multi_level_index=True)
-    except Exception as exc:
-        raise _RetryableDownloadError(f"yfinance 下載失敗或逾時：{type(exc).__name__}: {exc}") from exc
-    retrieved = datetime.now(timezone.utc).isoformat()
+    def download(left, right):
+        try:
+            return yf.download(symbol, start=left, end=right,
+                               interval="1d", auto_adjust=False, progress=False,
+                               threads=False, timeout=timeout, multi_level_index=True)
+        except Exception as exc:
+            raise _RetryableDownloadError(f"yfinance 下載失敗或逾時：{type(exc).__name__}: {exc}") from exc
+
+    def clean(candidate, left, right):
+        expected_part = {d for d in expected if left <= d < right}
+        labels = candidate.index.strftime("%Y-%m-%d")
+        if not expected_part or set(labels) != expected_part:
+            return False
+        fields = ["open", "high", "low", "close", "volume"]
+        adjusted = "adj close" if "adj close" in candidate.columns else None
+        if include_adjusted_close and adjusted is None:
+            return False
+        try:
+            keep, issues = classify_daily_rows(candidate, labels, expected_part,
+                required_columns=fields, adjusted_column=adjusted)
+            return bool(keep.all() and not issues)
+        except (ValueError, TypeError, KeyError):
+            return False
+
+    left, right = start.isoformat(), end_exclusive.isoformat()
+    cache = None
+    if cache_path is not None:
+        from backend.market.provider_cache import DailyCache
+        cache = DailyCache(cache_path, symbol, getattr(yf, "__version__", "unknown"), cache_max_age_hours)
+        raw = cache.obtain(left, right, download, clean, force=force_refresh)
+        retrieved = cache.retrieved_at
+    else:
+        raw = download(left, right)
+        retrieved = datetime.now(timezone.utc).isoformat()
     if raw is None or raw.empty:
         raise _RetryableDownloadError("下載結果為空；股票代碼無效、期間無資料或網路下載失敗。")
     raw = raw.copy(deep=True)
@@ -303,4 +334,11 @@ def _download_twse_snapshot(
         snapshot["adj_close"] = adjusted_by_date.reindex(snapshot["trading_date"].astype(str)).to_numpy()
         if snapshot["adj_close"].isna().any():
             raise ValueError("還原收盤價日期對齊失敗。")
+    if cache is not None:
+        # Only store a complete clean response, and revalidate it on every hit.
+        if not missing_dates and not issues:
+            raw.index = index
+            if clean(raw, left, right):
+                cache.remember(raw, left, right)
+        audit["provider_cache"] = {**cache.audit, "oldest_at": cache.oldest_at}
     return snapshot.copy(deep=True), audit

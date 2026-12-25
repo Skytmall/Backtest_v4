@@ -61,15 +61,17 @@ def feature_task(symbol, prices, metadata):
 
 
 def load_research_prices(symbol, start, end, *, missing_data_policy=None,
-                         confirm_missing=None, policy_source="explicit"):
+                         confirm_missing=None, policy_source="explicit", cache_settings=None):
     from backend.settings.app_settings import AppSettings, validate_market_data_policy
     if missing_data_policy is None:
         missing_data_policy, policy_source = AppSettings().market_policy_context()
     validate_market_data_policy(missing_data_policy)
+    from backend.market.provider_cache import cache_options
+    options = cache_options(cache_settings) if cache_settings is not None else {}
     snapshot, audit = download_twse_snapshot(
         symbol, start, end, missing_data_policy=missing_data_policy,
         include_adjusted_close=True, confirm_missing=confirm_missing,
-        policy_source=policy_source,
+        policy_source=policy_source, **options,
     )
     # The current volatility/ER kernel assumes adjacent daily observations.
     # Isolate this symbol rather than compress missing sessions into one day.
@@ -93,7 +95,7 @@ def load_research_prices(symbol, start, end, *, missing_data_policy=None,
 def run_stock_research(
     symbols, start, end, computing,
     progress=None, phase=None, *, missing_data_policy=None,
-    confirm_missing=None, policy_source="explicit", error_policy=None,
+    confirm_missing=None, policy_source="explicit", error_policy=None, cache_settings=None,
 ):
     if start > end:
         raise ValueError("開始日期不得晚於結束日期。")
@@ -124,7 +126,7 @@ def run_stock_research(
         try:
             prices, metadata = load_research_prices(
                 symbol, start, end, missing_data_policy=missing_data_policy,
-                confirm_missing=confirm_missing, policy_source=policy_source,
+                confirm_missing=confirm_missing, policy_source=policy_source, cache_settings=cache_settings,
             )
 
             if len(prices) < 60:

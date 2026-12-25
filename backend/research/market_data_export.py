@@ -127,6 +127,8 @@ def run_market_data_export(symbols, start, end, settings, directory, fields=DEFA
                            policy_source='explicit'):
     """Download through the existing audited provider and write values directly."""
     from backend.market.yfinance_backtest import download_twse_snapshot, YFinanceDataError
+    from backend.market.provider_cache import cache_options
+    options = cache_options(settings)
     from openpyxl import Workbook
     from itertools import islice
     fields = selected_fields(fields)
@@ -151,7 +153,7 @@ def run_market_data_export(symbols, start, end, settings, directory, fields=DEFA
             audit = {'missing_data_policy': missing_policy, 'policy_source': policy_source}
             try:
                 snapshot, audit = download_twse_snapshot(symbol, start, end, missing_data_policy=missing_policy,
-                    include_adjusted_close=('AdjClose' in fields), confirm_missing=confirm_missing, policy_source=policy_source)
+                    include_adjusted_close=('AdjClose' in fields), confirm_missing=confirm_missing, policy_source=policy_source, **options)
                 rows, count, availability = market_rows(snapshot, audit, symbol, fields)
                 # Validate one symbol before adding any sheet, so a failed symbol
                 # cannot leave a partial sheet in a shared workbook.

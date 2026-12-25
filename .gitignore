@@ -8,33 +8,102 @@ __pycache__/
 # Numba cache
 *.nbc
 *.nbi
-
 # Development cache
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
-
 # Runtime data
 /data/
 /archive/
 /logs/
-
 # Workspace outputs
 /workspace/backtests/
 /workspace/exports/
 /workspace/imports/
 /workspace/jit_cache/
+/workspace/cache/
 /workspace/logs/
 /workspace/reports/
-
 # Backup and temporary files
 *.bak
 *.tmp
 ~$*
-
 # Sensitive environment variables
 .env
 .env.*
 !.env.example
 /config/settings.json
+/.venv/
+/workspace/environments/
+/CACHE_PATCH_SOURCE.txt
+/KD_STRATEGY_SOURCE.txt
+*.duckdb
+*.duckdb.wal
+# Python
+venv/
+env/
+# Build
+build/
+dist/
+_build/
+_spec/
+*.exe
+*.dll
+*.zip
+*.7z
+# Runtime
+*.log
+*.partial
+logs/
+diagnostics/
+cache/
+_cache/
+backups/
+_backup/
+# Financial data
+data/raw/
+data/history/
+data/warehouse/
+data/_partial/
+data/cache/
+*.sqlite
+*.sqlite3
+*.parquet
+*.pkl
+*.pickle
+*.zst
+# Secrets
+*.pem
+*.key
+credentials.json
+secrets.json
+# OS
+Thumbs.db
+Desktop.ini
+
+# Local runtime and backup files
+/.pytest_cache/
+/__pycache__/
+/_backup/
+/_backups/
+/backup/
+/backups/
+/benchmark_results/
+/build/
+/cache/
+/data_cache/
+/diagnostics/
+/dist/
+/releases/
+/trace_logs/
+/venv/
+/workspace/
+*.db
+*.jsonl
+*.p12
+*.pfx
+auth.json
+id_ed25519
+id_rsa
+tokens.json

@@ -64,7 +64,11 @@ def get_jit_cache_configuration():
         __file__
     ).resolve().parent
 
-    project_path = library_path.parents[2]
+    project_path = (
+        Path(sys.executable).resolve().parent
+        if getattr(sys, "frozen", False)
+        else library_path.parents[2]
+    )
 
     source_hashes = {}
 

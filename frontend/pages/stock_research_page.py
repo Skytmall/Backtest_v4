@@ -29,7 +29,7 @@ class StockResearchWorker(QThread):
     progress = Signal(int, int)
     phase = Signal(str)
 
-    def __init__(self, symbols, start, end, computing, parent=None, *, policy_context=None, error_policy=None, confirm_missing=None):
+    def __init__(self, symbols, start, end, computing, parent=None, *, policy_context=None, error_policy=None, confirm_missing=None, cache_settings=None):
         super().__init__(parent)
         self.symbols = symbols
         self.start_date = start
@@ -38,6 +38,7 @@ class StockResearchWorker(QThread):
         self.policy_context = policy_context
         self.error_policy = error_policy
         self.confirm_missing = confirm_missing
+        self.cache_settings = cache_settings
 
     def run(self):
         try:
@@ -50,7 +51,7 @@ class StockResearchWorker(QThread):
                 phase=self.phase.emit,
                 missing_data_policy=self.policy_context[0] if self.policy_context else None,
                 policy_source=self.policy_context[1] if self.policy_context else "explicit",
-                error_policy=self.error_policy, confirm_missing=self.confirm_missing,
+                error_policy=self.error_policy, confirm_missing=self.confirm_missing, cache_settings=self.cache_settings,
             )
 
             self.succeeded.emit(result)
@@ -180,7 +181,7 @@ class StockResearchPage(QWidget):
                 symbols, start, end, computing, self,
                 policy_context=policy_context,
                 error_policy=effective["task_queue"]["error_policy"],
-                confirm_missing=confirmation.confirm,
+                confirm_missing=confirmation.confirm, cache_settings=effective,
             )
             worker.finished.connect(confirmation.deleteLater)
 

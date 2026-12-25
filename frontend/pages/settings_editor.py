@@ -539,7 +539,7 @@ class SettingsEditor(QWidget):
                     else {"environment_file":"環境檔", "default_years":"預設年數",
                           "start_rule":"起始日期規則", "root":"存檔資料夾", "imports":"匯入",
                           "exports":"匯出", "backtests":"回測結果", "reports":"報告",
-                          "logs":"紀錄", "environments":"環境檔", "default_interval":"預設週期",
+                          "logs":"紀錄", "environments":"環境檔", "default_interval":"預設週期", "cache_enabled":"啟用行情快取", "cache_file":"行情快取資料庫", "cache_max_age_hours":"快取有效時數（0＝不自動更新）",
                           "theme":"主題", "language":"語言",
                           "enabled":"啟用", "symbol":"基準代碼", "market":"基準市場", "calendar_exchange":"交易所日曆代碼", "buy_pct":"單次買進：可用現金百分比", "sell_pct":"單次賣出：持股百分比", "excel_language":"Excel 輸出語言", "excel_decimal_places":"小數點顯示位數"}.get(key, key)
                 )

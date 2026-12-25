@@ -1,0 +1,12 @@
+ .gitignore                             |   7 [32m++[m
+ backend/market/provider_cache.py       | 211 [32m+++++++++++++++++++++++++++++++++[m
+ backend/market/yfinance_backtest.py    |  56 [32m+++++++[m[31m--[m
+ backend/research/indicator_research.py |   4 [32m+[m[31m-[m
+ backend/research/market_data_export.py |   4 [32m+[m[31m-[m
+ backend/research/stock_research.py     |  10 [32m+[m[31m-[m
+ backend/settings/app_settings.py       |  18 [32m+++[m
+ frontend/pages/backtest_page.py        |   9 [32m+[m[31m-[m
+ frontend/pages/settings_editor.py      |   2 [32m+[m[31m-[m
+ frontend/pages/stock_research_page.py  |   7 [32m+[m[31m-[m
+ tests/test_provider_cache.py           | 142 [32m++++++++++++++++++++++[m
+ 11 files changed, 449 insertions(+), 21 deletions(-)
